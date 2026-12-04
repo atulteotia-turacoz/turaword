@@ -3770,6 +3770,38 @@ fn select_all_keeps_the_whole_story_when_it_ends_in_a_table() {
     assert_eq!(s.sel.ordered(), whole);
 }
 
+/// Shift+F8 steps F8 back the way it came, to the word the caret started in; on a selection made otherwise it gives
+/// the next smaller unit at the selection's start, and on a caret nothing.
+#[test]
+fn shrink_selection_steps_back_what_extend_selection_grew() {
+    let text = "First words here. Second part with kilns inside.\nAnother paragraph.";
+    let mut s = Session::new(wordcraft_doc::Document::from_text(text));
+    run(&mut s, "select.text", json!({"text": "kilns"}));
+    let at = s.sel.ordered().0;
+    s.sel = crate::Selection::caret(at);
+    let mut steps = Vec::new();
+    for _ in 0..4 {
+        run(&mut s, "select.extend", json!({}));
+        steps.push(s.sel.clone());
+    }
+    assert_eq!(s.selected_text(), s.doc.plain_text(StoryRef::Body), "four presses reach the whole document");
+    for want in steps[..3].iter().rev() {
+        run(&mut s, "select.shrink", json!({}));
+        assert_eq!(&s.sel, want);
+    }
+    assert_eq!(s.selected_text().trim(), "kilns", "back at the word it started in");
+    run(&mut s, "select.shrink", json!({}));
+    assert!(s.sel.ordered().0 == s.sel.ordered().1, "then a caret");
+    assert_eq!(s.run("select.shrink", &json!({})).unwrap()["shrunk"], false);
+
+    // Without F8 steps behind it: a paragraph selected otherwise shrinks to its first sentence.
+    run(&mut s, "select.text", json!({"text": "Second"}));
+    run(&mut s, "select.paragraph", json!({}));
+    run(&mut s, "select.shrink", json!({}));
+    let shrunk = s.selected_text();
+    assert!(shrunk.starts_with("First words") && !shrunk.contains("Second"), "{shrunk:?}");
+}
+
 #[test]
 fn select_extend_from_a_table_paragraph_selects_the_document() {
     let mut s = s();

@@ -266,6 +266,9 @@ pub struct Session {
     edit_marks: Vec<Pos>,
     /// How many Go Back presses since the last edit (which place comes next).
     go_back_step: usize,
+    /// Extend Selection (F8)'s steps: each selection a press grew from, with the one it left last, so Shrink
+    /// Selection (Shift+F8) steps back to where the extending began. Stale once the selection changes otherwise.
+    pub(crate) extend_steps: (Vec<Selection>, Option<Selection>),
     /// The open documents other than the active one, in no particular order.
     others: Vec<DocState>,
     /// Every open document's id, the active one's too, in the order they were opened.

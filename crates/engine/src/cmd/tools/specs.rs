@@ -6,8 +6,8 @@ use super::autocorrect::autocorrect_options;
 use super::compare::{COMPARE_PARAMS, compare};
 use super::inspect::{accessibility, inspect_doc};
 use super::{
-    Block, CharProps, CmdError, CommandSpec, InlineObject, NumRef, Paragraph, Selection, StoryRef, Value, delete_selection, json, p, para_block,
-    sel_result,
+    Block, CharProps, CmdError, CmdResult, CommandSpec, InlineObject, NumRef, Paragraph, Selection, Session, StoryRef, Value, delete_selection, json,
+    p, para_block, sel_result,
 };
 use std::sync::Arc;
 
@@ -353,21 +353,22 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("review.editor", "Editor", "Home › Editor", |s, v| s.run("review.spelling", v)).pure(),
         CommandSpec::new("select.similar", "Select Text with Similar Formatting", "Home › Editing › Select", select_similar).pure(),
         CommandSpec::new("select.extend", "Extend Selection", "Editing › Selection", |s, _| {
-            // F8 grows the selection: word → sentence → paragraph → document.
-            let (a, b) = s.sel.ordered();
-            let para_len = s.doc.para_at(&a).map(|x| x.len()).unwrap_or(0);
-            let id = if a == b {
-                "select.word"
-            } else if a.path == b.path && (a.off > 0 || b.off < para_len) {
-                if s.doc.para_at(&a).map(|x| x.sentence_at(a.off)) == Some((a.off, b.off)) { "select.paragraph" } else { "select.sentence" }
-            } else {
-                "select.all"
-            };
-            let params = if id == "select.all" { json!({"whole": true}) } else { json!({}) };
-            s.run(id, &params)
+            // F8 grows the selection: word → sentence → paragraph → document. Each press keeps the selection it grew
+            // from, for Shrink Selection; a selection made otherwise since then starts the steps again.
+            let before = s.sel.clone();
+            if s.extend_steps.1.as_ref() != Some(&before) {
+                s.extend_steps.0.clear();
+            }
+            let r = extend_once(s)?;
+            if s.sel != before {
+                s.extend_steps.0.push(before);
+            }
+            s.extend_steps.1 = Some(s.sel.clone());
+            Ok(r)
         })
         .key("F8")
         .pure(),
+        CommandSpec::new("select.shrink", "Shrink Selection", "Editing › Selection", shrink_selection).key("Shift+F8").pure(),
         CommandSpec::new("design.effects", "Effects", "Design › Document Formatting", |s, v| {
             s.doc.settings.theme_name =
                 format!("{} ({})", s.doc.settings.theme_name.split(" (").next().unwrap_or("Craft"), p::str(v, "name").unwrap_or("Subtle"));
@@ -392,4 +393,51 @@ pub fn specs() -> Vec<CommandSpec> {
         })
         .pure(),
     ]
+}
+
+/// One F8 press: the next larger unit around the selection.
+fn extend_once(s: &mut Session) -> CmdResult {
+    let (a, b) = s.sel.ordered();
+    let para_len = s.doc.para_at(&a).map(|x| x.len()).unwrap_or(0);
+    let id = if a == b {
+        "select.word"
+    } else if a.path == b.path && (a.off > 0 || b.off < para_len) {
+        if s.doc.para_at(&a).map(|x| x.sentence_at(a.off)) == Some((a.off, b.off)) { "select.paragraph" } else { "select.sentence" }
+    } else {
+        "select.all"
+    };
+    let params = if id == "select.all" { json!({"whole": true}) } else { json!({}) };
+    s.run(id, &params)
+}
+
+/// Shift+F8: back one F8 step, to the selection that press grew from. With no step to go back (the selection was made
+/// otherwise), the next smaller unit at the selection's start, down to a caret there; a caret stays as it is and the
+/// result says `"shrunk": false`.
+fn shrink_selection(s: &mut Session, _: &Value) -> CmdResult {
+    if s.extend_steps.1.as_ref() == Some(&s.sel)
+        && let Some(prev) = s.extend_steps.0.pop()
+    {
+        s.sel = prev;
+        s.clamp_selection();
+        s.extend_steps.1 = Some(s.sel.clone());
+        return sel_result(s);
+    }
+    s.extend_steps = Default::default();
+    let (a, b) = s.sel.ordered();
+    if a == b {
+        let mut r = sel_result(s)?;
+        r["shrunk"] = json!(false);
+        return Ok(r);
+    }
+    // The largest unit at the start that is still inside the selection and smaller than it.
+    for id in ["select.paragraph", "select.sentence", "select.word"] {
+        s.sel = Selection::caret(a.clone());
+        s.run(id, &json!({}))?;
+        let (x, y) = s.sel.ordered();
+        if (&x, &y) != (&a, &b) && x >= a && y <= b {
+            return sel_result(s);
+        }
+    }
+    s.sel = Selection::caret(a);
+    sel_result(s)
 }
