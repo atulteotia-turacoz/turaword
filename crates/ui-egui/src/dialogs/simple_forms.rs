@@ -33,6 +33,7 @@ pub(crate) fn open(app: &mut WordApp, name: &str, _params: &Value, parent: Optio
         "signatureLine" => Some(open_signature_line(app, &ctx, parent)),
         "saveQuickPart" => open_save_quick_part(app, &ctx, parent),
         "greetingLine" => Some(open_greeting_line(app, &ctx, parent)),
+        "addressBlock" => Some(open_address_block(app, &ctx, parent)),
         _ => None,
     }
 }
@@ -252,6 +253,36 @@ fn settle_greeting_line(app: &mut WordApp, _: &Context, id: DialogId) -> Settle 
             "fallback": text("fallback").trim(),
         });
         app.run("mailings.greetingLine", params).map(|_| ())
+    })
+}
+
+/// Mailings › Address Block: whether the recipient's country goes in the block. OK inserts the field with it
+/// (`mailings.addressBlock`). The block's lines and their order are fixed: name, company, street, city line, country.
+fn open_address_block(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>) -> DialogId {
+    let fields = DialogFields::from_pairs([("country", "always"), ("except", "")]);
+    let dialog = HostedParamDialog::new(ctx, "addressBlock", fields, |fields| {
+        let except = fields.text("country") == Some("except");
+        let ready = !except || fields.text("except").is_some_and(|c| !c.trim().is_empty());
+        let choices = vec![
+            ("always".to_string(), Label::from(tl!("Always include the country or region").to_string())),
+            ("never".to_string(), Label::from(tl!("Never include the country or region").to_string())),
+            ("except".to_string(), Label::from(tl!("Include it except for this one:").to_string())),
+        ];
+        let params = vec![
+            Param::new("country", tl!("Country or region").to_string(), ParamKind::radio(choices, Some("always".into()))),
+            Param::new("except", tl!("Country or region to leave out").to_string(), ParamKind::text("")).max_chars(100).field_chars(30),
+        ];
+        ParamDialog::command("addressBlock", tl!("Address Block").to_string(), params).ok_enabled(ready).values(Bind::bound(fields)).alt_resets(false)
+    });
+    open_hosted(app, parent, dialog, settle_address_block)
+}
+
+fn settle_address_block(app: &mut WordApp, _: &Context, id: DialogId) -> Settle {
+    settle_with(app, id, |app, result| {
+        let country = result.fields.text("country").unwrap_or("always").to_string();
+        let except = result.fields.text("except").unwrap_or_default().trim().to_string();
+        let params = if country == "except" { json!({"country": country, "except": except}) } else { json!({"country": country}) };
+        app.run("mailings.addressBlock", params).map(|_| ())
     })
 }
 
