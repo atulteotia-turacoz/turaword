@@ -26,6 +26,7 @@ mod paragraph;
 mod paste_special;
 mod phonetic;
 pub(crate) mod prompts;
+mod quick_parts;
 mod search_commands;
 mod simple_forms;
 pub(crate) mod style_forms;
@@ -76,6 +77,7 @@ fn route(app: &mut WordApp, name: &str, params: &Value, parent: Option<DialogId>
         "pasteSpecial" => paste_special::open(app, name, params, parent),
         "renameDocument" | "insertTable" | "watermark" | "fieldCode" | "editFieldCode" | "tableCellMargins" | "adjustListIndents"
         | "addressBlock" | "greetingLine" | "saveQuickPart" | "signatureLine" => simple_forms::open(app, name, params, parent),
+        quick_parts::KEY => Some(quick_parts::open(app, parent)),
         "wordCount" | "zoom" => dialogs_view::open(app, name, params, parent),
         "tableProperties" | "customProperties" => forms::open(app, name, params, parent),
         "lineNumbers" | "hyphenation" | "manualHyphenation" | "language" | "envelopes" | "labels" | "tableFormula" | "tableSort" | "splitCells"

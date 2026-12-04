@@ -1794,6 +1794,7 @@ fn every_dialog_name_opens_its_dialog_or_none() {
         "link",
         "pasteSpecial",
         "watermark",
+        "organizeQuickParts",
         "signatureLine",
         "greetingLine",
         "addressBlock",
@@ -2762,4 +2763,35 @@ fn the_signature_line_button_asks_for_the_signer() {
     let mut session = Session::new(wordcraft_doc::Document::new());
     session.run("insert.signatureLine", &json!({})).unwrap();
     assert!(session.doc.plain_text(wordcraft_doc::StoryRef::Body).contains("____"), "a script still gets a bare line");
+}
+
+/// Insert › Quick Parts › Organize Quick Parts lists every saved part with its gallery and place; Insert puts the one
+/// chosen at the caret and closes, Delete removes it from where it lives and leaves the dialog open on the rest.
+#[test]
+fn organize_quick_parts_inserts_and_deletes_the_part_chosen() {
+    let mut app = app_with("Kind regards\nNo warranty\n");
+    app.run("select.text", json!({"text": "Kind regards"})).unwrap();
+    app.run("insert.quickParts", json!({"save": "Closing", "in": "document"})).unwrap();
+    app.run("select.text", json!({"text": "No warranty"})).unwrap();
+    app.run("insert.autoText", json!({"save": "Disclaimer", "in": "document"})).unwrap();
+    app.run("insert.quickParts", json!({"save": "Scratch"})).unwrap();
+    let listed = super::quick_parts::listed(&app);
+    assert_eq!(listed.as_array().map(Vec::len), Some(3), "{listed}");
+    app.run("caret.docEnd", json!({})).unwrap();
+    let mut h = app_harness(app);
+    open_named(&mut h, "organizeQuickParts", json!({}));
+    assert!(is_open(h.state(), "organizeQuickParts"));
+
+    h.get_by_label("Scratch").click();
+    h.run_steps(2);
+    press(&mut h, "Delete");
+    assert!(is_open(h.state(), "organizeQuickParts"), "Delete leaves the dialog open");
+    assert!(h.state().session.building_blocks.is_empty(), "the session part is gone");
+    assert!(h.query_by_label("Scratch").is_none(), "and so is its row");
+
+    h.get_by_label("Disclaimer").click();
+    h.run_steps(2);
+    press(&mut h, "Insert");
+    assert!(!is_open(h.state(), "organizeQuickParts"), "Insert closes the dialog");
+    assert_eq!(body_of(h.state()).matches("No warranty").count(), 2, "the AutoText entry went in at the caret");
 }

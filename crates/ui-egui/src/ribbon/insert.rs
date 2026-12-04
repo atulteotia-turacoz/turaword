@@ -247,6 +247,9 @@ pub(super) fn insert(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                         .label(crate::tl!("Save Selection as a Quick Part…"))
                         .enabled(!app.session.sel.is_collapsed())
                         .show(ui);
+                    MenuItem::command(CommandRef::with_params("ui.dialog", json!({"name": "organizeQuickParts"})))
+                        .label(crate::tl!("Organize Quick Parts…"))
+                        .show(ui);
                 },
             );
             menu_button(
