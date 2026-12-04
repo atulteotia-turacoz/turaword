@@ -1794,6 +1794,7 @@ fn every_dialog_name_opens_its_dialog_or_none() {
         "link",
         "pasteSpecial",
         "watermark",
+        "markTocEntry",
         "organizeQuickParts",
         "signatureLine",
         "greetingLine",
@@ -2794,4 +2795,26 @@ fn organize_quick_parts_inserts_and_deletes_the_part_chosen() {
     press(&mut h, "Insert");
     assert!(!is_open(h.state(), "organizeQuickParts"), "Insert closes the dialog");
     assert_eq!(body_of(h.state()).matches("No warranty").count(), 2, "the AutoText entry went in at the caret");
+}
+
+/// Mark Table of Contents Entry opens on the selected text; Mark with a level puts a TC field there that a table of
+/// contents with table entry fields lists at that level.
+#[test]
+fn mark_table_of_contents_entry_marks_the_selection_at_its_level() {
+    let mut app = app_with("Intro\nA plain paragraph about kilns");
+    app.run("select.text", json!({"text": "about kilns"})).unwrap();
+    assert_eq!(app.run("references.markTocEntry", json!({})).unwrap(), json!({"pending": "markTocEntry"}));
+    let mut h = app_harness(app);
+    h.run_steps(4);
+    assert!(is_open(h.state(), "markTocEntry"));
+    assert_eq!(h.get_by_role_and_label(egui::accesskit::Role::TextInput, "Entry").value().as_deref(), Some("about kilns"));
+    set_field(&mut h, "markTocEntry", "level", json!(3));
+    press(&mut h, "Mark");
+    assert!(!is_open(h.state(), "markTocEntry"));
+    h.state_mut().run("caret.docStart", json!({})).unwrap();
+    h.state_mut().run("references.toc", json!({"tcFields": true})).unwrap();
+    let doc = &h.state().session.doc;
+    let listed =
+        doc.body.iter().filter_map(|b| b.as_para()).any(|p| p.props.style.as_deref() == Some("TOC3") && p.plain_text().contains("about kilns"));
+    assert!(listed, "{}", doc.plain_text(wordcraft_doc::StoryRef::Body));
 }

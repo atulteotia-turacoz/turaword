@@ -244,6 +244,7 @@ References|Table of Contents|Table of Contents|references.toc
 References|Table of Contents|Add Text|references.addText
 References|Table of Contents|Update Table|references.updateToc
 References|Table of Contents|Remove Table of Contents|references.removeToc
+References|Table of Contents|Mark Table of Contents Entry|references.markTocEntry
 References|Footnotes|Insert Footnote|references.footnote
 References|Footnotes|Insert Endnote|references.endnote
 References|Footnotes|Next Footnote|references.nextFootnote

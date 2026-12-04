@@ -1,5 +1,6 @@
 //! The small parameter dialogs: Rename Document, Insert Table, Watermark, Field Code / Edit Field Code, Cell Margins,
-//! Signature Line, Save as Quick Part, Greeting Line, Address Block and Adjust List Indents.
+//! Signature Line, Save as Quick Part, Greeting Line, Address Block, Adjust List Indents and Mark Table of Contents
+//! Entry.
 //! Each is a hosted parameter dialog with a held OK: OK files the values, `settle` runs the command and answers the
 //! refusal (shown under the rows) or acceptance.
 
@@ -35,6 +36,7 @@ pub(crate) fn open(app: &mut WordApp, name: &str, _params: &Value, parent: Optio
         "greetingLine" => Some(open_greeting_line(app, &ctx, parent)),
         "addressBlock" => Some(open_address_block(app, &ctx, parent)),
         "adjustListIndents" => open_list_indents(app, &ctx, parent),
+        "markTocEntry" => Some(open_mark_toc_entry(app, &ctx, parent)),
         _ => None,
     }
 }
@@ -352,6 +354,42 @@ fn settle_list_indents(app: &mut WordApp, _: &Context, id: DialogId) -> Settle {
             "tabAt": tab,
         });
         app.run("list.define", json!({"num": num, "levels": levels, "apply": false})).map(|_| ())
+    })
+}
+
+/// References › Mark Table of Contents Entry (Alt+Shift+O): the entry's text (the selection's to start with), its
+/// level and the identifier of the table that lists it. A table of contents lists it when its options include table
+/// entry fields.
+fn open_mark_toc_entry(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>) -> DialogId {
+    let text: String = app.session.selected_text().split_whitespace().collect::<Vec<_>>().join(" ").chars().take(255).collect();
+    let fields =
+        DialogFields::from_pairs([("text", FieldValue::from(text)), ("level", FieldValue::from(1_i64)), ("identifier", FieldValue::from("C"))]);
+    let dialog = HostedParamDialog::new(ctx, "markTocEntry", fields, |fields| {
+        let ready = fields.text("text").is_some_and(|t| !t.trim().is_empty())
+            && fields.text("identifier").is_some_and(|i| i.trim().len() == 1 && i.trim().chars().all(|c| c.is_ascii_alphabetic()));
+        let params = vec![
+            Param::new("text", tl!("Entry").to_string(), ParamKind::text("")).max_chars(255).field_chars(38),
+            Param::new("level", tl!("Level").to_string(), ParamKind::int(Some(1), Some(9), 1)),
+            Param::new("identifier", tl!("Table identifier").to_string(), ParamKind::text("C"))
+                .max_chars(1)
+                .field_chars(3)
+                .hint(tl!("One letter: C for the table of contents; another letter for a separate table.").to_string()),
+        ];
+        ParamDialog::command("markTocEntry", tl!("Mark Table of Contents Entry").to_string(), params)
+            .ok_label(Label::from(tl!("Mark")))
+            .ok_enabled(ready)
+            .values(Bind::bound(fields))
+            .alt_resets(false)
+    });
+    open_hosted(app, parent, dialog, settle_mark_toc_entry)
+}
+
+fn settle_mark_toc_entry(app: &mut WordApp, _: &Context, id: DialogId) -> Settle {
+    settle_with(app, id, |app, result| {
+        let text = result.fields.text("text").unwrap_or_default().trim().to_string();
+        let level = result.fields.int("level").unwrap_or(1).clamp(1, 9);
+        let identifier = result.fields.text("identifier").unwrap_or("C").trim().to_string();
+        app.run("references.markTocEntry", json!({"text": text, "level": level, "identifier": identifier})).map(|_| ())
     })
 }
 

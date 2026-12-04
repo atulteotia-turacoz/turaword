@@ -23,6 +23,9 @@ pub fn specs() -> Vec<CommandSpec> {
             r#"{"entry"?: string (the selection), "subentry"?: string, "crossReference"?: "See …", "bookmark"?: page-range bookmark, "bold"?: bool, "italic"?: bool, "all"?: bool (Mark All: every paragraph's first match of "text" or the selection)}"#,
         )
         .key(super::non_mac("Alt+Shift+X")),
+        CommandSpec::new("references.markTocEntry", "Mark Table of Contents Entry", "References › Table of Contents", mark_toc_entry)
+            .params(r#"{"text"?: string (the selection), "level"?: 1-9 (default 1), "identifier"?: letter (which table lists it, default "C")} (a TOC lists TC entries when its tcFields option is on)"#)
+            .key(super::non_mac("Alt+Shift+O")),
         CommandSpec::new("references.index", "Insert Index", "References › Index", insert_index).params(
             r#"{"type"?: "indented|runIn", "columns"?: 1-4, "rightAlign"?: bool, "tabLeader"?: "dot|hyphen|underscore|none", "headings"?: bool (letter headings)} (replaces an existing index's settings)"#,
         ),
@@ -104,6 +107,34 @@ fn mark_entry(s: &mut Session, v: &Value) -> CmdResult {
     }
     s.clamp_selection();
     Ok(json!({"entry": main, "marked": marked}))
+}
+
+/// Mark Table of Contents Entry: a hidden TC field after the selection, `TC "text" \\f C \\l 2`, which a table of contents
+/// built with table entry fields (`\\f`) lists at its level. The text is the selection's unless given.
+fn mark_toc_entry(s: &mut Session, v: &Value) -> CmdResult {
+    let text = clean(&p::str(v, "text").map(str::to_string).unwrap_or_else(|| s.selected_text()), 255);
+    if text.is_empty() {
+        return Err(CmdError::Params("select the entry's text or give `text`".into()));
+    }
+    let level = match p::u64(v, "level") {
+        None => 1,
+        Some(l @ 1..=9) => l,
+        Some(l) => return Err(CmdError::Params(format!("level {l} is not 1 to 9"))),
+    };
+    let identifier = p::str(v, "identifier").unwrap_or("C").trim().to_ascii_uppercase();
+    if !(identifier.len() == 1 && identifier.chars().all(|c| c.is_ascii_alphabetic())) {
+        return Err(CmdError::Params("the table identifier is one letter".into()));
+    }
+    let instr = format!("TC {} \\f {identifier} \\l {level}", super::references::quoted(&text));
+    let hidden = CharProps { hidden: Some(true), ..Default::default() };
+    let (_, b) = s.sel.ordered();
+    s.doc.insert_object(
+        &b,
+        InlineObject::Field { instr, result: String::new(), locked: false, dirty: false, code: false, form: String::new() },
+        &hidden,
+    )?;
+    s.clamp_selection();
+    Ok(json!({"text": text, "level": level, "identifier": identifier}))
 }
 
 /// The INDEX field for `references.index`'s parameters: `\h "A"` letter headings, `\c "n"`
@@ -464,6 +495,44 @@ mod tests {
 
     fn index_lines(s: &Session) -> Vec<String> {
         s.doc.body.iter().filter_map(|b| b.as_para()).filter(|p| p.props.style.as_deref() == Some(ENTRY_STYLE)).map(|p| p.plain_text()).collect()
+    }
+
+    /// Mark Table of Contents Entry puts a hidden TC field after the selection; a table of contents with table entry
+    /// fields lists its text at its level, and one without them leaves it out.
+    #[test]
+    fn a_marked_toc_entry_is_listed_by_a_table_with_entry_fields() {
+        let toc_lines = |s: &Session| -> Vec<(String, String)> {
+            s.doc
+                .body
+                .iter()
+                .filter_map(|b| b.as_para())
+                .filter_map(|p| {
+                    p.props.style.as_deref().filter(|st| st.starts_with("TOC") && *st != "TOCHeading").map(|st| (st.to_string(), p.plain_text()))
+                })
+                .collect()
+        };
+        let marked = || {
+            let mut s = Session::new(wordcraft_doc::Document::from_text("\nA plain paragraph about kilns."));
+            s.run("select.text", &json!({"text": "kilns"})).unwrap();
+            let r = s.run("references.markTocEntry", &json!({"text": "Kiln safety", "level": 2})).unwrap();
+            assert_eq!(r["level"], 2);
+            assert!(s.doc.plain_text(StoryRef::Body).contains("about kilns"), "the text stays as it was");
+            s.run("caret.docStart", &json!({})).unwrap();
+            s
+        };
+        let mut s = marked();
+        s.run("references.toc", &json!({"tcFields": true})).unwrap();
+        let lines = toc_lines(&s);
+        assert!(lines.iter().any(|(st, t)| st == "TOC2" && t.contains("Kiln safety")), "{lines:?}");
+
+        let mut s = marked();
+        s.run("references.toc", &json!({})).unwrap();
+        assert!(!toc_lines(&s).iter().any(|(_, t)| t.contains("Kiln safety")), "without entry fields the TC is not listed");
+
+        let mut s = Session::new(wordcraft_doc::Document::from_text("Text"));
+        assert!(s.run("references.markTocEntry", &json!({})).is_err(), "nothing selected and no text");
+        assert!(s.run("references.markTocEntry", &json!({"text": "X", "level": 10})).is_err());
+        assert!(s.run("references.markTocEntry", &json!({"text": "X", "identifier": "AB"})).is_err());
     }
 
     /// #3669: the bookmark is looked up trimmed, and a name with a space or a quote (one a file
