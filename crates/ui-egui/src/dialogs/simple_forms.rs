@@ -1,5 +1,5 @@
-//! The one-field dialogs: Rename Document, Insert Table, Watermark, Field Code / Edit Field Code, Cell Margins and
-//! Signature Line.
+//! The small parameter dialogs: Rename Document, Insert Table, Watermark, Field Code / Edit Field Code, Cell Margins,
+//! Signature Line, Save as Quick Part, Greeting Line, Address Block and Adjust List Indents.
 //! Each is a hosted parameter dialog with a held OK: OK files the values, `settle` runs the command and answers the
 //! refusal (shown under the rows) or acceptance.
 
