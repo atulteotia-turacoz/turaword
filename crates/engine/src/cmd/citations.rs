@@ -21,6 +21,7 @@ mod styles;
 use cross_refs::cross_ref;
 pub(crate) use cross_refs::leading_breaks;
 pub use cross_refs::{caption_labels, ref_targets};
+
 #[cfg(test)]
 use generated::ENTRY_STYLE;
 pub(crate) use generated::generated_list;
@@ -65,19 +66,38 @@ pub fn specs() -> Vec<CommandSpec> {
         }),
         CommandSpec::new("references.markCitation", "Mark Citation", "References › Table of Authorities", |s, v| {
             let entry = p::str(v, "entry").map(str::to_string).unwrap_or_else(|| s.selected_text().trim().to_string());
-            if entry.is_empty() {
+            let entry = entry.replace('"', "");
+            if entry.trim().is_empty() {
                 return Err(CmdError::Params("select a citation or give `entry`".into()));
             }
+            let category = authority_category(v)?;
+            let mut instr = format!("TA \\l \"{entry}\"");
+            if let Some(short) = p::str(v, "short").map(|t| t.replace('"', "")).filter(|t| !t.trim().is_empty()) {
+                instr.push_str(&format!(" \\s \"{}\"", short.trim()));
+            }
+            instr.push_str(&format!(" \\c {}", category.unwrap_or(1)));
             let (_, b) = s.sel.ordered();
-            s.doc.insert_object(&b, InlineObject::Field { instr: format!("TA \\l \"{}\"", entry.replace('"', "")), result: String::new(), locked: false, dirty: false, code: false, form: String::new() }, &CharProps { hidden: Some(true), ..Default::default() })?;
-            Ok(json!({"entry": entry}))
+            s.doc.insert_object(&b, InlineObject::Field { instr, result: String::new(), locked: false, dirty: false, code: false, form: String::new() }, &CharProps { hidden: Some(true), ..Default::default() })?;
+            Ok(json!({"entry": entry, "category": category.unwrap_or(1)}))
         })
-        .params(r#"{"entry"?: string}"#)
+        .params(r#"{"entry"?: string (the long citation; the selection), "short"?: string, "category"?: 1-16 (1 Cases, 2 Statutes, 3 Other Authorities, 4 Rules, 5 Treatises, 6 Regulations, 7 Constitutional Provisions; default 1)}"#)
         .key(super::non_mac("Alt+Shift+I")),
-        CommandSpec::new("references.tableOfAuthorities", "Insert Table of Authorities", "References › Table of Authorities", |s, _| {
-            generated_list(s, "TOA", "Table of Authorities")?;
+        CommandSpec::new("references.tableOfAuthorities", "Insert Table of Authorities", "References › Table of Authorities", |s, v| {
+            let mut instr = String::from("TOA");
+            if let Some(c) = authority_category(v)? {
+                instr.push_str(&format!(" \\c {c}"));
+            }
+            if p::bool(v, "passim").unwrap_or(true) {
+                instr.push_str(" \\p");
+            }
+            let title = match authority_category(v)? {
+                Some(c) => AUTHORITY_CATEGORIES.get(c as usize - 1).copied().unwrap_or("Table of Authorities"),
+                None => "Table of Authorities",
+            };
+            generated_list(s, &instr, title)?;
             sel_result(s)
-        }),
+        })
+        .params(r#"{"category"?: 1-16 (only this category's citations, titled with its name; default all), "passim"?: bool (an authority cited on five or more pages lists "passim" instead of its pages; default true)}"#),
         CommandSpec::new("references.updateAuthorities", "Update Table", "References › Table of Authorities", |s, _| {
             update_generated(s)?;
             sel_result(s)
@@ -97,3 +117,24 @@ pub fn specs() -> Vec<CommandSpec> {
 
 #[cfg(test)]
 mod tests;
+
+/// Word's first seven Table of Authorities categories, by number from 1; 8 to 16 are numbered categories of their own.
+pub const AUTHORITY_CATEGORIES: [&str; 7] =
+    ["Cases", "Statutes", "Other Authorities", "Rules", "Treatises", "Regulations", "Constitutional Provisions"];
+
+/// The `category` parameter: a number 1 to 16 (or one of the named categories); `None` when absent or "all".
+fn authority_category(v: &Value) -> Result<Option<u8>, CmdError> {
+    match v.get("category") {
+        None | Some(Value::Null) => Ok(None),
+        Some(Value::String(t)) if t.eq_ignore_ascii_case("all") => Ok(None),
+        Some(Value::String(t)) => AUTHORITY_CATEGORIES
+            .iter()
+            .position(|c| c.eq_ignore_ascii_case(t.trim()))
+            .map(|i| Some(i as u8 + 1))
+            .ok_or_else(|| CmdError::Params(format!("unknown category {t:?}"))),
+        Some(n) => match n.as_u64() {
+            Some(c @ 1..=16) => Ok(Some(c as u8)),
+            _ => Err(CmdError::Params("`category` is 1 to 16".into())),
+        },
+    }
+}

@@ -1,6 +1,6 @@
 //! The small parameter dialogs: Rename Document, Insert Table, Watermark, Field Code / Edit Field Code, Cell Margins,
-//! Signature Line, Save as Quick Part, Greeting Line, Address Block, Adjust List Indents and Mark Table of Contents
-//! Entry.
+//! Signature Line, Save as Quick Part, Greeting Line, Address Block, Adjust List Indents, Mark Table of Contents
+//! Entry, Mark Citation and Table of Authorities.
 //! Each is a hosted parameter dialog with a held OK: OK files the values, `settle` runs the command and answers the
 //! refusal (shown under the rows) or acceptance.
 
@@ -37,6 +37,8 @@ pub(crate) fn open(app: &mut WordApp, name: &str, _params: &Value, parent: Optio
         "addressBlock" => Some(open_address_block(app, &ctx, parent)),
         "adjustListIndents" => open_list_indents(app, &ctx, parent),
         "markTocEntry" => Some(open_mark_toc_entry(app, &ctx, parent)),
+        "markCitation" => Some(open_mark_citation(app, &ctx, parent)),
+        "tableOfAuthorities" => Some(open_table_of_authorities(app, &ctx, parent)),
         _ => None,
     }
 }
@@ -390,6 +392,73 @@ fn settle_mark_toc_entry(app: &mut WordApp, _: &Context, id: DialogId) -> Settle
         let level = result.fields.int("level").unwrap_or(1).clamp(1, 9);
         let identifier = result.fields.text("identifier").unwrap_or("C").trim().to_string();
         app.run("references.markTocEntry", json!({"text": text, "level": level, "identifier": identifier})).map(|_| ())
+    })
+}
+
+/// The Table of Authorities categories, numbered from 1 as the engine files them.
+fn authority_categories() -> Vec<(String, Label)> {
+    [tl!("Cases"), tl!("Statutes"), tl!("Other Authorities"), tl!("Rules"), tl!("Treatises"), tl!("Regulations"), tl!("Constitutional Provisions")]
+        .into_iter()
+        .enumerate()
+        .map(|(i, name)| ((i + 1).to_string(), Label::from(name.to_string())))
+        .collect()
+}
+
+/// References › Mark Citation (Alt+Shift+I): the long citation (the selection's to start with), a short form and the
+/// category it is listed under.
+fn open_mark_citation(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>) -> DialogId {
+    let text: String = app.session.selected_text().split_whitespace().collect::<Vec<_>>().join(" ").chars().take(255).collect();
+    let fields =
+        DialogFields::from_pairs([("entry", FieldValue::from(text.clone())), ("short", FieldValue::from(text)), ("category", FieldValue::from("1"))]);
+    let dialog = HostedParamDialog::new(ctx, "markCitation", fields, |fields| {
+        let ready = fields.text("entry").is_some_and(|t| !t.trim().is_empty());
+        let params = vec![
+            Param::new("entry", tl!("Long citation").to_string(), ParamKind::text("")).max_chars(255).field_chars(38),
+            Param::new("short", tl!("Short citation").to_string(), ParamKind::text("")).max_chars(255).field_chars(38),
+            Param::new("category", tl!("Category").to_string(), ParamKind::choice(authority_categories(), Some("1".into()))),
+        ];
+        ParamDialog::command("markCitation", tl!("Mark Citation").to_string(), params)
+            .ok_label(Label::from(tl!("Mark")))
+            .ok_enabled(ready)
+            .values(Bind::bound(fields))
+            .alt_resets(false)
+    });
+    open_hosted(app, parent, dialog, settle_mark_citation)
+}
+
+fn settle_mark_citation(app: &mut WordApp, _: &Context, id: DialogId) -> Settle {
+    settle_with(app, id, |app, result| {
+        let entry = result.fields.text("entry").unwrap_or_default().trim().to_string();
+        let short = result.fields.text("short").unwrap_or_default().trim().to_string();
+        let category = result.fields.text("category").and_then(|c| c.parse::<u64>().ok()).unwrap_or(1);
+        app.run("references.markCitation", json!({"entry": entry, "short": short, "category": category})).map(|_| ())
+    })
+}
+
+/// References › Insert Table of Authorities: which category it lists (or all of them) and whether an authority cited
+/// on five or more pages reads "passim".
+fn open_table_of_authorities(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>) -> DialogId {
+    let fields = DialogFields::from_pairs([("category", FieldValue::from("all")), ("passim", FieldValue::from(true))]);
+    let dialog = HostedParamDialog::new(ctx, "tableOfAuthorities", fields, |fields| {
+        let mut categories = vec![("all".to_string(), Label::from(tl!("All").to_string()))];
+        categories.extend(authority_categories());
+        let params = vec![
+            Param::new("category", tl!("Category").to_string(), ParamKind::choice(categories, Some("all".into()))),
+            Param::new("passim", tl!("Use passim for five or more pages").to_string(), ParamKind::bool(true)),
+        ];
+        ParamDialog::command("tableOfAuthorities", tl!("Table of Authorities").to_string(), params).values(Bind::bound(fields)).alt_resets(false)
+    });
+    open_hosted(app, parent, dialog, settle_table_of_authorities)
+}
+
+fn settle_table_of_authorities(app: &mut WordApp, _: &Context, id: DialogId) -> Settle {
+    settle_with(app, id, |app, result| {
+        let passim = result.fields.bool("passim").unwrap_or(true);
+        let params = match result.fields.text("category").and_then(|c| c.parse::<u64>().ok()) {
+            Some(c) => json!({"category": c, "passim": passim}),
+            None => json!({"passim": passim}),
+        };
+        app.run("references.tableOfAuthorities", params).map(|_| ())
     })
 }
 

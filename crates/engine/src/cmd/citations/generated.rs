@@ -367,7 +367,7 @@ fn entries_for(s: &mut Session, kind: &str) -> Vec<(String, bool)> {
             if let Some(InlineObject::Field { instr, .. }) = p.object_at(off) {
                 let t = instr.trim_start();
                 let want = if kind.starts_with("INDEX") { "XE" } else { "TA" };
-                if t.starts_with(want) {
+                if t.starts_with(want) && in_category(kind, t) {
                     let e = t.split('"').nth(1).unwrap_or("").to_string();
                     marks.push((e, Pos { story: StoryRef::Body, path: path.clone(), off }));
                 }
@@ -389,7 +389,7 @@ fn entries_for(s: &mut Session, kind: &str) -> Vec<(String, bool)> {
             for off in p.object_offsets() {
                 if let Some(InlineObject::Field { instr, .. }) = p.object_at(off) {
                     let want = if kind.starts_with("INDEX") { "XE" } else { "TA" };
-                    if instr.trim_start().starts_with(want) {
+                    if instr.trim_start().starts_with(want) && in_category(kind, instr.trim_start()) {
                         v.push(Pos { story: StoryRef::Body, path: path.clone(), off });
                     }
                 }
@@ -430,10 +430,23 @@ fn entries_for(s: &mut Session, kind: &str) -> Vec<(String, bool)> {
                 out.push((l, false));
             }
         }
-        let list = pages.iter().map(|(_, label)| label.as_str()).collect::<Vec<_>>().join(", ");
+        // A TOA with `\\p` lists an authority cited on five or more pages as "passim".
+        let passim = kind.starts_with("TOA") && FieldCode::parse(kind).has('p') && pages.len() >= 5;
+        let list = if passim { "passim".to_string() } else { pages.iter().map(|(_, label)| label.as_str()).collect::<Vec<_>>().join(", ") };
         out.push(if kind.starts_with("INDEX") { (format!("{e}, {list}"), true) } else { (format!("{e}\t{list}"), false) });
     }
     out
+}
+
+/// Whether a TA mark belongs in the list `kind`: an index takes every XE; a TOA with `\\c n` takes the marks of
+/// category n (a mark without `\\c` is category 1), one without `\\c` every mark.
+fn in_category(kind: &str, mark: &str) -> bool {
+    if !kind.starts_with("TOA") {
+        return true;
+    }
+    let want = FieldCode::parse(kind).arg('c').and_then(|c| c.trim().parse::<u8>().ok());
+    let Some(want) = want else { return true };
+    FieldCode::parse(mark).arg('c').and_then(|c| c.trim().parse::<u8>().ok()).unwrap_or(1) == want
 }
 
 #[cfg(test)]

@@ -1795,6 +1795,8 @@ fn every_dialog_name_opens_its_dialog_or_none() {
         "pasteSpecial",
         "watermark",
         "markTocEntry",
+        "markCitation",
+        "tableOfAuthorities",
         "organizeQuickParts",
         "signatureLine",
         "greetingLine",
@@ -2817,4 +2819,29 @@ fn mark_table_of_contents_entry_marks_the_selection_at_its_level() {
     let listed =
         doc.body.iter().filter_map(|b| b.as_para()).any(|p| p.props.style.as_deref() == Some("TOC3") && p.plain_text().contains("about kilns"));
     assert!(listed, "{}", doc.plain_text(wordcraft_doc::StoryRef::Body));
+}
+
+/// Mark Citation opens on the selection, files it under the category chosen, and Insert Table of Authorities with
+/// that category lists it under the category's name.
+#[test]
+fn mark_citation_and_table_of_authorities_ask_for_the_category() {
+    let mut app = app_with("Intro\nThe Clean Air Act applies.");
+    app.run("select.text", json!({"text": "The Clean Air Act"})).unwrap();
+    assert_eq!(app.run("references.markCitation", json!({})).unwrap(), json!({"pending": "markCitation"}));
+    let mut h = app_harness(app);
+    h.run_steps(4);
+    assert!(is_open(h.state(), "markCitation"));
+    assert_eq!(h.get_by_role_and_label(egui::accesskit::Role::TextInput, "Long citation").value().as_deref(), Some("The Clean Air Act"));
+    set_field(&mut h, "markCitation", "category", json!("2"));
+    press(&mut h, "Mark");
+    assert!(!is_open(h.state(), "markCitation"));
+
+    h.state_mut().run("caret.docEnd", json!({})).unwrap();
+    assert_eq!(h.state_mut().run("references.tableOfAuthorities", json!({})).unwrap(), json!({"pending": "tableOfAuthorities"}));
+    h.run_steps(4);
+    set_field(&mut h, "tableOfAuthorities", "category", json!("2"));
+    press(&mut h, "OK");
+    let body = body_of(h.state());
+    let table = &body[body.rfind("Statutes").expect("the table is titled with the category")..];
+    assert!(table.contains("The Clean Air Act"), "{body}");
 }

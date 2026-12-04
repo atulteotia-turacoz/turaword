@@ -1205,6 +1205,8 @@ fn input_dialog_insert(id: &str, params: &Value) -> Option<&'static str> {
         "insert.crossReference" if !has_value(params, "target") => Some("crossReference"),
         // Alt+Shift+O asks for the entry (scripts give `text`, or the selection is used).
         "references.markTocEntry" if no_settings(params) => Some("markTocEntry"),
+        "references.markCitation" if no_settings(params) => Some("markCitation"),
+        "references.tableOfAuthorities" if no_settings(params) => Some("tableOfAuthorities"),
         // Signature Line from the ribbon asks for the signer's name and title (scripts give them or get a bare line).
         "insert.signatureLine" if no_settings(params) => Some("signatureLine"),
         _ => None,

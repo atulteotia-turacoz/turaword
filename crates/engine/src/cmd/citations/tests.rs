@@ -514,6 +514,41 @@ fn figures_and_authorities_follow_the_page_number_format() {
     assert!(t.contains("Smith v. Jones\ti, ii"), "{t}");
 }
 
+/// Mark Citation files a citation under a category, and a Table of Authorities for one category lists only that
+/// category's citations under the category's name; an authority cited on five or more pages reads "passim".
+#[test]
+fn authorities_list_by_category_and_passim() {
+    let text = "Smith v. Jones held it.\nThe Clean Air Act applies.\nSmith v. Jones again.\nSmith v. Jones a third time.\nSmith v. Jones a fourth time.\nSmith v. Jones a fifth time.";
+    let mut s = Session::new(wordcraft_doc::Document::from_text(text));
+    for occurrence in 1..=5 {
+        s.run("select.text", &json!({"text": "Smith v. Jones", "occurrence": occurrence})).unwrap();
+        s.run("references.markCitation", &json!({"category": 1})).unwrap();
+        if occurrence < 5 {
+            s.run("caret.end", &json!({})).unwrap();
+            s.run("layout.break", &json!({"kind": "page"})).unwrap();
+        }
+    }
+    s.run("select.text", &json!({"text": "The Clean Air Act"})).unwrap();
+    let r = s.run("references.markCitation", &json!({"category": "Statutes", "short": "Clean Air Act"})).unwrap();
+    assert_eq!(r["category"], 2);
+    let statute = fields(&s).into_iter().map(|(i, _)| i).find(|i| i.contains("Clean Air")).unwrap();
+    assert!(statute.contains("\\c 2") && statute.contains("\\s \"Clean Air Act\""), "{statute}");
+
+    s.run("caret.docEnd", &json!({})).unwrap();
+    s.run("text.newParagraph", &json!({})).unwrap();
+    s.run("references.tableOfAuthorities", &json!({"category": 2})).unwrap();
+    let t = s.doc.plain_text(StoryRef::Body);
+    let table = &t[t.rfind("Statutes").expect("titled with the category")..];
+    assert!(table.contains("The Clean Air Act") && !table.contains("Smith v. Jones"), "{table}");
+
+    s.run("caret.docEnd", &json!({})).unwrap();
+    s.run("text.newParagraph", &json!({})).unwrap();
+    s.run("references.tableOfAuthorities", &json!({"category": 1})).unwrap();
+    let t = s.doc.plain_text(StoryRef::Body);
+    assert!(t.contains("Smith v. Jones\tpassim"), "five pages read passim: {t}");
+    assert!(s.run("references.tableOfAuthorities", &json!({"category": 17})).is_err());
+}
+
 /// Field instructions and results in the body, in order.
 fn fields(s: &Session) -> Vec<(String, String)> {
     let mut out = Vec::new();
