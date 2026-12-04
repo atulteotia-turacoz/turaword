@@ -4522,3 +4522,60 @@ fn touchpad_and_mouse_scroll_speed_scaling_and_preferences() {
     assert_eq!(restored.ui.touchpad_scroll_speed, ScrollSpeed::Fast);
     assert_eq!(restored.ui.scroll_speed, ScrollSpeed::Fast);
 }
+
+/// F8 on the page turns on extend mode: Right then extends the selection without Shift, and Escape ends the mode
+/// keeping the selection (it doesn't collapse it, as Escape otherwise does).
+#[test]
+fn escape_ends_extend_mode_and_keeps_the_selection() {
+    let mut h = crate::test_harness::builder().with_size(egui::vec2(1440.0, 900.0)).build_eframe(|_| app());
+    for _ in 0..6 {
+        h.step();
+    }
+    let ctx = h.ctx.clone();
+    h.state_mut().canvas.focus_page(&ctx);
+    h.state_mut().run("text.insert", json!({"text": "Alpha beta gamma"})).unwrap();
+    h.state_mut().run("caret.set", json!({"pos": {"block": 0, "off": 0}})).unwrap();
+    h.key_press(egui::Key::F8);
+    h.run_steps(2);
+    assert!(h.state().session.extend_mode());
+    let word = h.state().session.selected_text();
+    h.key_press(egui::Key::ArrowRight);
+    h.run_steps(2);
+    let grown = h.state().session.selected_text();
+    assert!(grown.len() > word.len() && grown.starts_with(&word), "{word:?} then {grown:?}");
+    h.key_press(egui::Key::Escape);
+    h.run_steps(2);
+    assert!(!h.state().session.extend_mode());
+    assert_eq!(h.state().session.selected_text(), grown, "Escape keeps the selection");
+}
+
+/// Move Text (F2 on Windows and Linux) with text selected waits for a place: Enter on the page after a caret move puts
+/// the text there; Escape instead forgets it, so Enter makes a paragraph again.
+#[test]
+fn move_text_then_enter_on_the_page_moves_the_selected_text() {
+    let mut h = crate::test_harness::builder().with_size(egui::vec2(1440.0, 900.0)).build_eframe(|_| app());
+    for _ in 0..6 {
+        h.step();
+    }
+    let ctx = h.ctx.clone();
+    h.state_mut().canvas.focus_page(&ctx);
+    h.state_mut().run("text.insert", json!({"text": "one two three"})).unwrap();
+    h.state_mut().run("select.text", json!({"text": "one "})).unwrap();
+    h.state_mut().run("edit.moveText", json!({})).unwrap();
+    h.run_steps(2);
+    h.key_press(egui::Key::End);
+    h.key_press(egui::Key::Enter);
+    h.run_steps(2);
+    assert!(!h.state().session.text_move_pending());
+    assert_eq!(h.state().session.doc.plain_text(wordcraft_doc::StoryRef::Body), "two threeone ");
+
+    h.state_mut().run("select.text", json!({"text": "two "})).unwrap();
+    h.state_mut().run("edit.moveText", json!({})).unwrap();
+    h.run_steps(2);
+    h.key_press(egui::Key::Escape);
+    h.run_steps(2);
+    assert!(!h.state().session.text_move_pending(), "Escape forgets the move");
+    h.key_press(egui::Key::Enter);
+    h.run_steps(2);
+    assert_eq!(h.state().session.doc.body.len(), 2, "so Enter makes a paragraph");
+}

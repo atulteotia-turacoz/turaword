@@ -41,6 +41,16 @@ pub use snapshot_types::EditSnapshot;
 use snapshot_types::{LayoutSlots, RunSnapshot};
 pub use view::{StylesPaneDock, ViewState};
 
+/// Extend Selection (F8)'s state: each selection a press grew from, with the one it left last, so Shrink Selection
+/// (Shift+F8) steps back to where the extending began (stale once the selection changes otherwise); and extend mode,
+/// where the caret keys extend the selection until Escape, a click or an edit ends it.
+#[derive(Clone, Debug, Default)]
+pub(crate) struct ExtendState {
+    pub(crate) steps: Vec<Selection>,
+    pub(crate) last: Option<Selection>,
+    pub(crate) on: bool,
+}
+
 /// An editing session: the app-wide state (clipboard, preferences, macros, the command registry…)
 /// and the open documents. The active document's state is in the session's own fields, which
 /// every command works on; the other open documents wait in [`DocState`] values and are swapped
@@ -266,9 +276,10 @@ pub struct Session {
     edit_marks: Vec<Pos>,
     /// How many Go Back presses since the last edit (which place comes next).
     go_back_step: usize,
-    /// Extend Selection (F8)'s steps: each selection a press grew from, with the one it left last, so Shrink
-    /// Selection (Shift+F8) steps back to where the extending began. Stale once the selection changes otherwise.
-    pub(crate) extend_steps: (Vec<Selection>, Option<Selection>),
+    /// Extend Selection (F8): its mode and steps (see [`ExtendState`]).
+    pub(crate) extend_steps: ExtendState,
+    /// Move Text (F2) or Copy Text (Shift+F2) waiting for Enter: the text and whether it is a copy.
+    pub(crate) text_move: Option<crate::cmd::move_text::PendingMove>,
     /// The open documents other than the active one, in no particular order.
     others: Vec<DocState>,
     /// Every open document's id, the active one's too, in the order they were opened.

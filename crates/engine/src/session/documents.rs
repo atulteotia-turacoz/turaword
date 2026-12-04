@@ -88,7 +88,8 @@ pub struct DocState {
     pub(super) widened: Option<Widened>,
     pub(super) edit_marks: Vec<Pos>,
     pub(super) go_back_step: usize,
-    pub(super) extend_steps: (Vec<Selection>, Option<Selection>),
+    pub(super) extend_steps: super::ExtendState,
+    pub(super) text_move: Option<crate::cmd::move_text::PendingMove>,
 }
 
 impl DocState {
@@ -147,6 +148,7 @@ impl DocState {
             edit_marks: Vec::new(),
             go_back_step: 0,
             extend_steps: Default::default(),
+            text_move: None,
         }
     }
 
@@ -252,6 +254,7 @@ impl Session {
             edit_marks: _,
             go_back_step: _,
             extend_steps: _,
+            text_move: _,
             // Shared by every open document.
             // Names the document it belongs to, so it never applies to another one.
             review_style: _,
@@ -358,6 +361,7 @@ impl Session {
             edit_marks,
             go_back_step,
             extend_steps,
+            text_move,
         } = d;
         swap(&mut self.doc, doc);
         swap(&mut self.sel, sel);
@@ -409,6 +413,7 @@ impl Session {
         swap(&mut self.edit_marks, edit_marks);
         swap(&mut self.go_back_step, go_back_step);
         swap(&mut self.extend_steps, extend_steps);
+        swap(&mut self.text_move, text_move);
         // A picked Drawing Canvas member (#2637) belongs to the document left behind.
         self.member = None;
     }

@@ -348,6 +348,8 @@ View|Window|Split|view.split
 View|Window|View Side by Side|view.sideBySide
 View|Window|Synchronous Scrolling|view.syncScroll
 View|Window|Switch Windows|view.switchWindows
+View|Window|Next Window (Ctrl+F6)|view.nextWindow
+View|Window|Previous Window (Ctrl+Shift+F6)|view.previousWindow
 View|Macros|Macros|tools.macros
 View|Macros|Record Macro|tools.recordMacro
 View|SharePoint|Properties|file.properties
@@ -522,6 +524,8 @@ Editing|Selection|Select Sentence|select.sentence
 Editing|Selection|Select Paragraph|select.paragraph
 Editing|Selection|Extend Selection (F8)|select.extend
 Editing|Selection|Shrink Selection (Shift+F8)|select.shrink
+Editing|Selection|Move Text (F2)|edit.moveText
+Editing|Selection|Copy Text (Shift+F2)|edit.copyText
 Editing|Selection|Column Selection|select.column
 Editing|Fields|Show Field Codes|view.fieldCodes
 Editing|Fields|Toggle Field Codes|fields.toggleCode

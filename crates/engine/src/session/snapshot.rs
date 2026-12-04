@@ -183,6 +183,7 @@ impl Session {
             go_back_step: _,
             // F8's steps, like the caret history: not part of the document.
             extend_steps: _,
+            text_move: _,
         } = self;
         let head = if history.len() + SNAPSHOT_HEAD > MAX_UNDO { history.iter().take(SNAPSHOT_HEAD).cloned().collect() } else { Vec::new() };
         EditSnapshot {

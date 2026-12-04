@@ -166,6 +166,32 @@ fn id(k: &str) -> Option<&'static str> {
     cmd::registry().by_shortcut(k).map(|c| c.id)
 }
 
+/// Ctrl+F6 makes the next open document the active one, in the order they were opened and wrapping round; Ctrl+Shift+F6
+/// goes back. Ctrl+Alt+Y repeats the last find.
+#[test]
+fn ctrl_f6_steps_through_the_open_documents() {
+    let mut s = s();
+    let first = s.document_id();
+    run(&mut s, "file.new", json!({}));
+    let second = s.document_id();
+    run(&mut s, "file.new", json!({}));
+    let third = s.document_id();
+    assert!(first != second && second != third);
+    let keys = |k: &str| cmd::registry().by_shortcut(k).map(|c| c.id).unwrap_or_default();
+    if !cfg!(target_os = "macos") {
+        assert_eq!(keys("Mod+F6"), "view.nextWindow");
+        assert_eq!(keys("Mod+Shift+F6"), "view.previousWindow");
+    }
+    run(&mut s, "view.nextWindow", json!({}));
+    assert_eq!(s.document_id(), first, "from the last it wraps to the first");
+    run(&mut s, "view.nextWindow", json!({}));
+    assert_eq!(s.document_id(), second);
+    run(&mut s, "view.previousWindow", json!({}));
+    run(&mut s, "view.previousWindow", json!({}));
+    assert_eq!(s.document_id(), third, "and back from the first to the last");
+    assert_eq!(keys("Mod+Alt+Y"), "edit.findNext");
+}
+
 #[test]
 fn word_default_shortcuts_resolve() {
     // #330: Word's documented default shortcuts reach the matching commands, with Word for
@@ -3800,6 +3826,31 @@ fn shrink_selection_steps_back_what_extend_selection_grew() {
     run(&mut s, "select.shrink", json!({}));
     let shrunk = s.selected_text();
     assert!(shrunk.starts_with("First words") && !shrunk.contains("Second"), "{shrunk:?}");
+}
+
+/// After F8 the arrow keys extend the selection without Shift; Escape (`on: false`) ends the mode and keeps the
+/// selection, and the caret keys move again. An edit ends the mode too.
+#[test]
+fn extend_mode_lets_the_arrow_keys_extend_until_escape() {
+    let mut s = Session::new(wordcraft_doc::Document::from_text("Alpha beta gamma delta"));
+    run(&mut s, "caret.set", json!({"pos": {"block": 0, "off": 0}}));
+    let r = run(&mut s, "select.extend", json!({}));
+    assert_eq!(r["extendMode"], true);
+    assert!(s.extend_mode());
+    run(&mut s, "caret.wordRight", json!({}));
+    let grown = s.selected_text();
+    assert!(grown.starts_with("Alpha") && grown.len() > "Alpha".len(), "{grown:?}");
+    run(&mut s, "select.extend", json!({"on": false}));
+    assert!(!s.extend_mode());
+    assert_eq!(s.selected_text(), grown, "Escape keeps the selection");
+    run(&mut s, "caret.right", json!({}));
+    assert!(s.sel.is_collapsed(), "the arrow keys move again");
+
+    run(&mut s, "select.extend", json!({}));
+    run(&mut s, "text.insert", json!({"text": "X"}));
+    assert!(!s.extend_mode(), "typing ends the mode");
+    run(&mut s, "caret.left", json!({}));
+    assert!(s.sel.is_collapsed());
 }
 
 #[test]

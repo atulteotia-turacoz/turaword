@@ -321,6 +321,16 @@ impl Session {
     }
 
     /// Selected plain text.
+    /// Whether Move Text (F2) or Copy Text (Shift+F2) is waiting for Enter.
+    pub fn text_move_pending(&self) -> bool {
+        self.text_move.is_some()
+    }
+
+    /// Whether Extend Selection (F8)'s mode is on: the caret keys extend the selection until Escape ends it.
+    pub fn extend_mode(&self) -> bool {
+        self.extend_steps.on
+    }
+
     pub fn selected_text(&self) -> String {
         // A column block or whole cells that aren't one run of the text: each piece's own text,
         // a line each, so the status bar and Word Count count those cells only.

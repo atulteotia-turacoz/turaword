@@ -116,6 +116,10 @@ fn extend_to(s: &mut Session, to: Pos) {
 
 /// Run a command with the column block in mind (called by `Session::run` for every command).
 pub(crate) fn dispatch(s: &mut Session, id: &str, mutates: bool, run: fn(&mut Session, &Value) -> CmdResult, v: &Value) -> CmdResult {
+    // Move Text (F2): Enter puts the remembered text at the caret.
+    if let Some(r) = super::move_text::intercept(s, id, mutates) {
+        return r;
+    }
     // A block the selection has moved away from is gone.
     if s.column.as_ref().is_some_and(|c| c.sel != s.sel) {
         s.column = None;
@@ -141,6 +145,22 @@ pub(crate) fn dispatch(s: &mut Session, id: &str, mutates: bool, run: fn(&mut Se
     }
     if matches!(id, "caret.set" | "select.collapse") || (mutates && !id.starts_with("format.") && !id.starts_with("para.")) {
         s.column_mode = false;
+        if s.extend_steps.on {
+            s.extend_steps.on = false;
+            s.status.clear();
+        }
+    }
+    // Extend mode (F8): every caret move extends the selection, as with Shift (a plain arrow's `extend: false`
+    // too).
+    if s.extend_steps.on && id.starts_with("caret.") && id != "caret.set" && p::bool(v, "extend") != Some(true) {
+        let mut params = v.clone();
+        match params.as_object_mut() {
+            Some(o) => {
+                o.insert("extend".into(), Value::Bool(true));
+            }
+            None => params = json!({"extend": true}),
+        }
+        return dispatch(s, id, mutates, run, &params);
     }
     // Extending the selection (Shift+arrows, Shift+click, a drag) goes on from where it really
     // runs, then takes whole cells or rows the way Word does around tables.

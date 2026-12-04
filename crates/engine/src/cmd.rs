@@ -25,6 +25,7 @@ pub mod inspector;
 pub mod lists;
 pub mod mailings;
 pub mod md_source;
+pub(crate) mod move_text;
 pub mod moves;
 pub mod objects;
 pub mod options;
@@ -67,6 +68,7 @@ pub fn registry() -> Registry {
     v.extend(caret::specs());
     v.extend(column::specs());
     v.extend(edit::specs());
+    v.extend(move_text::specs());
     v.extend(paste::specs());
     v.extend(format::specs());
     v.extend(font::specs());

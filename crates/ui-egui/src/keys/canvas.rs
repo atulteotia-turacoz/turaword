@@ -694,6 +694,16 @@ fn cancel(app: &mut WordApp, ctx: &egui::Context) {
     if leave_full_screen(app, ctx, Key::Escape, Modifiers::NONE, true) {
         return;
     }
+    // Escape forgets a pending Move Text or Copy Text (F2, Shift+F2).
+    if app.session.text_move_pending() {
+        let _ = app.run("edit.moveText", json!({"cancel": true}));
+        return;
+    }
+    // In extend mode (F8) Escape ends the mode and keeps the selection, as in Word.
+    if app.session.extend_mode() {
+        let _ = app.run("select.extend", json!({"on": false}));
+        return;
+    }
     // Plain Escape reaches the page as the editor's cancel, never as a chord, so the engine's
     // `select.collapse` binding (Escape) is run here: a selection collapses to its start.
     if !app.session.sel.is_collapsed() {

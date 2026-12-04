@@ -352,21 +352,32 @@ pub fn specs() -> Vec<CommandSpec> {
         .pure(),
         CommandSpec::new("review.editor", "Editor", "Home › Editor", |s, v| s.run("review.spelling", v)).pure(),
         CommandSpec::new("select.similar", "Select Text with Similar Formatting", "Home › Editing › Select", select_similar).pure(),
-        CommandSpec::new("select.extend", "Extend Selection", "Editing › Selection", |s, _| {
+        CommandSpec::new("select.extend", "Extend Selection", "Editing › Selection", |s, v| {
             // F8 grows the selection: word → sentence → paragraph → document. Each press keeps the selection it grew
             // from, for Shrink Selection; a selection made otherwise since then starts the steps again.
             let before = s.sel.clone();
-            if s.extend_steps.1.as_ref() != Some(&before) {
-                s.extend_steps.0.clear();
+            if p::bool(v, "on") == Some(false) {
+                // Escape: extend mode ends, the selection stays.
+                s.extend_steps.on = false;
+                s.status.clear();
+                return sel_result(s);
+            }
+            if s.extend_steps.last.as_ref() != Some(&before) {
+                s.extend_steps.steps.clear();
             }
             let r = extend_once(s)?;
             if s.sel != before {
-                s.extend_steps.0.push(before);
+                s.extend_steps.steps.push(before);
             }
-            s.extend_steps.1 = Some(s.sel.clone());
+            s.extend_steps.last = Some(s.sel.clone());
+            s.extend_steps.on = true;
+            s.status = "Extend mode: the arrow keys extend the selection, Esc ends it".into();
+            let mut r = r;
+            r["extendMode"] = json!(true);
             Ok(r)
         })
         .key("F8")
+        .params(r#"{"on"?: false (end extend mode, keeping the selection)} — each press grows the selection a unit and turns on extend mode, where the caret keys extend it until Escape, a click or an edit"#)
         .pure(),
         CommandSpec::new("select.shrink", "Shrink Selection", "Editing › Selection", shrink_selection).key("Shift+F8").pure(),
         CommandSpec::new("design.effects", "Effects", "Design › Document Formatting", |s, v| {
@@ -414,15 +425,16 @@ fn extend_once(s: &mut Session) -> CmdResult {
 /// otherwise), the next smaller unit at the selection's start, down to a caret there; a caret stays as it is and the
 /// result says `"shrunk": false`.
 fn shrink_selection(s: &mut Session, _: &Value) -> CmdResult {
-    if s.extend_steps.1.as_ref() == Some(&s.sel)
-        && let Some(prev) = s.extend_steps.0.pop()
+    if s.extend_steps.last.as_ref() == Some(&s.sel)
+        && let Some(prev) = s.extend_steps.steps.pop()
     {
         s.sel = prev;
         s.clamp_selection();
-        s.extend_steps.1 = Some(s.sel.clone());
+        s.extend_steps.last = Some(s.sel.clone());
         return sel_result(s);
     }
-    s.extend_steps = Default::default();
+    s.extend_steps.steps.clear();
+    s.extend_steps.last = None;
     let (a, b) = s.sel.ordered();
     if a == b {
         let mut r = sel_result(s)?;

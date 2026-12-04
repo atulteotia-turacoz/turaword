@@ -87,6 +87,7 @@ impl Session {
             edit_marks,
             go_back_step,
             extend_steps,
+            text_move,
         } = DocState::new(doc, 1, ViewState::default());
         Session {
             doc,
@@ -182,6 +183,7 @@ impl Session {
             edit_marks,
             go_back_step,
             extend_steps,
+            text_move,
             others: Vec::new(),
             order: vec![document_id],
             untitled_count: 1,

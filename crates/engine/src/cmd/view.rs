@@ -147,6 +147,12 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("view.switchWindows", "Switch Windows", "View › Window", switch_windows)
             .params(r#"{"id"?: n (make this open document the active one), "window"?: n (make this open window the active one)} → {"documents": [{"id", "title", "path", "dirty", "active"}]} in the order they were opened"#)
             .pure(),
+        CommandSpec::new("view.nextWindow", "Next Window", "View › Window", |s, _| cycle_documents(s, true))
+            .key(super::non_mac("Mod+F6"))
+            .pure(),
+        CommandSpec::new("view.previousWindow", "Previous Window", "View › Window", |s, _| cycle_documents(s, false))
+            .key(super::non_mac("Mod+Shift+F6"))
+            .pure(),
         CommandSpec::new("view.split", "Split", "View › Window", |s, _| {
             s.push_ui_request(json!({"toggle": "split"}));
             sel_result(s)
@@ -457,6 +463,20 @@ fn zoom(s: &mut Session, v: &Value) -> CmdResult {
         }
     }
     Ok(json!({"zoom": s.view.zoom, "fit": s.view.fit}))
+}
+
+/// Ctrl+F6 / Ctrl+Shift+F6: the next (or previous) open document, in the order they were opened, wrapping round,
+/// becomes the active one. With one document open nothing changes. Returns Switch Windows' list.
+fn cycle_documents(s: &mut Session, forward: bool) -> CmdResult {
+    let docs = s.documents();
+    if let Some(at) = docs.iter().position(|d| d.active)
+        && docs.len() > 1
+    {
+        let n = docs.len();
+        let to = if forward { (at + 1) % n } else { (at + n - 1) % n };
+        s.activate(docs[to].id)?;
+    }
+    Ok(json!({"documents": s.documents()}))
 }
 
 /// View › Window › Switch Windows: the open documents, or make one of them active.
