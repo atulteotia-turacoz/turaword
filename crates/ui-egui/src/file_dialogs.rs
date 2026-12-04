@@ -70,6 +70,8 @@ pub(crate) enum AfterPick {
     Recipients,
     /// Add every picked font file (#582, #1789).
     Font,
+    /// Put the picked document's text in at the caret (Insert › Object › Text from File).
+    TextFromFile,
     /// Import the picked Word bibliography file (`b:Sources`: Word's `Sources.xml`) into the
     /// document through Manage Sources (#2640).
     #[cfg(not(target_arch = "wasm32"))]
@@ -213,6 +215,7 @@ impl WordApp {
                     }
                     AfterPick::Picture => self.insert_or_change_picture(json!({"data": data})),
                     AfterPick::Recipients => self.load_recipients(json!({"path": name, "data": data})),
+                    AfterPick::TextFromFile => self.run("insert.textFromFile", json!({"path": name, "data": data})),
                     _ => Err("this kind of pick answers with a path".into()),
                 }
             }
@@ -297,6 +300,10 @@ impl WordApp {
             AfterPick::Recipients => {
                 let Some(path) = picked else { return Ok(json!({"cancelled": true})) };
                 self.load_recipients(json!({"path": path}))
+            }
+            AfterPick::TextFromFile => {
+                let Some(path) = picked else { return Ok(json!({"cancelled": true})) };
+                self.run("insert.textFromFile", json!({"path": path}))
             }
             AfterPick::Export { ext } => {
                 let Some(mut path) = picked else {

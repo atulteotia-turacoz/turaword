@@ -210,9 +210,13 @@ pub fn specs() -> Vec<CommandSpec> {
         .params(r#"{"signer"?: string, "title"?: string}"#),
         CommandSpec::new("insert.object", "Object", "Insert › Text", |s, v| {
             let path = p::req_str(v, "path")?;
-            s.run("insert.textFromFile", &json!({"path": path}))
+            let mut params = json!({"path": path});
+            if let Some(data) = p::str(v, "data") {
+                params["data"] = json!(data);
+            }
+            s.run("insert.textFromFile", &params)
         })
-        .params(r#"{"path": string}"#),
+        .params(r#"{"path": string, "data"?: base64} (a document's text goes in at the caret)"#),
         CommandSpec::new("insert.spreadsheet", "Spreadsheet Table", "Insert › Tables", |s, v| {
             let rows = spreadsheet_rows(v)?;
             let cols = rows.iter().map(Vec::len).max().unwrap_or(1).clamp(1, 63);

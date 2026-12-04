@@ -241,6 +241,9 @@ pub(super) fn insert(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                     for name in parts {
                         MenuItem::command(CommandRef::with_params("insert.quickParts", json!({"insert": name}))).label(name).show(ui);
                     }
+                    MenuItem::command(CommandRef::with_params("ui.dialog", json!({"name": "docProperty"})))
+                        .label(crate::tl!("Document Property…"))
+                        .show(ui);
                     MenuItem::command(CommandRef::with_params("ui.dialog", json!({"name": "field"}))).label(crate::tl!("Field…")).show(ui);
                     // Saving needs something selected to save.
                     MenuItem::command(CommandRef::with_params("ui.dialog", json!({"name": "saveQuickPart"})))
@@ -273,7 +276,7 @@ pub(super) fn insert(row: &mut RibbonRow<'_>, app: &mut WordApp) {
             for (key, tip, id, params) in [
                 ("signature", "Signature Line", "insert.signatureLine", json!({})),
                 ("dateTime", "Date & Time", "ui.dialog", json!({"name": "dateTime"})),
-                ("object", "Object", "insert.object", json!({})),
+                ("object", "Text from File", "ui.textFromFile", json!({})),
             ] {
                 IconButton::command(crate::icons::spec(key), CommandRef::with_params(id, params))
                     .label(crate::tl!(tip))

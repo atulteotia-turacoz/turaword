@@ -880,6 +880,13 @@ impl WordApp {
             }
             // Mailings › Select Recipients › Use an Existing List…: pick a CSV/TSV/text file and
             // load it as the mail-merge recipients. Opens system UI, like `ui.openFileDialog`.
+            // Insert › Object › Text from File…: pick a document and put its text in at the caret. Opens system UI,
+            // like `ui.openFileDialog`.
+            "ui.textFromFile" => {
+                let request = PickRequest::open("document").filter(tl!("Documents"), &["docx", "doc", "odt", "rtf", "txt", "md", "html", "htm"]);
+                let _ = self.ask_file(request, file_dialogs::AfterPick::TextFromFile);
+                json!({"pending": self.file_dialog_open()})
+            }
             "ui.openRecipientList" => {
                 self.pick_recipient_list();
                 // Pending while the host's picker is still open; a service that answers at once has loaded the list.
@@ -1206,9 +1213,11 @@ fn input_dialog_insert(id: &str, params: &Value) -> Option<&'static str> {
         // Alt+Shift+O asks for the entry (scripts give `text`, or the selection is used).
         "references.markTocEntry" if no_settings(params) => Some("markTocEntry"),
         "references.markCitation" if no_settings(params) => Some("markCitation"),
+        "para.setNumberingValue" if !has_value(params, "value") => Some("setNumberingValue"),
         "references.tableOfAuthorities" if no_settings(params) => Some("tableOfAuthorities"),
         // Signature Line from the ribbon asks for the signer's name and title (scripts give them or get a bare line).
         "insert.signatureLine" if no_settings(params) => Some("signatureLine"),
+        "insert.docProperty" if !has_value(params, "name") => Some("docProperty"),
         _ => None,
     }
 }

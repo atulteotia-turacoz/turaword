@@ -137,7 +137,14 @@ pub fn specs() -> Vec<CommandSpec> {
         }),
         CommandSpec::new("insert.textFromFile", "Text from File", "Insert › Text › Object", |s, v| {
             let path = p::req_str(v, "path")?;
-            let doc = crate::io::open_path(std::path::Path::new(path)).map_err(CmdError::Failed)?;
+            let doc = match p::str(v, "data") {
+                // A file the host handed over as bytes (the browser's picker): `path` is its name.
+                Some(data) => {
+                    let bytes = base64_decode(data).ok_or_else(|| CmdError::Params("bad base64".into()))?;
+                    crate::io::open_bytes(path, &bytes).map_err(CmdError::Failed)?
+                }
+                None => crate::io::open_path(std::path::Path::new(path)).map_err(CmdError::Failed)?,
+            };
             // The file's pictures, lists and styles come along (its own keys and ids mean nothing here).
             let mut frag = s.doc.adopt(doc);
             super::paste::unlink_sections(&mut frag.blocks);
@@ -146,7 +153,7 @@ pub fn specs() -> Vec<CommandSpec> {
             s.sel = Selection::caret(end);
             sel_result(s)
         })
-        .params(r#"{"path": string}"#),
+        .params(r#"{"path": string, "data"?: base64 (the file's bytes; then `path` is only its name)}"#),
     ]
 }
 

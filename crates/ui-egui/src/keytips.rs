@@ -283,7 +283,7 @@ fn controls(tab: &str) -> Vec<Control> {
             m("Drop Cap", "insert.dropCap"),
             c("Signature Line", "insert.signatureLine"),
             d("Date & Time", "dateTime"),
-            c("Object", "insert.object"),
+            c("Object", "ui.textFromFile"),
             c("Equation", "insert.equation"),
             m("Symbol", "insert.symbol"),
         ],

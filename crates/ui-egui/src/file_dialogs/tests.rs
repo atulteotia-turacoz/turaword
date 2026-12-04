@@ -1054,3 +1054,26 @@ fn web_export_downloads_a_copy_and_keeps_unsaved_changes() {
         assert_eq!(a.session.doc.core.revision, revision, "{ext}: the document's save stamps are untouched");
     }
 }
+
+/// Insert › Object › Text from File… asks the file service for a document and, once the answer arrives, puts its text
+/// in at the caret; cancelling inserts nothing.
+#[test]
+fn text_from_file_inserts_the_picked_documents_text() {
+    let dir = scratch("text-from-file");
+    let txt = dir.join("notes.txt");
+    std::fs::write(&txt, "Kiln notes from the other file\n").unwrap();
+    let (mut a, files) = async_app();
+    typed(&mut a);
+    a.run("ui.textFromFile", json!({})).unwrap();
+    assert_eq!(request(&files, 0).purpose, "document");
+    answer(&files, Some(&txt.to_string_lossy()));
+    a.poll_file_dialog().unwrap().unwrap();
+    assert!(body_text(&a).contains("Kiln notes from the other file"), "{}", body_text(&a));
+    assert!(body_text(&a).contains(UNSAVED), "the open document keeps its own text");
+    let before = body_text(&a);
+    a.run("ui.textFromFile", json!({})).unwrap();
+    answer(&files, None);
+    assert_eq!(a.poll_file_dialog().unwrap().unwrap(), json!({"cancelled": true}));
+    assert_eq!(body_text(&a), before);
+    let _ = std::fs::remove_dir_all(&dir);
+}

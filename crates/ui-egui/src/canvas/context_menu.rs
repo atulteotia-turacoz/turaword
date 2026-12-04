@@ -164,6 +164,7 @@ fn rows(app: &mut WordApp, ui: &mut Ui) {
     item(ui, "Paragraph…", "ui.dialog", json!({"name": "paragraph"}));
     if wordcraft_engine::cmd::lists::caret_list(&app.session).is_some() {
         item(ui, "Adjust List Indents…", "ui.dialog", json!({"name": "adjustListIndents"}));
+        item(ui, "Set Numbering Value…", "ui.dialog", json!({"name": "setNumberingValue"}));
     }
     item(ui, "Link…", "ui.dialog", json!({"name": "link"}));
     item(ui, "New Comment", "review.newComment", json!({}));

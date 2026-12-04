@@ -1,6 +1,6 @@
 //! The small parameter dialogs: Rename Document, Insert Table, Watermark, Field Code / Edit Field Code, Cell Margins,
 //! Signature Line, Save as Quick Part, Greeting Line, Address Block, Adjust List Indents, Mark Table of Contents
-//! Entry, Mark Citation and Table of Authorities.
+//! Entry, Mark Citation, Table of Authorities, Set Numbering Value and Document Property.
 //! Each is a hosted parameter dialog with a held OK: OK files the values, `settle` runs the command and answers the
 //! refusal (shown under the rows) or acceptance.
 
@@ -39,6 +39,8 @@ pub(crate) fn open(app: &mut WordApp, name: &str, _params: &Value, parent: Optio
         "markTocEntry" => Some(open_mark_toc_entry(app, &ctx, parent)),
         "markCitation" => Some(open_mark_citation(app, &ctx, parent)),
         "tableOfAuthorities" => Some(open_table_of_authorities(app, &ctx, parent)),
+        "setNumberingValue" => open_numbering_value(app, &ctx, parent),
+        "docProperty" => Some(open_doc_property(app, &ctx, parent)),
         _ => None,
     }
 }
@@ -459,6 +461,57 @@ fn settle_table_of_authorities(app: &mut WordApp, _: &Context, id: DialogId) -> 
             None => json!({"passim": passim}),
         };
         app.run("references.tableOfAuthorities", params).map(|_| ())
+    })
+}
+
+/// Home › Numbering › Set Numbering Value (also a numbered item's right-click menu): the number the caret's item starts
+/// a new list at; the items after it in the list follow on. `None` outside a numbered list.
+fn open_numbering_value(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>) -> Option<DialogId> {
+    wordcraft_engine::cmd::lists::caret_list(&app.session)?;
+    let fields = DialogFields::from_pairs([("value", FieldValue::from(1_i64))]);
+    let dialog = HostedParamDialog::new(ctx, "setNumberingValue", fields, |fields| {
+        let params = vec![Param::new("value", tl!("Set value to").to_string(), ParamKind::int(Some(0), Some(100_000), 1))];
+        ParamDialog::command("setNumberingValue", tl!("Set Numbering Value").to_string(), params).values(Bind::bound(fields)).alt_resets(false)
+    });
+    Some(open_hosted(app, parent, dialog, settle_numbering_value))
+}
+
+fn settle_numbering_value(app: &mut WordApp, _: &Context, id: DialogId) -> Settle {
+    settle_with(app, id, |app, result| {
+        let value = result.fields.int("value").unwrap_or(1).clamp(0, 100_000);
+        app.run("para.setNumberingValue", json!({"value": value})).map(|_| ())
+    })
+}
+
+/// Insert › Quick Parts › Document Property: which of the document's properties goes in at the caret, as a field
+/// showing its value (File › Info's properties).
+fn open_doc_property(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>) -> DialogId {
+    let fields = DialogFields::from_pairs([("name", "Title")]);
+    let dialog = HostedParamDialog::new(ctx, "docProperty", fields, |fields| {
+        let choices = [
+            ("Title", tl!("Title")),
+            ("Author", tl!("Author")),
+            ("Subject", tl!("Subject")),
+            ("Keywords", tl!("Keywords")),
+            ("Comments", tl!("Comments")),
+            ("Category", tl!("Category")),
+        ]
+        .into_iter()
+        .map(|(key, label)| (key.to_string(), Label::from(label.to_string())))
+        .collect();
+        let params = vec![Param::new("name", tl!("Property").to_string(), ParamKind::radio(choices, Some("Title".into())))];
+        ParamDialog::command("docProperty", tl!("Document Property").to_string(), params)
+            .ok_label(Label::from(tl!("Insert")))
+            .values(Bind::bound(fields))
+            .alt_resets(false)
+    });
+    open_hosted(app, parent, dialog, settle_doc_property)
+}
+
+fn settle_doc_property(app: &mut WordApp, _: &Context, id: DialogId) -> Settle {
+    settle_with(app, id, |app, result| {
+        let name = result.fields.text("name").unwrap_or("Title").to_string();
+        app.run("insert.docProperty", json!({"name": name})).map(|_| ())
     })
 }
 

@@ -1796,6 +1796,7 @@ fn every_dialog_name_opens_its_dialog_or_none() {
         "watermark",
         "markTocEntry",
         "markCitation",
+        "docProperty",
         "tableOfAuthorities",
         "organizeQuickParts",
         "signatureLine",
@@ -1841,7 +1842,7 @@ fn every_dialog_name_opens_its_dialog_or_none() {
         assert!(is_open(&a, "find"), "{name} opens the one Find and Replace dialog");
     }
     // Needs a selected chart, or for Save as Quick Part a selection: nothing opens without one.
-    for name in ["changeChartType", "chartData", "saveQuickPart", "nonsense"] {
+    for name in ["changeChartType", "chartData", "saveQuickPart", "setNumberingValue", "nonsense"] {
         let mut a = app_with("x");
         assert!(super::open(&mut a, name, &json!({})).is_none(), "{name}: no dialog");
         assert!(open_keys(&a).is_empty(), "{name}: nothing is open");
@@ -2844,4 +2845,48 @@ fn mark_citation_and_table_of_authorities_ask_for_the_category() {
     let body = body_of(h.state());
     let table = &body[body.rfind("Statutes").expect("the table is titled with the category")..];
     assert!(table.contains("The Clean Air Act"), "{body}");
+}
+
+/// Set Numbering Value starts a new list at the number given at the caret's item: it reads that number and the items
+/// after it follow on. Outside a numbered list it doesn't open.
+#[test]
+fn set_numbering_value_restarts_the_list_at_the_number_given() {
+    let mut app = app_with("First\nSecond\nThird");
+    app.run("select.all", json!({})).unwrap();
+    app.run("para.numbering", json!({"kind": "numbered"})).unwrap();
+    app.run("select.text", json!({"text": "Second"})).unwrap();
+    assert_eq!(app.run("para.setNumberingValue", json!({})).unwrap(), json!({"pending": "setNumberingValue"}));
+    let mut h = app_harness(app);
+    h.run_steps(4);
+    assert!(is_open(h.state(), "setNumberingValue"));
+    set_field(&mut h, "setNumberingValue", "value", json!(7));
+    press(&mut h, "OK");
+    assert!(!is_open(h.state(), "setNumberingValue"));
+    let l = h.state_mut().session.layout();
+    let labels: Vec<String> = l
+        .pages
+        .iter()
+        .flat_map(|p| &p.items)
+        .filter_map(|i| match i {
+            wordcraft_layout::Placed::Lines { para, l0: 0, .. } => para.label.as_ref().map(|lb| lb.text.trim().to_string()),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(labels, ["1.", "7.", "8."]);
+}
+
+/// Quick Parts › Document Property asks which property and puts a field with its value at the caret.
+#[test]
+fn document_property_inserts_the_property_chosen() {
+    let mut app = app_with("Body text");
+    app.session.doc.core.subject = "Kiln safety".into();
+    app.run("caret.docEnd", json!({})).unwrap();
+    assert_eq!(app.run("insert.docProperty", json!({})).unwrap(), json!({"pending": "docProperty"}));
+    let mut h = app_harness(app);
+    h.run_steps(4);
+    assert!(is_open(h.state(), "docProperty"));
+    set_field(&mut h, "docProperty", "name", json!("Subject"));
+    press(&mut h, "Insert");
+    assert!(!is_open(h.state(), "docProperty"));
+    assert!(body_of(h.state()).contains("Kiln safety"), "{}", body_of(h.state()));
 }

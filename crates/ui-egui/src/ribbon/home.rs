@@ -316,6 +316,10 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                             }
                             Divider::horizontal().show(ui);
                             MenuItem::command(CommandRef::new("para.restartNumbering")).label(tl!("Restart at 1").to_string()).show(ui);
+                            MenuItem::command(CommandRef::with_params("ui.dialog", json!({"name": "setNumberingValue"})))
+                                .label(tl!("Set Numbering Value…").to_string())
+                                .enabled(lists.numbering)
+                                .show(ui);
                             MenuItem::command(CommandRef::with_params("para.numbering", json!({"off": true})))
                                 .label(tl!("None").to_string())
                                 .show(ui);
