@@ -78,7 +78,7 @@ fn route(app: &mut WordApp, name: &str, params: &Value, parent: Option<DialogId>
         "pasteSpecial" => paste_special::open(app, name, params, parent),
         "renameDocument" | "insertTable" | "watermark" | "fieldCode" | "editFieldCode" | "tableCellMargins" | "adjustListIndents"
         | "addressBlock" | "greetingLine" | "saveQuickPart" | "signatureLine" | "markTocEntry" | "markCitation" | "tableOfAuthorities"
-        | "setNumberingValue" | "docProperty" | "defineNumber" | "twoLinesInOne" | "combineCharacters" | "gridSettings" => {
+        | "setNumberingValue" | "docProperty" | "defineNumber" | "twoLinesInOne" | "combineCharacters" | "gridSettings" | "defaultPaste" => {
             simple_forms::open(app, name, params, parent)
         }
         quick_parts::KEY => Some(quick_parts::open(app, parent)),

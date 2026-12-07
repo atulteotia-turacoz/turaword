@@ -46,6 +46,7 @@ pub(crate) fn open(app: &mut WordApp, name: &str, _params: &Value, parent: Optio
         "twoLinesInOne" => open_two_lines(app, &ctx, parent),
         "combineCharacters" => open_combine(app, &ctx, parent),
         "gridSettings" => Some(open_grid_settings(app, &ctx, parent)),
+        "defaultPaste" => Some(open_default_paste(app, &ctx, parent)),
         _ => None,
     }
 }
@@ -609,6 +610,37 @@ fn settle_two_lines(app: &mut WordApp, _: &Context, id: DialogId) -> Settle {
         let on = result.fields.bool("on").unwrap_or(true);
         let brackets = if result.fields.bool("enclose").unwrap_or(false) { result.fields.text("brackets").unwrap_or("round") } else { "none" };
         app.run("format.twoLinesInOne", json!({"value": on, "brackets": brackets})).map(|_| ())
+    })
+}
+
+/// Home › Paste › Set Default Paste: what Paste (Ctrl+V) keeps of a copy from this document and of one from another
+/// document or program.
+fn open_default_paste(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>) -> DialogId {
+    let key = |m: wordcraft_engine::PasteMode| serde_json::to_value(m).ok().and_then(|v| v.as_str().map(str::to_owned)).unwrap_or_default();
+    let fields = DialogFields::from_pairs([
+        ("within", FieldValue::from(key(app.session.prefs.paste_within))),
+        ("elsewhere", FieldValue::from(key(app.session.prefs.paste_from_elsewhere))),
+    ]);
+    let dialog = HostedParamDialog::new(ctx, "defaultPaste", fields, |fields| {
+        let modes = || -> Vec<(String, Label)> {
+            [("keep", tl!("Keep its formatting")), ("merge", tl!("Match the formatting where it lands")), ("text", tl!("Text only"))]
+                .into_iter()
+                .map(|(key, label)| (key.to_string(), Label::from(label.to_string())))
+                .collect()
+        };
+        let params = vec![
+            Param::new("within", tl!("Pasting a copy from this document").to_string(), ParamKind::choice(modes(), Some("keep".into()))),
+            Param::new("elsewhere", tl!("Pasting from another document or program").to_string(), ParamKind::choice(modes(), Some("keep".into()))),
+        ];
+        ParamDialog::command("defaultPaste", tl!("Set Default Paste").to_string(), params).values(Bind::bound(fields)).alt_resets(false)
+    });
+    open_hosted(app, parent, dialog, settle_default_paste)
+}
+
+fn settle_default_paste(app: &mut WordApp, _: &Context, id: DialogId) -> Settle {
+    settle_with(app, id, |app, result| {
+        let mode = |key: &str| result.fields.text(key).unwrap_or("keep").to_owned();
+        app.run("edit.setDefaultPaste", json!({"within": mode("within"), "elsewhere": mode("elsewhere")})).map(|_| ())
     })
 }
 

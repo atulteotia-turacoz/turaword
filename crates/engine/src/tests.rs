@@ -16498,3 +16498,32 @@ fn table_keys_reach_the_ends_of_the_row_and_column() {
         assert_eq!(id("Alt+PageDown"), Some("caret.columnLastCell"));
     }
 }
+
+/// Set Default Paste: Paste follows the choice for a copy from elsewhere (Keep Text Only drops the bold) and,
+/// separately, for our own copy in this document (Merge Formatting keeps its emphasis but not its font).
+#[test]
+fn set_default_paste_chooses_what_paste_keeps() {
+    let mut s = s();
+    run(&mut s, "document.setText", json!({"text": "x"}));
+    run(&mut s, "caret.docEnd", json!({}));
+    let clip = json!({"text": "red bold", "html": "<p><span style=\"font-family:'Courier New'\">red <b>bold</b></span></p>"});
+    run(&mut s, "edit.setDefaultPaste", json!({"elsewhere": "text"}));
+    run(&mut s, "edit.paste", clip);
+    assert_eq!(text(&s), "xred bold");
+    assert!(!bold_at(&s, 0, 5), "from elsewhere: the text only");
+
+    run(&mut s, "document.setText", json!({"text": "Own plain"}));
+    run(&mut s, "select.text", json!({"text": "Own"}));
+    run(&mut s, "format.bold", json!({}));
+    run(&mut s, "format.font", json!({"name": "Courier New"}));
+    run(&mut s, "edit.copy", json!({}));
+    run(&mut s, "caret.docEnd", json!({}));
+    run(&mut s, "edit.paste", json!({}));
+    assert!(bold_at(&s, 0, 10) && props_at(&s, 10).font.is_some(), "our own copy still keeps its formatting");
+    run(&mut s, "edit.undo", json!({}));
+    run(&mut s, "edit.setDefaultPaste", json!({"within": "merge"}));
+    run(&mut s, "edit.paste", json!({}));
+    assert!(bold_at(&s, 0, 10), "Merge Formatting keeps the emphasis");
+    assert_eq!(props_at(&s, 10).font, props_at(&s, 5).font, "but takes the font where it lands");
+    assert!(s.run("edit.setDefaultPaste", &json!({"within": "nonsense"})).is_err());
+}

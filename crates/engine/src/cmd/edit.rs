@@ -89,6 +89,9 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("edit.paste", "Paste", "Home › Clipboard", paste)
             .key("Mod+V / Shift+Insert")
             .params(r#"{"text"?: string, "html"?: string, "rtf"?: string, "privateClipboard"?: bool}"#),
+        CommandSpec::new("edit.setDefaultPaste", "Set Default Paste", "Home › Clipboard › Paste", set_default_paste)
+            .params(r#"{"within"?: "keep|merge|text", "elsewhere"?: "keep|merge|text"}  (what Paste keeps of a copy from this document, and of one from another document or program: the formatting, the formatting where it lands with the emphasis, or the text only; none: reads them)"#)
+            .pure(),
         CommandSpec::new("edit.pasteNestedTable", "Paste as Nested Table", "Home › Clipboard › Paste", paste_nested)
             .params(r#"{"text"?: string, "html"?: string, "rtf"?: string, "privateClipboard"?: bool} (a copied table with the caret in a table cell nests in that cell; Paste instead inserts its rows or overwrites the cells from the caret's)"#),
         CommandSpec::new("edit.pasteText", "Paste: Keep Text Only", "Home › Clipboard › Paste", paste_text)
@@ -311,6 +314,24 @@ fn insert_spike(s: &mut Session, _: &Value) -> CmdResult {
 /// else another program's HTML or RTF (#687). The system clipboard's text has none, so it pastes
 /// as Keep Text Only does.
 fn paste(s: &mut Session, v: &Value) -> CmdResult {
+    // Set Default Paste: our own copy in this document, or something from elsewhere.
+    let mode = if super::paste::matches_session_clipboard(s, v) { s.prefs.paste_within } else { s.prefs.paste_from_elsewhere };
+    match mode {
+        crate::PasteMode::Keep => {}
+        crate::PasteMode::Merge => return paste_merge(s, v),
+        crate::PasteMode::Text => {
+            let text = match super::paste::paste_content(s, v)? {
+                super::paste::Pasted::Fragment(frag) => frag.plain_text(),
+                super::paste::Pasted::Text(text) => text,
+            };
+            if text.is_empty() {
+                return Err(CmdError::Failed("the clipboard has no text".into()));
+            }
+            super::column::delete_cell_segments(s)?;
+            super::paste::insert_text(s, &text)?;
+            return sel_result(s);
+        }
+    }
     let pasted = super::paste::paste_content(s, v)?;
     if let super::paste::Pasted::Fragment(frag) = &pasted
         && super::paste_cells::paste_over_selection(s, frag)?
@@ -968,6 +989,24 @@ fn paste_format(s: &mut Session, _: &Value) -> CmdResult {
         s.painter = None;
     }
     sel_result(s)
+}
+
+/// Home › Paste › Set Default Paste: what Paste keeps, for a copy from this document and for one from elsewhere.
+fn set_default_paste(s: &mut Session, v: &Value) -> CmdResult {
+    let mode = |key: &str| -> Result<Option<crate::PasteMode>, CmdError> {
+        match v.get(key) {
+            None | Some(Value::Null) => Ok(None),
+            Some(m) => serde_json::from_value(m.clone()).map(Some).map_err(|_| CmdError::Params(format!("`{key}` is keep, merge or text"))),
+        }
+    };
+    let (within, elsewhere) = (mode("within")?, mode("elsewhere")?);
+    if let Some(m) = within {
+        s.prefs.paste_within = m;
+    }
+    if let Some(m) = elsewhere {
+        s.prefs.paste_from_elsewhere = m;
+    }
+    Ok(json!({"within": s.prefs.paste_within, "elsewhere": s.prefs.paste_from_elsewhere}))
 }
 
 #[cfg(test)]

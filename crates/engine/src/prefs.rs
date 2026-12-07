@@ -65,6 +65,30 @@ pub struct Prefs {
     /// in Word). A damaged saved value reads as the defaults.
     #[serde(deserialize_with = "crate::cmd::tools::lenient_autocorrect")]
     pub autocorrect: crate::cmd::tools::AutoCorrectPrefs,
+    /// Set Default Paste: what Paste keeps of what was copied in this document.
+    #[serde(deserialize_with = "lenient_paste_mode")]
+    pub paste_within: PasteMode,
+    /// Set Default Paste: what Paste keeps of what comes from another document or program.
+    #[serde(deserialize_with = "lenient_paste_mode")]
+    pub paste_from_elsewhere: PasteMode,
+}
+
+/// What Paste keeps of what it pastes (Home › Paste › Set Default Paste).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum PasteMode {
+    /// The copied formatting comes along.
+    #[default]
+    Keep,
+    /// The pasted text takes the formatting where it lands, keeping its emphasis (Merge Formatting).
+    Merge,
+    /// The text alone (Keep Text Only).
+    Text,
+}
+
+fn lenient_paste_mode<'de, D: serde::Deserializer<'de>>(d: D) -> Result<PasteMode, D::Error> {
+    let value = serde_json::Value::deserialize(d)?;
+    Ok(serde_json::from_value(value).unwrap_or_default())
 }
 
 impl Default for Prefs {
@@ -93,6 +117,8 @@ impl Default for Prefs {
             detect_language: true,
             default_language: None,
             autocorrect: Default::default(),
+            paste_within: PasteMode::Keep,
+            paste_from_elsewhere: PasteMode::Keep,
         }
     }
 }

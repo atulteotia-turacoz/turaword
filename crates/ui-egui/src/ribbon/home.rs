@@ -179,6 +179,9 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
             ] {
                 MenuItem::command(CommandRef::new(id)).label(tl!(label).to_string()).show(ui);
             }
+            MenuItem::command(CommandRef::with_params("ui.dialog", json!({"name": "defaultPaste"})))
+                .label(tl!("Set Default Paste…").to_string())
+                .show(ui);
         });
         Stack::new().gap(Gap::Tight).show(ui, |ui, _| {
             for (icon, label, id) in [("cut", "Cut", "edit.cut"), ("copy", "Copy", "edit.copy")] {

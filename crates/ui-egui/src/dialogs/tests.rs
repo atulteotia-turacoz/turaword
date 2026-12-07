@@ -3010,3 +3010,19 @@ fn grid_settings_set_the_spacing_and_the_snapping() {
     assert!(a.session.view.gridlines, "the grid shows");
     assert!(!a.ui.snap_to_objects, "objects no longer snap to each other");
 }
+
+/// Home › Paste › Set Default Paste: OK keeps the choices, and Paste then follows them.
+#[test]
+fn set_default_paste_keeps_the_choices() {
+    let mut app = app_with("Hello");
+    crate::dialogs::open(&mut app, "defaultPaste", &json!({}));
+    let mut h = app_harness(app);
+    h.run_steps(4);
+    assert!(is_open(h.state(), "defaultPaste"));
+    set_field(&mut h, "defaultPaste", "elsewhere", json!("text"));
+    press(&mut h, "OK");
+    assert!(!is_open(h.state(), "defaultPaste"));
+    let prefs = &h.state().session.prefs;
+    assert_eq!(prefs.paste_from_elsewhere, wordcraft_engine::PasteMode::Text);
+    assert_eq!(prefs.paste_within, wordcraft_engine::PasteMode::Keep, "the other choice stays");
+}

@@ -41,6 +41,7 @@ Home|Clipboard|Paste|edit.paste
 Home|Clipboard|Paste Keep Text Only|edit.pasteText
 Home|Clipboard|Paste Merge Formatting|edit.pasteMerge
 Home|Clipboard|Paste Special|edit.pasteSpecial
+Home|Clipboard|Set Default Paste|edit.setDefaultPaste
 Home|Clipboard|Cut|edit.cut
 Home|Clipboard|Copy|edit.copy
 Home|Clipboard|Format Painter|edit.formatPainter
