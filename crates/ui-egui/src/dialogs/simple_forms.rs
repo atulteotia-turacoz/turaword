@@ -45,6 +45,7 @@ pub(crate) fn open(app: &mut WordApp, name: &str, _params: &Value, parent: Optio
         "defineNumber" => Some(open_define_number(app, &ctx, parent)),
         "twoLinesInOne" => open_two_lines(app, &ctx, parent),
         "combineCharacters" => open_combine(app, &ctx, parent),
+        "gridSettings" => Some(open_grid_settings(app, &ctx, parent)),
         _ => None,
     }
 }
@@ -608,6 +609,56 @@ fn settle_two_lines(app: &mut WordApp, _: &Context, id: DialogId) -> Settle {
         let on = result.fields.bool("on").unwrap_or(true);
         let brackets = if result.fields.bool("enclose").unwrap_or(false) { result.fields.text("brackets").unwrap_or("round") } else { "none" };
         app.run("format.twoLinesInOne", json!({"value": on, "brackets": brackets})).map(|_| ())
+    })
+}
+
+/// Layout › Arrange › Align › Grid Settings: what a moved picture or shape snaps to (the alignment guides, the other
+/// objects, the drawing grid while it is hidden), the grid's spacing, and whether the grid shows.
+fn open_grid_settings(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>) -> DialogId {
+    let settings = &app.session.doc.settings;
+    let fields = DialogFields::from_pairs([
+        ("guides", FieldValue::from(app.ui.alignment_guides)),
+        ("objects", FieldValue::from(app.ui.snap_to_objects)),
+        ("horizontal", FieldValue::from(f64::from(settings.grid_h))),
+        ("vertical", FieldValue::from(f64::from(settings.grid_v))),
+        ("show", FieldValue::from(app.session.view.gridlines)),
+        ("hiddenGrid", FieldValue::from(app.ui.snap_to_hidden_grid)),
+    ]);
+    let dialog = HostedParamDialog::new(ctx, "gridSettings", fields, |fields| {
+        let params = vec![
+            Param::new("guides", tl!("Show alignment guides while moving objects").to_string(), ParamKind::bool(true)),
+            Param::new("objects", tl!("Snap to the edges of other objects").to_string(), ParamKind::bool(true)),
+            Param::number("horizontal", tl!("Grid spacing across (pt)").to_string(), 0.5, 0.25, 2).bounds(Some(1.0), Some(288.0)),
+            Param::number("vertical", tl!("Grid spacing down (pt)").to_string(), 0.5, 0.25, 2).bounds(Some(1.0), Some(288.0)),
+            Param::new("show", tl!("Show the grid on screen").to_string(), ParamKind::bool(false)),
+            Param::new("hiddenGrid", tl!("Snap to the grid while it is hidden").to_string(), ParamKind::bool(false)).enabled_when_in("show", [false]),
+        ];
+        ParamDialog::command("gridSettings", tl!("Grid and Guides").to_string(), params).values(Bind::bound(fields)).alt_resets(false)
+    });
+    open_hosted(app, parent, dialog, settle_grid_settings)
+}
+
+fn settle_grid_settings(app: &mut WordApp, _: &Context, id: DialogId) -> Settle {
+    settle_with(app, id, |app, result| {
+        let f = &result.fields;
+        let on = |key: &str, default: bool| f.bool(key).unwrap_or(default);
+        let settings = &app.session.doc.settings;
+        let mut spacing = serde_json::Map::new();
+        for (key, old) in [("horizontal", settings.grid_h), ("vertical", settings.grid_v)] {
+            if let Some(n) = f.number(key).filter(|n| n.is_finite()).map(|n| n.clamp(1.0, 288.0))
+                && (n - f64::from(old)).abs() > 1e-6
+            {
+                spacing.insert(key.into(), json!(n));
+            }
+        }
+        if !spacing.is_empty() {
+            app.run("arrange.gridSettings", Value::Object(spacing))?;
+        }
+        if on("show", false) != app.session.view.gridlines {
+            app.run("view.gridlines", json!({"value": on("show", false)}))?;
+        }
+        app.run("ui.alignmentGuides", json!({"value": on("guides", true)}))?;
+        app.run("ui.snapping", json!({"objects": on("objects", true), "hiddenGrid": on("hiddenGrid", false)})).map(|_| ())
     })
 }
 

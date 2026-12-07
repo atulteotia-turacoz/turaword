@@ -272,6 +272,8 @@ impl WordApp {
             recent_count: _,
             mini_toolbar: _,
             alignment_guides: _,
+            snap_to_objects: _,
+            snap_to_hidden_grid: _,
             start_screen: _,
             print_backgrounds: _,
             update_fields_before_print: _,

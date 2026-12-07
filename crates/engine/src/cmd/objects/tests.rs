@@ -2296,3 +2296,16 @@ fn selection_pane_hides_and_shows_floating_shapes() {
     assert!(s.layout().find_object(0, |_| true).is_some());
     assert!(s.run("arrange.showObject", &json!({})).is_err(), "Show All needs to say which");
 }
+
+/// Grid Settings changes the document's grid spacing, refuses a step out of range and undoes.
+#[test]
+fn grid_settings_change_the_spacing_and_undo() {
+    let mut s = Session::new(wordcraft_doc::Document::new());
+    let before = (s.doc.settings.grid_h, s.doc.settings.grid_v);
+    s.run("arrange.gridSettings", &json!({"horizontal": 18, "vertical": 4.5})).unwrap();
+    assert!(s.doc.settings.grid_h > before.0 && s.doc.settings.grid_v < before.1);
+    assert!(s.run("arrange.gridSettings", &json!({"horizontal": 0})).is_err());
+    assert!(s.run("arrange.gridSettings", &json!({})).is_err());
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!((s.doc.settings.grid_h, s.doc.settings.grid_v), before);
+}

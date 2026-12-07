@@ -915,6 +915,18 @@ impl WordApp {
                 self.canvas.open_url = Some("https://discord.gg/artcraft".into());
                 json!({})
             }
+            "ui.snapping" => {
+                // Layout › Arrange › Align › Grid Settings: `objects` snaps a moved picture or shape to the other
+                // objects, `hiddenGrid` to the drawing grid while it is hidden; either left out keeps its value.
+                for (key, slot) in [("objects", &mut self.ui.snap_to_objects), ("hiddenGrid", &mut self.ui.snap_to_hidden_grid)] {
+                    match p.get(key) {
+                        None => {}
+                        Some(Value::Bool(on)) => *slot = *on,
+                        Some(_) => return Some(Err(format!("`{key}` must be true or false"))),
+                    }
+                }
+                json!({"objects": self.ui.snap_to_objects, "hiddenGrid": self.ui.snap_to_hidden_grid})
+            }
             "ui.caretAnimation" => {
                 // File › Options › Advanced › Animation: `value` true or false turns the caret's
                 // glide and fading blink on or off; no value reads it.

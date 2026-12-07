@@ -142,6 +142,12 @@ pub struct Prefs {
     /// File › Options › Advanced › Editing: moving a picture or shape snaps it to alignment
     /// guides (on by default; Alt moves freely).
     pub alignment_guides: bool,
+    /// Layout › Arrange › Align › Grid Settings: a moved picture or shape also snaps to the other floating
+    /// objects' edges and centres (on by default).
+    pub snap_to_objects: bool,
+    /// Grid Settings: a moved picture or shape snaps to the drawing grid while the grid is hidden too (off by
+    /// default; with View › Gridlines on it always does).
+    pub snap_to_hidden_grid: bool,
     /// File › Options › General: start on File › Home (Blank document, templates, Recent) when
     /// the app opens without a document (#766); on, as in Word. See [`crate::WordApp::start_screen`].
     pub start_screen: bool,
@@ -219,6 +225,8 @@ impl Default for Prefs {
             recent_count: 12,
             mini_toolbar: true,
             alignment_guides: true,
+            snap_to_objects: true,
+            snap_to_hidden_grid: false,
             start_screen: true,
             print_backgrounds: false,
             update_fields_before_print: false,

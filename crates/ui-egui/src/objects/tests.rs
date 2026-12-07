@@ -647,11 +647,11 @@ fn a_text_box_does_not_snap_to_its_own_contents() {
     let pg = layout.pages.first().unwrap();
     let inside = layout.find_object(0, |o| o.story == StoryRef::Part(id)).expect("the box's own object is laid out");
     // PLAN: assumed `snap_targets(pg: &Page, me: Option<&ObjectHit>) -> Vec<SnapTarget>`, with `Axis`, `SnapKind` and `SnapTarget` in scope through `objects.rs` (canvas-w11, S-L237)
-    let targets = snap_targets(pg, Some(&bx));
+    let targets = snap_targets(pg, Some(&bx), SnapTo::DEFAULT, None);
     assert!(!has_target(&targets, Axis::Y, SnapKind::LayerEdge, inside.rect.x), "{targets:?}");
     assert!(!has_target(&targets, Axis::X, SnapKind::LayerEdge, inside.rect.y), "{targets:?}");
     // Another floating object on the page is still a target.
-    let other = snap_targets(pg, Some(&inside));
+    let other = snap_targets(pg, Some(&inside), SnapTo::DEFAULT, None);
     assert!(has_target(&other, Axis::Y, SnapKind::LayerEdge, bx.rect.x), "{other:?}");
     assert!(has_target(&other, Axis::X, SnapKind::LayerEdge, bx.rect.y), "{other:?}");
 }
@@ -1045,7 +1045,7 @@ fn a_dragged_objects_snap_lines_include_the_page_margins_and_a_neighbouring_obje
     let me = layout.object(&Pos::body(0, 0), 0).expect("the dragged object is laid out");
     let neighbour = layout.object(&Pos::body(0, 3), 0).expect("the neighbour is laid out").rect;
     // PLAN: assumed `snap_targets(pg: &Page, me: Option<&ObjectHit>) -> Vec<SnapTarget>` (canvas-w11, S-L237)
-    let targets = snap_targets(pg, Some(&me));
+    let targets = snap_targets(pg, Some(&me), SnapTo::DEFAULT, None);
     assert!(has_target(&targets, Axis::Y, SnapKind::Guide, body.x), "the left margin is a target: {targets:?}");
     assert!(has_target(&targets, Axis::Y, SnapKind::Guide, body.right()), "the right margin is a target: {targets:?}");
     assert!(has_target(&targets, Axis::Y, SnapKind::LayerEdge, neighbour.x), "the neighbour's left edge is a target: {targets:?}");
@@ -1080,7 +1080,7 @@ fn nothing_to_snap_to() {
         (612.0, 792.0, f32::NEG_INFINITY),
     ] {
         let pg = Page { w, h, markup, body: GeomRect::new(72.0, 72.0, 468.0, 648.0), ..Page::default() };
-        assert!(snap_targets(&pg, None).is_empty(), "non-finite page ({w}, {h}, {markup}) must yield no targets");
+        assert!(snap_targets(&pg, None, SnapTo::DEFAULT, None).is_empty(), "non-finite page ({w}, {h}, {markup}) must yield no targets");
     }
 
     // Non-finite margins or floating objects on an otherwise valid page are dropped so they cannot
@@ -1104,7 +1104,7 @@ fn nothing_to_snap_to() {
     // Valid neighbouring floating object at x = 300..380, y = 400..440.
     pg.items.push(placed_obj(GeomRect::new(300.0, 400.0, 80.0, 40.0), Spin::default(), 4));
 
-    let targets = snap_targets(&pg, None);
+    let targets = snap_targets(&pg, None, SnapTo::DEFAULT, None);
     assert!(!targets.is_empty(), "valid page and neighbour targets remain");
     assert!(!has_target(&targets, Axis::X, SnapKind::Guide, 72.0), "non-finite body margin dropped: {targets:?}");
     assert!(!has_target(&targets, Axis::Y, SnapKind::LayerEdge, 100.0), "non-finite objects dropped: {targets:?}");
@@ -1723,4 +1723,47 @@ fn clicking_and_dragging_inside_a_canvas_works_on_its_members() {
     let story = h.state().session.sel.focus.story;
     let is_box = matches!(story, StoryRef::Part(id) if h.state().session.doc.parts.get(&id).is_some_and(|p| p.kind == PartKind::TextBox));
     assert!(is_box, "the caret is in the text box's text: {story:?}");
+}
+
+/// Grid Settings: with the grid shown, a dragged shape lands on a grid line near where it was dropped, even with the
+/// alignment guides and object snapping off.
+#[test]
+fn a_dragged_shape_snaps_to_the_shown_grid() {
+    use egui::{Event, PointerButton};
+    let mut app = WordApp::new(wordcraft_engine::Session::new(Document::new()), crate::Services::default());
+    app.run("view.commentsPane", json!({"value": false})).unwrap();
+    app.run("ui.alignmentGuides", json!({"value": false})).unwrap();
+    app.run("ui.snapping", json!({"objects": false})).unwrap();
+    app.run("arrange.gridSettings", json!({"horizontal": 36, "vertical": 36})).unwrap();
+    app.run("view.gridlines", json!({"value": true})).unwrap();
+    app.run("insert.shape", json!({"kind": "rectangle", "width": 100, "height": 50})).unwrap();
+    app.run("arrange.bounds", json!({"page": 0, "x": 100, "y": 250})).unwrap();
+    let mut h = crate::test_harness::builder().with_size(egui::vec2(1440.0, 900.0)).with_step_dt(1.0 / 60.0).build_ui_state(
+        |ui, app: &mut WordApp| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        app,
+    );
+    h.run_steps(6);
+    let body = h.state_mut().session.layout().pages.first().map(|p| p.body).unwrap();
+    let r = h.state_mut().session.layout().object(&Pos::body(0, 0), 0).unwrap().rect;
+    let (cx, cy) = (r.x + r.w / 2.0, r.y + r.h / 2.0);
+    // Dropped with its left edge 2 pt right of the grid's fourth column.
+    let line = body.x + 3.0 * 36.0;
+    let from = crate::canvas::page_to_screen(h.state_mut(), 0, cx, cy).unwrap();
+    let to = crate::canvas::page_to_screen(h.state_mut(), 0, line + 2.0 + r.w / 2.0, cy).unwrap();
+    let button = |at: Pos2, pressed: bool| Event::PointerButton { pos: at, button: PointerButton::Primary, pressed, modifiers: Default::default() };
+    h.event(Event::PointerMoved(from));
+    h.event(button(from, true));
+    h.run_steps(1);
+    for at in [from + egui::vec2(0.0, 40.0), to + egui::vec2(0.0, 40.0), to] {
+        h.event(Event::PointerMoved(at));
+        h.run_steps(1);
+    }
+    h.event(button(to, false));
+    h.run_steps(3);
+    let landed = h.state_mut().session.layout().object(&Pos::body(0, 0), 0).unwrap().rect;
+    assert!((landed.x - line).abs() < 0.05, "the left edge lands on the grid line at {line}: {landed:?}");
 }

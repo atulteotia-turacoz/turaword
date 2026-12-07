@@ -2990,3 +2990,23 @@ fn combine_characters_combines_the_selection_and_removes_it_again() {
     assert!(combined_at(&h.state().session).is_none());
     assert!(h.state().session.doc.body[0].as_para().unwrap().text.contains("ABCD"));
 }
+
+/// Align › Grid Settings: OK sets the document's grid spacing, shows the grid and keeps the snapping choices.
+#[test]
+fn grid_settings_set_the_spacing_and_the_snapping() {
+    let mut app = app_with("Hello");
+    crate::dialogs::open(&mut app, "gridSettings", &json!({}));
+    let mut h = app_harness(app);
+    h.run_steps(4);
+    assert!(is_open(h.state(), "gridSettings"));
+    let before = h.state().session.doc.settings.grid_h;
+    set_field(&mut h, "gridSettings", "horizontal", json!(18.0));
+    set_field(&mut h, "gridSettings", "show", json!(true));
+    set_field(&mut h, "gridSettings", "objects", json!(false));
+    press(&mut h, "OK");
+    assert!(!is_open(h.state(), "gridSettings"));
+    let a = h.state();
+    assert!(a.session.doc.settings.grid_h > before, "the spacing across changed");
+    assert!(a.session.view.gridlines, "the grid shows");
+    assert!(!a.ui.snap_to_objects, "objects no longer snap to each other");
+}

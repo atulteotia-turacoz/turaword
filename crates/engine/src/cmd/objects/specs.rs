@@ -280,6 +280,8 @@ pub fn specs() -> Vec<CommandSpec> {
         })
         .params(r#"{"value": "left|center|right"}"#)
         .when(has_placeable),
+        CommandSpec::new("arrange.gridSettings", "Grid Settings", "Layout › Arrange › Align", grid_settings)
+            .params(r#"{"horizontal"?: pt, "vertical"?: pt}  (the drawing grid's spacing across and down, 1–288 pt; at least one)"#),
         CommandSpec::new("arrange.selectionPane", "Selection Pane", "Layout › Arrange", objects_list).pure(),
         CommandSpec::new("arrange.showObject", "Show or Hide Object", "Layout › Arrange › Selection Pane", show_object)
             .params(r#"{"index"?: n, "value"?: bool}  (index: its Selection Pane index, toggled without value; no index: every floating object, value required — Show All / Hide All)"#),
@@ -461,4 +463,31 @@ pub fn specs() -> Vec<CommandSpec> {
             _ => Some("select a text box linked to another first"),
         }),
     ]
+}
+
+/// Largest drawing grid step, points (4 inches).
+const MAX_GRID: f32 = 288.0;
+
+/// Align › Grid Settings: the document's drawing grid spacing (`w:drawingGridHorizontalSpacing`, `…Vertical…`).
+fn grid_settings(s: &mut crate::Session, v: &serde_json::Value) -> super::CmdResult {
+    let read = |key: &str| -> Result<Option<f32>, CmdError> {
+        match v.get(key) {
+            None => Ok(None),
+            Some(_) => match p::f32(v, key).filter(|x| x.is_finite() && (1.0..=MAX_GRID).contains(x)) {
+                Some(x) => Ok(Some(x)),
+                None => Err(CmdError::Params(format!("`{key}`: points from 1 to {MAX_GRID}"))),
+            },
+        }
+    };
+    let (h, vert) = (read("horizontal")?, read("vertical")?);
+    if h.is_none() && vert.is_none() {
+        return Err(CmdError::Params("give `horizontal`, `vertical` or both".into()));
+    }
+    if let Some(h) = h {
+        s.doc.settings.grid_h = h;
+    }
+    if let Some(vert) = vert {
+        s.doc.settings.grid_v = vert;
+    }
+    Ok(json!({"horizontal": s.doc.settings.grid_h, "vertical": s.doc.settings.grid_v}))
 }

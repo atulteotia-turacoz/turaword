@@ -796,15 +796,42 @@ fn drop_point(app: &WordApp, layout: &DocLayout, body: &PageBody, at: Pos2, g: &
 /// along its own page. Alt suspends it; File › Options › Advanced turns it off.
 pub(crate) fn snap(app: &WordApp, layout: &DocLayout) -> Option<PageSnap> {
     let me = selected(app).and_then(|(pos, _)| layout.object(&pos, app.session.page_hint));
-    let pages: Vec<Vec<SnapTarget>> = layout.pages.iter().map(|pg| snap_targets(pg, me.as_ref())).collect();
+    let to =
+        SnapTo { guides: app.ui.alignment_guides, objects: app.ui.snap_to_objects, grid: app.session.view.gridlines || app.ui.snap_to_hidden_grid };
+    let pages: Vec<Vec<SnapTarget>> = layout
+        .pages
+        .iter()
+        .map(|pg| {
+            let grid = to.grid.then(|| crate::canvas::grid_step(app, pg.section));
+            snap_targets(pg, me.as_ref(), to, grid)
+        })
+        .collect();
     let mut options = SnapOptions::default();
-    options.on = app.ui.alignment_guides;
+    options.on = to.guides || to.objects || to.grid;
     options.suspend = SnapSuspend::Alt;
     options.grid = false;
     options.layers = false;
     // Each page's targets in its own page points, which the page view maps to document space.
     Some(pages.into_iter().enumerate().fold(PageSnap::new(options), |snap, (page, targets)| snap.page(page, targets)))
 }
+
+/// What a moved object snaps to: the page's edges, centre and margins (the alignment guides), the other floating
+/// objects, and the drawing grid.
+#[derive(Clone, Copy)]
+pub(crate) struct SnapTo {
+    guides: bool,
+    objects: bool,
+    grid: bool,
+}
+
+impl SnapTo {
+    /// The defaults: alignment guides and the other objects, no grid.
+    #[cfg(test)]
+    pub(crate) const DEFAULT: SnapTo = SnapTo { guides: true, objects: true, grid: false };
+}
+
+/// Grid lines on one axis of a page, at most this many: a hostile spacing can't flood the snapping.
+const MAX_GRID_LINES: usize = 2000;
 
 /// Axis-aligned bounds of `rect` turned by `spin`, or `None` when any input or bound is non-finite.
 fn finite_spin_bounds(rect: wordcraft_geom::Rect, spin: wordcraft_geom::Spin) -> Option<wordcraft_geom::Rect> {
@@ -821,7 +848,7 @@ fn finite_spin_bounds(rect: wordcraft_geom::Rect, spin: wordcraft_geom::Spin) ->
 /// its edges and centre, its margins, and the floating objects on it that `me` can snap to (all but
 /// itself and, for a text box, the objects in its text: they move with it). The page's own width
 /// leaves out the comment balloons' markup area.
-fn snap_targets(pg: &wordcraft_layout::Page, me: Option<&ObjectHit>) -> Vec<SnapTarget> {
+fn snap_targets(pg: &wordcraft_layout::Page, me: Option<&ObjectHit>, to: SnapTo, grid: Option<(f64, f64)>) -> Vec<SnapTarget> {
     if !pg.w.is_finite() || !pg.h.is_finite() || !pg.markup.is_finite() {
         return Vec::new();
     }
@@ -836,10 +863,10 @@ fn snap_targets(pg: &wordcraft_layout::Page, me: Option<&ObjectHit>) -> Vec<Snap
         t.span = Some((0.0, h));
         targets.push(t);
     };
-    for (x, kind) in [(0.0, SnapKind::Bounds), (w / 2.0, SnapKind::Center), (w, SnapKind::Bounds)] {
+    for (x, kind) in [(0.0, SnapKind::Bounds), (w / 2.0, SnapKind::Center), (w, SnapKind::Bounds)].into_iter().filter(|_| to.guides) {
         vertical(&mut targets, x, kind);
     }
-    if pg.body.x.is_finite() && pg.body.w.is_finite() {
+    if to.guides && pg.body.x.is_finite() && pg.body.w.is_finite() {
         vertical(&mut targets, f64::from(pg.body.x), SnapKind::Guide);
         vertical(&mut targets, f64::from(pg.body.x) + f64::from(pg.body.w), SnapKind::Guide);
     }
@@ -851,12 +878,38 @@ fn snap_targets(pg: &wordcraft_layout::Page, me: Option<&ObjectHit>) -> Vec<Snap
         t.span = Some((0.0, w));
         targets.push(t);
     };
-    for (y, kind) in [(0.0, SnapKind::Bounds), (h / 2.0, SnapKind::Center), (h, SnapKind::Bounds)] {
+    for (y, kind) in [(0.0, SnapKind::Bounds), (h / 2.0, SnapKind::Center), (h, SnapKind::Bounds)].into_iter().filter(|_| to.guides) {
         horizontal(&mut targets, y, kind);
     }
-    if pg.body.y.is_finite() && pg.body.h.is_finite() {
+    if to.guides && pg.body.y.is_finite() && pg.body.h.is_finite() {
         horizontal(&mut targets, f64::from(pg.body.y), SnapKind::Guide);
         horizontal(&mut targets, f64::from(pg.body.y) + f64::from(pg.body.h), SnapKind::Guide);
+    }
+    // The drawing grid starts at the text area's top-left corner and covers the page, as Gridlines draws it.
+    if let Some((across, down)) = grid
+        && pg.body.x.is_finite()
+        && pg.body.y.is_finite()
+    {
+        let lines = |origin: f64, step: f64, len: f64| -> Vec<f64> {
+            if !(step.is_finite() && step > 0.0) {
+                return Vec::new();
+            }
+            let first = (-origin / step).ceil() as i64;
+            (first..).map(|k| origin + k as f64 * step).take_while(|x| *x <= len).take(MAX_GRID_LINES).collect()
+        };
+        for x in lines(f64::from(pg.body.x), across, w) {
+            let mut t = SnapTarget::new(Axis::Y, x, SnapKind::Grid);
+            t.span = Some((0.0, h));
+            targets.push(t);
+        }
+        for y in lines(f64::from(pg.body.y), down, h) {
+            let mut t = SnapTarget::new(Axis::X, y, SnapKind::Grid);
+            t.span = Some((0.0, w));
+            targets.push(t);
+        }
+    }
+    if !to.objects {
+        return targets;
     }
     let pos = me.map(ObjectHit::pos);
     let own = me.and_then(|m| m.text_box).map(StoryRef::Part);

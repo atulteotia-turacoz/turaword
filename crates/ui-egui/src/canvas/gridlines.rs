@@ -30,6 +30,21 @@ fn step(spacing: f32) -> f64 {
     if spacing.is_finite() && spacing > 0.0 { f64::from(spacing) } else { f64::from(wordcraft_doc::DEFAULT_GRID) }
 }
 
+/// The drawing grid's spacing across and down on a page of section `section`, points: a section with a document grid
+/// (`w:docGrid`) has lines at its line pitch and, for a character grid, columns at its character pitch (across is
+/// infinite without one); otherwise the document's own spacing applies both ways. Moved objects snap to it too.
+pub(crate) fn grid_step(app: &WordApp, section: usize) -> (f64, f64) {
+    let settings = &app.session.doc.settings;
+    let sections = app.session.doc.sections();
+    match sections.get(section).map(|(_, s)| *s).and_then(|s| s.grid_line_pitch().map(|lp| (s, lp))) {
+        Some((s, lp)) => {
+            let size = app.session.doc.styles.resolve_char(Some("Normal"), &Default::default()).size;
+            (s.grid_char_pitch(size).map_or(f64::INFINITY, step), step(lp))
+        }
+        None => (step(settings.grid_h), step(settings.grid_v)),
+    }
+}
+
 /// The drawing grid of `page`, when View › Gridlines is on in Print Layout. A section with a
 /// document grid (`w:docGrid`) shows lines at its line pitch and, for a character grid, columns at
 /// its character pitch; without one the document's own spacing applies both ways.
@@ -37,16 +52,7 @@ pub(in crate::canvas) fn page_grid(app: &WordApp, page: &Page) -> Option<PageGri
     if !(app.session.view.gridlines && app.session.view.mode == wordcraft_layout::ViewMode::Print && !app.session.view.read_mode) {
         return None;
     }
-    let settings = &app.session.doc.settings;
-    let sections = app.session.doc.sections();
-    let sect = sections.get(page.section).map(|(_, s)| *s);
-    let (across, down) = match sect.and_then(|s| s.grid_line_pitch().map(|lp| (s, lp))) {
-        Some((s, lp)) => {
-            let size = app.session.doc.styles.resolve_char(Some("Normal"), &Default::default()).size;
-            (s.grid_char_pitch(size).map_or(f64::INFINITY, step), step(lp))
-        }
-        None => (step(settings.grid_h), step(settings.grid_v)),
-    };
+    let (across, down) = grid_step(app, page.section);
     let body = page.body;
     let (x0, y0) = (f64::from(body.x), f64::from(body.y));
     let (x1, y1) = (f64::from(body.right()), f64::from(body.bottom()));

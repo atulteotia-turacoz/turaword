@@ -40,6 +40,7 @@ mod cursor;
 mod equation_frame;
 mod geometry;
 mod gridlines;
+pub(crate) use gridlines::grid_step;
 mod input;
 mod links;
 mod navigation;

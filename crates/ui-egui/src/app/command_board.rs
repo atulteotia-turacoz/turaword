@@ -214,6 +214,9 @@ impl WordApp {
             interface(CommandRef::new("ui.resetInterfaceSize"), "Reset Interface Size", "Mod+Shift+0");
             // The File keytips fire it (one badge per page); without an entry it shows its id as its label.
             defs.push(CommandDef::new(CommandRef::new("ui.backstage"), tl!("File"), Scope::app()));
+            // Menu items open dialogs by name (`ui.dialog {"name": …}`), each labelled where it shows; the bare id is their
+            // one def, so the framework knows the command (and doesn't warn on each first use).
+            defs.push(CommandDef::new(CommandRef::new("ui.dialog"), tl!("Open Dialog"), Scope::app()));
             for (id, label) in GATED_UI_COMMANDS {
                 defs.push(CommandDef::new(CommandRef::new(*id), tl!(*label), Scope::app()));
             }

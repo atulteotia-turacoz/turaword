@@ -139,5 +139,9 @@ pub(super) fn align_menu(ui: &mut Ui) {
         for (l, v) in [("Align Left", "left"), ("Align Center", "center"), ("Align Right", "right")] {
             MenuItem::command(CommandRef::with_params("arrange.align", json!({"value": v}))).label(tl!(l)).show(ui);
         }
+        Divider::horizontal().show(ui);
+        // The grid shows over every page; its settings work with nothing selected.
+        MenuItem::command(CommandRef::with_params("view.gridlines", json!({}))).label(tl!("View Gridlines")).show(ui);
+        MenuItem::command(CommandRef::with_params("ui.dialog", json!({"name": "gridSettings"}))).label(tl!("Grid Settings…")).show(ui);
     });
 }
