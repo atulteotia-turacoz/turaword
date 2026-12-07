@@ -1843,7 +1843,9 @@ fn every_dialog_name_opens_its_dialog_or_none() {
         assert!(is_open(&a, "find"), "{name} opens the one Find and Replace dialog");
     }
     // Needs a selected chart, or for Save as Quick Part a selection: nothing opens without one.
-    for name in ["changeChartType", "chartData", "saveQuickPart", "setNumberingValue", "advancedLayout", "nonsense"] {
+    for name in
+        ["changeChartType", "chartData", "saveQuickPart", "setNumberingValue", "advancedLayout", "twoLinesInOne", "combineCharacters", "nonsense"]
+    {
         let mut a = app_with("x");
         assert!(super::open(&mut a, name, &json!({})).is_none(), "{name}: no dialog");
         assert!(open_keys(&a).is_empty(), "{name}: nothing is open");
@@ -2941,4 +2943,50 @@ fn more_layout_options_places_the_selected_shape() {
     assert_eq!(now["wrap"], "square");
     assert_eq!(now["horizontal"], json!({"align": "center", "x": now["horizontal"]["x"], "from": "page"}));
     assert!((now["width"].as_f64().unwrap() - 144.0).abs() < 0.5, "{now}");
+}
+
+/// Asian Layout › Two Lines in One: OK with brackets sets the selected text on two lines between round brackets; the
+/// dialog then opens on that setting, and unticked sets the text on one line again.
+#[test]
+fn two_lines_in_one_sets_the_selection_between_brackets() {
+    let mut app = app_with("before WXYZ after");
+    app.run("select.text", json!({"text": "WXYZ"})).unwrap();
+    crate::dialogs::open(&mut app, "twoLinesInOne", &json!({}));
+    let mut h = app_harness(app);
+    h.run_steps(4);
+    assert!(is_open(h.state(), "twoLinesInOne"));
+    set_field(&mut h, "twoLinesInOne", "enclose", json!(true));
+    press(&mut h, "OK");
+    assert!(!is_open(h.state(), "twoLinesInOne"));
+    use wordcraft_doc::props::CombineBrackets;
+    assert_eq!(wordcraft_engine::cmd::asian_layout::two_lines_at(&h.state().session), (true, CombineBrackets::Round));
+    crate::dialogs::open(h.state_mut(), "twoLinesInOne", &json!({}));
+    h.run_steps(4);
+    set_field(&mut h, "twoLinesInOne", "on", json!(false));
+    press(&mut h, "OK");
+    assert!(!wordcraft_engine::cmd::asian_layout::two_lines_at(&h.state().session).0);
+}
+
+/// Asian Layout › Combine Characters: OK combines the selected characters at the size given; opened again on them, it
+/// offers Remove, which gives them back as plain text.
+#[test]
+fn combine_characters_combines_the_selection_and_removes_it_again() {
+    use wordcraft_engine::cmd::asian_layout::combined_at;
+    let mut app = app_with("before ABCD after");
+    app.run("select.text", json!({"text": "ABCD"})).unwrap();
+    crate::dialogs::open(&mut app, "combineCharacters", &json!({}));
+    let mut h = app_harness(app);
+    h.run_steps(4);
+    assert!(is_open(h.state(), "combineCharacters"));
+    set_field(&mut h, "combineCharacters", "size", json!(7.0));
+    press(&mut h, "OK");
+    assert!(!is_open(h.state(), "combineCharacters"));
+    let (_, text, size) = combined_at(&h.state().session).expect("combined");
+    assert_eq!((text.as_str(), size), ("ABCD", 7.0));
+    crate::dialogs::open(h.state_mut(), "combineCharacters", &json!({}));
+    h.run_steps(4);
+    set_field(&mut h, "combineCharacters", "remove", json!(true));
+    press(&mut h, "OK");
+    assert!(combined_at(&h.state().session).is_none());
+    assert!(h.state().session.doc.body[0].as_para().unwrap().text.contains("ABCD"));
 }

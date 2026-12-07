@@ -252,6 +252,25 @@ impl<'a> Shaped<'a> {
 
     /// A run shown: its text, with the breaks and objects in it as clusters of their own.
     fn visible_run(&mut self, cx: &Cx, (rc, props): (&Arc<ResolvedChar>, &CharProps), range: &std::ops::Range<usize>, text: &str) {
+        // Two lines in one: plain text (no tab, break or object in it) set as one two-line cluster.
+        if let Some(l) = props.east_asian_layout.as_ref().filter(|l| l.combine == Some(true))
+            && !text.is_empty()
+            && !text.chars().any(is_special)
+        {
+            self.next_shown(cx, text.len());
+            use wordcraft_doc::props::CombineBrackets as B;
+            let brackets = match l.combine_brackets.unwrap_or(B::None) {
+                B::None => None,
+                B::Round => Some(("(", ")")),
+                B::Square => Some(("[", "]")),
+                B::Angle => Some(("<", ">")),
+                B::Curly => Some(("{", "}")),
+            };
+            if let Some(r) = self.b.two_lines(text, range.start, rc, brackets) {
+                self.rubies.push(r);
+            }
+            return;
+        }
         let shown_start = self.shown_at;
         let around = self.next_shown(cx, text.len());
         let mut seg = self.drop_cap_letter(cx, rc, text, range.start);

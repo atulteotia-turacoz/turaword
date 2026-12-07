@@ -380,14 +380,17 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                     .selected(lists.multilevel)
                     .tooltip(tl!("Multilevel List").to_string())
                     .show(ui);
-                    for (icon, tip, id) in
-                        [("outdent", "Decrease Indent", "para.outdent"), ("indent", "Increase Indent", "para.indent"), ("sort", "Sort", "para.sort")]
-                    {
+                    for (icon, tip, id) in [("outdent", "Decrease Indent", "para.outdent"), ("indent", "Increase Indent", "para.indent")] {
                         IconButton::command(crate::icons::spec(icon), CommandRef::new(id))
                             .label(tl!(tip).to_string())
                             .tooltip(tl!(tip).to_string())
                             .show(ui);
                     }
+                    asian_layout_menu(ui, app);
+                    IconButton::command(crate::icons::spec("sort"), CommandRef::new("para.sort"))
+                        .label(tl!("Sort").to_string())
+                        .tooltip(tl!("Sort").to_string())
+                        .show(ui);
                     ToggleButton::command(CommandRef::new("view.marks"))
                         .icon(crate::icons::spec("pilcrow"))
                         .icon_only()
@@ -530,6 +533,27 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
             .label(tl!("Editor").to_string())
             .arrangement(Arrangement::Stacked)
             .show(ui);
+    });
+}
+
+/// Home › Paragraph › Asian Layout: Combine Characters…, Two Lines in One… (with text selected) and Character
+/// Scaling's widths.
+fn asian_layout_menu(ui: &mut Ui, app: &mut WordApp) {
+    let selected = !app.session.sel.is_collapsed();
+    let face = Button::new(tl!("Asian Layout").to_string()).icon(crate::icons::spec("asianLayout")).tooltip(tl!("Asian Layout").to_string());
+    menu_button(ui, face, tl!("Asian Layout").to_string(), None, |ui, _| {
+        MenuItem::command(CommandRef::with_params("ui.dialog", json!({"name": "combineCharacters"})))
+            .label(tl!("Combine Characters…").to_string())
+            .show(ui);
+        MenuItem::command(CommandRef::with_params("ui.dialog", json!({"name": "twoLinesInOne"})))
+            .label(tl!("Two Lines in One…").to_string())
+            .enabled(selected)
+            .show(ui);
+        Menu::submenu_row(ui, tl!("Character Scaling"), |ui, _| {
+            for percent in [200, 150, 100, 90, 80, 66, 50, 33] {
+                MenuItem::command(CommandRef::with_params("format.scale", json!({"percent": percent}))).label(format!("{percent}%")).show(ui);
+            }
+        });
     });
 }
 

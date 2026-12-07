@@ -1,6 +1,7 @@
 //! The small parameter dialogs: Rename Document, Insert Table, Watermark, Field Code / Edit Field Code, Cell Margins,
 //! Signature Line, Save as Quick Part, Greeting Line, Address Block, Adjust List Indents, Mark Table of Contents
-//! Entry, Mark Citation, Table of Authorities, Set Numbering Value, Document Property and Define New Number Format.
+//! Entry, Mark Citation, Table of Authorities, Set Numbering Value, Document Property, Define New Number Format, Two
+//! Lines in One and Combine Characters.
 //! Each is a hosted parameter dialog with a held OK: OK files the values, `settle` runs the command and answers the
 //! refusal (shown under the rows) or acceptance.
 
@@ -42,6 +43,8 @@ pub(crate) fn open(app: &mut WordApp, name: &str, _params: &Value, parent: Optio
         "setNumberingValue" => open_numbering_value(app, &ctx, parent),
         "docProperty" => Some(open_doc_property(app, &ctx, parent)),
         "defineNumber" => Some(open_define_number(app, &ctx, parent)),
+        "twoLinesInOne" => open_two_lines(app, &ctx, parent),
+        "combineCharacters" => open_combine(app, &ctx, parent),
         _ => None,
     }
 }
@@ -513,6 +516,98 @@ fn settle_doc_property(app: &mut WordApp, _: &Context, id: DialogId) -> Settle {
     settle_with(app, id, |app, result| {
         let name = result.fields.text("name").unwrap_or("Title").to_string();
         app.run("insert.docProperty", json!({"name": name})).map(|_| ())
+    })
+}
+
+/// Home › Paragraph › Asian Layout › Two Lines in One: whether the selected text is set as two half-size lines inside
+/// one line, and the brackets around them. Opens only with text selected.
+fn open_two_lines(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>) -> Option<DialogId> {
+    if app.session.sel.is_collapsed() {
+        return None;
+    }
+    let (on, brackets) = wordcraft_engine::cmd::asian_layout::two_lines_at(&app.session);
+    let brackets = brackets.ooxml();
+    let fields = DialogFields::from_pairs([
+        ("on", FieldValue::from(true)),
+        ("enclose", FieldValue::from(on && brackets != "none")),
+        ("brackets", FieldValue::from(if brackets == "none" { "round" } else { brackets })),
+    ]);
+    let dialog = HostedParamDialog::new(ctx, "twoLinesInOne", fields, |fields| {
+        let pairs = [("round", tl!("()")), ("square", tl!("[]")), ("angle", tl!("<>")), ("curly", tl!("{}"))]
+            .into_iter()
+            .map(|(key, label)| (key.to_string(), Label::from(label.to_string())))
+            .collect();
+        let params = vec![
+            Param::new("on", tl!("Two lines in one").to_string(), ParamKind::bool(true)),
+            Param::new("enclose", tl!("Enclose with brackets").to_string(), ParamKind::bool(false)).enabled_when_in("on", [true]),
+            Param::new("brackets", tl!("Bracket pair").to_string(), ParamKind::choice(pairs, Some("round".into())))
+                .enabled_when_in("enclose", [true]),
+        ];
+        ParamDialog::command("twoLinesInOne", tl!("Two Lines in One").to_string(), params).values(Bind::bound(fields)).alt_resets(false)
+    });
+    Some(open_hosted(app, parent, dialog, settle_two_lines))
+}
+
+/// Home › Paragraph › Asian Layout › Combine Characters: up to six characters (the selection's, or the combined
+/// characters there) set in one character's cell, two lines high, at a size; Remove gives combined characters back
+/// as plain text. Opens with text selected or combined characters at the caret.
+fn open_combine(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>) -> Option<DialogId> {
+    use wordcraft_engine::cmd::asian_layout::{MAX_COMBINED, combined_at};
+    let current = combined_at(&app.session);
+    if current.is_none() && app.session.sel.is_collapsed() {
+        return None;
+    }
+    let has = current.is_some();
+    let (text, size) = match current {
+        Some((_, text, size)) => (text, f64::from(size)),
+        None => {
+            let text: String = app.session.selected_text().chars().filter(|c| !c.is_control()).take(MAX_COMBINED).collect();
+            let full = wordcraft_engine::cmd::format::cached_state(&app.session).get("size").and_then(Value::as_f64).unwrap_or(10.5);
+            (text, full / 2.0)
+        }
+    };
+    let fields = DialogFields::from_pairs([
+        ("text", FieldValue::from(text)),
+        ("size", FieldValue::from(size.clamp(1.0, 1584.0))),
+        ("remove", FieldValue::from(false)),
+    ]);
+    let dialog = HostedParamDialog::new(ctx, "combineCharacters", fields, move |fields| {
+        let remove = fields.bool("remove").unwrap_or(false);
+        let ready = remove || fields.text("text").is_some_and(|t| !t.trim().is_empty());
+        let mut params = vec![
+            Param::new("text", tl!("Characters").to_string(), ParamKind::text(""))
+                .max_chars(MAX_COMBINED)
+                .field_chars(8)
+                .enabled_when_in("remove", [false]),
+            Param::number("size", tl!("Size").to_string(), 5.0, 0.5, 1).bounds(Some(1.0), Some(1584.0)).enabled_when_in("remove", [false]),
+        ];
+        if has {
+            params.push(Param::new("remove", tl!("Remove (show as ordinary text)").to_string(), ParamKind::bool(false)));
+        }
+        ParamDialog::command("combineCharacters", tl!("Combine Characters").to_string(), params)
+            .ok_enabled(ready)
+            .values(Bind::bound(fields))
+            .alt_resets(false)
+    });
+    Some(open_hosted(app, parent, dialog, settle_combine))
+}
+
+fn settle_combine(app: &mut WordApp, _: &Context, id: DialogId) -> Settle {
+    settle_with(app, id, |app, result| {
+        if result.fields.bool("remove").unwrap_or(false) {
+            return app.run("format.combineCharacters", json!({"remove": true})).map(|_| ());
+        }
+        let text = result.fields.text("text").unwrap_or_default().trim().to_string();
+        let size = result.fields.number("size").filter(|z| z.is_finite()).unwrap_or(5.0).clamp(1.0, 1584.0);
+        app.run("format.combineCharacters", json!({"text": text, "size": size})).map(|_| ())
+    })
+}
+
+fn settle_two_lines(app: &mut WordApp, _: &Context, id: DialogId) -> Settle {
+    settle_with(app, id, |app, result| {
+        let on = result.fields.bool("on").unwrap_or(true);
+        let brackets = if result.fields.bool("enclose").unwrap_or(false) { result.fields.text("brackets").unwrap_or("round") } else { "none" };
+        app.run("format.twoLinesInOne", json!({"value": on, "brackets": brackets})).map(|_| ())
     })
 }
 

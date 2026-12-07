@@ -680,10 +680,27 @@ impl<'a> Builder<'a> {
         align: wordcraft_doc::eq::OAlign,
         (width, dy): (f32, f32),
     ) -> Option<usize> {
+        let placed: Vec<(&str, f32)> = texts.iter().map(|t| (*t, dy)).collect();
+        self.shape_stacked(&placed, (start, end), rc, align, (width, 0.0))
+    }
+
+    /// Like [`Self::shape_overstruck`], each text raised its own `dy`, and the texts start `lead`
+    /// into a cluster `lead` wider on each side.
+    fn shape_stacked(
+        &mut self,
+        texts: &[(&str, f32)],
+        (start, end): (usize, usize),
+        rc: &Arc<ResolvedChar>,
+        align: wordcraft_doc::eq::OAlign,
+        (width, lead): (f32, f32),
+    ) -> Option<usize> {
         use wordcraft_doc::eq::OAlign;
         let (c0, s0) = (self.clusters.len(), self.shown.len());
-        for t in texts {
+        let mut raises = Vec::new();
+        for (t, dy) in texts {
+            let before = self.clusters.len();
             self.shape_atomic(t, start, end, rc);
+            raises.extend(std::iter::repeat_n(*dy, self.clusters.len() - before));
         }
         let added: Vec<Cluster> = self.clusters.drain(c0..).collect();
         let shown: Vec<(usize, String, Vec<std::ops::Range<usize>>)> = self.shown.drain(s0..).collect();
@@ -692,11 +709,13 @@ impl<'a> Builder<'a> {
         let (mut g0, mut g1) = (u32::MAX, 0u32);
         for (ci, t, r) in &shown {
             let Some(c) = added.get(ci.saturating_sub(c0)) else { continue };
-            let dx = match align {
-                OAlign::Left => 0.0,
-                OAlign::Center => (adv - c.adv) / 2.0,
-                OAlign::Right => adv - c.adv,
-            };
+            let dx = lead
+                + match align {
+                    OAlign::Left => 0.0,
+                    OAlign::Center => (adv - c.adv) / 2.0,
+                    OAlign::Right => adv - c.adv,
+                };
+            let dy = raises.get(ci.saturating_sub(c0)).copied().unwrap_or(0.0);
             for g in self.glyphs.get_mut(c.g0 as usize..c.g1 as usize).into_iter().flatten() {
                 g.dx += dx;
                 g.dy += dy;
@@ -720,7 +739,7 @@ impl<'a> Builder<'a> {
         self.clusters.push(Cluster {
             start,
             end,
-            adv,
+            adv: adv + 2.0 * lead,
             kind: ClKind::Text,
             style,
             g0,
@@ -768,7 +787,15 @@ pub(super) fn overstrike(
     let shapes: Vec<EncloseShape> = o.args.iter().filter_map(|a| EncloseShape::from_symbol(a)).collect();
     let texts: Vec<&str> = o.args.iter().filter(|a| !a.is_empty() && EncloseShape::from_symbol(a).is_none()).map(String::as_str).collect();
     let Some(shape) = shapes.first().copied() else {
-        b.shape_overstruck(&texts, (start, end), rc, o.align, (0.0, 0.0));
+        // Each argument at its own raise (Combine Characters' two lines; 0 for plain overstrike).
+        let placed: Vec<(&str, f32)> = o
+            .args
+            .iter()
+            .zip(o.raises.iter().copied().chain(std::iter::repeat(0.0)))
+            .filter(|(a, _)| !a.is_empty())
+            .map(|(a, r)| (a.as_str(), r))
+            .collect();
+        b.shape_stacked(&placed, (start, end), rc, o.align, (0.0, 0.0));
         return;
     };
     let style = Enclosure::parse(instr).map(|e| e.style).unwrap_or_default();
@@ -887,6 +914,66 @@ impl Builder<'_> {
         c.adv = w;
         c.obj_h = raise + ascent;
         Some(RubyLayout { cluster: ci, glyphs, text: ruby.to_string(), ranges, raise })
+    }
+
+    /// Two lines in one (`w:eastAsianLayout w:combine`): the run's `text` at `start` set as two
+    /// half-size lines, its first half over its second, in one cluster as high as the line, between
+    /// `brackets` (open, close) at the run's own size. The brackets come back as glyphs drawn over
+    /// the cluster, as ruby's are.
+    pub(super) fn two_lines(&mut self, text: &str, start: usize, rc: &Arc<ResolvedChar>, brackets: Option<(&str, &str)>) -> Option<RubyLayout> {
+        let n = text.chars().count();
+        let mid = text.char_indices().nth(n.div_ceil(2)).map_or(text.len(), |(i, _)| i);
+        let (top, bottom) = text.split_at(mid);
+        let s = rc.size.clamp(1.0, 1638.0);
+        let mut small = (**rc).clone();
+        small.size = (s * 0.5).max(1.0);
+        small.size_cs = small.size;
+        let small = Arc::new(small);
+        // The brackets' glyphs, shaped at the run's size and taken back off the line.
+        let (bc, bg) = (self.clusters.len(), self.glyphs.len());
+        let mut marks: Vec<(u32, Vec<Glyph>, f32, String)> = Vec::new();
+        for b in brackets.iter().flat_map(|(o, c)| [*o, *c]) {
+            let c0 = self.clusters.len();
+            self.shape_with(b, 0, rc, None, Dir::Guess);
+            let cl: Vec<Cluster> = self.clusters.drain(c0..).collect();
+            let w: f32 = cl.iter().map(|c| c.adv).sum();
+            let mut gs = Vec::new();
+            let mut x = 0.0;
+            for c in &cl {
+                gs.extend(self.glyphs.get(c.g0 as usize..c.g1 as usize).into_iter().flatten().map(|g| Glyph { dx: g.dx + x, ..*g }));
+                x += c.adv;
+            }
+            marks.push((cl.first().map_or(0, |c| c.style), gs, w, b.to_string()));
+        }
+        self.clusters.truncate(bc);
+        self.glyphs.truncate(bg);
+        let lead = marks.first().map_or(0.0, |m| m.2);
+        let k = self.shape_stacked(
+            &[(top, s * 0.36), (bottom, -s * 0.1)],
+            (start, start + text.len()),
+            &small,
+            wordcraft_doc::eq::OAlign::Center,
+            (0.0, lead),
+        )?;
+        if marks.is_empty() {
+            return None;
+        }
+        // `lead` was added on both sides; the closing bracket can be narrower than the opening one.
+        let c = self.clusters.get_mut(k)?;
+        let close_w = marks.get(1).map_or(0.0, |m| m.2);
+        c.adv += close_w - lead;
+        let close_x = c.adv - close_w;
+        let (mut glyphs, mut ranges, mut shown) = (Vec::new(), Vec::new(), String::new());
+        for (i, (style, gs, _, t)) in marks.into_iter().enumerate() {
+            let x = if i == 0 { 0.0 } else { close_x };
+            let r = shown.len()..shown.len() + t.len();
+            shown.push_str(&t);
+            for g in gs {
+                glyphs.push((style, Glyph { dx: g.dx + x, ..g }));
+                ranges.push(r.clone());
+            }
+        }
+        Some(RubyLayout { cluster: k, glyphs, text: shown, ranges, raise: 0.0 })
     }
 }
 

@@ -1595,8 +1595,8 @@ fn picture_and_shape_size_fields_show_unit_hints() {
 }
 
 /// Home's Font and Paragraph groups in Word's order: Character Border closes the top row beside Phonetic Guide,
-/// Character Shading follows Font Color on the bottom row, and Distributed follows Justify. Distributed aligns the
-/// paragraph.
+/// Character Shading follows Font Color on the bottom row, Asian Layout sits between Increase Indent and Sort, and
+/// Distributed follows Justify. Distributed aligns the paragraph.
 #[test]
 fn home_font_and_paragraph_buttons_sit_in_words_order() {
     let app = WordApp::new(Session::new(wordcraft_doc::Document::from_text("Text")), crate::Services::default());
@@ -1608,6 +1608,8 @@ fn home_font_and_paragraph_buttons_sit_in_words_order() {
     assert!((shading.center().y - bold.center().y).abs() < 4.0, "on the bottom row");
     let (justify, distributed) = (named_rect(&h, "Justify"), named_rect(&h, "Distributed"));
     assert!(distributed.left() >= justify.right() - 1.0 && (distributed.center().y - justify.center().y).abs() < 4.0);
+    let (indent, asian, sort) = (named_rect(&h, "Increase Indent"), named_rect(&h, "Asian Layout"), named_rect(&h, "Sort"));
+    assert!(asian.left() >= indent.right() - 1.0 && sort.left() >= asian.right() - 1.0, "{indent:?} {asian:?} {sort:?}");
     click_button(&mut h, "Distributed");
     let p = wordcraft_engine::cmd::para::selection_para(&h.state().session);
     assert_eq!(p.align, wordcraft_doc::props::Align::Distribute);

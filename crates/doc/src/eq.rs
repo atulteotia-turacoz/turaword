@@ -17,11 +17,13 @@ pub enum OAlign {
     Right,
 }
 
-/// An `EQ \o(…)` field: the arguments' text (nested switches flattened to their text).
+/// An `EQ \o(…)` field: the arguments' text (nested switches flattened to their text), and how far each is raised
+/// by a leading `\s\up n` (or lowered by `\s\do n`), points.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Overstrike {
     pub align: OAlign,
     pub args: Vec<String>,
+    pub raises: Vec<f32>,
 }
 
 /// Most arguments read from one field (the rest are ignored).
@@ -55,12 +57,15 @@ pub fn parse_overstrike(instr: &str) -> Option<Overstrike> {
             "al" => OAlign::Left,
             "ac" => OAlign::Center,
             "ar" => OAlign::Right,
+            // Distributed (Combine Characters writes it): each line spread across the widest.
+            "ad" => OAlign::Center,
             _ => return None,
         };
         rest = r.get(2..)?;
     }
     // Arguments up to the matching `)`, split at top-level `,` or `;` (the list separator).
     let mut args = Vec::new();
+    let mut raises = Vec::new();
     let mut cur = String::new();
     let mut depth = 0usize;
     let mut chars = rest.chars();
@@ -88,6 +93,7 @@ pub fn parse_overstrike(instr: &str) -> Option<Overstrike> {
             ',' | ';' if depth == 0 => {
                 if args.len() < MAX_ARGS {
                     args.push(arg_text(&cur));
+                    raises.push(arg_raise(&cur));
                 }
                 cur.clear();
             }
@@ -99,8 +105,44 @@ pub fn parse_overstrike(instr: &str) -> Option<Overstrike> {
     }
     if args.len() < MAX_ARGS {
         args.push(arg_text(&cur));
+        raises.push(arg_raise(&cur));
     }
-    Some(Overstrike { align, args })
+    Some(Overstrike { align, args, raises })
+}
+
+/// How far an argument starting `\s\up n(…)` is raised (or `\s\do n(…)` lowered, negative), points; 0 otherwise.
+fn arg_raise(s: &str) -> f32 {
+    let Some(r) = s.trim_start().strip_prefix("\\s").or_else(|| s.trim_start().strip_prefix("\\S")) else { return 0.0 };
+    let r = r.trim_start();
+    let (sign, r) = match r.get(..3).map(str::to_ascii_lowercase).as_deref() {
+        Some("\\up") => (1.0, &r[3..]),
+        Some("\\do") => (-1.0, &r[3..]),
+        _ => return 0.0,
+    };
+    let n: String = r.trim_start().chars().take_while(|c| c.is_ascii_digit() || *c == '.').collect();
+    n.parse::<f32>().ok().filter(|n| n.is_finite()).map_or(0.0, |n| sign * n.min(1584.0))
+}
+
+/// Home › Paragraph › Asian Layout › Combine Characters: `text` (up to six characters) as two lines in one character
+/// cell, its first half over its second, for text `size` points high: ` eq \o\ad(\s\up n(top),\s\do m(bottom))`.
+pub fn combine_instr(text: &str, size: f32) -> String {
+    let n = text.chars().count();
+    let mid = text.char_indices().nth(n.div_ceil(2)).map_or(text.len(), |(i, _)| i);
+    let (top, bottom) = text.split_at(mid);
+    let s = if size.is_finite() { size.clamp(1.0, 1584.0) } else { 10.5 };
+    let (up, down) = ((s * 0.45).round().max(1.0), (s * 0.1).round().max(1.0));
+    format!(" eq \\o\\ad(\\s\\up {up}({}),\\s\\do {down}({})) ", escape_arg(top), escape_arg(bottom))
+}
+
+/// The text of combined characters (an `EQ \o\ad` field of two lines, one raised, one lowered); `None` for any other
+/// field.
+pub fn combined_text(instr: &str) -> Option<String> {
+    let o = parse_overstrike(instr)?;
+    let distributed = instr.to_ascii_lowercase().contains("\\o\\ad");
+    match (distributed, o.args.as_slice(), o.raises.as_slice()) {
+        (true, [top, bottom], [up, down]) if *up > 0.0 && *down < 0.0 => Some(format!("{top}{bottom}")),
+        _ => None,
+    }
 }
 
 /// An argument's text: escapes (`\,` `\(` `\)` `\\`) become the character, nested switches
@@ -289,6 +331,17 @@ pub fn fits_enclosure(text: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn combined_characters_read_back_their_text_and_raises() {
+        let instr = combine_instr("ABCDE", 10.0);
+        let o = parse_overstrike(&instr).unwrap();
+        assert_eq!(o.args, ["ABC", "DE"]);
+        assert!(o.raises[0] > 0.0 && o.raises[1] < 0.0, "{o:?}");
+        assert_eq!(combined_text(&instr).as_deref(), Some("ABCDE"));
+        assert_eq!(combined_text(&combine_instr("a,b(c)", 10.0)).as_deref(), Some("a,b(c)"), "escaped");
+        assert_eq!(combined_text("EQ \\o\\ac(○,字)"), None, "an enclosure is no combination");
+    }
 
     #[test]
     fn parses_word_enclosures_and_general_overstrike() {

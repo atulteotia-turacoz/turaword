@@ -12623,6 +12623,39 @@ fn ruby_text_sits_over_its_base_and_the_line_grows_to_fit() {
     assert!(b.x - a.x > 30.0, "{a:?} {b:?}");
 }
 
+/// Two lines in one: the run's text is drawn at half size on two lines, its first half above its second, in less
+/// room than the text takes on one line; brackets around it are drawn at the run's own size.
+#[test]
+fn two_lines_in_one_sets_the_run_on_two_half_size_lines() {
+    crate::test_fonts();
+    use wordcraft_doc::props::{CharProps, CombineBrackets, EastAsianLayout};
+    let doc = |combine: bool| {
+        let mut d = Document::from_text("ab  cd");
+        let east_asian_layout =
+            combine.then(|| EastAsianLayout { combine: Some(true), combine_brackets: Some(CombineBrackets::Round), ..Default::default() });
+        d.insert_text(&Pos::body(0, 3), "WXYZ", &CharProps { size: Some(12.0), east_asian_layout, ..Default::default() }).unwrap();
+        d
+    };
+    let (plain, both) = (doc(false), doc(true));
+    let (lp, lb) = (lay(&plain), lay(&both));
+    let width = |l: &DocLayout| l.caret(&Pos::body(0, 7)).unwrap().x - l.caret(&Pos::body(0, 3)).unwrap().x;
+    assert!(width(&lb) < width(&lp), "two lines in one {} vs one line {}", width(&lb), width(&lp));
+    let items = display::page_display(&both, &lb.pages[0], &Default::default());
+    let drawn: Vec<(f32, String, Vec<f32>)> = items
+        .iter()
+        .filter_map(|i| match i {
+            display::Draw::Glyphs { text, glyphs, size, .. } => Some((*size, text.clone(), glyphs.iter().map(|g| g.2).collect())),
+            _ => None,
+        })
+        .collect();
+    let lines = drawn.iter().find(|(_, t, _)| t.contains("WX")).unwrap_or_else(|| panic!("{drawn:?}"));
+    assert!(lines.0 < 7.0, "half size: {lines:?}");
+    let (top, bottom) = (lines.2.iter().copied().fold(f32::MAX, f32::min), lines.2.iter().copied().fold(f32::MIN, f32::max));
+    assert!(bottom - top > 3.0, "two lines: {lines:?}");
+    let brackets = drawn.iter().find(|(_, t, _)| t == "()").unwrap_or_else(|| panic!("{drawn:?}"));
+    assert!(brackets.0 > 11.0, "{brackets:?}");
+}
+
 /// #354: `wrapText`. Left: text only to the left of a centred object (Square or Tight); Right:
 /// only to its right; Largest: only on its wider side.
 #[test]
