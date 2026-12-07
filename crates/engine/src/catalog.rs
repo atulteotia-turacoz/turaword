@@ -233,6 +233,7 @@ Layout|Page Setup|Text Direction|layout.textDirection
 Layout|Paragraph|Indent|para.indents
 Layout|Paragraph|Spacing|para.spacing
 Layout|Arrange|Position|arrange.position
+Layout|Arrange|More Layout Options|arrange.layout
 Layout|Arrange|Wrap Text|arrange.wrap
 Layout|Arrange|Bring Forward|arrange.bringForward
 Layout|Arrange|Send Backward|arrange.sendBackward

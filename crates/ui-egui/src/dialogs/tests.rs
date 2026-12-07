@@ -1797,6 +1797,7 @@ fn every_dialog_name_opens_its_dialog_or_none() {
         "markTocEntry",
         "markCitation",
         "docProperty",
+        "defineNumber",
         "tableOfAuthorities",
         "organizeQuickParts",
         "signatureLine",
@@ -1842,7 +1843,7 @@ fn every_dialog_name_opens_its_dialog_or_none() {
         assert!(is_open(&a, "find"), "{name} opens the one Find and Replace dialog");
     }
     // Needs a selected chart, or for Save as Quick Part a selection: nothing opens without one.
-    for name in ["changeChartType", "chartData", "saveQuickPart", "setNumberingValue", "nonsense"] {
+    for name in ["changeChartType", "chartData", "saveQuickPart", "setNumberingValue", "advancedLayout", "nonsense"] {
         let mut a = app_with("x");
         assert!(super::open(&mut a, name, &json!({})).is_none(), "{name}: no dialog");
         assert!(open_keys(&a).is_empty(), "{name}: nothing is open");
@@ -2889,4 +2890,55 @@ fn document_property_inserts_the_property_chosen() {
     press(&mut h, "Insert");
     assert!(!is_open(h.state(), "docProperty"));
     assert!(body_of(h.state()).contains("Kiln safety"), "{}", body_of(h.state()));
+}
+
+/// Define New Number Format numbers the selected paragraphs in the style and around-text chosen; OK waits for a format
+/// that holds the number.
+#[test]
+fn define_new_number_format_numbers_the_selection_its_way() {
+    let mut app = app_with("First\nSecond");
+    app.run("select.all", json!({})).unwrap();
+    assert_eq!(app.run("para.defineNumber", json!({})).unwrap(), json!({"pending": "defineNumber"}));
+    let mut h = app_harness(app);
+    h.run_steps(4);
+    assert!(is_open(h.state(), "defineNumber"));
+    set_field(&mut h, "defineNumber", "format", json!("upperRoman"));
+    set_field(&mut h, "defineNumber", "text", json!("Step %1:"));
+    press(&mut h, "OK");
+    assert!(!is_open(h.state(), "defineNumber"));
+    let l = h.state_mut().session.layout();
+    let labels: Vec<String> = l
+        .pages
+        .iter()
+        .flat_map(|p| &p.items)
+        .filter_map(|i| match i {
+            wordcraft_layout::Placed::Lines { para, l0: 0, .. } => para.label.as_ref().map(|lb| lb.text.trim().to_string()),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(labels, ["Step I:", "Step II:"]);
+}
+
+/// More Layout Options opens on the selected shape's layout; OK with the shape centred on the page and Square wrapping
+/// floats it there, and the dialog's size changes its width. Without an object selected it doesn't open.
+#[test]
+fn more_layout_options_places_the_selected_shape() {
+    let mut app = app_with("Some text to wrap around the shape.");
+    app.run("caret.docStart", json!({})).unwrap();
+    app.run("insert.shape", json!({"kind": "rectangle"})).unwrap();
+    assert_eq!(app.run("arrange.layout", json!({})).unwrap(), json!({"pending": "advancedLayout"}));
+    let mut h = app_harness(app);
+    h.run_steps(4);
+    assert!(is_open(h.state(), "advancedLayout"));
+    set_field(&mut h, "advancedLayout", "wrap", json!("square"));
+    set_field(&mut h, "advancedLayout", "hMode", json!("align"));
+    set_field(&mut h, "advancedLayout", "hAlign", json!("center"));
+    set_field(&mut h, "advancedLayout", "hFrom", json!("page"));
+    set_field(&mut h, "advancedLayout", "width", json!(144.0));
+    press(&mut h, "OK");
+    assert!(!is_open(h.state(), "advancedLayout"));
+    let now = wordcraft_engine::cmd::objects::layout_of(&h.state().session).expect("still selected");
+    assert_eq!(now["wrap"], "square");
+    assert_eq!(now["horizontal"], json!({"align": "center", "x": now["horizontal"]["x"], "from": "page"}));
+    assert!((now["width"].as_f64().unwrap() - 144.0).abs() < 0.5, "{now}");
 }

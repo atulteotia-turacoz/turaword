@@ -13,7 +13,7 @@ use serde_json::json;
 
 use crate::WordApp;
 
-mod arrange;
+pub(crate) mod arrange;
 mod charts;
 pub(crate) mod common;
 mod context_menu;

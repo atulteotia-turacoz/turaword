@@ -1214,6 +1214,8 @@ fn input_dialog_insert(id: &str, params: &Value) -> Option<&'static str> {
         "references.markTocEntry" if no_settings(params) => Some("markTocEntry"),
         "references.markCitation" if no_settings(params) => Some("markCitation"),
         "para.setNumberingValue" if !has_value(params, "value") => Some("setNumberingValue"),
+        "para.defineNumber" if !has_value(params, "format") => Some("defineNumber"),
+        "arrange.layout" if no_settings(params) => Some("advancedLayout"),
         "references.tableOfAuthorities" if no_settings(params) => Some("tableOfAuthorities"),
         // Signature Line from the ribbon asks for the signer's name and title (scripts give them or get a bare line).
         "insert.signatureLine" if no_settings(params) => Some("signatureLine"),

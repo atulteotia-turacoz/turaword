@@ -2245,3 +2245,30 @@ fn shape_size_and_rotation_only_affect_shapes_in_mixed_selection() {
     assert_eq!(objs2[1].1.frame().unwrap().0, 180.0);
     assert_eq!(objs2[2].1.frame().unwrap().0, 180.0);
 }
+
+/// More Layout Options: a shape centred across the page sits at the page's middle whatever the margins, one placed
+/// 100 pt below the page's top edge sits there, and the distances from text read back as set. An In Line with Text
+/// shape starts wrapping to be placed.
+#[test]
+fn more_layout_options_place_the_shape_from_the_page() {
+    let mut s = Session::new(wordcraft_doc::Document::from_text("Some text to wrap around the shape."));
+    s.run("caret.docStart", &json!({})).unwrap();
+    s.run("insert.shape", &json!({"kind": "rectangle"})).unwrap();
+    s.run("arrange.wrap", &json!({"wrap": "inline"})).unwrap();
+    let r = s
+        .run(
+            "arrange.layout",
+            &json!({"horizontal": {"align": "center", "from": "page"}, "vertical": {"y": 100, "from": "page"}, "distance": {"top": 6, "bottom": 12, "sides": 18}}),
+        )
+        .unwrap();
+    assert_eq!(r["horizontal"]["from"], "page");
+    assert_eq!(r["distance"], json!({"top": 6.0, "bottom": 12.0, "sides": 18.0}));
+    assert_ne!(r["wrap"], json!("inline"), "placing it makes it float");
+    let o = object_area(&mut s);
+    let page_w = s.layout().pages[o.page].w;
+    assert!((o.rect.x + o.rect.w / 2.0 - page_w / 2.0).abs() < 1.0, "centred on the page: {:?} on {page_w}", o.rect);
+    assert!((o.rect.y - 100.0).abs() < 1.0, "100 pt below the page's top: {:?}", o.rect);
+    assert_eq!(s.run("arrange.layout", &json!({})).unwrap(), r, "no params reads the layout");
+    assert!(r["width"].as_f64().is_some_and(|w| w > 0.0), "{r}");
+    assert!(s.run("arrange.layout", &json!({"horizontal": {"from": "line"}})).is_err(), "a line is only a vertical anchor");
+}

@@ -1291,6 +1291,29 @@ fn border_toggles_and_saves() {
     assert!(!docx_has_bdr(&s));
 }
 
+/// The Font group's Character Shading button turns a grey behind the selected text on and off, and says which it is;
+/// a colour given sets that colour.
+#[test]
+fn character_shading_button_toggles_a_grey() {
+    let shading = |s: &Session| s.doc.para_at(&Pos::body(0, 0)).unwrap().props_of_char(5).shading;
+    let mut s = s();
+    run(&mut s, "text.insert", json!({"text": "make this grey"}));
+    run(&mut s, "select.text", json!({"text": "this"}));
+    run(&mut s, "format.shading", json!({}));
+    assert!(shading(&s).is_some());
+    assert_eq!(s.doc.para_at(&Pos::body(0, 0)).unwrap().props_of_char(0).shading, None, "only the selection");
+    assert_eq!(wordcraft_engine_state(&mut s)["shaded"], true);
+    run(&mut s, "format.shading", json!({}));
+    assert_eq!(shading(&s), None);
+    assert_eq!(wordcraft_engine_state(&mut s)["shaded"], false);
+    run(&mut s, "format.shading", json!({"color": "FFCC00"}));
+    assert_eq!(shading(&s).map(|c| c.hex()), Some("FFCC00".to_string()));
+}
+
+fn wordcraft_engine_state(s: &mut Session) -> serde_json::Value {
+    (*crate::cmd::format::cached_state(s)).clone()
+}
+
 #[test]
 fn pending_format_applies_to_typing() {
     let mut s = s();

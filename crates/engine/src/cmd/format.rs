@@ -151,10 +151,14 @@ pub fn specs() -> Vec<CommandSpec> {
             // ⌘⌥H hides other apps on macOS.
             .key(super::non_mac("Mod+Alt+H")),
         CommandSpec::new("format.shading", "Character Shading", "Home › Font", |s, v| {
+            // The Font group's button: a light grey behind the text, on or off as Character Border is.
+            if v.get("color").is_none() {
+                return toggle(s, v, |r| r.shading.is_some(), |c, on| c.shading = on.then_some(Rgb(0xD9, 0xD9, 0xD9)));
+            }
             let c = p::str(v, "color").and_then(Rgb::parse);
             apply(s, &|x| x.shading = c)
         })
-        .params(r#"{"color": "RRGGBB" | null}"#),
+        .params(r#"{"color"?: "RRGGBB" | null, "value"?: bool} (without a colour: light grey on or off, as the Font group's button)"#),
         CommandSpec::new("format.changeCase", "Change Case", "Home › Font", change_case)
             .key("Shift+F3")
             .params(r#"{"mode"?: "sentence|lower|upper|title|toggle"}"#),
@@ -984,6 +988,7 @@ fn compute_state(s: &Session) -> Value {
         "shading": same(&|r| json!(r.shading.map(|c| c.hex()))),
         "strike": all.iter().all(|r| r.strike),
         "border": all.iter().all(|r| r.border.is_some()),
+        "shaded": all.iter().all(|r| r.shading.is_some()),
         "subscript": all.iter().all(|r| r.vert_align == VertAlign::Subscript),
         "superscript": all.iter().all(|r| r.vert_align == VertAlign::Superscript),
         "smallCaps": all.iter().all(|r| r.small_caps),

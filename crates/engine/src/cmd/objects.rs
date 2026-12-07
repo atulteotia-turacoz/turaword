@@ -15,6 +15,7 @@ use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, p};
 
 mod arrange;
 mod group;
+mod layout;
 mod picture;
 mod select;
 mod shape;
@@ -24,6 +25,7 @@ pub use arrange::moves_with_text;
 pub(crate) use arrange::{anchor_paragraph, nearest_line};
 #[cfg(test)]
 use group::ungroup;
+pub use layout::layout_of;
 pub use picture::{OriginalSize, PictureLook, cropped_original_size, fit_size, original_size};
 #[cfg(test)]
 use picture::{clear_background, grown, picture_style};

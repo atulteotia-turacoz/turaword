@@ -46,6 +46,13 @@ pub(crate) fn wrap_text_items(ui: &mut Ui, app: &mut WordApp) {
         .label(tl!("Fix Position on Page"))
         .radio_mark(with_text == Some(false))
         .show(ui);
+    Divider::horizontal().show(ui);
+    more_layout_options(ui);
+}
+
+/// More Layout Options…: the Layout dialog (position, wrapping, size) for the selected object.
+pub(crate) fn more_layout_options(ui: &mut Ui) {
+    MenuItem::command(CommandRef::with_params("ui.dialog", json!({"name": "advancedLayout"}))).label(tl!("More Layout Options…")).show(ui);
 }
 
 /// Arrange › Wrap Text: how the selected object sits in the text, and (Square, Tight, Through)
@@ -71,6 +78,8 @@ pub(super) fn wrap_menu(ui: &mut Ui, app: &mut WordApp) {
                 MenuItem::command(CommandRef::with_params("arrange.wrapText", json!({"side": v}))).label(tl!(l)).radio_mark(side == s).show(ui);
             }
         });
+        Divider::horizontal().show(ui);
+        more_layout_options(ui);
     });
 }
 

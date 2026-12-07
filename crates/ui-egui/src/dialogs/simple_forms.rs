@@ -1,6 +1,6 @@
 //! The small parameter dialogs: Rename Document, Insert Table, Watermark, Field Code / Edit Field Code, Cell Margins,
 //! Signature Line, Save as Quick Part, Greeting Line, Address Block, Adjust List Indents, Mark Table of Contents
-//! Entry, Mark Citation, Table of Authorities, Set Numbering Value and Document Property.
+//! Entry, Mark Citation, Table of Authorities, Set Numbering Value, Document Property and Define New Number Format.
 //! Each is a hosted parameter dialog with a held OK: OK files the values, `settle` runs the command and answers the
 //! refusal (shown under the rows) or acceptance.
 
@@ -41,13 +41,14 @@ pub(crate) fn open(app: &mut WordApp, name: &str, _params: &Value, parent: Optio
         "tableOfAuthorities" => Some(open_table_of_authorities(app, &ctx, parent)),
         "setNumberingValue" => open_numbering_value(app, &ctx, parent),
         "docProperty" => Some(open_doc_property(app, &ctx, parent)),
+        "defineNumber" => Some(open_define_number(app, &ctx, parent)),
         _ => None,
     }
 }
 
 /// Takes the filed OK of the hosted dialog `id`, runs `run` on its values and answers the dialog with the result. The
 /// hook is spent once the dialog is gone; a pass without a filed OK, and a refused one, keep it.
-fn settle_with(app: &mut WordApp, id: DialogId, run: impl FnOnce(&mut WordApp, &ParamResult) -> Result<(), String>) -> Settle {
+pub(super) fn settle_with(app: &mut WordApp, id: DialogId, run: impl FnOnce(&mut WordApp, &ParamResult) -> Result<(), String>) -> Settle {
     let Some(dialog) = app.dialog_host.get_mut_by_id::<HostedParamDialog>(id) else {
         return Settle::Done;
     };
@@ -61,7 +62,7 @@ fn settle_with(app: &mut WordApp, id: DialogId, run: impl FnOnce(&mut WordApp, &
     Settle::Keep
 }
 
-fn open_hosted(
+pub(super) fn open_hosted(
     app: &mut WordApp,
     parent: Option<DialogId>,
     dialog: HostedParamDialog,
@@ -512,6 +513,49 @@ fn settle_doc_property(app: &mut WordApp, _: &Context, id: DialogId) -> Settle {
     settle_with(app, id, |app, result| {
         let name = result.fields.text("name").unwrap_or("Title").to_string();
         app.run("insert.docProperty", json!({"name": name})).map(|_| ())
+    })
+}
+
+/// Home › Numbering › Define New Number Format: the number style and the text around the number (`%1` stands for the
+/// number). OK numbers the selected paragraphs with a new list in that format.
+fn open_define_number(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>) -> DialogId {
+    let fields = DialogFields::from_pairs([("format", "decimal"), ("text", "%1.")]);
+    let dialog = HostedParamDialog::new(ctx, "defineNumber", fields, |fields| {
+        let styles = [
+            ("decimal", tl!("1, 2, 3, …")),
+            ("upperRoman", tl!("I, II, III, …")),
+            ("lowerRoman", tl!("i, ii, iii, …")),
+            ("upperLetter", tl!("A, B, C, …")),
+            ("lowerLetter", tl!("a, b, c, …")),
+            ("ordinal", tl!("1st, 2nd, 3rd, …")),
+            ("cardinalText", tl!("One, Two, Three, …")),
+            ("ordinalText", tl!("First, Second, Third, …")),
+            ("decimalZero", tl!("01, 02, 03, …")),
+        ]
+        .into_iter()
+        .map(|(key, label)| (key.to_string(), Label::from(label.to_string())))
+        .collect();
+        let ready = fields.text("text").is_some_and(|t| t.contains("%1"));
+        let params = vec![
+            Param::new("format", tl!("Number style").to_string(), ParamKind::choice(styles, Some("decimal".into()))),
+            Param::new("text", tl!("Number format").to_string(), ParamKind::text("%1."))
+                .max_chars(31)
+                .field_chars(16)
+                .hint(tl!("%1 stands for the number; the text around it shows on every item, as in \"Step %1:\".").to_string()),
+        ];
+        ParamDialog::command("defineNumber", tl!("Define New Number Format").to_string(), params)
+            .ok_enabled(ready)
+            .values(Bind::bound(fields))
+            .alt_resets(false)
+    });
+    open_hosted(app, parent, dialog, settle_define_number)
+}
+
+fn settle_define_number(app: &mut WordApp, _: &Context, id: DialogId) -> Settle {
+    settle_with(app, id, |app, result| {
+        let format = result.fields.text("format").unwrap_or("decimal").to_string();
+        let text = result.fields.text("text").unwrap_or("%1.").to_string();
+        app.run("para.defineNumber", json!({"format": format, "text": text})).map(|_| ())
     })
 }
 

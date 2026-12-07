@@ -239,6 +239,12 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                             .tooltip(tl!(tip).to_string())
                             .show(ui);
                     }
+                    ToggleButton::command(CommandRef::new("format.border"))
+                        .icon(crate::icons::spec("charborder"))
+                        .icon_only()
+                        .selected(flag("border"))
+                        .tooltip(tl!("Character Border").to_string())
+                        .show(ui);
                 } else {
                     for (icon, tip, id, on) in [("bold", "Bold", "format.bold", flag("bold")), ("italic", "Italic", "format.italic", flag("italic"))]
                     {
@@ -261,7 +267,6 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                         ("strike", "Strikethrough", "format.strikethrough", flag("strike")),
                         ("subscript", "Subscript", "format.subscript", flag("subscript")),
                         ("superscript", "Superscript", "format.superscript", flag("superscript")),
-                        ("charborder", "Character Border", "format.border", flag("border")),
                     ] {
                         ToggleButton::command(CommandRef::new(id))
                             .icon(crate::icons::spec(icon))
@@ -270,16 +275,22 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                             .tooltip(tl!(tip).to_string())
                             .show(ui);
                     }
-                    IconButton::command(crate::icons::spec("enclose"), CommandRef::new("format.enclose"))
-                        .label(tl!("Enclose Characters").to_string())
-                        .tooltip(tl!("Enclose Characters").to_string())
-                        .show(ui);
                     let face = Button::new(tl!("Text Effects and Typography").to_string())
                         .icon(crate::icons::spec("effects"))
                         .tooltip(tl!("Text Effects and Typography").to_string());
                     menu_button(ui, face, tl!("Text Effects and Typography").to_string(), None, |ui, cx| text_effects_menu(ui, cx, app));
                     crate::colors::highlight_split(ui, app, tl!("Text Highlight Color"));
                     crate::colors::font_color_split(ui, app, tl!("Font Color"), Target::cmd("format.color").remember(Remember::FontColor));
+                    ToggleButton::command(CommandRef::new("format.shading"))
+                        .icon(crate::icons::spec("charShading"))
+                        .icon_only()
+                        .selected(flag("shaded"))
+                        .tooltip(tl!("Character Shading").to_string())
+                        .show(ui);
+                    IconButton::command(crate::icons::spec("enclose"), CommandRef::new("format.enclose"))
+                        .label(tl!("Enclose Characters").to_string())
+                        .tooltip(tl!("Enclose Characters").to_string())
+                        .show(ui);
                 }
             });
         });
@@ -319,6 +330,9 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                             MenuItem::command(CommandRef::with_params("ui.dialog", json!({"name": "setNumberingValue"})))
                                 .label(tl!("Set Numbering Value…").to_string())
                                 .enabled(lists.numbering)
+                                .show(ui);
+                            MenuItem::command(CommandRef::with_params("ui.dialog", json!({"name": "defineNumber"})))
+                                .label(tl!("Define New Number Format…").to_string())
                                 .show(ui);
                             MenuItem::command(CommandRef::with_params("para.numbering", json!({"off": true})))
                                 .label(tl!("None").to_string())
