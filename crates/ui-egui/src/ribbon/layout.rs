@@ -226,7 +226,7 @@ pub(super) fn layout(row: &mut RibbonRow<'_>, app: &mut WordApp) {
         Stack::new().gap(Gap::Tight).show(ui, |ui, _| {
             Button::command(CommandRef::new("arrange.bringForward")).icon(IconId::new("bringForward")).show(ui);
             Button::command(CommandRef::new("arrange.sendBackward")).icon(IconId::new("sendBackward")).show(ui);
-            Button::command(CommandRef::new("arrange.selectionPane")).icon(IconId::new("selectionPane")).show(ui);
+            Button::command(CommandRef::new("view.selectionPane")).icon(IconId::new("selectionPane")).show(ui);
         });
         // Align, Group and Rotate show their icons alone, as the old ribbon showed them.
         super::common::icon_only(ui, |ui| {

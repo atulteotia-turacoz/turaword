@@ -364,6 +364,40 @@ pub(crate) fn all_objects(s: &Session) -> Vec<(Pos, InlineObject)> {
     v
 }
 
+/// Selection Pane's eye: shows or hides the floating object at Selection Pane index `index`, or with no index every
+/// floating object (Show All, Hide All). A hidden object is kept and saved but neither drawn nor laid out. An object in
+/// line with text has no eye, as in Word.
+pub(super) fn show_object(s: &mut Session, v: &Value) -> CmdResult {
+    let list = all_objects(s);
+    let floating = |o: &InlineObject| o.frame().is_some_and(|(_, _, f)| f.wrap != Wrap::Inline);
+    let targets: Vec<(Pos, bool)> = match p::u64(v, "index") {
+        Some(n) => {
+            let (pos, o) = list.into_iter().nth(n as usize).ok_or_else(|| CmdError::Failed("no such object".into()))?;
+            if !floating(&o) {
+                return Err(CmdError::Disabled("an object in line with text can't be hidden".into()));
+            }
+            let hidden = o.frame().is_some_and(|(_, _, f)| f.hidden);
+            vec![(pos, p::bool(v, "value").unwrap_or(hidden))]
+        }
+        None => {
+            let show = p::bool(v, "value").ok_or_else(|| CmdError::Params("`value`: true shows every floating object, false hides them".into()))?;
+            list.into_iter().filter(|(_, o)| floating(o)).map(|(pos, _)| (pos, show)).collect()
+        }
+    };
+    if targets.is_empty() {
+        return Err(CmdError::Disabled("the document has no floating pictures or shapes".into()));
+    }
+    for (pos, show) in &targets {
+        edit_float(s, pos, |f| f.hidden = !show)?;
+        // A hidden object can't stay selected.
+        if !show && object_selection(s).is_some_and(|(at, _)| at == *pos) {
+            let at = pos.clone();
+            s.sel = Selection { anchor: at.clone(), focus: at };
+        }
+    }
+    Ok(json!({"count": targets.len(), "visible": targets.iter().all(|t| t.1)}))
+}
+
 pub(super) fn objects_list(s: &mut Session, _: &Value) -> CmdResult {
     Ok(Value::Array(
         all_objects(s)
@@ -378,7 +412,8 @@ pub(super) fn objects_list(s: &mut Session, _: &Value) -> CmdResult {
                     _ => ("object", format!("Object {}", i + 1)),
                 };
                 let hidden = o.frame().is_some_and(|(_, _, f)| f.hidden);
-                json!({"index": i, "kind": kind, "name": name, "pos": crate::cmd::pos_json(&pos), "size": obj_size(&o), "hidden": hidden})
+                let inline = o.frame().is_none_or(|(_, _, f)| f.wrap == Wrap::Inline);
+                json!({"index": i, "kind": kind, "name": name, "pos": crate::cmd::pos_json(&pos), "size": obj_size(&o), "hidden": hidden, "inline": inline})
             })
             .collect(),
     ))

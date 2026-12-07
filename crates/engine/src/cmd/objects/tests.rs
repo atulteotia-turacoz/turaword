@@ -2272,3 +2272,27 @@ fn more_layout_options_place_the_shape_from_the_page() {
     assert!(r["width"].as_f64().is_some_and(|w| w > 0.0), "{r}");
     assert!(s.run("arrange.layout", &json!({"horizontal": {"from": "line"}})).is_err(), "a line is only a vertical anchor");
 }
+
+/// Selection Pane's eyes: one shape hides and comes back, Hide All leaves nothing laid out, and undo shows it again.
+#[test]
+fn selection_pane_hides_and_shows_floating_shapes() {
+    let hidden = |s: &mut Session| -> Vec<bool> {
+        let list = s.run("arrange.selectionPane", &json!({})).unwrap();
+        list.as_array().unwrap().iter().map(|o| o["hidden"].as_bool().unwrap()).collect()
+    };
+    let mut s = Session::new(wordcraft_doc::Document::new());
+    for kind in ["rectangle", "ellipse"] {
+        s.run("insert.shape", &json!({"kind": kind})).unwrap();
+        s.run("arrange.wrap", &json!({"wrap": "inFrontOfText"})).unwrap();
+    }
+    s.run("arrange.showObject", &json!({"index": 0})).unwrap();
+    assert_eq!(hidden(&mut s), [true, false]);
+    s.run("arrange.showObject", &json!({"index": 0})).unwrap();
+    assert_eq!(hidden(&mut s), [false, false]);
+    s.run("arrange.showObject", &json!({"value": false})).unwrap();
+    assert!(hidden(&mut s).iter().all(|h| *h));
+    assert!(s.layout().find_object(0, |_| true).is_none(), "a hidden shape isn't laid out");
+    s.run("edit.undo", &json!({})).unwrap();
+    assert!(s.layout().find_object(0, |_| true).is_some());
+    assert!(s.run("arrange.showObject", &json!({})).is_err(), "Show All needs to say which");
+}

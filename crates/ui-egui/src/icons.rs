@@ -113,6 +113,7 @@ static WORDCRAFT_ICONS_TABLE: &[(&str, &[u8])] = &[
     ("equation", include_bytes!("../icons/equation.svg")),
     ("wordcraft.eraser", include_bytes!("../icons/eraser.svg")),
     ("export", include_bytes!("../icons/export.svg")),
+    ("eyeHidden", include_bytes!("../icons/eyeHidden.svg")),
     ("wordcraft.file", include_bytes!("../icons/file.svg")),
     ("find", include_bytes!("../icons/find.svg")),
     ("finish", include_bytes!("../icons/finish.svg")),

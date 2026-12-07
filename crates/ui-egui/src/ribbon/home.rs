@@ -514,7 +514,17 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                 .show(ui);
             let face = Button::new(tl!("Select").to_string()).icon(IconId::new("select")).tooltip(tl!("Select").to_string());
             menu_button(ui, face, tl!("Select").to_string(), Some("select.all"), |ui, _| {
-                for (label, id) in [("Select All", "select.all"), ("Select Paragraph", "select.paragraph"), ("Select Sentence", "select.sentence")] {
+                // Word's order: Select All, Select Objects, the similar formatting, then the Selection Pane.
+                for (label, id, params) in [
+                    ("Select All", "select.all", json!({})),
+                    ("Select Objects", "select.objects", json!({"index": 0})),
+                    ("Select Text with Similar Formatting", "select.similar", json!({})),
+                    ("Selection Pane…", "view.selectionPane", json!({"value": true})),
+                ] {
+                    MenuItem::command(CommandRef::with_params(id, params)).label(tl!(label).to_string()).show(ui);
+                }
+                Divider::horizontal().show(ui);
+                for (label, id) in [("Select Paragraph", "select.paragraph"), ("Select Sentence", "select.sentence")] {
                     MenuItem::command(CommandRef::new(id)).label(tl!(label).to_string()).show(ui);
                 }
             });

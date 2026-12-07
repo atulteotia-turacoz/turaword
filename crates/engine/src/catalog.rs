@@ -239,7 +239,7 @@ Layout|Arrange|More Layout Options|arrange.layout
 Layout|Arrange|Wrap Text|arrange.wrap
 Layout|Arrange|Bring Forward|arrange.bringForward
 Layout|Arrange|Send Backward|arrange.sendBackward
-Layout|Arrange|Selection Pane|arrange.selectionPane
+Layout|Arrange|Selection Pane|view.selectionPane
 Layout|Arrange|Align|arrange.align
 Layout|Arrange|Group|arrange.group
 Layout|Arrange|Rotate|arrange.rotate

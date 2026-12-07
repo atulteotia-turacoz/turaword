@@ -58,6 +58,7 @@ fn pane_bodies_fit_the_narrowest_pane() {
         Pane::Accessibility,
         Pane::AltText,
         Pane::FormatShape,
+        Pane::Selection,
         Pane::RestrictEditing,
         Pane::Comments,
     ];
@@ -491,4 +492,36 @@ fn right_clicking_a_style_in_styles_pane_opens_its_menu_without_applying_it() {
     h.get_by_label("Heading 1").click();
     h.run_steps(3);
     assert_eq!(style_at_caret(h.state()), "Heading1", "primary click applies the style");
+}
+
+/// The Selection Pane lists the shapes: a name selects its shape, and the eye hides it and shows it again.
+#[test]
+#[cfg(not(target_arch = "wasm32"))]
+fn selection_pane_selects_and_hides_a_shape() {
+    use egui_kittest::kittest::Queryable;
+    use serde_json::json;
+
+    let mut app = crate::WordApp::new(wordcraft_engine::Session::new(wordcraft_doc::Document::from_text("Hello")), crate::Services::default());
+    for kind in ["rectangle", "ellipse"] {
+        app.run("insert.shape", json!({"kind": kind})).unwrap();
+        app.run("arrange.wrap", json!({"wrap": "inFrontOfText"})).unwrap();
+    }
+    app.run("select.collapse", json!({})).unwrap();
+    app.run("view.selectionPane", json!({"value": true})).unwrap();
+    let list = app.session.run("arrange.selectionPane", &json!({})).unwrap();
+    let first = list[0]["name"].as_str().unwrap().to_owned();
+    let mut h = pane_harness(app);
+    let hidden = |h: &mut egui_kittest::Harness<'_, crate::WordApp>| {
+        h.state_mut().session.run("arrange.selectionPane", &json!({})).unwrap()[0]["hidden"].as_bool().unwrap()
+    };
+    h.get_by_label(&first).click();
+    h.run_steps(3);
+    let picked = wordcraft_engine::cmd::objects::picked_objects(&h.state().session);
+    assert_eq!(picked.len(), 1, "the name selects its shape");
+    h.get_by_label(&format!("Hide {first}")).click();
+    h.run_steps(3);
+    assert!(hidden(&mut h), "the eye hides the shape");
+    h.get_by_label(&format!("Show {first}")).click();
+    h.run_steps(3);
+    assert!(!hidden(&mut h), "and shows it again");
 }
