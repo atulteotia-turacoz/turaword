@@ -157,6 +157,14 @@ pub struct Settings {
     /// Drawing grid spacing in points, across and down (View › Gridlines); ECMA-376's default is 1/8 inch.
     pub grid_h: f32,
     pub grid_v: f32,
+    /// Where the drawing grid starts, points from the page's left and top edges (Grid and Guides' origin:
+    /// `w:doNotUseMarginsForDrawingGridOrigin` with `w:drawingGridHorizontalOrigin` and `w:drawingGridVerticalOrigin`);
+    /// `None` starts it at the margins.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub grid_origin: Option<[f32; 2]>,
+    /// Gridlines are shown every this many grid steps across (`w:displayHorizontalDrawingGridEvery`) and down
+    /// (`w:displayVerticalDrawingGridEvery`); 0 shows none that way. Objects snap to every step all the same.
+    pub grid_every: [u32; 2],
     /// Equation options (`m:mathPr`), when the document has them.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub math: Option<math::MathProps>,
@@ -238,6 +246,12 @@ pub const DEFAULT_HYPHENATION_ZONE: f32 = 18.0;
 
 /// ECMA-376 §17.15.1.44/45: 180 twentieths of a point when a document doesn't say.
 pub const DEFAULT_GRID: f32 = 9.0;
+
+/// The most grid steps between shown gridlines ([`Settings::grid_every`]).
+pub const MAX_GRID_EVERY: u32 = 127;
+
+/// The farthest a drawing grid origin goes from the page's edge, points (22 inches, the largest page).
+pub const MAX_GRID_ORIGIN: f32 = 1584.0;
 
 /// A picture fill for the page background (`v:background/v:fill` with an image).
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -349,6 +363,8 @@ impl Default for Settings {
             do_not_suppress_indentation: false,
             grid_h: DEFAULT_GRID,
             grid_v: DEFAULT_GRID,
+            grid_origin: None,
+            grid_every: [1, 1],
             math: None,
             bib_style: None,
             attached_template: None,

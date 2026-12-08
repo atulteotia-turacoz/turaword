@@ -802,7 +802,8 @@ pub(crate) fn snap(app: &WordApp, layout: &DocLayout) -> Option<PageSnap> {
         .pages
         .iter()
         .map(|pg| {
-            let grid = to.grid.then(|| crate::canvas::grid_step(app, pg.section));
+            let grid =
+                to.grid.then(|| SnapGrid { step: crate::canvas::grid_step(app, pg.section), origin: crate::canvas::grid_origin(app, pg.body) });
             snap_targets(pg, me.as_ref(), to, grid)
         })
         .collect();
@@ -830,6 +831,13 @@ impl SnapTo {
     pub(crate) const DEFAULT: SnapTo = SnapTo { guides: true, objects: true, grid: false };
 }
 
+/// The drawing grid a moved object snaps to: its step across and down, and the point it counts from (page points).
+#[derive(Clone, Copy)]
+pub(crate) struct SnapGrid {
+    pub step: (f64, f64),
+    pub origin: (f64, f64),
+}
+
 /// Grid lines on one axis of a page, at most this many: a hostile spacing can't flood the snapping.
 const MAX_GRID_LINES: usize = 2000;
 
@@ -848,7 +856,7 @@ fn finite_spin_bounds(rect: wordcraft_geom::Rect, spin: wordcraft_geom::Spin) ->
 /// its edges and centre, its margins, and the floating objects on it that `me` can snap to (all but
 /// itself and, for a text box, the objects in its text: they move with it). The page's own width
 /// leaves out the comment balloons' markup area.
-fn snap_targets(pg: &wordcraft_layout::Page, me: Option<&ObjectHit>, to: SnapTo, grid: Option<(f64, f64)>) -> Vec<SnapTarget> {
+fn snap_targets(pg: &wordcraft_layout::Page, me: Option<&ObjectHit>, to: SnapTo, grid: Option<SnapGrid>) -> Vec<SnapTarget> {
     if !pg.w.is_finite() || !pg.h.is_finite() || !pg.markup.is_finite() {
         return Vec::new();
     }
@@ -885,10 +893,11 @@ fn snap_targets(pg: &wordcraft_layout::Page, me: Option<&ObjectHit>, to: SnapTo,
         horizontal(&mut targets, f64::from(pg.body.y), SnapKind::Guide);
         horizontal(&mut targets, f64::from(pg.body.y) + f64::from(pg.body.h), SnapKind::Guide);
     }
-    // The drawing grid starts at the text area's top-left corner and covers the page, as Gridlines draws it.
-    if let Some((across, down)) = grid
-        && pg.body.x.is_finite()
-        && pg.body.y.is_finite()
+    // The drawing grid counts from its origin (the text area's top-left corner unless Grid and Guides moves it) and
+    // covers the page; Gridlines draws the same lines.
+    if let Some(SnapGrid { step: (across, down), origin: (ox, oy) }) = grid
+        && ox.is_finite()
+        && oy.is_finite()
     {
         let lines = |origin: f64, step: f64, len: f64| -> Vec<f64> {
             if !(step.is_finite() && step > 0.0) {
@@ -897,12 +906,12 @@ fn snap_targets(pg: &wordcraft_layout::Page, me: Option<&ObjectHit>, to: SnapTo,
             let first = (-origin / step).ceil() as i64;
             (first..).map(|k| origin + k as f64 * step).take_while(|x| *x <= len).take(MAX_GRID_LINES).collect()
         };
-        for x in lines(f64::from(pg.body.x), across, w) {
+        for x in lines(ox, across, w) {
             let mut t = SnapTarget::new(Axis::Y, x, SnapKind::Grid);
             t.span = Some((0.0, h));
             targets.push(t);
         }
-        for y in lines(f64::from(pg.body.y), down, h) {
+        for y in lines(oy, down, h) {
             let mut t = SnapTarget::new(Axis::X, y, SnapKind::Grid);
             t.span = Some((0.0, w));
             targets.push(t);

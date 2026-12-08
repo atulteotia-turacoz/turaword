@@ -2333,3 +2333,29 @@ fn grid_settings_change_the_spacing_and_undo() {
     s.run("edit.undo", &json!({})).unwrap();
     assert_eq!((s.doc.settings.grid_h, s.doc.settings.grid_v), before);
 }
+
+/// Grid Settings' origin: leaving the margins starts at their corner unless an origin is given, one axis can move
+/// alone, and going back to the margins drops it; the shown-line intervals take 0 (none) but not more than the cap.
+#[test]
+fn grid_settings_move_the_origin_and_space_the_shown_lines() {
+    let mut s = Session::new(wordcraft_doc::Document::new());
+    assert!(s.doc.settings.grid_origin.is_none(), "the margins by default");
+    s.run("arrange.gridSettings", &json!({"useMargins": false})).unwrap();
+    let corner = s.doc.settings.grid_origin.expect("an origin");
+    let sect = s.doc.sections()[0].1.clone();
+    assert_eq!(corner, [sect.margin_left, sect.margin_top], "from the margins' corner");
+    s.run("arrange.gridSettings", &json!({"horizontalOrigin": 10})).unwrap();
+    let moved = s.doc.settings.grid_origin.unwrap();
+    assert!(moved[0] < corner[0] && moved[1] == corner[1], "only across moved: {moved:?}");
+    assert!(s.run("arrange.gridSettings", &json!({"useMargins": true, "verticalOrigin": 5})).is_err());
+    assert!(s.run("arrange.gridSettings", &json!({"verticalOrigin": -1})).is_err());
+    s.run("arrange.gridSettings", &json!({"useMargins": true})).unwrap();
+    assert!(s.doc.settings.grid_origin.is_none());
+
+    s.run("arrange.gridSettings", &json!({"horizontalEvery": 0, "verticalEvery": 3})).unwrap();
+    assert_eq!(s.doc.settings.grid_every[0], 0);
+    assert!(s.doc.settings.grid_every[1] > 1);
+    assert!(s.run("arrange.gridSettings", &json!({"verticalEvery": 1000})).is_err());
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!(s.doc.settings.grid_every, wordcraft_doc::Settings::default().grid_every);
+}

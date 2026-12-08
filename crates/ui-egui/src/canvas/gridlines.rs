@@ -14,15 +14,31 @@ use egui::{Pos2, Response, Ui};
 use super::story::{editing_header_footer, text_box_host};
 use super::{DocLayout, Page, Placed, StoryRef, WordApp};
 
-/// Where a page's drawing grid starts and runs, and its major step per axis, all in the page's own
-/// points.
+/// Where a page's drawing grid starts and runs, and the distance between its shown lines per axis, all in the page's
+/// own points.
 pub(in crate::canvas) struct PageGrid {
-    /// The text area's top left: the grid counts from the margins.
+    /// A point the shown lines go through, at or before the text area's top left: the grid counts from the margins,
+    /// or from the origin Grid and Guides sets.
     pub origin: Point,
     /// The text area.
     pub bounds: DocRect,
-    /// The step across and down; `f64::INFINITY` across when the section has no character grid.
+    /// The distance between shown lines across and down: the grid step times Grid and Guides' "every"; `f64::INFINITY`
+    /// for no lines that way (no character grid across, or "every" 0).
     pub spacing: Vec2,
+}
+
+/// Where the drawing grid counts from on a page whose text area is `body`, page points: the text area's top left, or
+/// the origin Grid and Guides sets from the page's edges.
+pub(crate) fn grid_origin(app: &WordApp, body: wordcraft_geom::Rect) -> (f64, f64) {
+    match app.session.doc.settings.grid_origin {
+        Some([x, y]) if x.is_finite() && y.is_finite() => (f64::from(x), f64::from(y)),
+        _ => (f64::from(body.x), f64::from(body.y)),
+    }
+}
+
+/// `origin` moved back by whole `step`s to at or before `start`, so lines drawn from it cover everything after `start`.
+fn back_to(origin: f64, step: f64, start: f64) -> f64 {
+    if step.is_finite() && step > 0.0 && origin > start { origin - ((origin - start) / step).ceil() * step } else { origin }
 }
 
 /// A step that is not a positive finite number falls back to the spec's 1/8 inch.
@@ -53,13 +69,19 @@ pub(in crate::canvas) fn page_grid(app: &WordApp, page: &Page) -> Option<PageGri
         return None;
     }
     let (across, down) = grid_step(app, page.section);
+    // Only every n-th line shows; 0 shows none that way.
+    let every = app.session.doc.settings.grid_every;
+    let shown = |step: f64, n: u32| if n == 0 { f64::INFINITY } else { step * f64::from(n.min(wordcraft_doc::MAX_GRID_EVERY)) };
+    let (across, down) = (shown(across, every[0]), shown(down, every[1]));
     let body = page.body;
     let (x0, y0) = (f64::from(body.x), f64::from(body.y));
     let (x1, y1) = (f64::from(body.right()), f64::from(body.bottom()));
-    if ![x0, y0, x1, y1].iter().all(|v| v.is_finite()) || x1 < x0 || y1 < y0 {
+    if ![x0, y0, x1, y1].iter().all(|v| v.is_finite()) || x1 < x0 || y1 < y0 || (across.is_infinite() && down.is_infinite()) {
         return None;
     }
-    Some(PageGrid { origin: Point::new(x0, y0), bounds: DocRect::new(x0, y0, x1, y1), spacing: Vec2::new(across, down) })
+    let (ox, oy) = grid_origin(app, body);
+    let origin = Point::new(back_to(ox, across, x0), back_to(oy, down, y0));
+    Some(PageGrid { origin, bounds: DocRect::new(x0, y0, x1, y1), spacing: Vec2::new(across, down) })
 }
 
 /// The colour of the table gridlines.
