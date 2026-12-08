@@ -76,6 +76,10 @@ pub struct ViewState {
     /// Read Mode's Page Color: the paper the reading columns are drawn on. `Prefs` saves its value.
     #[serde(skip)]
     pub read_page_color: crate::cmd::view::ReadPageColor,
+    /// Read Mode's Layout: columns sized to the window, or the pages as on paper. `Prefs` saves
+    /// its value.
+    #[serde(skip)]
+    pub read_layout: crate::cmd::view::ReadLayout,
     pub dark_mode: bool,
     pub show_markup: bool,
     pub track_changes_pane: bool,
@@ -172,6 +176,7 @@ impl ViewState {
     /// another view was active holds in this one too.
     pub(crate) fn follow_prefs(&mut self, prefs: &crate::prefs::Prefs) {
         self.read_page_color = prefs.read_page_color;
+        self.read_layout = prefs.read_layout;
         self.proofing = prefs.check_spelling;
     }
 }
@@ -209,6 +214,7 @@ impl Default for ViewState {
             read_zoom: default_read_zoom(),
             read_line_spacing: None,
             read_page_color: Default::default(),
+            read_layout: Default::default(),
             dark_mode: false,
             show_markup: true,
             track_changes_pane: false,

@@ -58,6 +58,9 @@ pub struct Prefs {
     /// Read Mode's Page Color. The live value is `ViewState::read_page_color`.
     #[serde(deserialize_with = "lenient_read_page_color")]
     pub read_page_color: crate::cmd::view::ReadPageColor,
+    /// Read Mode's Layout (columns or paper). The live value is `ViewState::read_layout`.
+    #[serde(deserialize_with = "lenient_read_layout")]
+    pub read_layout: crate::cmd::view::ReadLayout,
     pub ignore_uppercase: bool,
     pub ignore_numbers: bool,
     pub ignore_internet: bool,
@@ -111,6 +114,7 @@ impl Default for Prefs {
             mark_grammar: true,
             check_spelling: true,
             read_page_color: Default::default(),
+            read_layout: Default::default(),
             ignore_uppercase: true,
             ignore_numbers: true,
             ignore_internet: true,
@@ -146,6 +150,11 @@ fn lenient_paper_color<'de, D: serde::Deserializer<'de>>(d: D) -> Result<crate::
 }
 
 /// Ignore an invalid saved Page Color without discarding other preferences.
+fn lenient_read_layout<'de, D: serde::Deserializer<'de>>(d: D) -> Result<crate::cmd::view::ReadLayout, D::Error> {
+    let value = serde_json::Value::deserialize(d)?;
+    Ok(serde_json::from_value(value).unwrap_or_default())
+}
+
 fn lenient_read_page_color<'de, D: serde::Deserializer<'de>>(d: D) -> Result<crate::cmd::view::ReadPageColor, D::Error> {
     let value = serde_json::Value::deserialize(d)?;
     Ok(serde_json::from_value(value).unwrap_or_default())

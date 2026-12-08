@@ -68,7 +68,7 @@ pub use navigation::page_to_screen;
 use navigation::viewed_page;
 pub(crate) use pages::{PageKeys, dark_page, page_doc, page_screen_scale, preview_sel, screen_render_options};
 use pages::{page_render_options, shown_layout};
-use reading::{reading_anchor_page, reading_page_start, web_layout_width};
+use reading::{paper_fit, reading_anchor_page, reading_page_start, web_layout_width};
 use story::dims_body;
 pub use story::{editing_header_footer, in_text_box};
 pub(crate) use story::{part_kind, text_box_host};
@@ -752,9 +752,17 @@ fn show_reading(app: &mut WordApp, ui: &mut Ui, layout: &Arc<DocLayout>, full: R
     let paper = DataColor::new(paper_color(app));
     let columns = Rect::from_min_max(full.min, pos2(full.max.x, (full.max.y - metrics.nav_bar).max(full.min.y)));
     let footer = Rect::from_min_max(pos2(full.min.x, columns.max.y), full.max);
+    // Paper Layout shows the printed pages, scaled to fit the room, one or two side by side; Column Layout's pages
+    // are the columns, laid out at the reading size.
+    let (zoom, shown) = match (app.session.view.read_layout, layout.pages.first()) {
+        (wordcraft_engine::cmd::view::ReadLayout::Paper, Some(page)) => {
+            paper_fit(columns, (page.w, page.h), metrics.column_gap, ReadingView::screen_scale(1.0))
+        }
+        _ => (zoom, columns),
+    };
     let mut state = std::mem::take(&mut app.canvas.reading);
     let source = source::WordPages::new(app, layout, false, None);
-    let out = ReadingView::new(tl!("Document"), &source, &mut state, paper).zoom(zoom).show_at(ui, columns);
+    let out = ReadingView::new(tl!("Document"), &source, &mut state, paper).zoom(zoom).show_at(ui, shown);
     // The page-turn row sits at the bottom right, as in v0.19.1 (the far end, so the bottom left in a right-to-left UI),
     // the page view's side margin in from the edge.
     let margin = Env::of(ui).tokens.space.inset.page_side;

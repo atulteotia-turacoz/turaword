@@ -76,6 +76,17 @@ pub(super) fn reading_toolbar(app: &mut WordApp, ui: &mut Ui) {
         color_names.iter().map(|(color, name, value)| choice("view.readPageColor", json!(value), name.to_string(), current == *color)).collect();
     let color_label = format!("{}: {}", tl!("Page color"), color_name);
 
+    use wordcraft_engine::cmd::view::ReadLayout;
+    let layout = view.read_layout;
+    let layout_names = [(ReadLayout::Column, tl!("Column Layout")), (ReadLayout::Paper, tl!("Paper Layout"))];
+    let layout_name = layout_names.iter().find(|l| l.0 == layout).map_or_else(|| tl!("Column Layout"), |l| l.1);
+    let layouts: Vec<Entry<CommandRef>> =
+        layout_names.iter().map(|(l, name)| choice("view.readLayout", json!(l.name()), name.to_string(), layout == *l)).collect();
+    let layout_label = format!("{}: {}", tl!("Layout"), layout_name);
+    // Paper Layout shows the printed pages fitted to the window: the column's width, text size and line spacing
+    // don't apply to it.
+    let columns_shown = layout == ReadLayout::Column;
+
     // The bar's closures only record what was picked: the commands run after the bar, which holds no `app`.
     let mut picked: Vec<CommandRef> = Vec::new();
     let mut navigation = false;
@@ -88,12 +99,16 @@ pub(super) fn reading_toolbar(app: &mut WordApp, ui: &mut Ui) {
             // PLAN: assumed `craft::ui::theme::TypeRole` is the re-export path of the theme's type roles.
             Text::new(tl!("Reading Mode").to_string()).role(TypeRole::Heading).show(ui);
             Divider::vertical().show(ui);
-            picked.extend(picker(ui, column_label.clone(), &columns));
+            picked.extend(picker(ui, layout_label.clone(), &layouts));
             Divider::vertical().show(ui);
-            picked.extend(picker(ui, size_label.clone(), &sizes));
-            Divider::vertical().show(ui);
-            picked.extend(picker(ui, spacing_label.clone(), &spacings));
-            Divider::vertical().show(ui);
+            if columns_shown {
+                picked.extend(picker(ui, column_label.clone(), &columns));
+                Divider::vertical().show(ui);
+                picked.extend(picker(ui, size_label.clone(), &sizes));
+                Divider::vertical().show(ui);
+                picked.extend(picker(ui, spacing_label.clone(), &spacings));
+                Divider::vertical().show(ui);
+            }
             picked.extend(picker(ui, color_label.clone(), &colors));
             Divider::vertical().show(ui);
             // Headings to jump to, in the Navigation pane beside the columns (Outline view

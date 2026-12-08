@@ -9334,6 +9334,41 @@ fn reading_page_color_follows_saved_prefs_and_new_documents() {
     assert_eq!(s.view.read_page_color, ReadPageColor::Inverse);
 }
 
+/// Read Mode › View › Layout: Paper Layout shows the printed pages, Column Layout reflows into
+/// the window-sized columns; the choice is a saved preference and leaves the document alone.
+#[test]
+fn reading_layout_switches_between_columns_and_printed_pages() {
+    use crate::cmd::view::ReadLayout;
+    let mut s = s();
+    run(&mut s, "text.insert", json!({"text": "A long paragraph for reading. ".repeat(200)}));
+    let (original, dirty) = (s.doc.clone(), s.dirty);
+    let print = s.export_layout();
+    run(&mut s, "view.readMode", json!({}));
+    s.view.read_width = 240.0;
+    s.view.read_height = 420.0;
+    let columns = s.layout();
+    assert!(columns.pages[0].w < print.pages[0].w, "Column Layout is the window-sized column");
+    assert_eq!(s.run("view.readLayout", &json!({"value": "paper"})).unwrap()["layout"], "paper");
+    let paper = s.layout();
+    assert_eq!(paper.pages.len(), print.pages.len(), "Paper Layout shows the printed pages");
+    assert_eq!((paper.pages[0].w, paper.pages[0].h), (print.pages[0].w, print.pages[0].h));
+    assert_eq!(s.prefs.read_layout, ReadLayout::Paper);
+    for bad in [json!({"value": "web"}), json!({"value": 2})] {
+        assert!(s.run("view.readLayout", &bad).is_err(), "{bad}");
+    }
+    assert_eq!(s.run("view.readLayout", &json!({})).unwrap()["layout"], "paper", "no value reports the choice");
+    assert!(serde_json::to_value(&s.view).unwrap().get("readLayout").is_none());
+    // Kept for the next entry to Read Mode and in another document, as the saved preference.
+    run(&mut s, "view.printLayout", json!({}));
+    s.view.read_layout = ReadLayout::Column;
+    run(&mut s, "view.readMode", json!({}));
+    assert_eq!(s.view.read_layout, ReadLayout::Paper);
+    run(&mut s, "view.readLayout", json!({"value": "column"}));
+    assert!(s.layout().pages[0].w < print.pages[0].w);
+    assert_eq!(s.doc, original);
+    assert_eq!(s.dirty, dirty);
+}
+
 /// File › Options › Advanced › Numeral: the display mode for digits (display only).
 #[test]
 fn numeral_mode_sets_gets_and_rejects_junk() {

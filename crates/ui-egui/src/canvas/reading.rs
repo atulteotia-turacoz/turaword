@@ -55,3 +55,24 @@ pub(super) fn reading_page_start(layout: &DocLayout, page: usize) -> Option<Pos>
 pub(super) fn reading_anchor_page(layout: &DocLayout, anchor: &Pos) -> Option<usize> {
     layout.caret_on(anchor, 0).map(|c| c.page)
 }
+
+/// Read Mode's Paper Layout: the zoom that fits a `page` (width and height in points) into `room` with a `gap` around
+/// it, at `base` screen points per point at zoom 1, and the part of `room` to show the pages in, so the reading view
+/// shows one page or, when two fit side by side, two (never more: a wider window gets wider margins).
+pub(super) fn paper_fit(room: egui::Rect, page: (f32, f32), gap: f32, base: f32) -> (f32, egui::Rect) {
+    let (w, h) = page;
+    let gap = if gap.is_finite() { gap.max(0.0) } else { 0.0 };
+    if !(w.is_finite() && h.is_finite() && w > 0.0 && h > 0.0 && base.is_finite() && base > 0.0) || !room.is_finite() {
+        return (1.0, room);
+    }
+    let tall = (room.height() - 2.0 * gap).max(1.0) / (h * base);
+    let wide = (room.width() - 2.0 * gap).max(1.0) / (w * base);
+    let zoom = tall.min(wide).clamp(0.05, 4.0);
+    // Three whole pages fit in a room `3 · step + gap` wide, less the view's few points of tolerance: keep the room
+    // short of that.
+    let step = w * base * zoom + gap;
+    let most = 3.0 * (step - 4.0) + gap - 1.0;
+    let width = room.width().min(most).max(0.0);
+    let shown = egui::Rect::from_center_size(room.center(), egui::vec2(width, room.height()));
+    (zoom, shown)
+}

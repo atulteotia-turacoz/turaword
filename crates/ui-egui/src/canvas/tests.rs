@@ -330,6 +330,47 @@ fn read_mode_lays_out_several_columns_at_1440() {
     assert!(px > 0.0 && 4.0 * px < 1440.0, "columns {px} px wide: four do not fit");
 }
 
+/// Read Mode › Layout › Paper Layout: the printed pages, turned one by one, fitted to the window's height,
+/// with no more than two side by side however wide the window.
+#[test]
+fn read_mode_paper_layout_shows_the_printed_pages() {
+    use egui_kittest::kittest::Queryable;
+    let text = "A long paragraph for reading on paper. ".repeat(600);
+    let mut a = WordApp::new(wordcraft_engine::Session::new(wordcraft_doc::Document::from_text(&text)), Default::default());
+    let printed = a.session.export_layout().pages.len();
+    assert!(printed > 2);
+    a.run("view.readMode", json!({})).unwrap();
+    a.run("view.readLayout", json!({"value": "paper"})).unwrap();
+    let mut h = crate::test_harness::builder().with_size(egui::vec2(1440.0, 900.0)).build_ui_state(
+        |ui, app: &mut WordApp| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        a,
+    );
+    h.run_steps(4);
+    assert!(h.query_by_label(&format!("1 / {printed}")).is_some(), "the pager counts the printed pages");
+    assert!(h.query_by_label("Layout: Paper Layout").is_some(), "the reading bar names the layout");
+    h.state_mut().run("view.readLayout", json!({"value": "column"})).unwrap();
+    h.run_steps(4);
+    assert!(h.query_by_label(&format!("1 / {printed}")).is_none(), "Column Layout pages by columns");
+
+    // The fit: a page fills the room's height, and a room wide enough for many pages still shows two at most.
+    let base = ReadingView::screen_scale(1.0);
+    let gap = 16.0;
+    let room = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(4000.0, 800.0));
+    let (zoom, shown) = super::reading::paper_fit(room, (612.0, 792.0), gap, base);
+    let (w, h) = (612.0 * base * zoom, 792.0 * base * zoom);
+    assert!(h <= room.height() - 2.0 * gap + 0.5 && h > room.height() * 0.8, "page {h} tall in a room 800 tall");
+    let shown_pages = ((shown.width() - gap) / (w + gap)).floor();
+    assert!((2.0..3.0).contains(&shown_pages), "{shown_pages} pages side by side");
+    assert!(room.contains_rect(shown));
+    let narrow = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(300.0, 800.0));
+    let (zoom, _) = super::reading::paper_fit(narrow, (612.0, 792.0), gap, base);
+    assert!(612.0 * base * zoom <= narrow.width(), "a narrow window fits the page's width");
+}
+
 /// #8019: the page-turn row (position and Edit Document) sits in the bottom-right quadrant, as in v0.19.1,
 /// not at the bottom left where craft's row starts.
 #[test]
