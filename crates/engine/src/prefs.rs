@@ -71,6 +71,9 @@ pub struct Prefs {
     /// Set Default Paste: what Paste keeps of what comes from another document or program.
     #[serde(deserialize_with = "lenient_paste_mode")]
     pub paste_from_elsewhere: PasteMode,
+    /// The add-in store on the person's own server (Insert › Get Add-ins): the address of the folder holding its
+    /// `index.json`, `https://` (or `http://` to this computer). Empty: no store.
+    pub addin_store_url: String,
 }
 
 /// What Paste keeps of what it pastes (Home › Paste › Set Default Paste).
@@ -119,6 +122,7 @@ impl Default for Prefs {
             autocorrect: Default::default(),
             paste_within: PasteMode::Keep,
             paste_from_elsewhere: PasteMode::Keep,
+            addin_store_url: String::new(),
         }
     }
 }
