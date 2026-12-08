@@ -94,6 +94,10 @@ pub struct Settings {
     /// Picture or texture page background (Design › Page Color › Fill Effects), drawn over the colour.
     pub page_picture: Option<PagePicture>,
     pub watermark: Option<Watermark>,
+    /// Envelope Options › Printing Options: how the envelopes this document holds go into the printer; `None` until
+    /// it is set. Kept with the document (WordCraft's own part in a `.docx`); printing does not apply it yet.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub envelope_feed: Option<EnvelopeFeed>,
     /// Theme fonts (major = headings, minor = body).
     pub major_font: String,
     pub minor_font: String,
@@ -253,6 +257,65 @@ pub const MAX_GRID_EVERY: u32 = 127;
 /// The farthest a drawing grid origin goes from the page's edge, points (22 inches, the largest page).
 pub const MAX_GRID_ORIGIN: f32 = 1584.0;
 
+/// Where an envelope goes into the printer's tray and which way round (Envelope Options › Printing Options).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct EnvelopeFeed {
+    pub method: FeedMethod,
+    /// Fed face down (printed side away from the tray's top); face up otherwise.
+    pub face_down: bool,
+    /// The envelope is turned clockwise for feeding, not anticlockwise.
+    pub clockwise: bool,
+}
+
+/// The envelope's place in the tray: lying across it (long edge first) at its left, centre or right, or standing in
+/// it (short edge first) there.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum FeedMethod {
+    #[default]
+    HorizontalLeft,
+    HorizontalCenter,
+    HorizontalRight,
+    VerticalLeft,
+    VerticalCenter,
+    VerticalRight,
+}
+
+impl FeedMethod {
+    /// Every method, in the order Printing Options shows them.
+    pub const ALL: [FeedMethod; 6] = [
+        FeedMethod::HorizontalLeft,
+        FeedMethod::HorizontalCenter,
+        FeedMethod::HorizontalRight,
+        FeedMethod::VerticalLeft,
+        FeedMethod::VerticalCenter,
+        FeedMethod::VerticalRight,
+    ];
+
+    /// The name a command or file gives the method.
+    pub fn name(self) -> &'static str {
+        match self {
+            FeedMethod::HorizontalLeft => "horizontalLeft",
+            FeedMethod::HorizontalCenter => "horizontalCenter",
+            FeedMethod::HorizontalRight => "horizontalRight",
+            FeedMethod::VerticalLeft => "verticalLeft",
+            FeedMethod::VerticalCenter => "verticalCenter",
+            FeedMethod::VerticalRight => "verticalRight",
+        }
+    }
+
+    /// The method `name` names.
+    pub fn from_name(name: &str) -> Option<FeedMethod> {
+        FeedMethod::ALL.into_iter().find(|m| m.name() == name)
+    }
+
+    /// Standing in the tray, short edge first.
+    pub fn vertical(self) -> bool {
+        matches!(self, FeedMethod::VerticalLeft | FeedMethod::VerticalCenter | FeedMethod::VerticalRight)
+    }
+}
+
 /// A picture fill for the page background (`v:background/v:fill` with an image).
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -341,6 +404,7 @@ impl Default for Settings {
             consecutive_hyphen_limit: 0,
             page_color: None,
             page_picture: None,
+            envelope_feed: None,
             watermark: None,
             major_font: styles::HEADING_FONT.into(),
             minor_font: styles::BODY_FONT.into(),

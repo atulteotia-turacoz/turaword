@@ -214,6 +214,14 @@ pub fn from_shared_model(mut source: craft_wordmodel::Document) -> Result<wordcr
         fit_state = Some(state);
         source.passthrough.remove(&key);
     }
+    let mut envelope_feed = None;
+    let feed_key = source.passthrough.keys().find(|k| k.eq_ignore_ascii_case(crate::envelope_feed::PART)).cloned();
+    if let Some(key) = feed_key
+        && let Some(feed) = source.passthrough.get(&key).and_then(|b| crate::envelope_feed::read_from_bytes(b))
+    {
+        envelope_feed = Some(feed);
+        source.passthrough.remove(&key);
+    }
 
     let craft_wordmodel::Document {
         body,
@@ -260,6 +268,7 @@ pub fn from_shared_model(mut source: craft_wordmodel::Document) -> Result<wordcr
     document.glossary = glossary.into_iter().map(|g| glossary_value_from_shared(g, &mut graphics)).collect::<Result<_, _>>()?;
     document.missing_pictures = missing_pictures_from_shared(missing_pictures)?;
     document.fit_state = fit_state;
+    document.settings.envelope_feed = envelope_feed;
     Ok(document)
 }
 
@@ -436,41 +445,38 @@ pub fn to_shared_model(source: &wordcraft_doc::Document) -> Result<craft_wordmod
     document.glossary = source.glossary.iter().map(glossary_value_to_shared).collect::<Result<_, _>>()?;
     document.missing_pictures = missing_pictures_to_shared(&source.missing_pictures)?;
 
-    // Handle fit_state preservation through custom XML passthrough
+    // WordCraft's own stores travel as custom XML parts.
     if let Some(fit) = &source.fit_state {
-        let xml = crate::fit::write(fit)?;
-        document.passthrough.insert(crate::fit::PART.into(), Arc::new(xml));
-        const CUSTOM_XML_ROOTS: &str = "wordcraft:customXml.roots";
-        const EMBEDDED_PARTS: &str = "wordcraft:embedded.parts";
-
-        let manifest_entry = format!("P\t{}\tapplication/xml\n", crate::fit::PART);
-        let manifest = match document.passthrough.get_mut(EMBEDDED_PARTS) {
-            Some(existing) => {
-                let mut text = String::from_utf8_lossy(existing).to_string();
-                if !text.contains(crate::fit::PART) {
-                    text.push_str(&manifest_entry);
-                }
-                Arc::new(text.into_bytes())
-            }
-            None => Arc::new(manifest_entry.into_bytes()),
-        };
-        document.passthrough.insert(EMBEDDED_PARTS.into(), manifest);
-
-        let root_entry = format!("D\thttp://schemas.openxmlformats.org/officeDocument/2006/relationships/customXml\t{}\n", crate::fit::PART);
-        let roots = match document.passthrough.get_mut(CUSTOM_XML_ROOTS) {
-            Some(existing) => {
-                let mut text = String::from_utf8_lossy(existing).to_string();
-                if !text.contains(crate::fit::PART) {
-                    text.push_str(&root_entry);
-                }
-                Arc::new(text.into_bytes())
-            }
-            None => Arc::new(root_entry.into_bytes()),
-        };
-        document.passthrough.insert(CUSTOM_XML_ROOTS.into(), roots);
+        add_custom_part(&mut document.passthrough, crate::fit::PART, crate::fit::write(fit)?);
+    }
+    if let Some(feed) = &source.settings.envelope_feed {
+        add_custom_part(&mut document.passthrough, crate::envelope_feed::PART, crate::envelope_feed::write(feed)?);
     }
 
     Ok(document)
+}
+
+/// Puts custom XML part `part` holding `xml` into `passthrough`, listed among the package's embedded parts and the
+/// custom XML roots so the shared writer saves it.
+fn add_custom_part(passthrough: &mut std::collections::BTreeMap<String, Arc<Vec<u8>>>, part: &str, xml: Vec<u8>) {
+    const CUSTOM_XML_ROOTS: &str = "wordcraft:customXml.roots";
+    const EMBEDDED_PARTS: &str = "wordcraft:embedded.parts";
+    passthrough.insert(part.into(), Arc::new(xml));
+    let mut list = |key: &str, entry: String| {
+        let text = match passthrough.get(key) {
+            Some(existing) => {
+                let mut text = String::from_utf8_lossy(existing).to_string();
+                if !text.contains(part) {
+                    text.push_str(&entry);
+                }
+                text
+            }
+            None => entry,
+        };
+        passthrough.insert(key.into(), Arc::new(text.into_bytes()));
+    };
+    list(EMBEDDED_PARTS, format!("P\t{part}\tapplication/xml\n"));
+    list(CUSTOM_XML_ROOTS, format!("D\thttp://schemas.openxmlformats.org/officeDocument/2006/relationships/customXml\t{part}\n"));
 }
 
 #[cfg(test)]

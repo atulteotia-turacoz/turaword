@@ -519,6 +519,26 @@ fn label_and_envelope_text_is_capped() {
     assert!(s.doc.plain_text(StoryRef::Body).chars().count() <= 400 * 2000 + 400 * 20);
 }
 
+/// Envelope Options › Printing Options: the feed goes with the envelope's document (a new one, or this one when added),
+/// an envelope without one leaves the document's alone, and a method not on the list is refused.
+#[test]
+fn envelope_feed_is_kept_with_the_document() {
+    let mut s = Session::new(Document::from_text("Dear Jo,"));
+    let feed = json!({"method": "verticalCenter", "faceDown": true, "clockwise": true});
+    s.run("mailings.envelopes", &json!({"delivery": "Jo Doe", "add": true, "feed": feed})).unwrap();
+    let kept = s.doc.settings.envelope_feed.expect("kept");
+    assert!(kept.method.vertical() && kept.face_down && kept.clockwise, "{kept:?}");
+    s.run("mailings.envelopes", &json!({"delivery": "Jo Doe", "add": true})).unwrap();
+    assert_eq!(s.doc.settings.envelope_feed, Some(kept), "no feed given: the kept one stays");
+    s.run("edit.undo", &json!({})).unwrap();
+    s.run("edit.undo", &json!({})).unwrap();
+    assert!(s.doc.settings.envelope_feed.is_none(), "undo takes it away");
+    s.run("mailings.envelopes", &json!({"delivery": "Jo Doe", "feed": {"method": "horizontalRight"}})).unwrap();
+    let fresh = s.doc.settings.envelope_feed.expect("the new document has it");
+    assert!(!fresh.method.vertical() && !fresh.face_down, "{fresh:?}");
+    assert!(s.run("mailings.envelopes", &json!({"delivery": "x", "feed": {"method": "sideways"}})).is_err());
+}
+
 #[test]
 fn envelopes_and_labels() {
     let mut s = Session::new(Document::new());

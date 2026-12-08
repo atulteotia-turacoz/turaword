@@ -5,6 +5,7 @@
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 
 mod drawing_grid;
+mod envelope_feed;
 mod fit;
 mod model_bridge;
 

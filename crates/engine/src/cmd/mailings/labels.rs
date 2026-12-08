@@ -41,6 +41,20 @@ fn label_text(v: &Value, key: &str) -> Result<Option<String>, CmdError> {
     }
 }
 
+/// Envelope Options › Printing Options from `feed`: `{"method": "horizontalLeft|…|verticalRight", "faceDown"?: bool,
+/// "clockwise"?: bool}`; `None` when it isn't given.
+fn envelope_feed(v: &Value) -> Result<Option<wordcraft_doc::EnvelopeFeed>, CmdError> {
+    let Some(f) = v.get("feed").filter(|f| !f.is_null()) else { return Ok(None) };
+    let names = || wordcraft_doc::FeedMethod::ALL.map(|m| m.name()).join(", ");
+    let method = p::str(f, "method").ok_or_else(|| CmdError::Params(format!("`feed.method`: one of {}", names())))?;
+    let method = wordcraft_doc::FeedMethod::from_name(method).ok_or_else(|| CmdError::Params(format!("`feed.method`: one of {}", names())))?;
+    Ok(Some(wordcraft_doc::EnvelopeFeed {
+        method,
+        face_down: p::bool(f, "faceDown").unwrap_or(false),
+        clockwise: p::bool(f, "clockwise").unwrap_or(false),
+    }))
+}
+
 /// Envelopes: a landscape page with the return address at the top left and the delivery address
 /// in the middle. As a new document, or (`add`) as a section of its own at the start of this one.
 pub(super) fn envelopes(s: &mut Session, v: &Value) -> CmdResult {
@@ -51,6 +65,7 @@ pub(super) fn envelopes(s: &mut Session, v: &Value) -> CmdResult {
     let (w, h) = envelope_size(v)?;
     let ret_fmt = AddressFormat::read(v, "returnFormat", w, h)?;
     let del_fmt = AddressFormat::read(v, "deliveryFormat", w, h)?;
+    let feed = envelope_feed(v)?;
     // Envelope Options: the return address's place is the page's top-left margins.
     let (margin_left, margin_top) = (ret_fmt.left.unwrap_or(22.0), ret_fmt.top.unwrap_or(22.0));
     let sect = SectionProps {
@@ -106,15 +121,19 @@ pub(super) fn envelopes(s: &mut Session, v: &Value) -> CmdResult {
         blocks.push(para_block(end));
         let n = blocks.len();
         s.doc.body.splice(0..0, blocks);
+        if feed.is_some() {
+            s.doc.settings.envelope_feed = feed;
+        }
         s.sel = Selection::caret(s.doc.start_of(StoryRef::Body));
-        return Ok(json!({"width": w, "height": h, "added": n}));
+        return Ok(json!({"width": w, "height": h, "added": n, "feed": s.doc.settings.envelope_feed}));
     }
     blocks.extend(last.map(para_block));
     let mut d = Document::new();
     d.last_section = sect;
     d.body = blocks;
+    d.settings.envelope_feed = feed;
     s.add_document(d);
-    Ok(json!({"width": w, "height": h}))
+    Ok(json!({"width": w, "height": h, "feed": feed}))
 }
 
 /// Exact line height of a return address line, a multiple of its font size.
