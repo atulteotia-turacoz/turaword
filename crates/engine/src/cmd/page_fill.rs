@@ -1,6 +1,10 @@
-//! Design › Page Color › Fill Effects: a page background of a gradient, a two-colour pattern or a picture. The gradient
-//! and the pattern are drawn here as a small picture, stretched over the page or tiled, so they save and print as
-//! the page's background picture (`w:background`'s fill) does.
+//! Design › Page Color › Fill Effects: a page background of a gradient, a two-colour pattern, a texture or a picture.
+//! The gradient, the pattern and the texture are drawn here as a small picture, stretched over the page or tiled, so
+//! they save and print as the page's background picture (`w:background`'s fill) does.
+
+mod textures;
+
+pub use textures::TEXTURES;
 
 use image::{ImageFormat, Rgba, RgbaImage};
 use serde_json::{Value, json};
@@ -42,7 +46,7 @@ pub const PATTERNS: [(&str, fn(u32, u32) -> bool); 14] = [
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("design.pageFill", "Fill Effects", "Design › Page Background › Page Color", page_fill).params(
-            r#"{"gradient": {"from": "RRGGBB", "to": "RRGGBB", "direction"?: "horizontal|vertical|diagonalUp|diagonalDown|fromCenter"}} | {"pattern": {"name": "dots5|dots10|dots25|dots50|dots75|horizontal|vertical|diagonalDown|diagonalUp|grid|diagonalGrid|checker|largeChecker|brick", "fore"?: "RRGGBB", "back"?: "RRGGBB"}} | {"picture": base64 | "path": string, "tile"?: bool} | {"remove": true}  (the page background behind the text, on every page; a page colour stays under it)"#,
+            r#"{"gradient": {"from": "RRGGBB", "to": "RRGGBB", "direction"?: "horizontal|vertical|diagonalUp|diagonalDown|fromCenter"}} | {"pattern": {"name": "dots5|dots10|dots25|dots50|dots75|horizontal|vertical|diagonalDown|diagonalUp|grid|diagonalGrid|checker|largeChecker|brick", "fore"?: "RRGGBB", "back"?: "RRGGBB"}} | {"texture": {"name": "paper|canvas|denim|wood|marble|granite|sand|cork"}} | {"picture": base64 | "path": string, "tile"?: bool} | {"remove": true}  (the page background behind the text, on every page; a page colour stays under it)"#,
         ),
     ]
 }
@@ -69,6 +73,10 @@ fn page_fill(s: &mut Session, v: &Value) -> CmdResult {
         let back = color(pat, "back")?.unwrap_or(Rgb(0xFF, 0xFF, 0xFF));
         let tile = RgbaImage::from_fn(TILE, TILE, |x, y| px(if on(x, y) { fore } else { back }));
         (png(&tile)?, "png", "tile", format!("pattern {name}"))
+    } else if let Some(t) = v.get("texture") {
+        let name = p::str(t, "name").unwrap_or("");
+        let tile = textures::tile(name).ok_or_else(|| CmdError::Params(format!("`texture.name`: one of {}", TEXTURES.join(", "))))?;
+        (png(&tile)?, "png", "tile", format!("texture {name}"))
     } else if let Some(bytes) = picture_bytes(v)? {
         if bytes.len() > MAX_PICTURE_BYTES {
             return Err(CmdError::Failed("the picture is larger than 50 MB".into()));
@@ -80,7 +88,7 @@ fn page_fill(s: &mut Session, v: &Value) -> CmdResult {
         let fill_type = if p::bool(v, "tile") == Some(true) { "tile" } else { "frame" };
         (bytes, ext, fill_type, String::new())
     } else {
-        return Err(CmdError::Params("give `gradient`, `pattern`, `picture` or `path`, or `remove`".into()));
+        return Err(CmdError::Params("give `gradient`, `pattern`, `texture`, `picture` or `path`, or `remove`".into()));
     };
     let media = s.doc.add_media(bytes, ext);
     s.doc.settings.page_picture = Some(PagePicture { media, fill_type: fill_type.into(), title });
@@ -156,6 +164,12 @@ mod tests {
         assert_eq!(fill, "tile");
         let colours: std::collections::HashSet<[u8; 4]> = img.pixels().map(|p| p.0).collect();
         assert_eq!(colours.len(), 2, "the pattern's two colours");
+
+        s.run("design.pageFill", &json!({"texture": {"name": "cork"}})).unwrap();
+        let (fill, img) = background(&s).unwrap();
+        assert_eq!(fill, "tile", "a texture repeats over the page");
+        assert!(img.width() > TILE, "a texture tile is larger than a pattern's");
+        assert!(s.run("design.pageFill", &json!({"texture": {"name": "velvet"}})).is_err());
 
         s.run("design.pageFill", &json!({"remove": true})).unwrap();
         assert!(s.doc.settings.page_picture.is_none());

@@ -2297,6 +2297,30 @@ fn selection_pane_hides_and_shows_floating_shapes() {
     assert!(s.run("arrange.showObject", &json!({})).is_err(), "Show All needs to say which");
 }
 
+/// Selection Pane rename: the pane lists the new name, an empty one brings the made-up name back, and undo restores it.
+#[test]
+fn selection_pane_renames_an_object() {
+    let names = |s: &mut Session| -> Vec<String> {
+        let list = s.run("arrange.selectionPane", &json!({})).unwrap();
+        list.as_array().unwrap().iter().map(|o| o["name"].as_str().unwrap().to_owned()).collect()
+    };
+    let mut s = Session::new(wordcraft_doc::Document::new());
+    s.run("insert.shape", &json!({"kind": "rectangle"})).unwrap();
+    s.run("insert.shape", &json!({"kind": "ellipse"})).unwrap();
+    let before = names(&mut s);
+    s.run("arrange.renameObject", &json!({"index": 1, "name": "  Logo  "})).unwrap();
+    let after = names(&mut s);
+    assert_eq!(after[1], "Logo", "trimmed");
+    assert_eq!(after[0], before[0], "the other keeps its name");
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!(names(&mut s), before);
+    s.run("edit.redo", &json!({})).unwrap();
+    s.run("arrange.renameObject", &json!({"index": 1, "name": ""})).unwrap();
+    assert_eq!(names(&mut s), before, "an empty name is the made-up one again");
+    assert!(s.run("arrange.renameObject", &json!({"index": 9, "name": "x"})).is_err());
+    assert!(s.run("arrange.renameObject", &json!({"index": 0})).is_err());
+}
+
 /// Grid Settings changes the document's grid spacing, refuses a step out of range and undoes.
 #[test]
 fn grid_settings_change_the_spacing_and_undo() {
@@ -2308,4 +2332,30 @@ fn grid_settings_change_the_spacing_and_undo() {
     assert!(s.run("arrange.gridSettings", &json!({})).is_err());
     s.run("edit.undo", &json!({})).unwrap();
     assert_eq!((s.doc.settings.grid_h, s.doc.settings.grid_v), before);
+}
+
+/// Grid Settings' origin: leaving the margins starts at their corner unless an origin is given, one axis can move
+/// alone, and going back to the margins drops it; the shown-line intervals take 0 (none) but not more than the cap.
+#[test]
+fn grid_settings_move_the_origin_and_space_the_shown_lines() {
+    let mut s = Session::new(wordcraft_doc::Document::new());
+    assert!(s.doc.settings.grid_origin.is_none(), "the margins by default");
+    s.run("arrange.gridSettings", &json!({"useMargins": false})).unwrap();
+    let corner = s.doc.settings.grid_origin.expect("an origin");
+    let sect = s.doc.sections()[0].1.clone();
+    assert_eq!(corner, [sect.margin_left, sect.margin_top], "from the margins' corner");
+    s.run("arrange.gridSettings", &json!({"horizontalOrigin": 10})).unwrap();
+    let moved = s.doc.settings.grid_origin.unwrap();
+    assert!(moved[0] < corner[0] && moved[1] == corner[1], "only across moved: {moved:?}");
+    assert!(s.run("arrange.gridSettings", &json!({"useMargins": true, "verticalOrigin": 5})).is_err());
+    assert!(s.run("arrange.gridSettings", &json!({"verticalOrigin": -1})).is_err());
+    s.run("arrange.gridSettings", &json!({"useMargins": true})).unwrap();
+    assert!(s.doc.settings.grid_origin.is_none());
+
+    s.run("arrange.gridSettings", &json!({"horizontalEvery": 0, "verticalEvery": 3})).unwrap();
+    assert_eq!(s.doc.settings.grid_every[0], 0);
+    assert!(s.doc.settings.grid_every[1] > 1);
+    assert!(s.run("arrange.gridSettings", &json!({"verticalEvery": 1000})).is_err());
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!(s.doc.settings.grid_every, wordcraft_doc::Settings::default().grid_every);
 }

@@ -331,6 +331,29 @@ fn drawing_grid_starts_at_the_margins_and_stays_inside_them() {
     }
 }
 
+/// Grid and Guides' origin and intervals: the shown lines run through the origin (moved back to the text area's start
+/// by whole steps), only every n-th step shows, and 0 shows none that way.
+#[test]
+fn drawing_grid_follows_its_origin_and_shows_every_nth_line() {
+    let mut app = WordApp::new(wordcraft_engine::Session::new(wordcraft_doc::Document::new()), Default::default());
+    app.session.view.gridlines = true;
+    let mut page = app.session.layout().pages[0].clone();
+    page.body = wordcraft_geom::Rect::new(72.0, 72.0, 468.0, 648.0);
+    app.session.doc.settings.grid_h = 10.0;
+    app.session.doc.settings.grid_v = 10.0;
+    let plain = gridlines::page_grid(&app, &page).unwrap();
+    app.session.doc.settings.grid_origin = Some([103.0, 50.0]);
+    app.session.doc.settings.grid_every = [2, 0];
+    let grid = gridlines::page_grid(&app, &page).unwrap();
+    assert!(grid.spacing.x > plain.spacing.x, "every second line across: {:?}", grid.spacing);
+    assert!(grid.spacing.y.is_infinite(), "none down");
+    assert!(grid.origin.x <= 72.0 && grid.origin.x > 72.0 - grid.spacing.x, "moved back to the text area: {:?}", grid.origin);
+    let through = (103.0 - grid.origin.x) / grid.spacing.x;
+    assert!((through - through.round()).abs() < 1e-6, "a shown line through the origin");
+    app.session.doc.settings.grid_every = [0, 0];
+    assert!(gridlines::page_grid(&app, &page).is_none(), "no lines either way: nothing to draw");
+}
+
 #[test]
 fn context_menu_crop_item_activates_crop_mode() {
     use egui_kittest::kittest::Queryable;

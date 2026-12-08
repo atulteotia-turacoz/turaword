@@ -3,8 +3,8 @@ use super::group::{add_object, group, ungroup};
 use super::picture::{adjust, adjust_media, clear_lum, crop, original_media, recolor, relook, remove_background, reset, shape_size, size};
 use super::select::{
     all_objects, alt_text, can_group, edit_obj, has_any_movable, has_any_shape, has_floating, has_group, has_movable, has_object, has_picture,
-    has_placeable, has_shape, has_shape_or_canvas, has_sizable, is_shape_or_canvas, obj_size, objects_list, selected_or_text_box, show_object,
-    target_objects, with_float, with_floats_matching, with_movable_floats, with_obj,
+    has_placeable, has_shape, has_shape_or_canvas, has_sizable, is_shape_or_canvas, obj_size, objects_list, rename_object, selected_or_text_box,
+    show_object, target_objects, with_float, with_floats_matching, with_movable_floats, with_obj,
 };
 use super::shape::{NO_TEXT_BOX, can_link, has_text_box, link_text_box, set_text_body, shape_effects, text_box_target};
 use super::{CmdError, CommandSpec, InlineObject, Pos, Rgb, Selection, Spin, TextVert, VAlign, Wrap, WrapText, json, p, sel_result};
@@ -281,10 +281,13 @@ pub fn specs() -> Vec<CommandSpec> {
         .params(r#"{"value": "left|center|right"}"#)
         .when(has_placeable),
         CommandSpec::new("arrange.gridSettings", "Grid Settings", "Layout › Arrange › Align", grid_settings)
-            .params(r#"{"horizontal"?: pt, "vertical"?: pt}  (the drawing grid's spacing across and down, 1–288 pt; at least one)"#),
+            .params(r#"{"horizontal"?: pt, "vertical"?: pt, "useMargins"?: bool, "horizontalOrigin"?: pt, "verticalOrigin"?: pt, "horizontalEvery"?: n, "verticalEvery"?: n}  (the drawing grid's spacing across and down, 1–288 pt; where it starts: at the margins, or the origin given in points from the page's left and top edges; its lines shown every n steps across (vertical lines) and down (horizontal lines), 0–127, 0 for none that way; at least one)"#),
         CommandSpec::new("arrange.selectionPane", "Selection Pane", "Layout › Arrange", objects_list).pure(),
         CommandSpec::new("arrange.showObject", "Show or Hide Object", "Layout › Arrange › Selection Pane", show_object)
             .params(r#"{"index"?: n, "value"?: bool}  (index: its Selection Pane index, toggled without value; no index: every floating object, value required — Show All / Hide All)"#),
+        CommandSpec::new("arrange.renameObject", "Rename Object", "Layout › Arrange › Selection Pane", rename_object)
+            .params(r#"{"index": n, "name": "text"}  (index: its Selection Pane index; an empty name returns it to the name made from its kind and place. The name is kept in the document but not yet saved to .docx)"#)
+            .when(|s| if all_objects(s).is_empty() { Some("the document has no pictures or shapes") } else { None }),
         CommandSpec::new("arrange.bounds", "Move or Resize", "Layout › Arrange", bounds)
             .params(r#"{"width"?: pt, "height"?: pt, "x"?: pt, "y"?: pt, "page"?: n, "to"?: Pos}  (x/y: the top-left on page `page` (0-based, default its page); moving an inline object by x/y floats it. to: an In Line with Text object moves to that text position and stays inline, as a drag does)"#)
             .when(has_movable),
@@ -468,26 +471,62 @@ pub fn specs() -> Vec<CommandSpec> {
 /// Largest drawing grid step, points (4 inches).
 const MAX_GRID: f32 = 288.0;
 
-/// Align › Grid Settings: the document's drawing grid spacing (`w:drawingGridHorizontalSpacing`, `…Vertical…`).
+/// Align › Grid Settings: the document's drawing grid spacing (`w:drawingGridHorizontalSpacing`, `…Vertical…`), where
+/// it starts (at the margins, or a point from the page's edges) and how many steps apart its shown lines are.
 fn grid_settings(s: &mut crate::Session, v: &serde_json::Value) -> super::CmdResult {
-    let read = |key: &str| -> Result<Option<f32>, CmdError> {
+    use wordcraft_doc::{MAX_GRID_EVERY, MAX_GRID_ORIGIN};
+    let number = |key: &str, lo: f32, hi: f32, what: &str| -> Result<Option<f32>, CmdError> {
         match v.get(key) {
             None => Ok(None),
-            Some(_) => match p::f32(v, key).filter(|x| x.is_finite() && (1.0..=MAX_GRID).contains(x)) {
+            Some(_) => match p::f32(v, key).filter(|x| x.is_finite() && (lo..=hi).contains(x)) {
                 Some(x) => Ok(Some(x)),
-                None => Err(CmdError::Params(format!("`{key}`: points from 1 to {MAX_GRID}"))),
+                None => Err(CmdError::Params(format!("`{key}`: {what} from {lo} to {hi}"))),
             },
         }
     };
-    let (h, vert) = (read("horizontal")?, read("vertical")?);
-    if h.is_none() && vert.is_none() {
-        return Err(CmdError::Params("give `horizontal`, `vertical` or both".into()));
+    let (h, vert) = (number("horizontal", 1.0, MAX_GRID, "points")?, number("vertical", 1.0, MAX_GRID, "points")?);
+    let origin = (number("horizontalOrigin", 0.0, MAX_GRID_ORIGIN, "points")?, number("verticalOrigin", 0.0, MAX_GRID_ORIGIN, "points")?);
+    let every = |key: &str| number(key, 0.0, MAX_GRID_EVERY as f32, "grid steps").map(|n| n.map(|n| n.round() as u32));
+    let (every_h, every_v) = (every("horizontalEvery")?, every("verticalEvery")?);
+    let margins = p::bool(v, "useMargins");
+    let given_origin = origin.0.is_some() || origin.1.is_some();
+    if h.is_none() && vert.is_none() && !given_origin && every_h.is_none() && every_v.is_none() && margins.is_none() {
+        return Err(CmdError::Params(
+            "give at least one of `horizontal`, `vertical`, `useMargins`, `horizontalOrigin`, `verticalOrigin`, `horizontalEvery`, `verticalEvery`"
+                .into(),
+        ));
     }
+    if margins == Some(true) && given_origin {
+        return Err(CmdError::Params("an origin goes with `useMargins: false`".into()));
+    }
+    // Leaving the margins starts from their place on the first page, as Grid and Guides shows it, unless given.
+    let margin_corner = s.doc.sections().first().map_or([72.0, 72.0], |(_, sp)| [sp.margin_left, sp.margin_top]);
+    let set = &mut s.doc.settings;
     if let Some(h) = h {
-        s.doc.settings.grid_h = h;
+        set.grid_h = h;
     }
     if let Some(vert) = vert {
-        s.doc.settings.grid_v = vert;
+        set.grid_v = vert;
     }
-    Ok(json!({"horizontal": s.doc.settings.grid_h, "vertical": s.doc.settings.grid_v}))
+    if margins == Some(true) {
+        set.grid_origin = None;
+    } else if margins == Some(false) || given_origin {
+        let at = set.grid_origin.unwrap_or(margin_corner);
+        set.grid_origin = Some([origin.0.unwrap_or(at[0]), origin.1.unwrap_or(at[1])]);
+    }
+    if let Some(n) = every_h {
+        set.grid_every[0] = n;
+    }
+    if let Some(n) = every_v {
+        set.grid_every[1] = n;
+    }
+    Ok(json!({
+        "horizontal": set.grid_h,
+        "vertical": set.grid_v,
+        "useMargins": set.grid_origin.is_none(),
+        "horizontalOrigin": set.grid_origin.map(|o| o[0]),
+        "verticalOrigin": set.grid_origin.map(|o| o[1]),
+        "horizontalEvery": set.grid_every[0],
+        "verticalEvery": set.grid_every[1],
+    }))
 }

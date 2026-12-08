@@ -669,8 +669,8 @@ fn field_hex(c: Option<[f32; 3]>, default: &str) -> String {
     }
 }
 
-/// Design › Page Color › Fill Effects: the page background as a two-colour gradient, a two-colour pattern or a picture
-/// (picked after OK), or no fill effect. The page colour stays under it.
+/// Design › Page Color › Fill Effects: the page background as a two-colour gradient, a two-colour pattern, a texture,
+/// a picture (picked after OK), or no fill effect. The page colour stays under it.
 fn open_fill_effects(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>) -> DialogId {
     use wordcraft_doc::props::Rgb;
     let page = app.session.doc.settings.page_color.unwrap_or(Rgb(0xFF, 0xFF, 0xFF));
@@ -679,6 +679,8 @@ fn open_fill_effects(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>)
         "gradient"
     } else if current.starts_with("pattern") {
         "pattern"
+    } else if current.starts_with("texture") {
+        "texture"
     } else {
         "gradient"
     };
@@ -688,6 +690,10 @@ fn open_fill_effects(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>)
         ("to", rgb_field(page)),
         ("direction", FieldValue::from("vertical")),
         ("pattern", FieldValue::from("dots25")),
+        (
+            "texture",
+            FieldValue::from(current.strip_prefix("texture ").filter(|t| wordcraft_engine::cmd::page_fill::TEXTURES.contains(t)).unwrap_or("paper")),
+        ),
         ("fore", rgb_field(Rgb(0x1F, 0x4E, 0x79))),
         ("back", rgb_field(page)),
         ("tile", FieldValue::from(false)),
@@ -696,7 +702,8 @@ fn open_fill_effects(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>)
         let options = |pairs: &[(&str, &str)]| -> Vec<(String, Label)> {
             pairs.iter().map(|(key, label)| (key.to_string(), Label::from(tl!(*label).to_string()))).collect()
         };
-        let kinds = options(&[("gradient", "Gradient"), ("pattern", "Pattern"), ("picture", "Picture…"), ("none", "No fill effect")]);
+        let kinds =
+            options(&[("gradient", "Gradient"), ("pattern", "Pattern"), ("texture", "Texture"), ("picture", "Picture…"), ("none", "No fill effect")]);
         let directions = options(&[
             ("vertical", "Top to bottom"),
             ("horizontal", "Left to right"),
@@ -720,6 +727,16 @@ fn open_fill_effects(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>)
             ("largeChecker", "Large checks"),
             ("brick", "Brick"),
         ]);
+        let textures = options(&[
+            ("paper", "Paper"),
+            ("canvas", "Canvas"),
+            ("denim", "Denim"),
+            ("wood", "Wood"),
+            ("marble", "Marble"),
+            ("granite", "Granite"),
+            ("sand", "Sand"),
+            ("cork", "Cork"),
+        ]);
         let params = vec![
             Param::new("kind", tl!("Fill").to_string(), ParamKind::radio(kinds, Some("gradient".into()))),
             Param::new("from", tl!("First colour").to_string(), ParamKind::color(None)).enabled_when_in("kind", ["gradient"]),
@@ -730,6 +747,7 @@ fn open_fill_effects(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>)
                 .enabled_when_in("kind", ["pattern"]),
             Param::new("fore", tl!("Foreground").to_string(), ParamKind::color(None)).enabled_when_in("kind", ["pattern"]),
             Param::new("back", tl!("Background").to_string(), ParamKind::color(None)).enabled_when_in("kind", ["pattern"]),
+            Param::new("texture", tl!("Texture").to_string(), ParamKind::choice(textures, Some("paper".into()))).enabled_when_in("kind", ["texture"]),
             Param::new("tile", tl!("Repeat the picture across the page").to_string(), ParamKind::bool(false)).enabled_when_in("kind", ["picture"]),
         ];
         ParamDialog::command("fillEffects", tl!("Fill Effects").to_string(), params).values(Bind::bound(fields)).alt_resets(false)
@@ -754,6 +772,7 @@ fn settle_fill_effects(app: &mut WordApp, _: &Context, id: DialogId) -> Settle {
                 });
                 app.run("design.pageFill", json!({"pattern": pattern})).map(|_| ())
             }
+            "texture" => app.run("design.pageFill", json!({"texture": {"name": f.text("texture").unwrap_or("paper")}})).map(|_| ()),
             _ => {
                 let gradient = json!({
                     "from": field_hex(f.color("from"), "000000"),
@@ -798,15 +817,23 @@ fn settle_default_paste(app: &mut WordApp, _: &Context, id: DialogId) -> Settle 
 }
 
 /// Layout › Arrange › Align › Grid Settings: what a moved picture or shape snaps to (the alignment guides, the other
-/// objects, the drawing grid while it is hidden), the grid's spacing, and whether the grid shows.
+/// objects, the drawing grid while it is hidden), the grid's spacing and origin, whether the grid shows and how many
+/// steps apart its shown lines are.
 fn open_grid_settings(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>) -> DialogId {
+    // Leaving the margins starts the origin from their place on the first page.
+    let margin_corner = app.session.doc.sections().first().map_or([72.0, 72.0], |(_, sp)| [sp.margin_left, sp.margin_top]);
     let settings = &app.session.doc.settings;
     let fields = DialogFields::from_pairs([
         ("guides", FieldValue::from(app.ui.alignment_guides)),
         ("objects", FieldValue::from(app.ui.snap_to_objects)),
         ("horizontal", FieldValue::from(f64::from(settings.grid_h))),
         ("vertical", FieldValue::from(f64::from(settings.grid_v))),
+        ("useMargins", FieldValue::from(settings.grid_origin.is_none())),
+        ("horizontalOrigin", FieldValue::from(f64::from(settings.grid_origin.map_or(margin_corner[0], |o| o[0])))),
+        ("verticalOrigin", FieldValue::from(f64::from(settings.grid_origin.map_or(margin_corner[1], |o| o[1])))),
         ("show", FieldValue::from(app.session.view.gridlines)),
+        ("horizontalEvery", FieldValue::from(i64::from(settings.grid_every[0]))),
+        ("verticalEvery", FieldValue::from(i64::from(settings.grid_every[1]))),
         ("hiddenGrid", FieldValue::from(app.ui.snap_to_hidden_grid)),
     ]);
     let dialog = HostedParamDialog::new(ctx, "gridSettings", fields, |fields| {
@@ -815,7 +842,26 @@ fn open_grid_settings(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>
             Param::new("objects", tl!("Snap to the edges of other objects").to_string(), ParamKind::bool(true)),
             Param::number("horizontal", tl!("Grid spacing across (pt)").to_string(), 0.5, 0.25, 2).bounds(Some(1.0), Some(288.0)),
             Param::number("vertical", tl!("Grid spacing down (pt)").to_string(), 0.5, 0.25, 2).bounds(Some(1.0), Some(288.0)),
+            Param::new("useMargins", tl!("Start the grid at the margins").to_string(), ParamKind::bool(true)),
+            Param::number("horizontalOrigin", tl!("Grid origin from the page's left edge (pt)").to_string(), 72.0, 0.5, 2)
+                .bounds(Some(0.0), Some(f64::from(wordcraft_doc::MAX_GRID_ORIGIN)))
+                .enabled_when_in("useMargins", [false]),
+            Param::number("verticalOrigin", tl!("Grid origin from the page's top edge (pt)").to_string(), 72.0, 0.5, 2)
+                .bounds(Some(0.0), Some(f64::from(wordcraft_doc::MAX_GRID_ORIGIN)))
+                .enabled_when_in("useMargins", [false]),
             Param::new("show", tl!("Show the grid on screen").to_string(), ParamKind::bool(false)),
+            Param::new(
+                "horizontalEvery",
+                tl!("Show vertical lines every (grid steps, 0 for none)").to_string(),
+                ParamKind::int(Some(0), Some(i64::from(wordcraft_doc::MAX_GRID_EVERY)), 1),
+            )
+            .enabled_when_in("show", [true]),
+            Param::new(
+                "verticalEvery",
+                tl!("Show horizontal lines every (grid steps, 0 for none)").to_string(),
+                ParamKind::int(Some(0), Some(i64::from(wordcraft_doc::MAX_GRID_EVERY)), 1),
+            )
+            .enabled_when_in("show", [true]),
             Param::new("hiddenGrid", tl!("Snap to the grid while it is hidden").to_string(), ParamKind::bool(false)).enabled_when_in("show", [false]),
         ];
         ParamDialog::command("gridSettings", tl!("Grid and Guides").to_string(), params).values(Bind::bound(fields)).alt_resets(false)
@@ -832,6 +878,28 @@ fn settle_grid_settings(app: &mut WordApp, _: &Context, id: DialogId) -> Settle 
         for (key, old) in [("horizontal", settings.grid_h), ("vertical", settings.grid_v)] {
             if let Some(n) = f.number(key).filter(|n| n.is_finite()).map(|n| n.clamp(1.0, 288.0))
                 && (n - f64::from(old)).abs() > 1e-6
+            {
+                spacing.insert(key.into(), json!(n));
+            }
+        }
+        let margins = on("useMargins", true);
+        if margins != settings.grid_origin.is_none() {
+            spacing.insert("useMargins".into(), json!(margins));
+        }
+        if !margins {
+            // Leaving the margins sends both places; a kept origin sends only what changed.
+            let old = settings.grid_origin.map(|o| o.map(f64::from));
+            for (i, key) in ["horizontalOrigin", "verticalOrigin"].into_iter().enumerate() {
+                if let Some(n) = f.number(key).filter(|n| n.is_finite()).map(|n| n.clamp(0.0, f64::from(wordcraft_doc::MAX_GRID_ORIGIN)))
+                    && old.is_none_or(|o| (n - o[i]).abs() > 1e-6)
+                {
+                    spacing.insert(key.into(), json!(n));
+                }
+            }
+        }
+        for (i, key) in ["horizontalEvery", "verticalEvery"].into_iter().enumerate() {
+            if let Some(n) = f.int(key).map(|n| n.clamp(0, i64::from(wordcraft_doc::MAX_GRID_EVERY)))
+                && n != i64::from(settings.grid_every[i])
             {
                 spacing.insert(key.into(), json!(n));
             }

@@ -525,3 +525,38 @@ fn selection_pane_selects_and_hides_a_shape() {
     h.run_steps(3);
     assert!(!hidden(&mut h), "and shows it again");
 }
+
+/// Selection Pane: F2 on a name opens a field in its place, with the focus; Enter keeps the typed name, Escape the old
+/// one, and the row has the focus again.
+#[test]
+fn selection_pane_renames_in_place() {
+    use egui_kittest::kittest::Queryable;
+    use serde_json::json;
+
+    let mut app = crate::WordApp::new(wordcraft_engine::Session::new(wordcraft_doc::Document::from_text("Hello")), crate::Services::default());
+    app.run("insert.shape", json!({"kind": "rectangle"})).unwrap();
+    app.run("select.collapse", json!({})).unwrap();
+    app.run("view.selectionPane", json!({"value": true})).unwrap();
+    let name = |h: &mut egui_kittest::Harness<'_, crate::WordApp>| {
+        h.state_mut().session.run("arrange.selectionPane", &json!({})).unwrap()[0]["name"].as_str().unwrap().to_owned()
+    };
+    let mut h = pane_harness(app);
+    let first = name(&mut h);
+    let rename = |h: &mut egui_kittest::Harness<'_, crate::WordApp>, label: &str, typed: &str, key: egui::Key| {
+        h.get_by_label(label).focus();
+        h.run_steps(2);
+        h.key_press(egui::Key::F2);
+        h.run_steps(3);
+        assert!(h.get_by_label("Name").is_focused(), "the name field takes the focus");
+        h.get_by_label("Name").type_text(typed);
+        h.run_steps(2);
+        h.key_press(key);
+        h.run_steps(3);
+        assert!(h.query_by_label("Name").is_none(), "the field closes");
+    };
+    rename(&mut h, &first, "Logo", egui::Key::Escape);
+    assert_eq!(name(&mut h), first, "Escape keeps the old name");
+    assert!(h.get_by_label(&first).is_focused(), "the row takes the focus back");
+    rename(&mut h, &first, "Logo", egui::Key::Enter);
+    assert_eq!(name(&mut h), "Logo", "Enter keeps the typed one");
+}

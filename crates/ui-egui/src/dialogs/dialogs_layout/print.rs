@@ -85,6 +85,11 @@ pub struct EnvelopeForm {
     /// Envelope Options: where each address goes and in what font; left empty, the usual places.
     pub delivery_options: AddressOptions,
     pub return_options: AddressOptions,
+    /// Printing Options: how the envelope goes into the printer, as the document last kept it (or the first method).
+    pub feed: wordcraft_doc::EnvelopeFeed,
+    /// The document kept a feed when the dialog opened: it is sent back even unchanged.
+    #[serde(skip)]
+    pub had_feed: bool,
     /// The document's region, whose decimal separator words the size labels.
     #[serde(skip)]
     pub region: Region,
@@ -104,6 +109,8 @@ impl EnvelopeForm {
             size: 0,
             delivery_options: AddressOptions::default(),
             return_options: AddressOptions::default(),
+            feed: app.session.doc.settings.envelope_feed.unwrap_or_default(),
+            had_feed: app.session.doc.settings.envelope_feed.is_some(),
             // PLAN: assumed `Session::region()` (`engine/src/session/query.rs:164`) gives a `Region` that is `Clone`.
             region: app.session.region().clone(),
             unit: app.session.units(),
@@ -114,14 +121,19 @@ impl EnvelopeForm {
     pub fn params(&self, add: bool) -> Value {
         let size = ENVELOPE_SIZES.get(self.size).map_or("Envelope #10", |s| s.0);
         let ret = if self.omit_return { "" } else { self.ret.as_str() };
-        json!({
+        let mut v = json!({
             "delivery": self.delivery,
             "return": ret,
             "size": size,
             "add": add,
             "deliveryFormat": self.delivery_options.params(),
             "returnFormat": self.return_options.params(),
-        })
+        });
+        // A feed the document never had and nobody chose stays unset.
+        if self.had_feed || self.feed != wordcraft_doc::EnvelopeFeed::default() {
+            v["feed"] = json!({"method": self.feed.method.name(), "faceDown": self.feed.face_down, "clockwise": self.feed.clockwise});
+        }
+        v
     }
 }
 
@@ -156,6 +168,7 @@ impl WordForm for EnvelopeForm {
         Section::fixed(tl!("Delivery address options")).show(ui, |ui, _| self.delivery_options.show(ui, unit, true));
         let omit = self.omit_return;
         Section::fixed(tl!("Return address options")).show(ui, |ui, _| self.return_options.show(ui, unit, !omit));
+        Section::fixed(tl!("Printing options")).show(ui, |ui, _| feed_options(ui, &mut self.feed));
         self.ready()
     }
     fn commands(&self) -> Vec<(String, Value)> {
@@ -167,6 +180,38 @@ impl WordForm for EnvelopeForm {
     fn extra(&mut self, _at: usize) -> Vec<(String, Value)> {
         vec![("mailings.envelopes".into(), self.params(false))]
     }
+}
+
+/// Envelope Options › Printing Options: where the envelope goes into the tray, which side up, and which way it is
+/// turned. Kept with the document; printing does not apply it yet, which the section says.
+fn feed_options(ui: &mut egui::Ui, feed: &mut wordcraft_doc::EnvelopeFeed) {
+    use wordcraft_doc::FeedMethod;
+    let mut method = FeedMethod::ALL.iter().position(|m| *m == feed.method).unwrap_or(0);
+    RadioGroup::new(tl!("Feed method"), Bind::bound(&mut method)).show(ui, |ui, _| {
+        for (i, label) in [
+            tl!("Lying across, at the left of the tray"),
+            tl!("Lying across, in the middle of the tray"),
+            tl!("Lying across, at the right of the tray"),
+            tl!("Standing, at the left of the tray"),
+            tl!("Standing, in the middle of the tray"),
+            tl!("Standing, at the right of the tray"),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            Radio::new(i).label(label).show(ui);
+        }
+    });
+    feed.method = FeedMethod::ALL.get(method).copied().unwrap_or_default();
+    let mut down = u8::from(feed.face_down);
+    RadioGroup::new(tl!("Side up"), Bind::bound(&mut down)).show(ui, |ui, _| {
+        Radio::new(0u8).label(tl!("Face up")).show(ui);
+        Radio::new(1u8).label(tl!("Face down")).show(ui);
+    });
+    feed.face_down = down == 1;
+    Checkbox::new(Bind::bound(&mut feed.clockwise)).label(tl!("Clockwise rotation")).show(ui);
+    Text::new(tl!("Kept with the document. Printing does not use it yet: set the envelope's position in the printer's own settings.").to_owned())
+        .show(ui);
 }
 
 /// Opens Envelopes on the selected address.

@@ -1767,3 +1767,20 @@ fn a_dragged_shape_snaps_to_the_shown_grid() {
     let landed = h.state_mut().session.layout().object(&Pos::body(0, 0), 0).unwrap().rect;
     assert!((landed.x - line).abs() < 0.05, "the left edge lands on the grid line at {line}: {landed:?}");
 }
+
+/// Grid and Guides' origin: the snapping grid counts from it, not from the margins, and still covers the page before
+/// it.
+#[test]
+fn the_snapping_grid_counts_from_its_origin() {
+    use wordcraft_geom::Rect as GeomRect;
+    use wordcraft_layout::Page;
+    let pg = Page { w: 612.0, h: 792.0, markup: 0.0, body: GeomRect::new(72.0, 72.0, 468.0, 648.0), ..Page::default() };
+    let to = SnapTo { guides: false, objects: false, grid: true };
+    let at_margins = snap_targets(&pg, None, to, Some(SnapGrid { step: (36.0, 36.0), origin: (72.0, 72.0) }));
+    let moved = snap_targets(&pg, None, to, Some(SnapGrid { step: (36.0, 36.0), origin: (80.0, 90.0) }));
+    assert!(has_target(&at_margins, Axis::Y, SnapKind::Grid, 72.0) && !has_target(&at_margins, Axis::Y, SnapKind::Grid, 80.0));
+    assert!(has_target(&moved, Axis::Y, SnapKind::Grid, 80.0), "a vertical line through the origin: {moved:?}");
+    assert!(has_target(&moved, Axis::X, SnapKind::Grid, 90.0), "a horizontal line through the origin");
+    assert!(has_target(&moved, Axis::Y, SnapKind::Grid, 80.0 - 36.0), "and lines before it");
+    assert!(!has_target(&moved, Axis::Y, SnapKind::Grid, 72.0), "none at the margin any more");
+}

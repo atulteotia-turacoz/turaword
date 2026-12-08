@@ -174,6 +174,10 @@ pub struct Float {
     /// decorative mark). See [`InlineObject::alt_text`].
     #[serde(skip_serializing_if = "AltText::is_empty")]
     pub alt: AltText,
+    /// The name the Selection Pane lists it by (Word keeps it in `wp:docPr/@name`); empty: a name
+    /// made from its kind and place in the document. At most [`MAX_OBJECT_NAME`] characters.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub name: String,
     /// Hidden (`wp:docPr/@hidden`, VML `visibility:hidden`): kept and saved, but neither drawn nor
     /// laid out, as Word for Windows does (Word for Mac draws hidden VML shapes).
     #[serde(skip_serializing_if = "is_false")]
@@ -197,6 +201,9 @@ pub struct Float {
     #[serde(skip_serializing_if = "is_false")]
     pub bare_turn: bool,
 }
+
+/// Longest object name kept (characters).
+pub const MAX_OBJECT_NAME: usize = 255;
 
 /// Longest alternative text kept (characters): hostile files and commands are capped.
 pub const MAX_ALT_TEXT: usize = 10_000;

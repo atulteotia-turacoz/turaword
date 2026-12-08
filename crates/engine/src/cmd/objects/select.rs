@@ -398,6 +398,24 @@ pub(super) fn show_object(s: &mut Session, v: &Value) -> CmdResult {
     Ok(json!({"count": targets.len(), "visible": targets.iter().all(|t| t.1)}))
 }
 
+/// Selection Pane rename: gives the object at Selection Pane index `index` the name `name`; an empty name
+/// returns it to the name made from its kind and place.
+pub(super) fn rename_object(s: &mut Session, v: &Value) -> CmdResult {
+    let n = p::u64(v, "index").ok_or_else(|| CmdError::Params("`index`: the object's Selection Pane index".into()))?;
+    let n = usize::try_from(n).unwrap_or(usize::MAX);
+    let name = p::str(v, "name").ok_or_else(|| CmdError::Params("`name` is required (empty: the default name)".into()))?;
+    let name: String = name.trim().chars().filter(|c| !c.is_control()).take(wordcraft_doc::para::MAX_OBJECT_NAME).collect();
+    let (pos, _) = all_objects(s).into_iter().nth(n).ok_or_else(|| CmdError::Failed("no such object".into()))?;
+    // The object itself, not a canvas member picked inside it.
+    let para = s.doc.para_mut(pos.story, &pos.path)?;
+    let o = para.object_at_mut(pos.off).ok_or_else(|| CmdError::Failed("object vanished".into()))?;
+    let f = o.float_mut().ok_or_else(|| CmdError::Disabled("this object can't be named".into()))?;
+    f.name = name;
+    para.touch();
+    let list = objects_list(s, &Value::Null)?;
+    Ok(list.get(n).cloned().unwrap_or(Value::Null))
+}
+
 pub(super) fn objects_list(s: &mut Session, _: &Value) -> CmdResult {
     Ok(Value::Array(
         all_objects(s)
@@ -411,6 +429,7 @@ pub(super) fn objects_list(s: &mut Session, _: &Value) -> CmdResult {
                     InlineObject::Group { .. } => ("group", format!("Group {}", i + 1)),
                     _ => ("object", format!("Object {}", i + 1)),
                 };
+                let name = o.frame().map(|(_, _, f)| f.name.clone()).filter(|n| !n.is_empty()).unwrap_or(name);
                 let hidden = o.frame().is_some_and(|(_, _, f)| f.hidden);
                 let inline = o.frame().is_none_or(|(_, _, f)| f.wrap == Wrap::Inline);
                 json!({"index": i, "kind": kind, "name": name, "pos": crate::cmd::pos_json(&pos), "size": obj_size(&o), "hidden": hidden, "inline": inline})
