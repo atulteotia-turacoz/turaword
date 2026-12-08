@@ -436,3 +436,44 @@ fn shared_base64_preserves_command_payload_bytes() {
     assert_eq!(super::objects::base64_decode("Z g\n"), Some(b"f".to_vec()));
     assert_eq!(super::objects::base64_decode("!!!!"), None);
 }
+
+/// Insert › Online Video: a 16:9 poster linked to the video, from an address or an embed code; a bad address is
+/// refused, and the link and title come back from a .docx.
+#[test]
+fn online_video_is_a_linked_poster_that_round_trips_through_docx() {
+    let mut s = Session::new(wordcraft_doc::Document::new());
+    let r = s.run("insert.video", &json!({"url": "https://www.example.com/watch?v=abc", "title": "Launch talk"})).unwrap();
+    assert_eq!(r["plays"], "browser");
+    let (w, h) = (r["width"].as_f64().unwrap(), r["height"].as_f64().unwrap());
+    assert!(w > h && ((w / h) - 16.0 / 9.0).abs() < 0.01, "{w} x {h}");
+    let poster = s.doc.media.get(r["media"].as_str().unwrap()).unwrap();
+    let pic = image::load_from_memory(poster).unwrap().to_rgba8();
+    let (cx, cy) = (pic.width() / 2, pic.height() * 2 / 5);
+    let lum = |p: &image::Rgba<u8>| u32::from(p[0]) + u32::from(p[1]) + u32::from(p[2]);
+    assert!(lum(pic.get_pixel(4, 4)) < 200, "a dark frame");
+    assert!(lum(pic.get_pixel(cx - pic.height() / 8, cy)) > lum(pic.get_pixel(4, 4)) + 300, "a light play button");
+    let para = s.doc.para_at(&Pos::body(0, 0)).unwrap();
+    assert_eq!(para.props_of_char(0).link.as_deref(), Some("https://www.example.com/watch?v=abc"));
+
+    // An embed code gives its src; without a title the site's name is the title.
+    let embed = "<iframe width=\"560\" data-src=\"x\" src=\"//player.example.org/embed/9?a=1&amp;b=2\"></iframe>";
+    let r = s.run("insert.video", &json!({ "embed": embed })).unwrap();
+    assert_eq!(r["url"], "https://player.example.org/embed/9?a=1&b=2");
+    assert_eq!(r["title"], "player.example.org");
+    for bad in [
+        json!({"url": "javascript:alert(1)"}),
+        json!({"url": "file:///etc/passwd"}),
+        json!({"url": "https://"}),
+        json!({"url": "https://example.com/a b"}),
+        json!({"url": format!("https://example.com/{}", "a".repeat(3000))}),
+        json!({"embed": "<iframe></iframe>"}),
+    ] {
+        assert!(s.run("insert.video", &bad).is_err(), "{bad}");
+    }
+
+    let back = wordcraft_docx::read(&wordcraft_docx::write(&s.doc).unwrap()).unwrap();
+    let para = back.para_at(&Pos::body(0, 0)).unwrap();
+    assert_eq!(para.props_of_char(0).link.as_deref(), Some("https://www.example.com/watch?v=abc"));
+    let Some(InlineObject::Image { float, .. }) = para.objects.first() else { panic!("the poster is a picture") };
+    assert_eq!(float.alt.title, "Launch talk");
+}

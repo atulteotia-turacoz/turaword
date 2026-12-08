@@ -270,6 +270,7 @@ fn controls(tab: &str) -> Vec<Control> {
             c("Icons", "insert.icon"),
             c("Diagram", "insert.smartArt"),
             c("Chart", "insert.chart"),
+            c("Online Video", "insert.video"),
             d("Link", "link"),
             d("Bookmark", "bookmark"),
             c("Cross-reference", "insert.crossReference"),

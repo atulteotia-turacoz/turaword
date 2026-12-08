@@ -33,6 +33,7 @@ pub(crate) fn open(app: &mut WordApp, name: &str, _params: &Value, parent: Optio
         }
         "tableCellMargins" => open_cell_margins(app, &ctx, parent),
         "signatureLine" => Some(open_signature_line(app, &ctx, parent)),
+        "insertVideo" => Some(open_insert_video(app, &ctx, parent)),
         "saveQuickPart" => open_save_quick_part(app, &ctx, parent),
         "greetingLine" => Some(open_greeting_line(app, &ctx, parent)),
         "addressBlock" => Some(open_address_block(app, &ctx, parent)),
@@ -168,6 +169,47 @@ fn settle_signature_line(app: &mut WordApp, _: &Context, id: DialogId) -> Settle
         let signer = result.fields.text("signer").unwrap_or_default().trim().to_string();
         let title = result.fields.text("title").unwrap_or_default().trim().to_string();
         app.run("insert.signatureLine", json!({"signer": signer, "title": title})).map(|_| ())
+    })
+}
+
+/// Insert › Media › Online Video: the video's address or its embed code, and a title for the picture. WordCraft has
+/// no web view, so the note says where the video plays: in the browser, from the picture's link.
+fn open_insert_video(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>) -> DialogId {
+    let fields = DialogFields::from_pairs([("source", ""), ("title", "")]);
+    let dialog = HostedParamDialog::new(ctx, "insertVideo", fields, |fields| {
+        let ready = fields.text("source").is_some_and(|s| !s.trim().is_empty());
+        let params = vec![
+            Param::new("source", tl!("Video address or embed code").to_string(), ParamKind::text(""))
+                .max_chars(wordcraft_engine::cmd::insert::MAX_VIDEO_URL * 4)
+                .field_chars(48),
+            Param::new("title", tl!("Title (optional)").to_string(), ParamKind::text("")).max_chars(255).field_chars(48),
+        ];
+        ParamDialog::command("insertVideo", tl!("Online Video").to_string(), params)
+            .ok_label(Label::from(tl!("Insert")))
+            .ok_enabled(ready)
+            .footer_note(Label::from(tl!(
+                "WordCraft can't play video inside the document. It inserts a picture linked to the video: Ctrl+click it (⌘+click on a Mac) to watch in your browser."
+            )))
+            .values(Bind::bound(fields))
+            .alt_resets(false)
+    });
+    open_hosted(app, parent, dialog, settle_insert_video)
+}
+
+fn settle_insert_video(app: &mut WordApp, _: &Context, id: DialogId) -> Settle {
+    settle_with(app, id, |app, result| {
+        let source = result.fields.text("source").unwrap_or_default().trim().to_string();
+        let title = result.fields.text("title").unwrap_or_default().trim().to_string();
+        if source.is_empty() {
+            return Err(tl!("Type the video's address or paste its embed code.").to_string());
+        }
+        // An embed code is markup (`<iframe …>`); anything else is the address.
+        let key = if source.starts_with('<') { "embed" } else { "url" };
+        let mut params = json!({ key: source });
+        if !title.is_empty() {
+            params["title"] = json!(title);
+        }
+        app.run("insert.video", params).map(|_| ())
     })
 }
 

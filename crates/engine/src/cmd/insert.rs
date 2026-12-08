@@ -12,6 +12,7 @@ mod header_footer;
 mod items;
 mod links;
 mod objects;
+mod video;
 
 pub(crate) use header_footer::saved_copy;
 use header_footer::{create_hf, edit_hf, header_footer, new_empty_headers, strip_headers};
@@ -25,6 +26,7 @@ pub use links::{bookmark_name_ok, bookmark_range, bookmark_span, selection_is_on
 pub use objects::{MAX_TABLE_ROWS, base64_decode, base64_encode};
 use objects::{icon, shape, table, text_box};
 pub(crate) use objects::{image_ext, picture};
+pub use video::{MAX_VIDEO_URL, embed_source, host_of, video_url};
 
 /// Command specifications for the Insert ribbon tab and menu.
 pub fn specs() -> Vec<CommandSpec> {
@@ -44,6 +46,11 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("insert.coverPage", "Cover Page", "Insert › Pages", cover_page).params(r#"{"title"?: string, "subtitle"?: string, "author"?: string}"#),
         CommandSpec::new("insert.table", "Table", "Insert › Tables", table).params(r#"{"rows": n, "cols": n, "style"?: string}"#),
         CommandSpec::new("insert.picture", "Pictures", "Insert › Illustrations", picture).params(r#"{"path"?: string, "data"?: base64, "width"?: pt, "alt"?: string}"#),
+        // A picture standing for a web video, linked to it: WordCraft has no web view, so the video plays in the
+        // browser (Ctrl/⌘+click the picture), never inside the document.
+        CommandSpec::new("insert.video", "Online Video", "Insert › Media", video::video).params(
+            r#"{"url"?: "http(s)://…" (at most 2048 bytes), "embed"?: "<iframe src=…>" (its src is the address), "title"?: string, "width"?: pt} (no url or embed: the Online Video dialog). The picture is a poster WordCraft draws, linked to the video; the video plays in the browser, not in the document. Saved in .docx as the picture's link and title, not as Word's web-video properties"#,
+        ),
         CommandSpec::new("insert.icon", "Icons", "Insert › Illustrations", icon)
             .params(r#"{"id"?: string (omit to list the library), "color"?: "RRGGBB", "size"?: pt, "query"?: string, "category"?: string}"#),
         CommandSpec::new("insert.shape", "Shapes", "Insert › Illustrations", shape)

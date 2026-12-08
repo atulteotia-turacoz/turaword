@@ -192,6 +192,7 @@ static WORDCRAFT_ICONS_TABLE: &[(&str, &[u8])] = &[
     ("object", include_bytes!("../icons/object.svg")),
     ("onePage", include_bytes!("../icons/onePage.svg")),
     ("onlinePicture", include_bytes!("../icons/onlinePicture.svg")),
+    ("onlineVideo", include_bytes!("../icons/onlineVideo.svg")),
     ("wordcraft.open", include_bytes!("../icons/open.svg")),
     ("options", include_bytes!("../icons/options.svg")),
     ("orientation", include_bytes!("../icons/orientation.svg")),

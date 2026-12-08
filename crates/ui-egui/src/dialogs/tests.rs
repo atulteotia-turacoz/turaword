@@ -1801,6 +1801,7 @@ fn every_dialog_name_opens_its_dialog_or_none() {
         "tableOfAuthorities",
         "organizeQuickParts",
         "signatureLine",
+        "insertVideo",
         "greetingLine",
         "addressBlock",
         "renameDocument",
@@ -2770,6 +2771,30 @@ fn the_signature_line_button_asks_for_the_signer() {
     let mut session = Session::new(wordcraft_doc::Document::new());
     session.run("insert.signatureLine", &json!({})).unwrap();
     assert!(session.doc.plain_text(wordcraft_doc::StoryRef::Body).contains("____"), "a script still gets a bare line");
+}
+
+/// Insert › Media › Online Video asks for the address or embed code, says the video plays in the browser, and
+/// inserts a picture linked to the video; an address that isn't the web's keeps the dialog open with the reason.
+#[test]
+fn the_online_video_button_asks_for_the_address_and_links_the_picture() {
+    use egui_kittest::kittest::Queryable;
+    let mut app = app_with("");
+    assert_eq!(app.run("insert.video", json!({})).unwrap(), json!({"pending": "insertVideo"}));
+    let mut h = app_harness(app);
+    h.run_steps(4);
+    assert!(is_open(h.state(), "insertVideo"));
+    assert!(h.query_by_label_contains("in your browser").is_some(), "the note says where the video plays");
+    set_text_field(&mut h, "Video address or embed code", "ftp://example.com/v");
+    press(&mut h, "Insert");
+    assert!(is_open(h.state(), "insertVideo"), "a non-web address is refused");
+    set_text_field(&mut h, "Video address or embed code", "<iframe src=\"https://video.example.com/embed/7\"></iframe>");
+    set_text_field(&mut h, "Title (optional)", "Demo");
+    press(&mut h, "Insert");
+    assert!(!is_open(h.state(), "insertVideo"));
+    let doc = &h.state().session.doc;
+    let para = doc.para_at(&wordcraft_doc::Pos::body(0, 0)).unwrap();
+    let off = para.text.find(wordcraft_doc::para::OBJ).expect("a picture was inserted");
+    assert_eq!(para.props_of_char(off).link.as_deref(), Some("https://video.example.com/embed/7"));
 }
 
 /// Insert › Quick Parts › Organize Quick Parts lists every saved part with its gallery and place; Insert puts the one
