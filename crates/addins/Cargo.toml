@@ -1,0 +1,22 @@
+[package]
+name = "wordcraft-addins"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "WordCraft add-ins: the add-ins folder, manifests, installing from a folder, a zip or the person's own store, and calling add-ins over JSON lines or HTTPS"
+
+[lints]
+workspace = true
+
+[dependencies]
+wordcraft-engine = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+
+# Running programs and reaching the network: the desktop app and the CLI only.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+wordcraft-control-key = { workspace = true }
+craft-zip = { workspace = true }
+# Blocking HTTPS with rustls, as the font store already builds it: no new crate in the tree.
+ureq = { version = "3", default-features = false, features = ["rustls"] }

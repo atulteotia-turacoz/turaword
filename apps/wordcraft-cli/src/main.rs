@@ -1066,6 +1066,8 @@ fn main() -> ExitCode {
     // Language packs installed in the suite's font store are used; `proof.installPack` installs
     // only while the person has turned downloading on in the app.
     wordcraft_engine::packs::use_font_store(false);
+    // Add-ins installed in the settings folder's `add-ins/` (Insert › Get Add-ins in the app).
+    wordcraft_addins::install(None);
     if let Some(source) = wordcraft_engine::packs::index_override() {
         eprintln!("wordcraft-cli: Language packs come from a test source: {source}");
     }

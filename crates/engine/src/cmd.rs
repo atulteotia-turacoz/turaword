@@ -1,6 +1,7 @@
 //! Command implementations, one module per area. Each module exposes `specs()`.
 
 pub mod accessibility;
+pub mod addins;
 pub mod asian_layout;
 pub mod canvas;
 pub mod caret;
@@ -100,6 +101,7 @@ pub fn registry() -> Registry {
     v.extend(page_fill::specs());
     v.extend(model3d::specs());
     v.extend(screenshot::specs());
+    v.extend(addins::specs());
     v.extend(references::specs());
     v.extend(fields::specs());
     v.extend(mailings::specs());
