@@ -1,0 +1,99 @@
+# WordCraft: where to find the new features
+
+This guide covers the features added in December 2026. For each one it says where it is in the ribbon, what to set up first, and what it doesn't do yet. Menu paths are written as Tab › Group › Button.
+
+## 1. Settings you may need first
+
+| What | Where | When you need it |
+|---|---|---|
+| Screen recording permission (macOS) | System Settings › Privacy & Security › Screen & System Audio Recording: turn on WordCraft, then restart WordCraft | Before the first Screenshot |
+| Add-in store address | Insert › Add-ins › Get Add-ins: type the address of your store, then pick Use This Store | Before installing add-ins from your server |
+| Installed add-ins folder | macOS: ~/Library/Application Support/WordCraft/add-ins/. Windows: %APPDATA%\WordCraft\add-ins\. Linux: ~/.config/wordcraft/add-ins/ | To see or copy add-ins by hand |
+| Your user name (used by Block Authors) | File › Options › General › User name | Before blocking paragraphs |
+| Interface unit (inches or centimetres) | File › Options › Advanced › Measurement units | Envelope and label sizes use it |
+
+## 2. Add-ins: Translate, grammar checkers, pictures, handwriting
+
+WordCraft can hand work to add-ins: small programs, or web services on your own server. There is no WordCraft store. The store is a folder on your own web server.
+
+| Feature | Where | Needs |
+|---|---|---|
+| Get Add-ins | Insert › Add-ins › Get Add-ins | A store address (section 1) |
+| My Add-ins (installed list, Remove, install from a folder, zip or address) | Insert › Add-ins › My Add-ins | Nothing |
+| Translate | Review › Language › Translate | A translate add-in |
+| Grammar check, as Grammarly does | Review › Proofing › Check with Add-ins | A proofing add-in |
+| Online Pictures | Insert › Illustrations › Online Pictures | A pictures add-in |
+| Handwriting for Ink Equation | Used by Insert › Equation › Ink Equation | A handwriting add-in |
+
+How to set up your own store:
+
+1. Put index.json and the add-in zip files in one folder on any web server that serves HTTPS (nginx, Apache, Caddy, a storage bucket).
+2. In WordCraft open Insert › Add-ins › Get Add-ins, type the folder's address and pick Use This Store.
+3. Pick an add-in and Install. WordCraft shows the publisher and warns that the add-in runs code on this computer.
+
+The file formats and a small example add-in are in docs/addins.md. Plain http works only to this computer (127.0.0.1), for testing.
+
+Not yet: no sandbox and no signature check on downloads. Grammar issues show in their own list, not underlined as you type.
+
+## 3. Insert tab
+
+| Feature | Where | How it works | Not yet |
+|---|---|---|---|
+| Screenshot | Insert › Illustrations › Screenshot | After 3 seconds the screen is captured. Bring the window you want to the front during the countdown. In Screen Clipping, drag (or type X, Y, Width, Height) and pick Insert, or Insert Whole Screen | No list of open windows; only the main screen |
+| 3D Models | Insert › Illustrations › 3D Models | Pick an STL or OBJ file. It goes in as a shaded picture | It can't be turned with the mouse afterwards; one colour; no FBX or GLB |
+| Online Video | Insert › Media › Online Video | Paste the video address or embed code, add a title, Insert. Ctrl+click (⌘+click on a Mac) plays it in the browser | Doesn't play inside the document; Word opens it as a linked picture |
+| Online Pictures | Insert › Illustrations › Online Pictures | Search, pick a result, Insert | Needs a pictures add-in |
+| Ink Equation | Insert › Equation menu › Ink Equation (also Equation › Tools) | Write with mouse or pen (Write, Erase, Clear). Type or correct the equation in the box below, then Insert | Recognition needs a handwriting add-in; without one, type the equation |
+
+## 4. Home and Layout tabs
+
+| Feature | Where | How it works | Not yet |
+|---|---|---|---|
+| Asian Layout | Home › Paragraph › Asian Layout | Combine Characters, Two Lines in One, Character Scaling | Fit Text |
+| Set Default Paste | Home › Clipboard › Paste menu › Set Default Paste | Choose what Ctrl+V keeps, from this document and from other programs | Picture placement, style conflicts |
+| Selection Pane | Home › Editing › Select › Selection Pane, or Layout › Arrange › Selection Pane | Select, hide or show objects, listed topmost first. Double-click or F2 to rename; names are saved in .docx. Bring Forward and Send Backward change the stacking order | Objects in tables, headers and text boxes keep their order |
+| Grid and Guides | Layout › Arrange › Align › Grid Settings | Snap to guides, objects and the grid; grid spacing; grid origin (the margins, or a point you choose); show every Nth line | Paragraph guides |
+
+## 5. Design tab
+
+| Feature | Where | How it works | Not yet |
+|---|---|---|---|
+| Fill Effects | Design › Page Background › Page Color › Fill Effects | Gradient (5 directions), 14 patterns, 8 textures, or a picture, behind every page | Transparency, preview |
+
+## 6. Mailings tab
+
+| Feature | Where | How it works | Not yet |
+|---|---|---|---|
+| Envelope Options | Mailings › Create › Envelopes: the Delivery and Return address options sections | Font, size, and place from the left and top edge for each address | |
+| Envelope printing options | Mailings › Create › Envelopes: Printing options section | Feed method, face up or down, clockwise. When you print (or Save these pages as PDF), the envelope page is turned and placed for the feed; the letter's pages are unchanged | Face up or down is left to the printer; left, center and right differ only when a paper size is chosen in the print settings |
+| Custom labels | Mailings › Create › Labels: Label › Custom label… | Page size, label size, margins, pitches, number across and down. A sheet that doesn't fit is refused | Label vendors' lists |
+
+## 7. Review tab
+
+| Feature | Where | How it works | Not yet |
+|---|---|---|---|
+| Block Authors | Review › Protect › Block Authors (menu: Unblock All) | Locks the selected paragraphs for your user name. Other authors can't change them. A lock with your name shows in the margin. Saved in .docx | Only on this computer; there is no network co-authoring yet |
+| Translate | Review › Language › Translate | Pick the target language, then Insert or Copy | Needs a translate add-in |
+| Check with Add-ins | Review › Proofing › Check with Add-ins | Lists what proofing add-ins found | Needs a proofing add-in |
+
+The design for a co-authoring server is in docs/coauthoring-server.md. It covers what runs on the server, the messages, how locks are given and released, security, and deploying on Linux.
+
+## 8. View tab and Read Mode
+
+| Feature | Where | How it works | Not yet |
+|---|---|---|---|
+| Read Mode Layout | View › Views › Read Mode, then View › Layout in Read Mode | Column Layout (text in columns) or Paper Layout (the printed pages, one or two at a time). Arrow keys and Page Up/Down turn pages | Paper Layout turns one page at a time |
+
+## 9. For scripts and agents
+
+Every feature above is also a command: wordcraft-cli run, the MCP server, and the control channel can use it. Some examples: insert.screenshot, insert.model3d, insert.video, insert.inkEquation, review.translate, review.blockAuthors, addins.install, design.pageFill, mailings.labels. To list all commands with their parameters, run wordcraft-cli commands.
+
+## 10. Stacking order of objects
+
+Layout › Arrange has these choices, in the Bring Forward and Send Backward buttons and their menus:
+
+- Bring Forward and Send Backward move an object one step up or down among the objects on its page.
+- Bring to Front and Send to Back move it to the top or the bottom.
+- Bring in Front of Text and Send Behind Text move it between the layer in front of the text and the layer behind it.
+
+The order is saved in .docx.
