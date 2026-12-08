@@ -305,7 +305,7 @@ impl WordForm for AddinsForm {
 
     fn body(&mut self, ui: &mut Ui, _cx: &mut FormCx<'_, '_>, asks: &mut Vec<Asks>) -> bool {
         if !self.available {
-            Notice::new(Tone::Neutral, Label::from(addins::unavailable())).layout(NoticeLayout::Inline).show(ui);
+            Notice::new(Tone::Neutral, Label::from(crate::i18n::t(&addins::unavailable()).to_string())).layout(NoticeLayout::Inline).show(ui);
             return true;
         }
         let ctx = ui.ctx().clone();
@@ -509,7 +509,7 @@ impl WordForm for TranslateForm {
     fn body(&mut self, ui: &mut Ui, _cx: &mut FormCx<'_, '_>, asks: &mut Vec<Asks>) -> bool {
         let Some(translator) = self.translator.clone() else {
             let why = if addins::host().is_some() { addins::none_installed(TRANSLATE) } else { addins::unavailable() };
-            Notice::new(Tone::Neutral, Label::from(why)).layout(NoticeLayout::Inline).show(ui);
+            Notice::new(Tone::Neutral, Label::from(crate::i18n::t(&why).to_string())).layout(NoticeLayout::Inline).show(ui);
             if addins::host().is_some() && Button::new(Label::from(tl!("Get Add-ins…").to_string())).show(ui).clicked() {
                 asks.push(Asks::Open("addins".into(), Value::Null));
             }
@@ -714,7 +714,7 @@ impl WordForm for OnlinePicturesForm {
     fn body(&mut self, ui: &mut Ui, _cx: &mut FormCx<'_, '_>, asks: &mut Vec<Asks>) -> bool {
         let Some(library) = self.library.clone() else {
             let why = if addins::host().is_some() { addins::none_installed(PICTURES) } else { addins::unavailable() };
-            Notice::new(Tone::Neutral, Label::from(why)).layout(NoticeLayout::Inline).show(ui);
+            Notice::new(Tone::Neutral, Label::from(crate::i18n::t(&why).to_string())).layout(NoticeLayout::Inline).show(ui);
             if addins::host().is_some() && Button::new(Label::from(tl!("Get Add-ins…").to_string())).show(ui).clicked() {
                 asks.push(Asks::Open("addins".into(), Value::Null));
             }
@@ -873,7 +873,7 @@ impl WordForm for AddinIssuesForm {
 
     fn body(&mut self, ui: &mut Ui, _cx: &mut FormCx<'_, '_>, asks: &mut Vec<Asks>) -> bool {
         for e in &self.errors {
-            Notice::new(Tone::Bad, Label::from(e.clone())).layout(NoticeLayout::Inline).show(ui);
+            Notice::new(Tone::Bad, Label::from(crate::i18n::t(e).to_string())).layout(NoticeLayout::Inline).show(ui);
         }
         if self.job.running() {
             Text::new(Label::from(tl!("Checking the document…").to_string())).show(ui);

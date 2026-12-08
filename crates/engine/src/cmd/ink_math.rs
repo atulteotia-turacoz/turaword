@@ -31,10 +31,22 @@ pub type Strokes = Vec<Vec<[f32; 2]>>;
 /// `None` means no recogniser is available (no handwriting add-in is installed or running); the
 /// callers then refuse with [`NO_RECOGNIZER`] or ask for the text. `Some(Err(why))` is a recogniser
 /// that failed or read nothing; `Some(Ok(linear))` is what it read. The add-in host is wired in
-/// here; until it is, this answers `None`.
+/// here: the first installed `handwriting` add-in reads the strokes (`recognize`, docs/addins.md).
 pub fn recognize(s: &Session, strokes: &[Vec<[f32; 2]>]) -> Option<Result<String, String>> {
-    let _ = (s, strokes);
-    None
+    let _ = s;
+    let host = crate::addins::host()?;
+    if crate::addins::with_capability(host.as_ref(), crate::addins::HANDWRITING).is_empty() {
+        return None;
+    }
+    let params = serde_json::json!({"strokes": strokes});
+    Some(crate::addins::call_capability(crate::addins::HANDWRITING, None, "recognize", &params).and_then(|(addin, v)| {
+        v.get("text")
+            .and_then(serde_json::Value::as_str)
+            .map(str::trim)
+            .filter(|t| !t.is_empty())
+            .map(|t| t.chars().take(4096).collect())
+            .ok_or_else(|| format!("{} read no equation in the handwriting", addin.name))
+    }))
 }
 
 pub fn specs() -> Vec<CommandSpec> {

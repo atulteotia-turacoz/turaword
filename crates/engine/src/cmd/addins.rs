@@ -438,6 +438,7 @@ mod tests {
         fn call(&self, id: &str, method: &str, params: &Value) -> Result<Value, String> {
             self.calls.lock().unwrap().push((id.into(), method.into(), params.clone()));
             match method {
+                "recognize" => Ok(json!({"text": "x^2+1"})),
                 "translate" => Ok(json!({"text": params["text"].as_str().unwrap_or("").chars().rev().collect::<String>(), "from": "en"})),
                 "search" => Ok(json!({"results": [{"title": "Red", "data": base64_encode(&red_png())}, {"title": "nothing usable"}]})),
                 // Flags every "teh", and one issue past its paragraph's end.
@@ -472,6 +473,18 @@ mod tests {
         fn fetch(&self, _: &str, _: usize) -> Result<Vec<u8>, String> {
             Ok(red_png())
         }
+    }
+
+    /// Ink Equation reads handwriting through a handwriting add-in; without one it asks for the equation typed.
+    #[test]
+    fn ink_equation_reads_strokes_through_a_handwriting_addin() {
+        let strokes = json!({"strokes": [[[0, 0], [10, 10]], [[10, 0], [0, 10]]]});
+        let mut s = Session::new(wordcraft_doc::Document::new());
+        assert!(with_host(Fake::with(&[("words", "translate")]), || s.run("insert.inkEquation", &strokes)).is_err(), "no handwriting add-in");
+        let before = s.doc.plain_text(wordcraft_doc::StoryRef::Body);
+        let out = with_host(Fake::with(&[("pen", "handwriting")]), || s.run("insert.inkEquation", &strokes)).unwrap();
+        assert_eq!(out["recognized"], true);
+        assert_ne!(s.doc.plain_text(wordcraft_doc::StoryRef::Body), before, "the equation is in");
     }
 
     fn red_png() -> Vec<u8> {
