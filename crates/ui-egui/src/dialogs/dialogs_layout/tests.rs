@@ -574,6 +574,30 @@ fn labels_dialog_builds_a_sheet() {
     assert!(product_label(f.product, &a.session.region()).contains("63.5 × 33.9 mm (A4)"));
 }
 
+/// Label Options › Details: the Custom label entry makes a sheet of its own measurements; Envelope Options put the
+/// delivery address's size into the envelope.
+#[test]
+fn custom_labels_and_envelope_options_reach_the_document() {
+    let mut a = app();
+    assert_eq!(a.run("mailings.labels", json!({})).unwrap(), json!({"pending": "labels"}));
+    let mut f: LabelsForm = form(&mut a);
+    f.text = "Ada".into();
+    f.product = LABEL_PRODUCTS.len();
+    (f.custom.cols, f.custom.rows) = (3, 4);
+    f.custom.width = Some(180.0);
+    f.custom.h_pitch = Some(190.0);
+    a.session.run("mailings.labels", &f.params()).unwrap();
+    assert_eq!(a.session.doc.plain_text(wordcraft_doc::StoryRef::Body).matches("Ada").count(), 12, "3 across, 4 down");
+
+    assert_eq!(a.run("mailings.envelopes", json!({})).unwrap(), json!({"pending": "envelopes"}));
+    let mut e: EnvelopeForm = form(&mut a);
+    e.delivery = "Jo Doe".into();
+    e.delivery_options.size = Some(18.0);
+    a.session.run("mailings.envelopes", &e.params(false)).unwrap();
+    let para = a.session.doc.body.iter().find_map(|b| b.as_para().filter(|p| p.plain_text() == "Jo Doe")).unwrap();
+    assert_eq!(para.props_of_char(0).size, Some(18.0));
+}
+
 /// A `w`×`h` pixel PNG, base64 for `insert.picture`.
 fn png_data(w: u32, h: u32) -> String {
     let img = image::RgbaImage::from_pixel(w, h, image::Rgba([200, 30, 30, 255]));

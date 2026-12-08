@@ -1,6 +1,7 @@
 use craft::ui::choice::{Checkbox, Radio, RadioGroup};
 use craft::ui::contract::{Bind, Entry, Props as _, Show as _, ShowContainer as _};
 use craft::ui::dialog::DialogId;
+use craft::ui::display::Text;
 use craft::ui::patterns::form_dialogs::FormCx;
 use craft::ui::pickers::Select;
 use craft::ui::runtime::env::Label;
@@ -14,6 +15,62 @@ use wordcraft_geom::Region;
 use crate::WordApp;
 use crate::dialogs::host::{Asks, WordForm, labelled, open_form};
 
+/// A length field in the interface unit for a length kept in points; `None` while it is left empty (the default).
+fn length_field(ui: &mut egui::Ui, label: &'static str, pt: &mut Option<f32>, unit: wordcraft_geom::Unit, max_pt: f32, enabled: bool) {
+    let per = unit.pt_per_unit();
+    let shown = pt.map(|v| f64::from(v / per));
+    let out = labelled(ui, label, |name, ui| {
+        NumberField::new(name, Bind::given(shown))
+            .unit_kind(crate::options::unit_kind(unit))
+            .range(0.0..=f64::from(max_pt / per))
+            .enabled(enabled)
+            .show(ui)
+    });
+    if let Some(Some(v)) = out.and_then(|o| o.value().copied()) {
+        *pt = Some((v as f32 * per).clamp(0.0, max_pt));
+    }
+}
+
+/// Envelope Options for one address: its font, size and place from the envelope's left and top edges (points).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AddressOptions {
+    pub font: String,
+    pub size: Option<f32>,
+    pub left: Option<f32>,
+    pub top: Option<f32>,
+}
+
+impl AddressOptions {
+    fn params(&self) -> Value {
+        let mut v = json!({});
+        if !self.font.trim().is_empty() {
+            v["font"] = json!(self.font.trim());
+        }
+        for (k, x) in [("size", self.size), ("left", self.left), ("top", self.top)] {
+            if let Some(x) = x {
+                v[k] = json!(x);
+            }
+        }
+        v
+    }
+
+    fn show(&mut self, ui: &mut egui::Ui, unit: wordcraft_geom::Unit, enabled: bool) {
+        labelled(ui, tl!("Font:"), |name, ui| TextField::new(name, Bind::bound(&mut self.font)).enabled(enabled).show(ui));
+        let mut size = self.size.map(f64::from);
+        if let Some(Some(v)) = labelled(ui, tl!("Size:"), |name, ui| {
+            NumberField::new(name, Bind::given(size)).unit_kind(craft::ui::runtime::env::UnitKind::Points).range(4.0..=72.0).enabled(enabled).show(ui)
+        })
+        .and_then(|o| o.value().copied())
+        {
+            size = Some(v);
+        }
+        self.size = size.map(|s| s as f32);
+        length_field(ui, tl!("From left:"), &mut self.left, unit, 1584.0, enabled);
+        length_field(ui, tl!("From top:"), &mut self.top, unit, 1584.0, enabled);
+    }
+}
+
 // ---------------------------------------------------------------------------------------------
 // Envelopes
 
@@ -25,9 +82,15 @@ pub struct EnvelopeForm {
     pub ret: String,
     pub omit_return: bool,
     pub size: usize,
+    /// Envelope Options: where each address goes and in what font; left empty, the usual places.
+    pub delivery_options: AddressOptions,
+    pub return_options: AddressOptions,
     /// The document's region, whose decimal separator words the size labels.
     #[serde(skip)]
     pub region: Region,
+    /// The interface's length unit, for the options' places.
+    #[serde(skip)]
+    pub unit: wordcraft_geom::Unit,
 }
 
 impl EnvelopeForm {
@@ -39,8 +102,11 @@ impl EnvelopeForm {
             ret: String::new(),
             omit_return: false,
             size: 0,
+            delivery_options: AddressOptions::default(),
+            return_options: AddressOptions::default(),
             // PLAN: assumed `Session::region()` (`engine/src/session/query.rs:164`) gives a `Region` that is `Clone`.
             region: app.session.region().clone(),
+            unit: app.session.units(),
         }
     }
 
@@ -48,7 +114,14 @@ impl EnvelopeForm {
     pub fn params(&self, add: bool) -> Value {
         let size = ENVELOPE_SIZES.get(self.size).map_or("Envelope #10", |s| s.0);
         let ret = if self.omit_return { "" } else { self.ret.as_str() };
-        json!({"delivery": self.delivery, "return": ret, "size": size, "add": add})
+        json!({
+            "delivery": self.delivery,
+            "return": ret,
+            "size": size,
+            "add": add,
+            "deliveryFormat": self.delivery_options.params(),
+            "returnFormat": self.return_options.params(),
+        })
     }
 }
 
@@ -78,6 +151,11 @@ impl WordForm for EnvelopeForm {
             TextField::new(name, Bind::bound(&mut self.ret)).lines(3).enabled(!self.omit_return).show(ui)
         });
         labelled(ui, tl!("Envelope size:"), |name, ui| Select::new(name, Bind::bound(&mut self.size), &sizes).show(ui));
+        // Envelope Options: each address's font and place; empty fields keep the usual ones.
+        let unit = self.unit;
+        Section::fixed(tl!("Delivery address options")).show(ui, |ui, _| self.delivery_options.show(ui, unit, true));
+        let omit = self.omit_return;
+        Section::fixed(tl!("Return address options")).show(ui, |ui, _| self.return_options.show(ui, unit, !omit));
         self.ready()
     }
     fn commands(&self) -> Vec<(String, Value)> {
@@ -132,6 +210,11 @@ pub struct LabelsForm {
     pub col: usize,
     /// One label per recipient (when a recipient list is loaded).
     pub recipients: bool,
+    /// Label Options › Details: the measurements of a label of your own, used when `product` is past the list.
+    pub custom: CustomLabel,
+    /// The interface's length unit, for the custom measurements.
+    #[serde(skip)]
+    pub unit: wordcraft_geom::Unit,
     /// The document's region, whose decimal separator words the product labels.
     #[serde(skip)]
     pub region: Region,
@@ -150,6 +233,8 @@ impl LabelsForm {
             row: 1,
             col: 1,
             recipients: !app.session.merge.rows.is_empty(),
+            custom: CustomLabel::default(),
+            unit: app.session.units(),
             region: app.session.region().clone(),
             has_recipients: !app.session.merge.rows.is_empty(),
         }
@@ -157,12 +242,103 @@ impl LabelsForm {
 
     /// `mailings.labels` parameters.
     pub fn params(&self) -> Value {
-        let id = LABEL_PRODUCTS.get(self.product).map_or("letter-3x10", |p| p.id);
-        let mut v = json!({"text": self.text, "product": id, "fromRecipients": self.recipients && !self.single});
+        let mut v = match LABEL_PRODUCTS.get(self.product) {
+            Some(p) => json!({"text": self.text, "product": p.id, "fromRecipients": self.recipients && !self.single}),
+            None => json!({"text": self.text, "custom": self.custom.params(), "fromRecipients": self.recipients && !self.single}),
+        };
         if self.single {
             v["single"] = json!({"row": self.row, "col": self.col});
         }
         v
+    }
+}
+
+/// Label Options › Details: a label of your own, lengths in points.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CustomLabel {
+    pub a4: bool,
+    pub width: Option<f32>,
+    pub height: Option<f32>,
+    pub cols: usize,
+    pub rows: usize,
+    pub top: Option<f32>,
+    pub side: Option<f32>,
+    pub h_pitch: Option<f32>,
+    pub v_pitch: Option<f32>,
+}
+
+impl Default for CustomLabel {
+    /// 2 across and 5 down of 4" × 2" labels on Letter, half an inch from the top and side.
+    fn default() -> Self {
+        CustomLabel {
+            a4: false,
+            width: Some(288.0),
+            height: Some(144.0),
+            cols: 2,
+            rows: 5,
+            top: Some(36.0),
+            side: Some(13.5),
+            h_pitch: Some(297.0),
+            v_pitch: Some(144.0),
+        }
+    }
+}
+
+impl CustomLabel {
+    fn params(&self) -> Value {
+        let n = |x: Option<f32>| x.unwrap_or(0.0);
+        json!({
+            "paper": if self.a4 { "A4" } else { "Letter" },
+            "width": n(self.width),
+            "height": n(self.height),
+            "cols": self.cols,
+            "rows": self.rows,
+            "top": n(self.top),
+            "side": n(self.side),
+            "hPitch": self.h_pitch.unwrap_or(n(self.width)),
+            "vPitch": self.v_pitch.unwrap_or(n(self.height)),
+        })
+    }
+
+    /// Whether the labels fit their sheet, as `mailings.labels` checks it.
+    fn fits(&self) -> bool {
+        let (pw, ph) = if self.a4 { (595.3, 841.9) } else { (612.0, 792.0) };
+        let (w, h) = (self.width.unwrap_or(0.0), self.height.unwrap_or(0.0));
+        let (hp, vp) = (self.h_pitch.unwrap_or(w).max(w), self.v_pitch.unwrap_or(h).max(h));
+        w >= 9.0
+            && h >= 9.0
+            && self.side.unwrap_or(0.0) + hp * (self.cols.max(1) - 1) as f32 + w <= pw + 0.5
+            && self.top.unwrap_or(0.0) + vp * (self.rows.max(1) - 1) as f32 + h <= ph + 0.5
+    }
+
+    fn show(&mut self, ui: &mut egui::Ui, unit: wordcraft_geom::Unit) {
+        let mut paper = u8::from(self.a4);
+        RadioGroup::new(tl!("Page size"), Bind::bound(&mut paper)).show(ui, |ui, _| {
+            Radio::new(0u8).label(tl!("Letter")).show(ui);
+            Radio::new(1u8).label(tl!("A4")).show(ui);
+        });
+        self.a4 = paper == 1;
+        for (label, slot) in [
+            (tl!("Label width:"), &mut self.width),
+            (tl!("Label height:"), &mut self.height),
+            (tl!("Top margin:"), &mut self.top),
+            (tl!("Side margin:"), &mut self.side),
+            (tl!("Horizontal pitch:"), &mut self.h_pitch),
+            (tl!("Vertical pitch:"), &mut self.v_pitch),
+        ] {
+            length_field(ui, label, slot, unit, 842.0, true);
+        }
+        for (label, slot, max) in [(tl!("Number across:"), &mut self.cols, 10.0), (tl!("Number down:"), &mut self.rows, 40.0)] {
+            if let Some(Some(v)) = labelled(ui, label, |name, ui| NumberField::new(name, Bind::given(Some(*slot as f64))).range(1.0..=max).show(ui))
+                .and_then(|o| o.value().copied())
+            {
+                *slot = (v as usize).clamp(1, max as usize);
+            }
+        }
+        if !self.fits() {
+            Text::new(tl!("These labels don't fit on the page.").to_string()).show(ui);
+        }
     }
 }
 
@@ -205,9 +381,15 @@ impl WordForm for LabelsForm {
         }
         let per_recipient = self.has_recipients && self.recipients && !self.single;
         labelled(ui, tl!("Address:"), |name, ui| TextField::new(name, Bind::bound(&mut self.text)).lines(4).enabled(!per_recipient).show(ui));
-        let products: Vec<Entry<usize>> = (0..LABEL_PRODUCTS.len()).map(|i| Entry::new(i, product_label(i, &self.region))).collect();
+        let mut products: Vec<Entry<usize>> = (0..LABEL_PRODUCTS.len()).map(|i| Entry::new(i, product_label(i, &self.region))).collect();
+        products.push(Entry::new(LABEL_PRODUCTS.len(), tl!("Custom label…").to_string()));
         labelled(ui, tl!("Label:"), |name, ui| Select::new(name, Bind::bound(&mut self.product), &products).show(ui));
-        let (rows, cols) = LABEL_PRODUCTS.get(self.product).map_or((1, 1), |p| (p.rows, p.cols));
+        let custom = self.product >= LABEL_PRODUCTS.len();
+        if custom {
+            let unit = self.unit;
+            Section::fixed(tl!("Label details")).show(ui, |ui, _| self.custom.show(ui, unit));
+        }
+        let (rows, cols) = LABEL_PRODUCTS.get(self.product).map_or((self.custom.rows, self.custom.cols), |p| (p.rows, p.cols));
         let mut single = self.single;
         let (mut row, mut col) = (self.row, self.col);
         let single_on = self.single;
@@ -236,7 +418,8 @@ impl WordForm for LabelsForm {
         self.single = single;
         self.row = row.clamp(1, rows.max(1));
         self.col = col.clamp(1, cols.max(1));
-        (self.has_recipients && self.recipients && !self.single) || !self.text.trim().is_empty()
+        let ready = (self.has_recipients && self.recipients && !self.single) || !self.text.trim().is_empty();
+        ready && (!custom || self.custom.fits())
     }
     fn commands(&self) -> Vec<(String, Value)> {
         vec![("mailings.labels".into(), self.params())]

@@ -49,12 +49,16 @@ pub(super) fn envelopes(s: &mut Session, v: &Value) -> CmdResult {
     });
     let ret = label_text(v, "return")?.unwrap_or_default();
     let (w, h) = envelope_size(v)?;
+    let ret_fmt = AddressFormat::read(v, "returnFormat", w, h)?;
+    let del_fmt = AddressFormat::read(v, "deliveryFormat", w, h)?;
+    // Envelope Options: the return address's place is the page's top-left margins.
+    let (margin_left, margin_top) = (ret_fmt.left.unwrap_or(22.0), ret_fmt.top.unwrap_or(22.0));
     let sect = SectionProps {
         page_w: w,
         page_h: h,
         landscape: true,
-        margin_top: 22.0,
-        margin_left: 22.0,
+        margin_top,
+        margin_left,
         margin_right: 22.0,
         margin_bottom: 22.0,
         ..Default::default()
@@ -63,17 +67,34 @@ pub(super) fn envelopes(s: &mut Session, v: &Value) -> CmdResult {
     let lines = |t: &str| t.split('\n').take(20).map(str::to_string).collect::<Vec<_>>();
     let mut blocks = Vec::new();
     let ret_lines = if ret.is_empty() { Vec::new() } else { lines(&ret) };
+    let ret_size = ret_fmt.size.unwrap_or(10.0);
+    // A given delivery place: the return lines take an exact height, so the first delivery line's space before puts it
+    // there; otherwise blank lines keep it about half-way down, as before.
+    let placed = del_fmt.top.is_some();
     for l in &ret_lines {
-        blocks.push(para_block(Paragraph::with_text(l, CharProps { size: Some(10.0), ..Default::default() }).styled("NoSpacing")));
+        let mut p = Paragraph::with_text(l, ret_fmt.props(ret_size)).styled("NoSpacing");
+        if placed {
+            p.props.line_spacing = Some(wordcraft_doc::props::LineSpacing::Exactly(ret_size * LINE));
+        }
+        blocks.push(para_block(p));
     }
-    let spacer = (6 - ret_lines.len().min(6)).max(1);
-    for _ in 0..spacer + 2 {
-        blocks.push(para_block(Paragraph::new().styled("NoSpacing")));
+    if !placed {
+        let spacer = (6 - ret_lines.len().min(6)).max(1);
+        for _ in 0..spacer + 2 {
+            blocks.push(para_block(Paragraph::new().styled("NoSpacing")));
+        }
     }
+    let above = margin_top + ret_lines.len() as f32 * ret_size * LINE;
     let mut last = None;
-    for l in lines(&delivery) {
-        let mut p = Paragraph::with_text(&l, CharProps::default()).styled("NoSpacing");
-        p.props.indent_left = Some(w * 0.42);
+    for (i, l) in lines(&delivery).into_iter().enumerate() {
+        let props = if del_fmt.size.is_none() && del_fmt.font.is_none() { CharProps::default() } else { del_fmt.props(del_fmt.size.unwrap_or(11.0)) };
+        let mut p = Paragraph::with_text(&l, props).styled("NoSpacing");
+        p.props.indent_left = Some(del_fmt.left.map_or(w * 0.42, |x| (x - margin_left).max(0.0)));
+        if i == 0
+            && let Some(top) = del_fmt.top
+        {
+            p.props.space_before = Some((top - above).max(0.0));
+        }
         if let Some(prev) = last.replace(p) {
             blocks.push(para_block(prev));
         }
@@ -94,6 +115,40 @@ pub(super) fn envelopes(s: &mut Session, v: &Value) -> CmdResult {
     d.body = blocks;
     s.add_document(d);
     Ok(json!({"width": w, "height": h}))
+}
+
+/// Exact line height of a return address line, a multiple of its font size.
+const LINE: f32 = 1.2;
+
+/// Envelope Options for one address: its font and size, and its place from the envelope's left and top edges (points).
+#[derive(Default)]
+struct AddressFormat {
+    font: Option<String>,
+    size: Option<f32>,
+    left: Option<f32>,
+    top: Option<f32>,
+}
+
+impl AddressFormat {
+    fn read(v: &Value, key: &str, w: f32, h: f32) -> Result<AddressFormat, CmdError> {
+        let Some(f) = v.get(key).filter(|f| !f.is_null()) else { return Ok(AddressFormat::default()) };
+        let num = |k: &str, max: f32| -> Result<Option<f32>, CmdError> {
+            match f.get(k) {
+                None | Some(Value::Null) => Ok(None),
+                Some(_) => p::f32(f, k)
+                    .filter(|x| x.is_finite() && (0.0..=max).contains(x))
+                    .map(Some)
+                    .ok_or_else(|| CmdError::Params(format!("`{key}.{k}`: points from 0 to {max}"))),
+            }
+        };
+        let font = p::str(f, "font").map(str::trim).filter(|s| !s.is_empty()).map(|s| s.chars().take(64).collect());
+        let size = num("size", 72.0)?.map(|s| s.max(4.0));
+        Ok(AddressFormat { font, size, left: num("left", w)?, top: num("top", h)? })
+    }
+
+    fn props(&self, size: f32) -> CharProps {
+        CharProps { size: Some(size), font: self.font.clone(), ..Default::default() }
+    }
 }
 
 /// A sheet of labels: the label size, how many across and down, and where the first one sits.
@@ -253,14 +308,42 @@ impl LabelProduct {
     }
 }
 
+/// Label Options › Details: a label of the person's own measurements, checked to fit its sheet.
+fn custom_label(c: &Value) -> Result<LabelProduct, CmdError> {
+    let paper = match p::str(c, "paper").unwrap_or("Letter") {
+        "A4" => "A4",
+        "Letter" => "Letter",
+        other => return Err(CmdError::Params(format!("`custom.paper`: Letter or A4, not `{other}`"))),
+    };
+    let (page_w, page_h) = if paper == "A4" { (595.3, 841.9) } else { (612.0, 792.0) };
+    let len = |k: &str, min: f32, max: f32| -> Result<f32, CmdError> {
+        p::f32(c, k)
+            .filter(|x| x.is_finite() && (min..=max).contains(x))
+            .ok_or_else(|| CmdError::Params(format!("`custom.{k}`: points from {min} to {max}")))
+    };
+    let count = |k: &str, max: u64| -> Result<usize, CmdError> {
+        p::u64(c, k).filter(|n| (1..=max).contains(n)).map(|n| n as usize).ok_or_else(|| CmdError::Params(format!("`custom.{k}`: 1 to {max}")))
+    };
+    let (width, height) = (len("width", 9.0, page_w)?, len("height", 9.0, page_h)?);
+    let (cols, rows) = (count("cols", 10)?, count("rows", 40)?);
+    let (top, side) = (len("top", 0.0, page_h)?, len("side", 0.0, page_w)?);
+    let h_pitch = if cols > 1 { len("hPitch", width, page_w)? } else { width };
+    let v_pitch = if rows > 1 { len("vPitch", height, page_h)? } else { height };
+    if side + h_pitch * (cols - 1) as f32 + width > page_w + 0.5 || top + v_pitch * (rows - 1) as f32 + height > page_h + 0.5 {
+        return Err(CmdError::Params("the labels don't fit on the sheet: fewer across or down, or smaller labels or margins".into()));
+    }
+    Ok(LabelProduct { id: "custom", kind: "address", paper, cols, rows, width, height, top, side, h_pitch, v_pitch })
+}
+
 /// Labels: a new document with a table of labels laid out like the sheet (`product`; spacer
 /// columns and rows stand for the gaps). A full page of the same `text`, as many sheets as
 /// needed for one label per recipient, or (`single`: `{"row", "col"}`, from 1) one label
 /// at that place on the sheet.
 pub(super) fn labels(s: &mut Session, v: &Value) -> CmdResult {
-    let prod = match p::str(v, "product") {
-        Some(id) => *LabelProduct::by_id(id).ok_or_else(|| CmdError::Params(format!("unknown label product `{id}`")))?,
-        None => LABEL_PRODUCTS[0],
+    let prod = match (v.get("custom").filter(|c| !c.is_null()), p::str(v, "product")) {
+        (Some(c), _) => custom_label(c)?,
+        (None, Some(id)) => *LabelProduct::by_id(id).ok_or_else(|| CmdError::Params(format!("unknown label product `{id}`")))?,
+        (None, None) => LABEL_PRODUCTS[0],
     };
     let rows = p::u64(v, "rows").map_or(prod.rows, |n| n.clamp(1, 40) as usize);
     let cols = p::u64(v, "cols").map_or(prod.cols, |n| n.clamp(1, 10) as usize);

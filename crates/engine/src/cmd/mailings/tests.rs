@@ -932,3 +932,34 @@ fn greeting_line_settings_shape_each_records_greeting() {
     assert!(s.run("mailings.greetingLine", &json!({"name": "nickname"})).is_err(), "an unknown name format is refused");
     assert!(s.run("mailings.greetingLine", &json!({"salutation": "Hi >> there"})).is_err(), "text that would break the format is refused");
 }
+
+/// Envelope Options: the delivery address lands where it's put from the envelope's edges, in its font size; Label
+/// Options › Details: a label of your own measurements makes a sheet with that many across and down, and one that
+/// can't fit its sheet is refused.
+#[test]
+fn envelope_options_place_the_address_and_custom_labels_make_their_sheet() {
+    let first_delivery_line = |s: &mut Session| {
+        let block = s.doc.body.iter().position(|b| b.as_para().is_some_and(|p| p.plain_text() == "Jo Doe")).unwrap();
+        s.layout().caret(&Pos::body(block, 0)).unwrap()
+    };
+    let mut s = Session::new(Document::new());
+    s.run("mailings.envelopes", &json!({"delivery": "Jo Doe\n1 Main St", "return": "Me\nHere", "deliveryFormat": {"left": 300, "top": 120}}))
+        .unwrap();
+    let near = first_delivery_line(&mut s);
+    s.run(
+        "mailings.envelopes",
+        &json!({"delivery": "Jo Doe\n1 Main St", "return": "Me\nHere", "deliveryFormat": {"left": 360, "top": 200, "size": 16}}),
+    )
+    .unwrap();
+    let far = first_delivery_line(&mut s);
+    assert!((far.x - near.x - 60.0).abs() < 1.0, "60 pt further right: {near:?} {far:?}");
+    assert!((far.top - near.top - 80.0).abs() < 4.0, "80 pt lower: {near:?} {far:?}");
+    assert!(far.height > near.height, "in the larger size");
+    assert!(s.run("mailings.envelopes", &json!({"delivery": "x", "deliveryFormat": {"left": -5}})).is_err());
+
+    let custom = json!({"width": 144, "height": 72, "cols": 2, "rows": 5, "top": 36, "side": 36, "hPitch": 180, "vPitch": 90});
+    s.run("mailings.labels", &json!({"text": "Hi", "custom": custom})).unwrap();
+    assert_eq!(s.doc.plain_text(StoryRef::Body).matches("Hi").count(), 10, "2 across, 5 down");
+    let too_wide = json!({"width": 300, "height": 72, "cols": 3, "rows": 1, "top": 36, "side": 36, "hPitch": 300});
+    assert!(s.run("mailings.labels", &json!({"text": "Hi", "custom": too_wide})).is_err());
+}
