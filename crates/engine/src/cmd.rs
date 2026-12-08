@@ -33,6 +33,7 @@ pub mod options;
 pub mod outline;
 pub mod packs;
 pub mod page;
+pub mod page_fill;
 pub mod para;
 pub mod paste;
 pub mod paste_cells;
@@ -94,6 +95,7 @@ pub fn registry() -> Registry {
     v.extend(options::specs());
     v.extend(packs::specs());
     v.extend(design::specs());
+    v.extend(page_fill::specs());
     v.extend(references::specs());
     v.extend(fields::specs());
     v.extend(mailings::specs());
