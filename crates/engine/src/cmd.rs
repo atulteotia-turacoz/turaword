@@ -42,6 +42,7 @@ pub mod phonetic;
 pub mod protect;
 pub mod references;
 pub mod review;
+pub mod screenshot;
 pub mod shape_fill;
 pub mod smart_art;
 pub mod speech;
@@ -98,6 +99,7 @@ pub fn registry() -> Registry {
     v.extend(design::specs());
     v.extend(page_fill::specs());
     v.extend(model3d::specs());
+    v.extend(screenshot::specs());
     v.extend(references::specs());
     v.extend(fields::specs());
     v.extend(mailings::specs());

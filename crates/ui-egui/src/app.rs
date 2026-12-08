@@ -119,6 +119,7 @@ impl WordApp {
             packs_rt: Default::default(),
             control: None,
             capture_token: 0,
+            screenshot: None,
             native_scale: 1.0,
             software_drawing: false,
             auto_scale_limit: f32::INFINITY,

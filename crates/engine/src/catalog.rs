@@ -560,7 +560,6 @@ Tools|Views|Full Screen View|view.fullScreenView
 pub const HEADLESS: &str = "\
 tools.dictate|no|os|speech recognition service
 insert.onlinePicture|no|os|online image search service
-insert.screenshot|no|os|screen capture of other windows
 addins.get|no|os|add-in store service
 insert.video|no|os|online video service
 insert.inkEquation|no|window|drawn with a pen or pointer

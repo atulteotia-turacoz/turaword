@@ -68,6 +68,7 @@ pub mod read_aloud;
 mod restrict_pane;
 pub mod ribbon;
 mod save_types;
+mod screenshot;
 pub mod scroll;
 mod selection_pane;
 pub use scroll::ScrollSpeed;
@@ -454,6 +455,8 @@ pub struct WordApp {
     pub(crate) control: Option<craft::automation::control::ControlChannel>,
     /// The last screenshot token handed out; tokens start at 1.
     pub(crate) capture_token: u64,
+    /// Insert › Screenshot on its way: the countdown, then the capture.
+    pub(crate) screenshot: Option<screenshot::Job>,
     /// The Navigation pane's search box takes the keyboard on its next frame (Ctrl+F, #712).
     pub(crate) nav_search_focus: bool,
     /// The display scale (native pixels per point) seen in the last frame, 1.0 before the first;

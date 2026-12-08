@@ -558,6 +558,7 @@ impl WordApp {
                 "exportPng" => self.export_dialog("png"),
                 "insertPicture" => self.pick_picture(),
                 "insertModel3d" => self.pick_model3d(),
+                "screenshot" => self.start_screenshot(),
                 "addFont" => self.pick_font(),
                 "loadSystemFonts" => self.load_system_fonts(),
                 "print" => {

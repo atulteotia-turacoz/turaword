@@ -139,6 +139,7 @@ pub(super) fn insert(row: &mut RibbonRow<'_>, app: &mut WordApp) {
             for (key, label, id) in [
                 ("icons", "Icons", "insert.icon"),
                 ("models3d", "3D Models", "insert.model3d"),
+                ("screenshot", "Screenshot", "insert.screenshot"),
                 ("smartArt", "Diagram", "insert.smartArt"),
                 ("chart", "Chart", "insert.chart"),
             ] {

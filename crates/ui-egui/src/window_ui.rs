@@ -163,6 +163,7 @@ impl WordApp {
             // The control channel's screenshots and input go to the active window, whichever it is.
             control: _,
             capture_token: _,
+            screenshot: _,
             fallback_chooser: _,
             // The current command's origin, set and cleared around it.
             ime_origin: _,
