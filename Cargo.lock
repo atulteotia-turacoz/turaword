@@ -9133,6 +9133,7 @@ dependencies = [
  "winit",
  "winresource",
  "winsafe",
+ "wordcraft-addins",
  "wordcraft-control-key",
  "wordcraft-doc",
  "wordcraft-engine",
@@ -9144,6 +9145,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "wordcraft-addins"
+version = "0.20.0"
+dependencies = [
+ "craft-zip",
+ "log",
+ "serde",
+ "serde_json",
+ "ureq",
+ "wordcraft-control-key",
+ "wordcraft-engine",
+]
+
+[[package]]
 name = "wordcraft-cli"
 version = "0.20.0"
 dependencies = [
@@ -9151,6 +9165,7 @@ dependencies = [
  "image",
  "serde_json",
  "sys-locale",
+ "wordcraft-addins",
  "wordcraft-doc",
  "wordcraft-engine",
  "wordcraft-fonts",

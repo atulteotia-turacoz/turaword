@@ -843,6 +843,8 @@ fn main() -> eframe::Result {
                 wordcraft_engine::packs::use_font_store(true);
             }
         }
+        // Add-ins from the settings folder's `add-ins/` (the Nightly profile's own, when one was chosen).
+        wordcraft_addins::install(None);
         // A region chosen in File › Options replaces the system's for the first blank
         // document too (#838).
         if !sample && app.session.prefs.region.is_some() {

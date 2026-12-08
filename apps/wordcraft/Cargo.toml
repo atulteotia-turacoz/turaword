@@ -17,6 +17,8 @@ wordcraft-proof = { workspace = true }
 # Fonts the user added (#582) load from the settings folder at start-up.
 wordcraft-fonts = { workspace = true }
 wordcraft-ui-egui = { workspace = true }
+# Add-ins (Insert › Get Add-ins): the add-ins folder, its programs and the store.
+wordcraft-addins = { workspace = true }
 # The clipboard's PNG decoder.
 wordcraft-geom = { workspace = true, features = ["image"] }
 # The control key file's location (shared with the MCP bridge).
