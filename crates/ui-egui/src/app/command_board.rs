@@ -456,7 +456,7 @@ mod tests {
     fn unimplemented_catalog_commands_publish_disabled_state() {
         let mut app = WordApp::new(Session::new(wordcraft_doc::Document::new()), Default::default());
         let _ = app.command_input();
-        for id in ["tools.dictate", "review.translate", "review.blockAuthors"] {
+        for id in ["tools.dictate", "review.translate"] {
             assert!(app.session.registry.get(id).is_none(), "{id} is still an unimplemented stub");
             let state = app.command_states.get(&CommandRef::new(id));
             assert!(

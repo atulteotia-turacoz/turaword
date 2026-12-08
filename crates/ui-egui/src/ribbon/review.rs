@@ -175,11 +175,18 @@ pub(super) fn review(row: &mut RibbonRow<'_>, app: &mut WordApp) {
             .show(ui);
     });
     row.group(RibbonGroup::new("review.protect", tl!("Protect").to_string(), IconId::new("restrict").into()), |ui| {
-        Button::command(CommandRef::new("review.blockAuthors"))
-            .label(tl!("Block\nAuthors").to_string())
-            .icon(IconId::new("blockAuthors"))
-            .arrangement(Arrangement::Stacked)
-            .show(ui);
+        SplitButton::<u8>::command(
+            CommandRef::new("review.blockAuthors"),
+            SplitMenu::Body(Box::new(|ui, _| {
+                MenuItem::command(CommandRef::new("review.blockAuthors")).label(tl!("Block Authors").to_string()).show(ui);
+                MenuItem::command(CommandRef::new("review.unblockAll")).label(tl!("Unblock All").to_string()).show(ui);
+            })),
+        )
+        .label(tl!("Block\nAuthors").to_string())
+        .icon(IconId::new("blockAuthors"))
+        .tooltip(tl!("Keep other authors from changing the selected paragraphs").to_string())
+        .arrangement(Arrangement::Stacked)
+        .show(ui);
         Button::command(CommandRef::new("review.restrict"))
             .label(tl!("Restrict\nEditing").to_string())
             .icon(IconId::new("restrict"))

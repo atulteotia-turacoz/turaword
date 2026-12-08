@@ -563,7 +563,6 @@ insert.onlinePicture|no|os|online image search service
 addins.get|no|os|add-in store service
 insert.video|no|os|online video service
 review.translate|no|os|online translation service
-review.blockAuthors|no|os|co-authoring service
 view.readLayout|no|window|Read Mode window layout
 ";
 

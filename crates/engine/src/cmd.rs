@@ -2,6 +2,7 @@
 
 pub mod accessibility;
 pub mod asian_layout;
+pub mod block_authors;
 pub mod canvas;
 pub mod caret;
 pub mod chart;
@@ -102,6 +103,7 @@ pub fn registry() -> Registry {
     v.extend(model3d::specs());
     v.extend(screenshot::specs());
     v.extend(ink_math::specs());
+    v.extend(block_authors::specs());
     v.extend(references::specs());
     v.extend(fields::specs());
     v.extend(mailings::specs());
