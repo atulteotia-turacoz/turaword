@@ -20,6 +20,7 @@ pub mod fmt_revisions;
 pub mod font;
 pub mod format;
 pub mod index;
+pub mod ink_math;
 pub mod ink_shape;
 pub mod insert;
 pub mod inspector;
@@ -100,6 +101,7 @@ pub fn registry() -> Registry {
     v.extend(page_fill::specs());
     v.extend(model3d::specs());
     v.extend(screenshot::specs());
+    v.extend(ink_math::specs());
     v.extend(references::specs());
     v.extend(fields::specs());
     v.extend(mailings::specs());

@@ -574,6 +574,8 @@ impl WordApp {
                 }
                 // Programmatic calls never open dialogs: a script or an agent gets the command's data (a command
                 // with no input lists what it would ask for) and no dialog is left open behind it.
+                "inkEquation" if self.user_origin => crate::ink_equation::open(self, req),
+                "inkEquation" => {}
                 "pasteSpecial" if self.user_origin => {
                     let _ = dialogs::open(self, "pasteSpecial", req);
                 }
