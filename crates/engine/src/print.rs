@@ -178,6 +178,35 @@ fn imposed_paper(v: &Value, lay: &DocLayout, pages: &[usize]) -> Result<Option<(
     }
 }
 
+/// The pages among `pages` in the envelope section ([`wordcraft_doc::SectionProps::envelope`]) and where print job `v`
+/// puts each on its paper, as the document's envelope feed says (Envelope Options › Printing Options): standing feeds
+/// turn the envelope a quarter turn, and the tray's left, middle or right moves it across a feed path as wide as the
+/// job's paper (Scale to paper size), or the envelope's own width without one. Empty without a kept feed, with several
+/// pages per sheet, or for a document without an envelope. Face up or down is left to the printer: a PDF can't say
+/// which side of the sheet a page goes on.
+pub fn feed_placements(doc: &wordcraft_doc::Document, lay: &DocLayout, pages: &[usize], v: &Value) -> Result<FeedPlacements, CmdError> {
+    let mut out = FeedPlacements::new();
+    let Some(feed) = doc.settings.envelope_feed else { return Ok(out) };
+    if imposition(v)? != Imposition::Single {
+        return Ok(out);
+    }
+    let paper = paper(v)?.map(|(_, w, h)| (w, h));
+    let sections = doc.sections();
+    for &index in pages {
+        let Some(page) = lay.pages.get(index) else { continue };
+        if !sections.get(page.section).is_some_and(|(_, s)| s.envelope) {
+            continue;
+        }
+        if let Some(at) = wordcraft_pdf::feed::Placement::envelope(&feed, page.w - page.markup, page.h, paper) {
+            out.insert(index, at);
+        }
+    }
+    Ok(out)
+}
+
+/// Layout page index → where printing puts it on its paper.
+pub type FeedPlacements = std::collections::HashMap<usize, wordcraft_pdf::feed::Placement>;
+
 /// Plan physical sheet sides for one copy, using the same selection and geometry as printing.
 pub fn sheets(v: &Value, lay: &DocLayout, current: (usize, usize)) -> Result<Vec<wordcraft_pdf::imposition::Sheet>, CmdError> {
     if !v.is_object() {
@@ -212,7 +241,8 @@ impl Session {
         self.print_pdf_with(v, false)
     }
 
-    /// Render a shared sheet plan for a saved PDF or an annotation-free printer job.
+    /// Render a shared sheet plan for a saved PDF or an annotation-free printer job. The envelope section's pages go
+    /// on their paper as its feed says ([`feed_placements`]); File › Export's PDF keeps them as laid out.
     fn print_pdf_with(&self, v: &Value, links: bool) -> Result<(Vec<u8>, PrintPlan), CmdError> {
         if !v.is_object() {
             return Err(CmdError::Params("print settings must be an object".into()));
@@ -227,7 +257,9 @@ impl Session {
         single["copies"] = json!(1);
         let single_plan = self::plan(&single, lay.pages.len(), self.current_pages(&lay))?;
         let paper = imposed_paper(v, &lay, &single_plan.pages)?;
+        let placements = feed_placements(doc, &lay, &single_plan.pages, v)?;
         let opts = wordcraft_pdf::PdfOptions {
+            placements,
             pages: Some(single_plan.pages),
             imposition: imposition(v)?,
             sheet_copies: plan.copies,
@@ -369,6 +401,49 @@ mod tests {
             assert!(s.print_pdf(&json!({"paper": bad})).is_err(), "{bad}");
         }
         assert_eq!((s.doc.last_section.page_w, s.doc.last_section.page_h, s.rev()), (w, h, rev), "the document is unchanged");
+    }
+
+    /// Envelope feed: printing an envelope added to a letter turns and moves only the envelope's page, as the feed
+    /// says; the letter's pages and an ordinary export keep their shape.
+    #[test]
+    fn printing_applies_the_envelope_feed_to_the_envelope_section_only() {
+        let media = |bytes: &[u8]| {
+            let raw = String::from_utf8_lossy(bytes).into_owned();
+            raw.split("/MediaBox[")
+                .skip(1)
+                .filter_map(|r| r.split(']').next())
+                .map(|r| r.split_whitespace().filter_map(|n| n.parse::<f32>().ok()).collect::<Vec<_>>())
+                .map(|n| (n[2].round(), n[3].round()))
+                .collect::<Vec<_>>()
+        };
+        let with_feed = |method: &str| {
+            let mut s = Session::new(wordcraft_doc::Document::from_text("Dear reader"));
+            let feed = json!({"method": method, "faceDown": true, "clockwise": true});
+            s.run("mailings.envelopes", &json!({"delivery": "Ada\nStreet", "add": true, "feed": feed})).unwrap();
+            s
+        };
+        let job = json!({"paper": "Letter"});
+        let lying = media(&with_feed("horizontalLeft").print_pdf(&job).unwrap().0);
+        let standing = media(&with_feed("verticalLeft").print_pdf(&job).unwrap().0);
+        assert!(lying.len() >= 2 && lying.len() == standing.len());
+        assert!(lying[0].0 > lying[0].1, "a lying envelope prints landscape: {lying:?}");
+        assert!(standing[0].1 > standing[0].0, "a standing envelope prints upright: {standing:?}");
+        assert_eq!(lying[1..], standing[1..], "the letter's pages are untouched");
+        // The middle of the tray moves the envelope across the feed path from its left.
+        let placed = |method: &str| {
+            let s = with_feed(method);
+            let lay = s.export_layout();
+            feed_placements(&s.doc, &lay, &[0, 1], &job).unwrap()
+        };
+        let (left, centre) = (placed("verticalLeft"), placed("verticalCenter"));
+        assert_eq!(left.keys().collect::<Vec<_>>(), vec![&0], "only the envelope's page is placed");
+        assert!(centre[&0].x > left[&0].x, "{:?} / {:?}", centre[&0], left[&0]);
+        // Several pages per sheet, and File › Export, leave the envelope as laid out.
+        let s = with_feed("verticalCenter");
+        assert!(feed_placements(&s.doc, &s.export_layout(), &[0], &json!({"pagesPerSheet": 2})).unwrap().is_empty());
+        let exported = wordcraft_pdf::export_layout(&s.doc, &s.export_layout(), &wordcraft_pdf::PdfOptions::default()).unwrap();
+        let first = media(&exported)[0];
+        assert!(first.0 > first.1, "an exported envelope stays landscape: {first:?}");
     }
 
     /// `file.printPdf` writes only inside the automation write root when there is one (#769).

@@ -841,6 +841,10 @@ pub struct SectionProps {
     /// the end of the document, `Some(false)` never.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub balance_columns: Option<bool>,
+    /// The section is an envelope Mailings › Envelopes made: printing places its pages on the paper as
+    /// [`crate::Settings::envelope_feed`] says (turned and moved along the feed path); the screen shows them as laid out.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub envelope: bool,
 }
 
 impl Default for SectionProps {
@@ -885,6 +889,7 @@ impl Default for SectionProps {
             no_endnote: None,
             footnote_columns: None,
             balance_columns: None,
+            envelope: false,
         }
     }
 }

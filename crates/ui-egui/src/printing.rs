@@ -320,12 +320,21 @@ pub fn submit(app: &mut crate::WordApp, params: &Value) -> Result<Value, String>
         } else {
             plan.pages.first().and_then(|&page| lay.pages.get(page)).map(|p| (p.w, p.h))
         };
+        // The envelope feed turns and moves the envelope's pages on their paper: ask for the paper as printed.
+        let feed_pages: Vec<usize> = plan.pages.first().copied().into_iter().chain([0]).collect();
+        let placed = wordcraft_engine::print::feed_placements(&app.session.doc, &lay, &feed_pages, params).map_err(|e| e.to_string())?;
+        let sheet = match plan.pages.first().and_then(|page| placed.get(page)) {
+            Some(at) if mode == wordcraft_engine::print::Imposition::Single => Some((at.paper_w, at.paper_h)),
+            _ => sheet,
+        };
         let is_landscape = if mode != wordcraft_engine::print::Imposition::Single {
             sheet.is_some_and(|(w, h)| w > h)
         } else if orientation == "landscape" {
             true
         } else if orientation == "portrait" {
             false
+        } else if let Some(at) = placed.get(&0) {
+            at.paper_w > at.paper_h
         } else {
             let lay = app.session.export_layout();
             lay.pages.first().is_some_and(|p| p.w > p.h)

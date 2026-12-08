@@ -183,7 +183,8 @@ impl WordForm for EnvelopeForm {
 }
 
 /// Envelope Options › Printing Options: where the envelope goes into the tray, which side up, and which way it is
-/// turned. Kept with the document; printing does not apply it yet, which the section says.
+/// turned. Kept with the document; printing applies the turn and the place on the paper but not the side up, which the
+/// section says.
 fn feed_options(ui: &mut egui::Ui, feed: &mut wordcraft_doc::EnvelopeFeed) {
     use wordcraft_doc::FeedMethod;
     let mut method = FeedMethod::ALL.iter().position(|m| *m == feed.method).unwrap_or(0);
@@ -210,8 +211,11 @@ fn feed_options(ui: &mut egui::Ui, feed: &mut wordcraft_doc::EnvelopeFeed) {
     });
     feed.face_down = down == 1;
     Checkbox::new(Bind::bound(&mut feed.clockwise)).label(tl!("Clockwise rotation")).show(ui);
-    Text::new(tl!("Kept with the document. Printing does not use it yet: set the envelope's position in the printer's own settings.").to_owned())
-        .show(ui);
+    Text::new(
+        tl!("Kept with the document. Printing turns a standing envelope and moves it to the left, middle or right of the paper. Face up or face down is not sent: set it in the printer's own settings.")
+            .to_owned(),
+    )
+    .show(ui);
 }
 
 /// Opens Envelopes on the selected address.

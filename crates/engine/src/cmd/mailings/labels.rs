@@ -76,6 +76,7 @@ pub(super) fn envelopes(s: &mut Session, v: &Value) -> CmdResult {
         margin_left,
         margin_right: 22.0,
         margin_bottom: 22.0,
+        envelope: true,
         ..Default::default()
     };
     // Addresses are capped: a pasted novel is not an address.

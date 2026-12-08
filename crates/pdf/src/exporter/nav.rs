@@ -66,7 +66,8 @@ impl Exporter<'_> {
         let mut v = Vec::new();
         for link in &self.links {
             let ((x0, y0), (x1, y1)) = (fit.point(link.x0, link.y0), fit.point(link.x1, link.y1));
-            let Some(rect) = krilla::geom::Rect::from_ltrb(x0, y0, x1, y1) else { continue };
+            // A turned page swaps the corners.
+            let Some(rect) = krilla::geom::Rect::from_ltrb(x0.min(x1), y0.min(y1), x0.max(x1), y0.max(y1)) else { continue };
             let Some(t) = self.link_target(&link.target) else { continue };
             let tag = match link.tag {
                 Some((para, child)) => LinkTag::Group { para, child, at: link.at },

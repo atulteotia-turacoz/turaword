@@ -1,4 +1,5 @@
 use super::exporter::Exporter;
+use super::feed::{Placement, Turn};
 use super::metadata::metadata;
 use super::options::{PdfError, PdfOptions};
 use super::paint::{clamp_side, ok, rect_path};
@@ -79,11 +80,14 @@ fn write_attempt(doc: &Document, lay: &DocLayout, opts: &PdfOptions, pages: &[us
     } else {
         one_copy.iter().flat_map(|s| std::iter::repeat_n(s, copies)).collect()
     };
+    // The envelope feed's turn and place on the paper (printing, one page per sheet only).
+    let placed = |slot: &imposition::Slot| (opts.imposition == imposition::Imposition::Single).then(|| opts.placements.get(&slot.page)).flatten();
+    let fit_of = |page: &Page, slot: &imposition::Slot| placed(slot).map_or_else(|| Fit::in_slot(page, *slot), |at| Fit::placed(page, at));
     let mut destinations = HashMap::new();
     for (output, sheet) in sheets.iter().enumerate() {
         for slot in &sheet.slots {
             let page = lay.pages.get(slot.page).ok_or(PdfError::BadPage(slot.page.saturating_add(1)))?;
-            destinations.entry(slot.page).or_insert((output, Fit::in_slot(page, *slot)));
+            destinations.entry(slot.page).or_insert((output, fit_of(page, slot)));
         }
     }
     let settings = krilla::SerializeSettings { compress_content_streams: opts.compress, enable_tagging: opts.tagged, ..Default::default() };
@@ -114,19 +118,26 @@ fn write_attempt(doc: &Document, lay: &DocLayout, opts: &PdfOptions, pages: &[us
         pdf.set_outline(o);
     }
     for sheet in sheets {
-        let size = Size::from_wh(clamp_side(sheet.width), clamp_side(sheet.height)).ok_or(PdfError::NoPages)?;
+        let (width, height) = match sheet.slots.as_slice() {
+            [slot] => placed(slot).map_or((sheet.width, sheet.height), |at| (at.paper_w, at.paper_h)),
+            _ => (sheet.width, sheet.height),
+        };
+        let size = Size::from_wh(clamp_side(width), clamp_side(height)).ok_or(PdfError::NoPages)?;
         let mut kp = pdf.start_page_with(PageSettings::new(size));
         let mut annotations = Vec::new();
         let mut surface = kp.surface();
         for slot in &sheet.slots {
             let page = lay.pages.get(slot.page).ok_or(PdfError::BadPage(slot.page.saturating_add(1)))?;
-            let fit = Fit::in_slot(page, *slot);
+            let fit = fit_of(page, slot);
             ex.links.clear();
-            let clip = rect_path(&Rect::new(slot.x, slot.y, slot.width, slot.height));
+            let clip = match placed(slot) {
+                Some(at) => rect_path(&Rect::new(0.0, 0.0, at.paper_w, at.paper_h)),
+                None => rect_path(&Rect::new(slot.x, slot.y, slot.width, slot.height)),
+            };
             if let Some(clip) = &clip {
                 surface.push_clip_path(clip, &FillRule::NonZero);
             }
-            surface.push_transform(&Transform::from_row(fit.k, 0.0, 0.0, fit.k, fit.dx, fit.dy));
+            surface.push_transform(&fit.transform());
             ex.page(&mut surface, page, clamp_side(fit.page_w), clamp_side(page.h));
             surface.pop();
             if clip.is_some() {
@@ -172,7 +183,7 @@ fn write_attempt(doc: &Document, lay: &DocLayout, opts: &PdfOptions, pages: &[us
 /// How a layout page maps onto its PDF page: a page with a markup area (Print Markup) is scaled
 /// by `k` to its paper width and centred vertically (`dy`). With [`PdfOptions::paper`] that
 /// sheet is then scaled to the chosen paper and centred on it (`dx`, `dy`). Any other page is
-/// drawn as it is.
+/// drawn as it is. A placed page ([`PdfOptions::placements`]) is also turned by `turn`.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(crate) struct Fit {
     /// The PDF page.
@@ -183,6 +194,11 @@ pub(crate) struct Fit {
     k: f32,
     dx: f32,
     dy: f32,
+    /// A quarter turn after scaling; (`dx`, `dy`) is then the turned content's top-left corner.
+    turn: Turn,
+    /// The scaled page side that becomes the turned content's width (clockwise: its height;
+    /// anticlockwise: its width) and so sets where the turned page starts.
+    span: f32,
 }
 
 impl Fit {
@@ -202,6 +218,32 @@ impl Fit {
             k,
             dx: slot.x + (slot.width - page.w * k) / 2.0,
             dy: slot.y + (slot.height - page.h * k) / 2.0,
+            turn: Turn::None,
+            span: 0.0,
+        }
+    }
+
+    /// The page turned and moved on its paper as `at` says, at its own size (a markup area is
+    /// scaled in as on its own paper).
+    fn placed(page: &Page, at: &Placement) -> Self {
+        let own = Self::of(page, None);
+        let span = match at.turn {
+            Turn::None => 0.0,
+            Turn::Clockwise => page.h * own.k,
+            Turn::Anticlockwise => page.w * own.k,
+        };
+        Self { paper_w: at.paper_w, paper_h: at.paper_h, page_w: own.page_w, k: own.k, dx: at.x, dy: at.y, turn: at.turn, span }
+    }
+
+    /// Layout points to PDF page points, as a drawing transform.
+    pub(crate) fn transform(self) -> Transform {
+        let k = self.k;
+        match self.turn {
+            Turn::None => Transform::from_row(k, 0.0, 0.0, k, self.dx, self.dy),
+            // (x, y) → (span − y, x): the page's top edge becomes the right edge.
+            Turn::Clockwise => Transform::from_row(0.0, k, -k, 0.0, self.dx + self.span, self.dy),
+            // (x, y) → (y, span − x): the page's top edge becomes the left edge.
+            Turn::Anticlockwise => Transform::from_row(0.0, -k, k, 0.0, self.dx, self.dy + self.span),
         }
     }
 
@@ -210,18 +252,32 @@ impl Fit {
         let paper_w = page.w - page.markup;
         let own = if page.markup > 0.0 && ok(page.markup) && ok(page.w) && paper_w > 1.0 {
             let k = paper_w / page.w;
-            Fit { paper_w, paper_h: page.h, page_w: paper_w, k, dx: 0.0, dy: page.h * (1.0 - k) / 2.0 }
+            Fit { paper_w, paper_h: page.h, page_w: paper_w, k, dx: 0.0, dy: page.h * (1.0 - k) / 2.0, turn: Turn::None, span: 0.0 }
         } else {
-            Fit { paper_w: page.w, paper_h: page.h, page_w: page.w, k: 1.0, dx: 0.0, dy: 0.0 }
+            Fit { paper_w: page.w, paper_h: page.h, page_w: page.w, k: 1.0, dx: 0.0, dy: 0.0, turn: Turn::None, span: 0.0 }
         };
         let Some((w, h)) = paper else { return own };
         let f = wordcraft_geom::fit_to_paper(own.paper_w, own.paper_h, w, h);
-        Fit { paper_w: f.paper_w, paper_h: f.paper_h, page_w: own.page_w, k: own.k * f.k, dx: f.dx, dy: own.dy * f.k + f.dy }
+        Fit {
+            paper_w: f.paper_w,
+            paper_h: f.paper_h,
+            page_w: own.page_w,
+            k: own.k * f.k,
+            dx: f.dx,
+            dy: own.dy * f.k + f.dy,
+            turn: Turn::None,
+            span: 0.0,
+        }
     }
 
     /// A layout point on the PDF page.
     pub(crate) fn point(self, x: f32, y: f32) -> (f32, f32) {
-        (x * self.k + self.dx, y * self.k + self.dy)
+        let (x, y) = (x * self.k, y * self.k);
+        match self.turn {
+            Turn::None => (x + self.dx, y + self.dy),
+            Turn::Clockwise => (self.dx + self.span - y, self.dy + x),
+            Turn::Anticlockwise => (self.dx + y, self.dy + self.span - x),
+        }
     }
 }
 

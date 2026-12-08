@@ -214,12 +214,12 @@ pub fn from_shared_model(mut source: craft_wordmodel::Document) -> Result<wordcr
         fit_state = Some(state);
         source.passthrough.remove(&key);
     }
-    let mut envelope_feed = None;
+    let mut envelope = crate::envelope_feed::Stored::default();
     let feed_key = source.passthrough.keys().find(|k| k.eq_ignore_ascii_case(crate::envelope_feed::PART)).cloned();
     if let Some(key) = feed_key
-        && let Some(feed) = source.passthrough.get(&key).and_then(|b| crate::envelope_feed::read_from_bytes(b))
+        && let Some(stored) = source.passthrough.get(&key).and_then(|b| crate::envelope_feed::read_from_bytes(b))
     {
-        envelope_feed = Some(feed);
+        envelope = stored;
         source.passthrough.remove(&key);
     }
 
@@ -268,7 +268,10 @@ pub fn from_shared_model(mut source: craft_wordmodel::Document) -> Result<wordcr
     document.glossary = glossary.into_iter().map(|g| glossary_value_from_shared(g, &mut graphics)).collect::<Result<_, _>>()?;
     document.missing_pictures = missing_pictures_from_shared(missing_pictures)?;
     document.fit_state = fit_state;
-    document.settings.envelope_feed = envelope_feed;
+    document.settings.envelope_feed = envelope.feed;
+    if envelope.first_section {
+        document.section_mut(0).envelope = true;
+    }
     Ok(document)
 }
 
@@ -449,8 +452,12 @@ pub fn to_shared_model(source: &wordcraft_doc::Document) -> Result<craft_wordmod
     if let Some(fit) = &source.fit_state {
         add_custom_part(&mut document.passthrough, crate::fit::PART, crate::fit::write(fit)?);
     }
-    if let Some(feed) = &source.settings.envelope_feed {
-        add_custom_part(&mut document.passthrough, crate::envelope_feed::PART, crate::envelope_feed::write(feed)?);
+    let envelope = crate::envelope_feed::Stored {
+        feed: source.settings.envelope_feed,
+        first_section: source.sections().first().is_some_and(|(_, s)| s.envelope),
+    };
+    if let Some(xml) = crate::envelope_feed::write(envelope)? {
+        add_custom_part(&mut document.passthrough, crate::envelope_feed::PART, xml);
     }
 
     Ok(document)

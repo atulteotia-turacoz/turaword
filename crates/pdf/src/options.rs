@@ -57,6 +57,10 @@ pub struct PdfOptions {
     /// interface language (`None`: Word's English "Error! Bookmark not defined."). [`export_layout`]
     /// keeps the layout it is given.
     pub bookmark_error: Option<std::sync::Arc<str>>,
+    /// Pages printed turned or moved on their paper (layout page index → where it goes): the
+    /// envelope section's pages as its feed says ([`crate::feed`]). Only with one page per sheet;
+    /// the page is drawn as it is otherwise. Empty for an ordinary export.
+    pub placements: std::collections::HashMap<usize, crate::feed::Placement>,
 }
 
 /// How many characters of the watermark text the PDF draws.
@@ -112,6 +116,7 @@ impl Default for PdfOptions {
             numeral: NumeralMode::Arabic,
             revisions: wordcraft_layout::display::MarkupOptions::default(),
             bookmark_error: None,
+            placements: std::collections::HashMap::new(),
         }
     }
 }

@@ -4004,3 +4004,97 @@ fn header_and_footer_link_annotations_are_tagged_on_every_page() {
     let top_roles: Vec<String> = tops.iter().map(|d| d.get::<Name>(b"S").map(|s| s.as_str().to_string()).unwrap_or_default()).collect();
     assert_eq!(top_roles, vec!["Div", "P", "Div", "Div", "P", "Div"], "header link before body, footer link after body");
 }
+
+/// Each glyph drawn as text, per page: its origin and its x axis (the direction the text runs), in page space.
+fn glyph_axes(bytes: &[u8]) -> Vec<Vec<[f64; 4]>> {
+    use hayro_interpret::font::Glyph;
+    use hayro_interpret::{
+        BlendMode, ClipPath, Context, Device, GlyphDrawMode, Image, InterpreterCache, InterpreterSettings, Paint, PathDrawMode, SoftMask,
+        interpret_page,
+    };
+    use hayro_syntax::Pdf;
+    struct Axes(Vec<[f64; 4]>);
+    impl Device<'_> for Axes {
+        fn set_soft_mask(&mut self, _: Option<SoftMask<'_>>) {}
+        fn set_blend_mode(&mut self, _: BlendMode) {}
+        fn draw_path(&mut self, _: &kurbo::BezPath, _: kurbo::Affine, _: &Paint<'_>, _: &PathDrawMode) {}
+        fn push_clip_path(&mut self, _: &ClipPath) {}
+        fn push_transparency_group(&mut self, _: f32, _: Option<SoftMask<'_>>, _: BlendMode) {}
+        fn draw_glyph(&mut self, _: &Glyph<'_>, transform: kurbo::Affine, glyph: kurbo::Affine, _: &Paint<'_>, mode: &GlyphDrawMode) {
+            if matches!(mode, GlyphDrawMode::Stroke(_)) {
+                return;
+            }
+            let [a, b, _, _, e, f] = (transform * glyph).as_coeffs();
+            self.0.push([e, f, a, b]);
+        }
+        fn draw_image(&mut self, _: Image<'_, '_>, _: kurbo::Affine) {}
+        fn pop_clip_path(&mut self) {}
+        fn pop_transparency_group(&mut self) {}
+    }
+    let pdf = Pdf::new(bytes.to_vec()).expect("parse");
+    let cache = InterpreterCache::new();
+    pdf.pages()
+        .iter()
+        .map(|page| {
+            let mut ctx =
+                Context::new(kurbo::Affine::IDENTITY, kurbo::Rect::new(0.0, 0.0, 1.0, 1.0), &cache, pdf.xref(), InterpreterSettings::default());
+            let mut axes = Axes(Vec::new());
+            interpret_page(page, &mut ctx, &mut axes);
+            axes.0
+        })
+        .collect()
+}
+
+/// Every page's MediaBox (width, height), from the uncompressed page dictionaries.
+fn media_boxes(bytes: &[u8]) -> Vec<(f32, f32)> {
+    String::from_utf8_lossy(bytes)
+        .split("/MediaBox[")
+        .skip(1)
+        .filter_map(|r| r.split(']').next())
+        .map(|r| r.split_whitespace().filter_map(|n| n.parse::<f32>().ok()).collect::<Vec<_>>())
+        .filter_map(|n| Some((*n.get(2)?, *n.get(3)?)))
+        .collect()
+}
+
+/// Envelope feed (Printing Options): a standing feed prints the envelope page upright with its text turned, a lying
+/// one keeps it landscape; the tray's middle and right move the text across from its left; a page without a placement
+/// is drawn as it is, beside a placed one.
+#[test]
+fn placed_pages_are_turned_and_moved_on_their_paper() {
+    use crate::feed::Placement;
+    use wordcraft_doc::{EnvelopeFeed, FeedMethod};
+    let mut d = Document::from_text("Recipient Name\u{c}Letter");
+    d.last_section.page_w = 684.0;
+    d.last_section.page_h = 297.0;
+    d.last_section.landscape = true;
+    let lay = layout(&d, &mut LayoutCache::new(), &LayoutOptions::default());
+    assert_eq!(lay.pages.len(), 2);
+    let print = |method, clockwise| {
+        let feed = EnvelopeFeed { method, face_down: false, clockwise };
+        let at = Placement::envelope(&feed, 684.0, 297.0, Some((612.0, 792.0))).expect("placed");
+        let opts = PdfOptions { placements: [(0, at)].into_iter().collect(), compress: false, ..Default::default() };
+        export_layout(&d, &lay, &opts).expect("export")
+    };
+    let plain = export_layout(&d, &lay, &PdfOptions { compress: false, ..Default::default() }).expect("export");
+    let lying = print(FeedMethod::HorizontalLeft, false);
+    let standing = print(FeedMethod::VerticalLeft, false);
+    let (pw, ph) = media_boxes(&standing)[0];
+    assert!(ph > pw, "a standing envelope prints upright: {pw} × {ph}");
+    let (lw, lh) = media_boxes(&lying)[0];
+    assert!(lw > lh, "a lying envelope stays landscape: {lw} × {lh}");
+    assert_eq!(media_boxes(&standing)[1], media_boxes(&plain)[1], "the unplaced page keeps its size");
+    // Upright text runs along x; turned text runs along y.
+    assert!(glyph_axes(&lying)[0].iter().all(|g| g[2].abs() > g[3].abs() * 10.0));
+    for clockwise in [false, true] {
+        let turned = glyph_axes(&print(FeedMethod::VerticalLeft, clockwise));
+        assert!(!turned[0].is_empty() && turned[0].iter().all(|g| g[3].abs() > g[2].abs() * 10.0), "turned text, clockwise {clockwise}");
+        assert_eq!(turned[1], glyph_axes(&plain)[1], "the other page's text is where it was");
+    }
+    // A Letter-wide feed path is wider than the standing envelope: the middle is right of the left, the right further.
+    let first_x = |bytes: &[u8]| glyph_axes(bytes)[0].iter().map(|g| g[0]).fold(f64::INFINITY, f64::min);
+    let (left, centre, right) =
+        (first_x(&standing), first_x(&print(FeedMethod::VerticalCenter, false)), first_x(&print(FeedMethod::VerticalRight, false)));
+    assert!(left < centre && centre < right, "{left} < {centre} < {right}");
+    // Every glyph of a turned envelope is on its paper.
+    assert!(glyph_axes(&standing)[0].iter().all(|g| (0.0..=f64::from(pw)).contains(&g[0]) && (0.0..=f64::from(ph)).contains(&g[1])));
+}
