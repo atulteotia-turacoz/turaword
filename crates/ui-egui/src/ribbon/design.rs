@@ -112,6 +112,8 @@ pub(super) fn design(row: &mut RibbonRow<'_>, app: &mut WordApp) {
             |ui, _| {
                 MenuItem::command(CommandRef::with_params("design.pageColor", json!({"color": null}))).label(crate::tl!("No Color")).show(ui);
                 let _ = crate::colors::menu(ui, app, Target::cmd("design.pageColor"));
+                Divider::horizontal().show(ui);
+                MenuItem::command(CommandRef::with_params("ui.dialog", json!({"name": "fillEffects"}))).label(crate::tl!("Fill Effects…")).show(ui);
             },
         );
         Button::command(CommandRef::with_params("design.pageBorders", json!({})))

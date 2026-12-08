@@ -47,6 +47,7 @@ pub(crate) fn open(app: &mut WordApp, name: &str, _params: &Value, parent: Optio
         "combineCharacters" => open_combine(app, &ctx, parent),
         "gridSettings" => Some(open_grid_settings(app, &ctx, parent)),
         "defaultPaste" => Some(open_default_paste(app, &ctx, parent)),
+        "fillEffects" => Some(open_fill_effects(app, &ctx, parent)),
         _ => None,
     }
 }
@@ -610,6 +611,116 @@ fn settle_two_lines(app: &mut WordApp, _: &Context, id: DialogId) -> Settle {
         let on = result.fields.bool("on").unwrap_or(true);
         let brackets = if result.fields.bool("enclose").unwrap_or(false) { result.fields.text("brackets").unwrap_or("round") } else { "none" };
         app.run("format.twoLinesInOne", json!({"value": on, "brackets": brackets})).map(|_| ())
+    })
+}
+
+/// A colour as a colour field holds it.
+fn rgb_field(c: wordcraft_doc::props::Rgb) -> FieldValue {
+    FieldValue::Color([f32::from(c.0) / 255.0, f32::from(c.1) / 255.0, f32::from(c.2) / 255.0])
+}
+
+/// A colour field's colour as `RRGGBB`.
+fn field_hex(c: Option<[f32; 3]>, default: &str) -> String {
+    match c.filter(|c| c.iter().all(|v| v.is_finite())) {
+        Some(c) => c.iter().map(|v| format!("{:02X}", (v.clamp(0.0, 1.0) * 255.0).round() as u8)).collect(),
+        None => default.to_owned(),
+    }
+}
+
+/// Design › Page Color › Fill Effects: the page background as a two-colour gradient, a two-colour pattern or a picture
+/// (picked after OK), or no fill effect. The page colour stays under it.
+fn open_fill_effects(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>) -> DialogId {
+    use wordcraft_doc::props::Rgb;
+    let page = app.session.doc.settings.page_color.unwrap_or(Rgb(0xFF, 0xFF, 0xFF));
+    let current = app.session.doc.settings.page_picture.as_ref().map(|p| p.title.clone()).unwrap_or_default();
+    let kind = if current.starts_with("gradient") {
+        "gradient"
+    } else if current.starts_with("pattern") {
+        "pattern"
+    } else {
+        "gradient"
+    };
+    let fields = DialogFields::from_pairs([
+        ("kind", FieldValue::from(kind)),
+        ("from", rgb_field(Rgb(0x1F, 0x4E, 0x79))),
+        ("to", rgb_field(page)),
+        ("direction", FieldValue::from("vertical")),
+        ("pattern", FieldValue::from("dots25")),
+        ("fore", rgb_field(Rgb(0x1F, 0x4E, 0x79))),
+        ("back", rgb_field(page)),
+        ("tile", FieldValue::from(false)),
+    ]);
+    let dialog = HostedParamDialog::new(ctx, "fillEffects", fields, |fields| {
+        let options = |pairs: &[(&str, &str)]| -> Vec<(String, Label)> {
+            pairs.iter().map(|(key, label)| (key.to_string(), Label::from(tl!(*label).to_string()))).collect()
+        };
+        let kinds = options(&[("gradient", "Gradient"), ("pattern", "Pattern"), ("picture", "Picture…"), ("none", "No fill effect")]);
+        let directions = options(&[
+            ("vertical", "Top to bottom"),
+            ("horizontal", "Left to right"),
+            ("diagonalDown", "Diagonal down"),
+            ("diagonalUp", "Diagonal up"),
+            ("fromCenter", "From the centre"),
+        ]);
+        let patterns = options(&[
+            ("dots5", "5% dots"),
+            ("dots10", "10% dots"),
+            ("dots25", "25% dots"),
+            ("dots50", "50% dots"),
+            ("dots75", "75% dots"),
+            ("horizontal", "Horizontal lines"),
+            ("vertical", "Vertical lines"),
+            ("diagonalDown", "Diagonal lines down"),
+            ("diagonalUp", "Diagonal lines up"),
+            ("grid", "Grid"),
+            ("diagonalGrid", "Diagonal grid"),
+            ("checker", "Small checks"),
+            ("largeChecker", "Large checks"),
+            ("brick", "Brick"),
+        ]);
+        let params = vec![
+            Param::new("kind", tl!("Fill").to_string(), ParamKind::radio(kinds, Some("gradient".into()))),
+            Param::new("from", tl!("First colour").to_string(), ParamKind::color(None)).enabled_when_in("kind", ["gradient"]),
+            Param::new("to", tl!("Second colour").to_string(), ParamKind::color(None)).enabled_when_in("kind", ["gradient"]),
+            Param::new("direction", tl!("Direction").to_string(), ParamKind::choice(directions, Some("vertical".into())))
+                .enabled_when_in("kind", ["gradient"]),
+            Param::new("pattern", tl!("Pattern").to_string(), ParamKind::choice(patterns, Some("dots25".into())))
+                .enabled_when_in("kind", ["pattern"]),
+            Param::new("fore", tl!("Foreground").to_string(), ParamKind::color(None)).enabled_when_in("kind", ["pattern"]),
+            Param::new("back", tl!("Background").to_string(), ParamKind::color(None)).enabled_when_in("kind", ["pattern"]),
+            Param::new("tile", tl!("Repeat the picture across the page").to_string(), ParamKind::bool(false)).enabled_when_in("kind", ["picture"]),
+        ];
+        ParamDialog::command("fillEffects", tl!("Fill Effects").to_string(), params).values(Bind::bound(fields)).alt_resets(false)
+    });
+    open_hosted(app, parent, dialog, settle_fill_effects)
+}
+
+fn settle_fill_effects(app: &mut WordApp, _: &Context, id: DialogId) -> Settle {
+    settle_with(app, id, |app, result| {
+        let f = &result.fields;
+        match f.text("kind").unwrap_or("gradient") {
+            "none" => app.run("design.pageFill", json!({"remove": true})).map(|_| ()),
+            "picture" => {
+                app.pick_page_fill(f.bool("tile").unwrap_or(false));
+                Ok(())
+            }
+            "pattern" => {
+                let pattern = json!({
+                    "name": f.text("pattern").unwrap_or("dots25"),
+                    "fore": field_hex(f.color("fore"), "000000"),
+                    "back": field_hex(f.color("back"), "FFFFFF"),
+                });
+                app.run("design.pageFill", json!({"pattern": pattern})).map(|_| ())
+            }
+            _ => {
+                let gradient = json!({
+                    "from": field_hex(f.color("from"), "000000"),
+                    "to": field_hex(f.color("to"), "FFFFFF"),
+                    "direction": f.text("direction").unwrap_or("vertical"),
+                });
+                app.run("design.pageFill", json!({"gradient": gradient})).map(|_| ())
+            }
+        }
     })
 }
 

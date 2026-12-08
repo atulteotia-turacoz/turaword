@@ -72,6 +72,8 @@ pub(crate) enum AfterPick {
     Font,
     /// Put the picked document's text in at the caret (Insert › Object › Text from File).
     TextFromFile,
+    /// Make the picked picture the page background (Design › Page Color › Fill Effects), tiled or stretched.
+    PageFill { tile: bool },
     /// Import the picked Word bibliography file (`b:Sources`: Word's `Sources.xml`) into the
     /// document through Manage Sources (#2640).
     #[cfg(not(target_arch = "wasm32"))]
@@ -216,6 +218,7 @@ impl WordApp {
                     AfterPick::Picture => self.insert_or_change_picture(json!({"data": data})),
                     AfterPick::Recipients => self.load_recipients(json!({"path": name, "data": data})),
                     AfterPick::TextFromFile => self.run("insert.textFromFile", json!({"path": name, "data": data})),
+                    AfterPick::PageFill { tile } => self.run("design.pageFill", json!({"picture": data, "tile": tile})),
                     _ => Err("this kind of pick answers with a path".into()),
                 }
             }
@@ -280,6 +283,10 @@ impl WordApp {
             AfterPick::Font => {
                 let Some(path) = picked else { return Ok(json!({"cancelled": true})) };
                 self.add_fonts(vec![(path.clone(), json!({"path": path}))])
+            }
+            AfterPick::PageFill { tile } => {
+                let Some(path) = picked else { return Ok(json!({"cancelled": true})) };
+                self.run("design.pageFill", json!({"path": path, "tile": tile}))
             }
             #[cfg(not(target_arch = "wasm32"))]
             AfterPick::Sources => {
@@ -523,6 +530,12 @@ impl WordApp {
     pub(crate) fn pick_picture(&mut self) {
         let req = with_open_filters(PickRequest::open("picture"), "picture");
         let _ = self.ask_file(req, AfterPick::Picture);
+    }
+
+    /// Pick a picture for the page background (Fill Effects › Picture), tiled or stretched over the page.
+    pub(crate) fn pick_page_fill(&mut self, tile: bool) {
+        let req = with_open_filters(PickRequest::open("picture"), "picture");
+        let _ = self.ask_file(req, AfterPick::PageFill { tile });
     }
 
     /// Pick one or more font files to add (Add Font…).

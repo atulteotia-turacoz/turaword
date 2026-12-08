@@ -3026,3 +3026,27 @@ fn set_default_paste_keeps_the_choices() {
     assert_eq!(prefs.paste_from_elsewhere, wordcraft_engine::PasteMode::Text);
     assert_eq!(prefs.paste_within, wordcraft_engine::PasteMode::Keep, "the other choice stays");
 }
+
+/// Design › Page Color › Fill Effects: OK sets a gradient page background, a pattern replaces it, and No fill effect
+/// takes it away.
+#[test]
+fn fill_effects_set_and_remove_the_page_background() {
+    let fill = |a: &crate::WordApp| a.session.doc.settings.page_picture.as_ref().map(|p| p.fill_type.clone());
+    let mut app = app_with("Hello");
+    crate::dialogs::open(&mut app, "fillEffects", &json!({}));
+    let mut h = app_harness(app);
+    h.run_steps(4);
+    assert!(is_open(h.state(), "fillEffects"));
+    press(&mut h, "OK");
+    assert_eq!(fill(h.state()).as_deref(), Some("frame"), "a gradient stretched over the page");
+    crate::dialogs::open(h.state_mut(), "fillEffects", &json!({}));
+    h.run_steps(4);
+    set_field(&mut h, "fillEffects", "kind", json!("pattern"));
+    press(&mut h, "OK");
+    assert_eq!(fill(h.state()).as_deref(), Some("tile"), "a pattern tiles");
+    crate::dialogs::open(h.state_mut(), "fillEffects", &json!({}));
+    h.run_steps(4);
+    set_field(&mut h, "fillEffects", "kind", json!("none"));
+    press(&mut h, "OK");
+    assert_eq!(fill(h.state()), None);
+}
