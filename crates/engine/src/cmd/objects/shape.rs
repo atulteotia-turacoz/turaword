@@ -1,4 +1,4 @@
-use super::select::{all_objects, edit_obj, picked_objects, selected, target_objects};
+use super::select::{edit_obj, pane_objects, picked_objects, selected, target_objects};
 use super::{CmdError, CmdResult, InlineObject, Pos, Rgb, Session, StoryRef, TextBody, Value, json, p};
 
 pub(super) const NO_TEXT_BOX: &str = "select a text box first";
@@ -81,7 +81,7 @@ pub(super) fn link_text_box(s: &mut Session, v: &Value) -> CmdResult {
     let (pos, from) = text_box_target(s).ok_or_else(|| CmdError::Disabled(NO_TEXT_BOX.into()))?;
     let target = v.get("target").ok_or_else(|| CmdError::Params("`target`: the text box to link to".into()))?;
     let at = match target.as_u64() {
-        Some(n) => all_objects(s).into_iter().nth(usize::try_from(n).unwrap_or(usize::MAX)).map(|(p, _)| p),
+        Some(n) => pane_objects(s).into_iter().nth(usize::try_from(n).unwrap_or(usize::MAX)).map(|(p, _)| p),
         None => crate::cmd::parse_pos(target),
     }
     .ok_or_else(|| CmdError::Params("no object there".into()))?;

@@ -1,7 +1,8 @@
 //! The Selection Pane (Home › Editing › Select, Layout › Arrange): the document's pictures and shapes by name. Clicking
 //! a name selects the object (Ctrl+click adds it to the selection); the eye shows or hides a floating one. Double-click
-//! a name (or press F2 on it) to rename it in place: Enter keeps the new name, Escape the old one. Bring Forward and
-//! Send Backward act on the selected object.
+//! a name (or press F2 on it) to rename it in place: Enter keeps the new name, Escape the old one. The list is in stacking
+//! order, topmost first (those in front of the text, then in line with it, then behind it); Bring Forward and
+//! Send Backward move the selected object, and its row, one step up or down it.
 
 use craft::behavior::IconId;
 use craft::ui::buttons::{Button, IconButton, ToggleButton};
@@ -60,8 +61,17 @@ pub(crate) fn show(app: &mut WordApp, ui: &mut Ui) {
             // Reorder with the ribbon's own stacking commands, on the one selected object.
             for (label, id) in [("Bring Forward", "arrange.bringForward"), ("Send Backward", "arrange.sendBackward")] {
                 let enabled = picked.len() == 1 && app.session.why_disabled(id).is_none();
-                if Button::new(tl!(label).to_owned()).enabled(enabled).show(ui).clicked() {
-                    let _ = app.run(id, json!({}));
+                if Button::new(tl!(label).to_owned()).enabled(enabled).show(ui).clicked()
+                    && let Ok(r) = app.run(id, json!({}))
+                {
+                    // The row moves away from the button: say where it went.
+                    let (place, of) = (r["place"].as_u64().unwrap_or(0).to_string(), r["of"].as_u64().unwrap_or(0).to_string());
+                    let msg = if r["moved"] == json!(true) {
+                        crate::i18n::fmt(tl!("Now {place} of {count} in the stacking order"), &[("place", &place), ("count", &of)])
+                    } else {
+                        crate::i18n::fmt(tl!("Already {place} of {count} in the stacking order"), &[("place", &place), ("count", &of)])
+                    };
+                    app.status(msg);
                 }
             }
         });

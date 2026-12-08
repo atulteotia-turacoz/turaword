@@ -20,6 +20,7 @@ mod picture;
 mod select;
 mod shape;
 mod specs;
+mod stack;
 
 pub use arrange::moves_with_text;
 pub(crate) use arrange::{anchor_paragraph, nearest_line};

@@ -225,7 +225,9 @@ fn new_page_builder<'p>(
         seps: NoteSeps::default(),
         para_end: None,
         behind: Vec::new(),
+        behind_z: Vec::new(),
         front: Vec::new(),
+        behind_seq: 0,
         max_y: 0.0,
         content_bottom: 0.0,
         balance: None,
@@ -673,8 +675,9 @@ impl<'a> Snap<'a> {
     fn take(pb: &mut PageBuilder<'a>, ctx: &Ctx) -> Self {
         // The pages stay out of the copy: it would cost the whole document per block.
         let (pages, behind, front) = (std::mem::take(&mut pb.pages), std::mem::take(&mut pb.behind), std::mem::take(&mut pb.front));
+        let behind_z = std::mem::take(&mut pb.behind_z);
         let copy = pb.clone();
-        (pb.pages, pb.behind, pb.front) = (pages, behind, front);
+        (pb.pages, pb.behind, pb.front, pb.behind_z) = (pages, behind, front, behind_z);
         Snap {
             pb: copy,
             pages: pb.pages.len(),
@@ -692,24 +695,35 @@ impl<'a> Snap<'a> {
     /// (appended, or inserted at the front behind the text).
     fn restore(&self, pb: &mut PageBuilder<'a>, ctx: &mut Ctx) {
         let (mut pages, mut behind, mut front) = (std::mem::take(&mut pb.pages), std::mem::take(&mut pb.behind), std::mem::take(&mut pb.front));
+        let mut behind_z = std::mem::take(&mut pb.behind_z);
         pages.truncate(self.pages);
         behind.truncate(self.pages);
         front.truncate(self.pages);
+        behind_z.truncate(self.pages);
         // The objects in front of the text that were added to the last page since go with them.
         let kept = self.items.saturating_sub(self.behind);
         if let Some(f) = front.last_mut() {
-            f.retain(|r| r.end <= kept);
+            f.retain(|(r, _)| r.end <= kept);
         }
         if let Some(pg) = pages.last_mut() {
             let k = behind.last().copied().unwrap_or(0).saturating_sub(self.behind).min(pg.items.len());
             pg.items.drain(..k);
             pg.items.truncate(self.items);
+            // And the objects those behind the text were (at the front of the list too).
+            if let Some(objs) = behind_z.last_mut() {
+                let (mut gone, mut n) = (0usize, 0usize);
+                while gone < k && n < objs.len() {
+                    gone += objs.get(n).map_or(0, |o| o.0);
+                    n += 1;
+                }
+                objs.drain(..n);
+            }
         }
         if let Some(b) = behind.last_mut() {
             *b = self.behind;
         }
         *pb = self.pb.clone();
-        (pb.pages, pb.behind, pb.front) = (pages, behind, front);
+        (pb.pages, pb.behind, pb.front, pb.behind_z) = (pages, behind, front, behind_z);
         ctx.counters = self.counters.clone();
         ctx.eq_count = self.eq_count;
         ctx.fields.page = self.page_field;

@@ -747,15 +747,26 @@ pub(crate) struct ObjectPlacement<'a> {
 /// selection) and text boxes' text. Floating rects come from `floats` (by object index) or are
 /// worked out from `at`. Returns what goes behind the text, and what goes in front.
 pub(crate) fn place_objects(ctx: &mut Ctx, req: &ObjectPlacement) -> (Vec<Placed>, Vec<Placed>) {
+    let (behind, front, _) = place_objects_stacked(ctx, req);
+    (behind, front)
+}
+
+/// One object's share of what [`place_objects_stacked`] returns: its own stacking order (`Float::z`, 0 for none or an
+/// inline object) and how many of the items behind the text, and in front, are its.
+pub(crate) type Stacked = (u32, usize, usize);
+
+/// [`place_objects`], also giving each object's share of the items, in their order, so the page can stack the objects
+/// of all its paragraphs by their order ([`crate::page::PageBuilder::raise_front`]).
+pub(crate) fn place_objects_stacked(ctx: &mut Ctx, req: &ObjectPlacement) -> (Vec<Placed>, Vec<Placed>, Vec<Stacked>) {
     let ObjectPlacement { story, path, p, pl, lines: (l0, l1), origin: (x, y), at, floats, depth } = *req;
     // Each object's items (behind the text, in front), with its stacking order: drawn lowest
     // first once all are placed, as Word stacks floating objects by `relativeHeight`, not by
     // their order in the paragraph. Inline objects and objects without one keep their order.
-    let mut stack: Vec<(u32, Vec<Placed>, Vec<Placed>)> = Vec::new();
+    let mut stack: Vec<(u32, u32, Vec<Placed>, Vec<Placed>)> = Vec::new();
     // The highest order so far: an object without one (inserted here) stacks above the objects
     // before it, as the writer gives it the next order up on save.
     let mut z_top = 0u32;
-    let Some(fl) = pl.lines.get(l0) else { return (Vec::new(), Vec::new()) };
+    let Some(fl) = pl.lines.get(l0) else { return (Vec::new(), Vec::new(), Vec::new()) };
     // Objects left out of the layout (hidden, or deleted in the final text) aren't placed.
     let left_out = left_out_objects(ctx.doc, p, at.table_chr, ctx.opts.show_hidden, ctx.hide_deleted);
     // The paragraph's first piece draws its floating objects, whichever of its lines holds the
@@ -878,23 +889,25 @@ pub(crate) fn place_objects(ctx: &mut Ctx, req: &ObjectPlacement) -> (Vec<Placed
                 }
                 continue;
             }
-            let z = if floating && float.z > 0 {
-                z_top = z_top.max(float.z);
-                float.z
+            let own = if floating { float.z } else { 0 };
+            let z = if own > 0 {
+                z_top = z_top.max(own);
+                own
             } else {
                 z_top
             };
-            stack.push((z, behind, front));
+            stack.push((z, own, behind, front));
         }
     }
     // Stable: equal orders (none given) keep the paragraph's order.
-    stack.sort_by_key(|(z, _, _)| *z);
-    let (mut behind, mut front) = (Vec::new(), Vec::new());
-    for (_, b, f) in stack {
+    stack.sort_by_key(|(z, ..)| *z);
+    let (mut behind, mut front, mut shares) = (Vec::new(), Vec::new(), Vec::with_capacity(stack.len()));
+    for (_, own, b, f) in stack {
+        shares.push((own, b.len(), f.len()));
         behind.extend(b);
         front.extend(f);
     }
-    (behind, front)
+    (behind, front, shares)
 }
 
 /// The wrap areas for a paragraph laid out against `rel` (relative to its top) whose lines from the

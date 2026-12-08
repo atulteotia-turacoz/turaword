@@ -150,7 +150,8 @@ fn the_group_menu_stays_on_for_a_selected_group() {
     a.run("select.collapse", json!({"end": true})).unwrap();
     a.run("insert.shape", json!({"kind": "ellipse", "width": 80, "height": 40})).unwrap();
     a.run("arrange.bounds", json!({"page": 0, "x": 300, "y": 150})).unwrap();
-    a.run("select.addObject", json!({"index": 0})).unwrap();
+    // The first shape: the Selection Pane lists the later one, on top, first.
+    a.run("select.addObject", json!({"index": 1})).unwrap();
     assert_eq!(group_menu_command(&a), "arrange.group");
     assert!(a.session.why_disabled(group_menu_command(&a)).is_none(), "two objects to group");
     // Layout › Arrange holds the Group button; Shape Format's Arrange group has none.
