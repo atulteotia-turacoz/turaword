@@ -28,6 +28,7 @@ const DOCUMENTS: &[&str] =
 pub fn open_filters(purpose: &str) -> &'static [(&'static str, &'static [&'static str])] {
     match purpose {
         "picture" => &[("Pictures", PICTURES)],
+        "model3d" => &[("3D models", &wordcraft_engine::cmd::model3d::EXTENSIONS)],
         "font" => &[("Fonts", wordcraft_fonts::FONT_FILE_EXTS)],
         "sources" => &[("Word sources", &["xml"]), ("All files", &["*"])],
         "recipients" => &[("Recipient lists", wordcraft_engine::cmd::mailings::RECIPIENT_EXTENSIONS), ("All files", &["*"])],
@@ -74,6 +75,8 @@ pub(crate) enum AfterPick {
     TextFromFile,
     /// Make the picked picture the page background (Design › Page Color › Fill Effects), tiled or stretched.
     PageFill { tile: bool },
+    /// Draw the picked 3-D model as a picture at the caret (Insert › 3D Models).
+    Model3d,
     /// Import the picked Word bibliography file (`b:Sources`: Word's `Sources.xml`) into the
     /// document through Manage Sources (#2640).
     #[cfg(not(target_arch = "wasm32"))]
@@ -219,6 +222,10 @@ impl WordApp {
                     AfterPick::Recipients => self.load_recipients(json!({"path": name, "data": data})),
                     AfterPick::TextFromFile => self.run("insert.textFromFile", json!({"path": name, "data": data})),
                     AfterPick::PageFill { tile } => self.run("design.pageFill", json!({"picture": data, "tile": tile})),
+                    AfterPick::Model3d => {
+                        let format = name.rsplit_once('.').map(|(_, e)| e.to_ascii_lowercase());
+                        self.run("insert.model3d", json!({"data": data, "format": format}))
+                    }
                     _ => Err("this kind of pick answers with a path".into()),
                 }
             }
@@ -287,6 +294,10 @@ impl WordApp {
             AfterPick::PageFill { tile } => {
                 let Some(path) = picked else { return Ok(json!({"cancelled": true})) };
                 self.run("design.pageFill", json!({"path": path, "tile": tile}))
+            }
+            AfterPick::Model3d => {
+                let Some(path) = picked else { return Ok(json!({"cancelled": true})) };
+                self.run("insert.model3d", json!({"path": path}))
             }
             #[cfg(not(target_arch = "wasm32"))]
             AfterPick::Sources => {
@@ -538,6 +549,12 @@ impl WordApp {
         let _ = self.ask_file(req, AfterPick::PageFill { tile });
     }
 
+    /// Pick a 3-D model file to draw at the caret (Insert › 3D Models).
+    pub(crate) fn pick_model3d(&mut self) {
+        let req = with_open_filters(PickRequest::open("model3d"), "model3d");
+        let _ = self.ask_file(req, AfterPick::Model3d);
+    }
+
     /// Pick one or more font files to add (Add Font…).
     pub(crate) fn pick_font(&mut self) {
         let req = with_open_filters(PickRequest::open_many("font"), "font");
@@ -565,6 +582,24 @@ mod picture_dispatch_tests {
     use craft::platform::open::{DroppedFile, FileIntake};
 
     use super::*;
+
+    /// Insert › 3D Models offers only model files, and the picked model goes into the document as a picture.
+    #[test]
+    fn a_picked_model_is_drawn_into_the_document() {
+        let files = Arc::new(ScriptedFiles::held());
+        let host = Host::builder(AppInfo { id: "wordcraft-test", name: "WordCraft", version: "0" }).files(files.clone()).build();
+        let mut app =
+            WordApp::new(wordcraft_engine::Session::new(wordcraft_doc::Document::new()), crate::Services::default()).with_host(Arc::new(host));
+        app.run("insert.model3d", json!({})).unwrap();
+        let request = files.requests().pop().expect("the 3D Models button asks for a file");
+        let extensions: Vec<_> = request.filters.iter().flat_map(|f| f.extensions.iter().map(String::as_str)).collect();
+        assert!(extensions.contains(&"stl") && extensions.contains(&"obj") && !extensions.contains(&"png"));
+        let tetra = "v 0 0 0\nv 1 0 0\nv 0 1 0\nv 0 0 1\nf 1 2 3\nf 1 2 4\nf 1 3 4\nf 2 3 4\n";
+        files.answer(Picked::Contents(vec![("tetra.obj".into(), tetra.as_bytes().to_vec())]));
+        app.poll_file_dialog().unwrap().unwrap();
+        let objects = app.session.run("arrange.selectionPane", &json!({})).unwrap();
+        assert_eq!(objects.as_array().unwrap().len(), 1, "the model is in the document");
+    }
 
     /// Pickers, drops and copied paths must agree on TIFF suffixes after the framework cutover.
     #[test]

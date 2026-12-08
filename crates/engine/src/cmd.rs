@@ -26,6 +26,7 @@ pub mod inspector;
 pub mod lists;
 pub mod mailings;
 pub mod md_source;
+pub mod model3d;
 pub(crate) mod move_text;
 pub mod moves;
 pub mod objects;
@@ -96,6 +97,7 @@ pub fn registry() -> Registry {
     v.extend(packs::specs());
     v.extend(design::specs());
     v.extend(page_fill::specs());
+    v.extend(model3d::specs());
     v.extend(references::specs());
     v.extend(fields::specs());
     v.extend(mailings::specs());

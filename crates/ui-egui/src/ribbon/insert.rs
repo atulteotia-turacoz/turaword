@@ -136,9 +136,12 @@ pub(super) fn insert(row: &mut RibbonRow<'_>, app: &mut WordApp) {
             },
         );
         Stack::new().gap(Gap::Tight).show(ui, |ui, _| {
-            for (key, label, id) in
-                [("icons", "Icons", "insert.icon"), ("smartArt", "Diagram", "insert.smartArt"), ("chart", "Chart", "insert.chart")]
-            {
+            for (key, label, id) in [
+                ("icons", "Icons", "insert.icon"),
+                ("models3d", "3D Models", "insert.model3d"),
+                ("smartArt", "Diagram", "insert.smartArt"),
+                ("chart", "Chart", "insert.chart"),
+            ] {
                 Button::command(CommandRef::with_params(id, json!({}))).label(crate::tl!(label)).icon(crate::icons::spec(key)).show(ui);
             }
         });
