@@ -3,10 +3,11 @@ use super::group::{add_object, group, ungroup};
 use super::picture::{adjust, adjust_media, clear_lum, crop, original_media, recolor, relook, remove_background, reset, shape_size, size};
 use super::select::{
     all_objects, alt_text, can_group, edit_obj, has_any_movable, has_any_shape, has_floating, has_group, has_movable, has_object, has_picture,
-    has_placeable, has_shape, has_shape_or_canvas, has_sizable, is_shape_or_canvas, obj_size, objects_list, rename_object, selected_or_text_box,
-    show_object, target_objects, with_float, with_floats_matching, with_movable_floats, with_obj,
+    has_placeable, has_shape, has_shape_or_canvas, has_sizable, is_shape_or_canvas, obj_size, objects_list, pane_objects, rename_object,
+    selected_or_text_box, show_object, target_objects, with_float, with_floats_matching, with_movable_floats, with_obj,
 };
 use super::shape::{NO_TEXT_BOX, can_link, has_text_box, link_text_box, set_text_body, shape_effects, text_box_target};
+use super::stack::{Step, can_restack, restack, to_layer};
 use super::{CmdError, CommandSpec, InlineObject, Pos, Rgb, Selection, Spin, TextVert, VAlign, Wrap, WrapText, json, p, sel_result};
 use wordcraft_doc::picfx::PicFx;
 
@@ -259,8 +260,24 @@ pub fn specs() -> Vec<CommandSpec> {
         .params(r#"{"preset"?: "topLeft|topCenter|topRight|middleLeft|middleCenter|middleRight|bottomLeft|bottomCenter|bottomRight", "x"?: pt, "y"?: pt}"#)
         .when(has_placeable),
         super::layout::spec(),
-        CommandSpec::new("arrange.bringForward", "Bring Forward", "Layout › Arrange", |s, _| with_float(s, |f| f.wrap = Wrap::InFrontOfText)).when(has_placeable),
-        CommandSpec::new("arrange.sendBackward", "Send Backward", "Layout › Arrange", |s, _| with_float(s, |f| f.wrap = Wrap::BehindText)).when(has_placeable),
+        CommandSpec::new("arrange.bringForward", "Bring Forward", "Layout › Arrange", |s, _| restack(s, Step::Forward))
+            .params(r#"{}  (the selected floating object one step up the stacking order of its layer (in front of or behind the text), past the next object of its page above it; the result says whether it moved and its place from the top)"#)
+            .when(can_restack),
+        CommandSpec::new("arrange.bringToFront", "Bring to Front", "Layout › Arrange › Bring Forward", |s, _| restack(s, Step::Front))
+            .params(r#"{}  (the selected floating object to the top of the stacking order of its layer)"#)
+            .when(can_restack),
+        CommandSpec::new("arrange.bringInFrontOfText", "Bring in Front of Text", "Layout › Arrange › Bring Forward", |s, _| to_layer(s, Wrap::InFrontOfText))
+            .params(r#"{}  (the selected object in front of the text, on top of the objects there; one in line with text floats)"#)
+            .when(has_placeable),
+        CommandSpec::new("arrange.sendBackward", "Send Backward", "Layout › Arrange", |s, _| restack(s, Step::Backward))
+            .params(r#"{}  (the selected floating object one step down the stacking order of its layer, past the next object of its page below it)"#)
+            .when(can_restack),
+        CommandSpec::new("arrange.sendToBack", "Send to Back", "Layout › Arrange › Send Backward", |s, _| restack(s, Step::Back))
+            .params(r#"{}  (the selected floating object to the bottom of the stacking order of its layer)"#)
+            .when(can_restack),
+        CommandSpec::new("arrange.sendBehindText", "Send Behind Text", "Layout › Arrange › Send Backward", |s, _| to_layer(s, Wrap::BehindText))
+            .params(r#"{}  (the selected object behind the text, on top of the objects there; one in line with text floats)"#)
+            .when(has_placeable),
         CommandSpec::new("arrange.align", "Align", "Layout › Arrange", |s, v| {
             let h = p::str(v, "value").unwrap_or("center").to_string();
             let tw = target_sect(s).text_width();
@@ -282,11 +299,13 @@ pub fn specs() -> Vec<CommandSpec> {
         .when(has_placeable),
         CommandSpec::new("arrange.gridSettings", "Grid Settings", "Layout › Arrange › Align", grid_settings)
             .params(r#"{"horizontal"?: pt, "vertical"?: pt, "useMargins"?: bool, "horizontalOrigin"?: pt, "verticalOrigin"?: pt, "horizontalEvery"?: n, "verticalEvery"?: n}  (the drawing grid's spacing across and down, 1–288 pt; where it starts: at the margins, or the origin given in points from the page's left and top edges; its lines shown every n steps across (vertical lines) and down (horizontal lines), 0–127, 0 for none that way; at least one)"#),
-        CommandSpec::new("arrange.selectionPane", "Selection Pane", "Layout › Arrange", objects_list).pure(),
+        CommandSpec::new("arrange.selectionPane", "Selection Pane", "Layout › Arrange", objects_list)
+            .params(r#"{}  (the body's pictures and shapes as the pane lists them, topmost first: those in front of the text from the top of the stacking order down, those in line with text in reading order, then those behind the text; `index` is what the other Selection Pane commands take)"#)
+            .pure(),
         CommandSpec::new("arrange.showObject", "Show or Hide Object", "Layout › Arrange › Selection Pane", show_object)
             .params(r#"{"index"?: n, "value"?: bool}  (index: its Selection Pane index, toggled without value; no index: every floating object, value required — Show All / Hide All)"#),
         CommandSpec::new("arrange.renameObject", "Rename Object", "Layout › Arrange › Selection Pane", rename_object)
-            .params(r#"{"index": n, "name": "text"}  (index: its Selection Pane index; an empty name returns it to the name made from its kind and place. The name is kept in the document but not yet saved to .docx)"#)
+            .params(r#"{"index": n, "name": "text"}  (index: its Selection Pane index; an empty name returns it to the name made from its kind and place. The name is saved to .docx)"#)
             .when(|s| if all_objects(s).is_empty() { Some("the document has no pictures or shapes") } else { None }),
         CommandSpec::new("arrange.bounds", "Move or Resize", "Layout › Arrange", bounds)
             .params(r#"{"width"?: pt, "height"?: pt, "x"?: pt, "y"?: pt, "page"?: n, "to"?: Pos}  (x/y: the top-left on page `page` (0-based, default its page); moving an inline object by x/y floats it. to: an In Line with Text object moves to that text position and stays inline, as a drag does)"#)
@@ -317,13 +336,13 @@ pub fn specs() -> Vec<CommandSpec> {
             .pure(),
         CommandSpec::new("select.objects", "Select Objects", "Home › Editing › Select", |s, v| {
             let n = p::u64(v, "index").unwrap_or(0) as usize;
-            let list = all_objects(s);
+            let list = pane_objects(s);
             let (pos, _) = list.into_iter().nth(n).ok_or_else(|| CmdError::Failed("no such object".into()))?;
             let end = Pos { off: pos.off + wordcraft_doc::para::OBJ.len_utf8(), ..pos.clone() };
             s.sel = Selection { anchor: pos, focus: end };
             sel_result(s)
         })
-        .params(r#"{"index"?: n}"#)
+        .params(r#"{"index"?: n}  (its Selection Pane index)"#)
         .when(|s| if all_objects(s).is_empty() { Some("the document has no pictures or shapes") } else { None })
         .pure(),
         CommandSpec::new("shape.outline", "Shape Outline", "Shape Format › Shape Styles", |s, v| {

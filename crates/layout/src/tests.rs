@@ -9443,6 +9443,29 @@ fn floats_are_drawn_in_their_stacking_order() {
     assert_eq!(xs, [200.0, 100.0, 300.0], "no order after ordered ones: drawn last");
 }
 
+/// The stacking order holds across paragraphs: of two overlapping shapes anchored in different
+/// paragraphs, the one higher in the stack is drawn over the other and a press where they overlap
+/// grabs it, whichever paragraph comes first. The same holds behind the text.
+#[test]
+fn floats_of_different_paragraphs_stack_by_their_order() {
+    for wrap in [wordcraft_doc::para::Wrap::InFrontOfText, wordcraft_doc::para::Wrap::BehindText] {
+        let at = |x: f32, z: u32| rect_shape(100.0, 100.0, wordcraft_doc::para::Float { z, wrap, ..page_float(x, 300.0) });
+        let mut d = Document::from_text("One");
+        d.body.push(wordcraft_doc::para_block(wordcraft_doc::Paragraph::with_text("Two", Default::default())));
+        // The first paragraph's shape is on top of the second's.
+        d.insert_object(&Pos::body(0, 3), at(100.0, 20), &Default::default()).unwrap();
+        d.insert_object(&Pos::body(1, 3), at(150.0, 10), &Default::default()).unwrap();
+        let l = lay(&d);
+        let xs: Vec<f32> = shapes(&l.pages[0].items).iter().map(|r| r.x).collect();
+        assert_eq!(xs, [150.0, 100.0], "{wrap:?}: the lower one is drawn first");
+        // Where they overlap, away from any text.
+        if wrap == wordcraft_doc::para::Wrap::InFrontOfText {
+            let hit = l.object_at(0, 175.0, 350.0, 2.0).expect("a shape there");
+            assert_eq!(hit.path.0, vec![0], "the one on top is grabbed");
+        }
+    }
+}
+
 #[test]
 fn floats_in_headers_and_table_cells_are_drawn() {
     crate::test_fonts();

@@ -908,7 +908,8 @@ fn group_moves_as_one_and_ungroups() {
     s.run("arrange.bounds", &json!({"page": 0, "x": 300, "y": 200})).unwrap();
     // One shape selected: nothing to group yet.
     assert!(s.run("arrange.group", &json!({})).is_err());
-    let r = s.run("select.addObject", &json!({"index": 0})).unwrap();
+    // The first shape: the pane lists the later one, on top, first.
+    let r = s.run("select.addObject", &json!({"index": 1})).unwrap();
     assert_eq!(r["selected"].as_array().unwrap().len(), 2);
     let g = s.run("arrange.group", &json!({})).unwrap();
     let pos: Pos = serde_json::from_value(g["pos"].clone()).unwrap();
@@ -1054,7 +1055,7 @@ fn size_resizes_a_group() {
         s.run("select.collapse", &json!({"end": true})).unwrap();
         s.run("insert.shape", &json!({"kind": "rectangle", "width": 80, "height": 40})).unwrap();
         s.run("arrange.bounds", &json!({"x": 250, "y": 100})).unwrap();
-        s.run("select.addObject", &json!({"index": 0})).unwrap();
+        s.run("select.addObject", &json!({"index": 1})).unwrap();
         s.run("arrange.group", &json!({})).unwrap();
         assert_eq!(s.run("arrange.selectionPane", &json!({})).unwrap()[0]["size"], json!([230.0, 40.0]));
         s
@@ -2358,4 +2359,91 @@ fn grid_settings_move_the_origin_and_space_the_shown_lines() {
     assert!(s.run("arrange.gridSettings", &json!({"verticalEvery": 1000})).is_err());
     s.run("edit.undo", &json!({})).unwrap();
     assert_eq!(s.doc.settings.grid_every, wordcraft_doc::Settings::default().grid_every);
+}
+
+/// Two overlapping shapes, page-placed in front of the text, one per paragraph (the second's on top).
+fn overlapping_shapes() -> Session {
+    let shape = |x: f32| InlineObject::Shape {
+        kind: wordcraft_doc::para::ShapeKind::Rectangle,
+        w: 100.0,
+        h: 100.0,
+        fill: None,
+        stroke: None,
+        stroke_width: 1.0,
+        float: wordcraft_doc::para::Float {
+            wrap: Wrap::InFrontOfText,
+            h_rel: wordcraft_doc::para::Anchor::Page,
+            v_rel: wordcraft_doc::para::Anchor::Page,
+            x,
+            y: 400.0,
+            ..Default::default()
+        },
+        story: None,
+        freeform: None,
+        effects: Default::default(),
+        extra: Default::default(),
+    };
+    let mut doc = wordcraft_doc::Document::from_text("One");
+    doc.body.push(wordcraft_doc::para_block(wordcraft_doc::Paragraph::with_text("Two", Default::default())));
+    doc.insert_object(&Pos::body(0, 3), shape(100.0), &Default::default()).unwrap();
+    doc.insert_object(&Pos::body(1, 3), shape(150.0), &Default::default()).unwrap();
+    Session::new(doc)
+}
+
+/// The object a press where the two shapes overlap grabs: the paragraph it is anchored in.
+fn grabbed(s: &mut Session) -> u32 {
+    s.layout().object_at(0, 175.0, 450.0, 2.0).expect("a shape there").path.0[0]
+}
+
+/// The paragraphs of the Selection Pane's objects, top row first.
+fn pane_rows(s: &mut Session) -> Vec<u64> {
+    let list = s.run("arrange.selectionPane", &json!({})).unwrap();
+    list.as_array().unwrap().iter().map(|o| o["pos"]["path"][0].as_u64().unwrap()).collect()
+}
+
+/// Bring Forward on the lower of two overlapping shapes puts it on top: a press where they overlap
+/// grabs it, the Selection Pane lists it first, and both hold through a .docx save and open. Send
+/// Backward puts it back under.
+#[test]
+fn bring_forward_puts_the_lower_shape_on_top_and_it_is_saved() {
+    let mut s = overlapping_shapes();
+    assert_eq!(grabbed(&mut s), 1, "the later one starts on top");
+    assert_eq!(pane_rows(&mut s), [1, 0]);
+    s.run("select.objects", &json!({"index": 1})).unwrap();
+    let r = s.run("arrange.bringForward", &json!({})).unwrap();
+    assert_eq!(r["moved"], json!(true));
+    assert_eq!(grabbed(&mut s), 0, "brought forward, it is on top");
+    assert_eq!(pane_rows(&mut s), [0, 1], "and listed first");
+    // Already on top: nothing to move past.
+    assert_eq!(s.run("arrange.bringForward", &json!({})).unwrap()["moved"], json!(false));
+    let back = wordcraft_docx::read(&wordcraft_docx::write(&s.doc).unwrap()).unwrap();
+    let mut t = Session::new(back);
+    assert_eq!(grabbed(&mut t), 0, "the order is saved");
+    assert_eq!(pane_rows(&mut t), [0, 1]);
+    s.run("arrange.sendBackward", &json!({})).unwrap();
+    assert_eq!(grabbed(&mut s), 1, "sent backward, under again");
+    // The ribbon command is offered only for a floating object.
+    s.run("arrange.wrap", &json!({"wrap": "inline"})).unwrap();
+    assert!(s.why_disabled("arrange.bringForward").is_some());
+}
+
+/// Bring to Front and Send to Back go to the ends of the stack; Send Behind Text and Bring in Front
+/// of Text change the layer, putting the object on top of the objects there.
+#[test]
+fn front_back_and_layer_commands_restack() {
+    let mut s = overlapping_shapes();
+    s.run("select.objects", &json!({"index": 1})).unwrap();
+    s.run("arrange.bringToFront", &json!({})).unwrap();
+    assert_eq!(grabbed(&mut s), 0);
+    s.run("arrange.sendToBack", &json!({})).unwrap();
+    assert_eq!(grabbed(&mut s), 1);
+    // Paragraph 1's shape behind the text: paragraph 0's is the one left in front.
+    s.run("select.objects", &json!({"index": 0})).unwrap();
+    s.run("arrange.sendBehindText", &json!({})).unwrap();
+    assert_eq!(grabbed(&mut s), 0);
+    let behind = |s: &Session| all_objects(s).iter().filter(|(_, o)| o.frame().is_some_and(|(_, _, f)| f.wrap == Wrap::BehindText)).count();
+    assert_eq!(behind(&s), 1);
+    s.run("arrange.bringInFrontOfText", &json!({})).unwrap();
+    assert_eq!(behind(&s), 0);
+    assert_eq!(grabbed(&mut s), 1, "in front again, on top of the objects there");
 }

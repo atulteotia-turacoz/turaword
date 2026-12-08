@@ -8,6 +8,7 @@ mod drawing_grid;
 mod envelope_feed;
 mod fit;
 mod model_bridge;
+mod object_names;
 
 pub use craft_docx::{
     DEFAULT_SPIN_COUNT, DocxError, EmbeddedFont, Flavor, MAX_PASSWORD_CHARS, MAX_SOURCES, MAX_XML_FILE, PASSWORD_REQUIRED, PasswordCheck,
@@ -66,31 +67,46 @@ pub fn read_with(bytes: &[u8], opts: &ReadOptions) -> Result<wordcraft_doc::Docu
         craft_docx::ReadOptions { password: opts.password, chunks: opts.chunks.as_ref().map(|_| &bridge_importer as craft_docx::ChunkImporter) };
 
     let shared = craft_docx::read_with(bytes, &shared_opts)?;
-    from_shared_model(shared)
+    let mut doc = from_shared_model(shared)?;
+    // The objects' names, which the shared reader leaves unread (from the decrypted package when it is protected).
+    if craft_docx::is_encrypted(bytes) {
+        if let Ok(plain) = decrypt(bytes, opts.password) {
+            object_names::read_package(&plain, &mut doc);
+        }
+    } else {
+        object_names::read_package(bytes, &mut doc);
+    }
+    Ok(doc)
 }
 
 /// Read a Word XML file (`.xml`).
 pub fn read_xml(bytes: &[u8]) -> Result<wordcraft_doc::Document, DocxError> {
     let shared = craft_docx::read_xml(bytes)?;
-    from_shared_model(shared)
+    let mut doc = from_shared_model(shared)?;
+    object_names::read_flat(bytes, &mut doc);
+    Ok(doc)
 }
 
 /// Write a document as `.docx`.
 pub fn write(doc: &wordcraft_doc::Document) -> Result<Vec<u8>, DocxError> {
-    let shared = to_shared_model(doc)?;
-    craft_docx::write(&shared)
+    write_as(doc, Flavor::Document)
 }
 
 /// Write a document with a specific package flavor.
 pub fn write_as(doc: &wordcraft_doc::Document, flavor: Flavor) -> Result<Vec<u8>, DocxError> {
-    let shared = to_shared_model(doc)?;
-    craft_docx::write_as(&shared, flavor)
+    // Named objects go through marked (see `object_names`), and get their names after.
+    match object_names::mark(doc) {
+        Some((marked, names)) => object_names::patch_package(craft_docx::write_as(&to_shared_model(&marked)?, flavor)?, &names),
+        None => craft_docx::write_as(&to_shared_model(doc)?, flavor),
+    }
 }
 
 /// Write a document as a Flat OPC XML file.
 pub fn write_flat(doc: &wordcraft_doc::Document) -> Result<Vec<u8>, DocxError> {
-    let shared = to_shared_model(doc)?;
-    craft_docx::write_flat(&shared)
+    let Some((marked, names)) = object_names::mark(doc) else { return craft_docx::write_flat(&to_shared_model(doc)?) };
+    let bytes = craft_docx::write_flat(&to_shared_model(&marked)?)?;
+    let xml = String::from_utf8(bytes).map_err(|e| DocxError::Xml(format!("object names: {e}")))?;
+    Ok(object_names::patch_xml(&xml, &names).unwrap_or(xml).into_bytes())
 }
 
 /// Write a document as Word 2003 XML.

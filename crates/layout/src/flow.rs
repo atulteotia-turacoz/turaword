@@ -2,8 +2,8 @@ use super::boxes::{BoxInput, BoxLayout, Edges, Joint, frame_float, joined, layou
 use super::cache::has_page_number_fields;
 use super::ctx::{Ctx, Joining};
 use super::floats::{
-    FloatAnchor, LateFloats, ObjFrame, ObjectPlacement, anchor_floats, body_wraps, continued_exclusions, fitting, float_rect, late_floats,
-    place_late, place_objects, wrap_area,
+    FloatAnchor, LateFloats, ObjFrame, ObjectPlacement, Stacked, anchor_floats, body_wraps, continued_exclusions, fitting, float_rect, late_floats,
+    place_late, place_objects, place_objects_stacked, wrap_area,
 };
 use super::notes::{DECOR_STORY, NoteBox, para_notes};
 use super::page::{PageBuilder, PageFrame, item_bottom};
@@ -760,7 +760,7 @@ impl<'a> Flow<'a> {
             pinned: None,
             late: Some(&self.late),
         };
-        let (behind, front) = place_objects(
+        let (behind, front, shares) = place_objects_stacked(
             ctx,
             &ObjectPlacement {
                 story: StoryRef::Body,
@@ -775,10 +775,10 @@ impl<'a> Flow<'a> {
             },
         );
         self.late.drew();
-        let raised = items.len()..items.len() + front.len();
+        let raised = items.len();
         items.extend(front);
         items.extend(line_numbers(ctx, pb, &self.pl, (l0, l1), y));
-        add_items(pb, behind, items, raised);
+        add_items(pb, behind, items, raised, &shares);
         if let (Some(f), Some(l)) = (self.pl.lines.get(l0), self.pl.lines.get(l1 - 1)) {
             pb.y = y + (l.top + l.height - f.top);
             pb.content_bottom = pb.content_bottom.max(pb.y);
@@ -1023,15 +1023,31 @@ fn line_numbers(ctx: &mut Ctx, pb: &mut PageBuilder, pl: &ParaLayout, (l0, l1): 
 }
 
 /// Add a piece's items to the last page: those `behind` the text at the front, the rest at the end,
-/// the `raised` ones among them (its floating objects) to be drawn over the page's text.
-fn add_items(pb: &mut PageBuilder, behind: Vec<Placed>, items: Vec<Placed>, raised: std::ops::Range<usize>) {
+/// those from index `raised` on (its objects' items in front of the text, each object's share in
+/// `shares`) to be drawn over the page's text in their stacking order.
+fn add_items(pb: &mut PageBuilder, behind: Vec<Placed>, items: Vec<Placed>, raised: usize, shares: &[Stacked]) {
     let n_behind = behind.len();
     if let Some(pg) = pb.pages.last_mut() {
         let at = pg.items.len().saturating_sub(pb.behind.last().copied().unwrap_or(0));
-        if !raised.is_empty()
-            && let Some(f) = pb.front.last_mut()
-        {
-            f.push(at.saturating_add(raised.start)..at.saturating_add(raised.end));
+        // Each object's items in front of the text, with its stacking order.
+        if let Some(f) = pb.front.last_mut() {
+            let mut start = at.saturating_add(raised);
+            for &(z, _, n) in shares.iter().filter(|s| s.2 > 0) {
+                f.push((start..start.saturating_add(n), z));
+                start = start.saturating_add(n);
+            }
+        }
+        // And each one's behind it, which go at the front of the list.
+        if let Some(objs) = pb.behind_z.last_mut() {
+            let mine: Vec<(usize, u32, u64)> = shares
+                .iter()
+                .filter(|s| s.1 > 0)
+                .map(|&(z, n, _)| {
+                    pb.behind_seq = pb.behind_seq.saturating_add(1);
+                    (n, z, pb.behind_seq)
+                })
+                .collect();
+            objs.splice(0..0, mine);
         }
         for (i, it) in behind.into_iter().enumerate() {
             pg.items.insert(i.min(pg.items.len()), it);

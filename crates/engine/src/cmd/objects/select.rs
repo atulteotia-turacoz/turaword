@@ -326,7 +326,7 @@ pub fn picked_objects(s: &Session) -> Vec<Pos> {
 /// The object a `select.addObject` item names: a position, or a Selection Pane index.
 pub(super) fn object_ref(s: &Session, v: &Value) -> Result<Pos, CmdError> {
     let pos = match v.as_u64() {
-        Some(n) => all_objects(s).into_iter().nth(usize::try_from(n).unwrap_or(usize::MAX)).map(|(p, _)| p),
+        Some(n) => pane_objects(s).into_iter().nth(usize::try_from(n).unwrap_or(usize::MAX)).map(|(p, _)| p),
         None => crate::cmd::parse_pos(v),
     };
     pos.filter(|p| movable_story(s, p.story) && s.doc.para_at(p).and_then(|q| q.object_at(p.off)).is_some_and(InlineObject::is_drawing))
@@ -351,12 +351,13 @@ pub(super) fn shown_members(group: &InlineObject, [x, y, w, h]: [f32; 4]) -> Vec
         .collect()
 }
 
+/// The body's pictures, shapes, text boxes and groups in reading order.
 pub(crate) fn all_objects(s: &Session) -> Vec<(Pos, InlineObject)> {
     let mut v = Vec::new();
     for path in s.doc.para_paths(StoryRef::Body) {
         let Some(p) = s.doc.para(StoryRef::Body, &path) else { continue };
-        for off in p.object_offsets() {
-            if let Some(o) = p.object_at(off).filter(|o| o.is_drawing()) {
+        for (off, o) in p.objects_with_offsets() {
+            if o.is_drawing() {
                 v.push((Pos { story: StoryRef::Body, path: path.clone(), off }, o.clone()));
             }
         }
@@ -364,11 +365,17 @@ pub(crate) fn all_objects(s: &Session) -> Vec<(Pos, InlineObject)> {
     v
 }
 
+/// The same in Selection Pane order, topmost first (see [`super::stack::pane_order`]): what a Selection Pane index
+/// counts.
+pub(crate) fn pane_objects(s: &Session) -> Vec<(Pos, InlineObject)> {
+    super::stack::pane_order(s)
+}
+
 /// Selection Pane's eye: shows or hides the floating object at Selection Pane index `index`, or with no index every
 /// floating object (Show All, Hide All). A hidden object is kept and saved but neither drawn nor laid out. An object in
 /// line with text has no eye, as in Word.
 pub(super) fn show_object(s: &mut Session, v: &Value) -> CmdResult {
-    let list = all_objects(s);
+    let list = pane_objects(s);
     let floating = |o: &InlineObject| o.frame().is_some_and(|(_, _, f)| f.wrap != Wrap::Inline);
     let targets: Vec<(Pos, bool)> = match p::u64(v, "index") {
         Some(n) => {
@@ -405,7 +412,7 @@ pub(super) fn rename_object(s: &mut Session, v: &Value) -> CmdResult {
     let n = usize::try_from(n).unwrap_or(usize::MAX);
     let name = p::str(v, "name").ok_or_else(|| CmdError::Params("`name` is required (empty: the default name)".into()))?;
     let name: String = name.trim().chars().filter(|c| !c.is_control()).take(wordcraft_doc::para::MAX_OBJECT_NAME).collect();
-    let (pos, _) = all_objects(s).into_iter().nth(n).ok_or_else(|| CmdError::Failed("no such object".into()))?;
+    let (pos, _) = pane_objects(s).into_iter().nth(n).ok_or_else(|| CmdError::Failed("no such object".into()))?;
     // The object itself, not a canvas member picked inside it.
     let para = s.doc.para_mut(pos.story, &pos.path)?;
     let o = para.object_at_mut(pos.off).ok_or_else(|| CmdError::Failed("object vanished".into()))?;
@@ -417,17 +424,29 @@ pub(super) fn rename_object(s: &mut Session, v: &Value) -> CmdResult {
 }
 
 pub(super) fn objects_list(s: &mut Session, _: &Value) -> CmdResult {
+    // A name made up from its kind and its place in the document, which stays as the stacking order changes.
+    let mut nth: std::collections::HashMap<Pos, usize> = std::collections::HashMap::new();
+    for path in s.doc.para_paths(StoryRef::Body) {
+        let Some(p) = s.doc.para(StoryRef::Body, &path) else { continue };
+        for (off, o) in p.objects_with_offsets() {
+            if o.is_drawing() {
+                let n = nth.len() + 1;
+                nth.insert(Pos { story: StoryRef::Body, path: path.clone(), off }, n);
+            }
+        }
+    }
     Ok(Value::Array(
-        all_objects(s)
+        pane_objects(s)
             .into_iter()
             .enumerate()
             .map(|(i, (pos, o))| {
+                let n = nth.get(&pos).copied().unwrap_or(i + 1);
                 let (kind, name) = match &o {
-                    InlineObject::Image { alt, .. } => ("picture", if alt.is_empty() { format!("Picture {}", i + 1) } else { alt.clone() }),
-                    InlineObject::Shape { kind, .. } => ("shape", format!("{kind:?} {}", i + 1)),
-                    InlineObject::Graphic { graphic, .. } => ("graphic", format!("{:?} {}", graphic.kind, i + 1)),
-                    InlineObject::Group { .. } => ("group", format!("Group {}", i + 1)),
-                    _ => ("object", format!("Object {}", i + 1)),
+                    InlineObject::Image { alt, .. } => ("picture", if alt.is_empty() { format!("Picture {n}") } else { alt.clone() }),
+                    InlineObject::Shape { kind, .. } => ("shape", format!("{kind:?} {n}")),
+                    InlineObject::Graphic { graphic, .. } => ("graphic", format!("{:?} {n}", graphic.kind)),
+                    InlineObject::Group { .. } => ("group", format!("Group {n}")),
+                    _ => ("object", format!("Object {n}")),
                 };
                 let name = o.frame().map(|(_, _, f)| f.name.clone()).filter(|n| !n.is_empty()).unwrap_or(name);
                 let hidden = o.frame().is_some_and(|(_, _, f)| f.hidden);

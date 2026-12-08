@@ -131,6 +131,42 @@ pub(super) fn group_menu(ui: &mut Ui, app: &mut WordApp) {
     .show(ui);
 }
 
+/// Arrange › Bring Forward and Send Backward: the button moves the selected object one step up (or down) the stacking
+/// order; its menu also goes to the top (bottom) of it, or in front of (behind) the text.
+pub(super) fn order_menu(ui: &mut Ui, forward: bool) {
+    let (id, label, icon, items): (&str, &str, &str, [(&str, &str); 3]) = if forward {
+        (
+            "arrange.bringForward",
+            "Bring Forward",
+            "bringForward",
+            [
+                ("arrange.bringForward", "Bring Forward"),
+                ("arrange.bringToFront", "Bring to Front"),
+                ("arrange.bringInFrontOfText", "Bring in Front of Text"),
+            ],
+        )
+    } else {
+        (
+            "arrange.sendBackward",
+            "Send Backward",
+            "sendBackward",
+            [("arrange.sendBackward", "Send Backward"), ("arrange.sendToBack", "Send to Back"), ("arrange.sendBehindText", "Send Behind Text")],
+        )
+    };
+    SplitButton::<bool>::command(
+        CommandRef::new(id),
+        SplitMenu::Body(Box::new(move |ui: &mut Ui, _: &mut BodyCx<'_>| {
+            for (cmd, l) in items {
+                MenuItem::command(CommandRef::new(cmd)).label(tl!(l)).show(ui);
+            }
+        })),
+    )
+    .label(tl!(label))
+    .arrow_label(crate::i18n::fmt(tl!("{name} options"), &[("name", tl!(label))]))
+    .icon(IconId::new(icon))
+    .show(ui);
+}
+
 /// Arrange › Align: horizontal position relative to the margin (#3242 — a plain button ran
 /// `arrange.align` with no `value`, which always centers; a menu reaches Left and Right too).
 pub(super) fn align_menu(ui: &mut Ui) {

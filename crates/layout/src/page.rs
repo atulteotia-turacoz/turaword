@@ -65,10 +65,16 @@ pub(crate) struct PageBuilder<'a> {
     /// Per page: how many items were inserted at the front of its list (behind the text), so a
     /// [`Snap`] can take them out again.
     pub(crate) behind: Vec<usize>,
-    /// Per page: the items of its floating objects that are not behind the text (indices counted
-    /// after the items behind it), drawn over all of its text once it is laid out
-    /// ([`PageBuilder::raise_front`]).
-    pub(crate) front: Vec<Vec<std::ops::Range<usize>>>,
+    /// Per page: the objects whose items are those behind the text, in the order of those items at the front of its
+    /// list: each one's item count, stacking order (`Float::z`, 0 for none) and place in reading order, so
+    /// [`PageBuilder::raise_front`] can stack them. A [`Snap`] takes them out with their items.
+    pub(crate) behind_z: Vec<Vec<(usize, u32, u64)>>,
+    /// Per page: the items of each of its floating objects that are not behind the text (indices counted after the
+    /// items behind it) with its stacking order (`Float::z`, 0 for none), drawn over all of its text, in that order,
+    /// once it is laid out ([`PageBuilder::raise_front`]).
+    pub(crate) front: Vec<Vec<(std::ops::Range<usize>, u32)>>,
+    /// The objects behind the text placed so far: the reading-order place of the next one (see `behind_z`).
+    pub(crate) behind_seq: u64,
     /// The bottom of the tallest column on the current page before the current one.
     pub(crate) max_y: f32,
     /// The bottom of the lowest line or table row placed on the current page (without the space
@@ -333,6 +339,7 @@ impl PageBuilder<'_> {
         }
         self.pages.pop();
         self.behind.pop();
+        self.behind_z.pop();
         self.front.pop();
         self.number = self.number.saturating_sub(1);
         self.after_break_mark = false;
@@ -341,22 +348,75 @@ impl PageBuilder<'_> {
         true
     }
     /// Draw each page's floating objects that are not behind the text over all of its text, in
-    /// their own order: Word draws them on top, and the shading, borders and lines of the
-    /// paragraphs and tables after their anchor would otherwise cover them (#5534). Once all
-    /// pages are laid out, so going back to a [`Snap`] still finds the items where they went.
-    /// Their place in reading order stays in [`Page::reading`].
+    /// their stacking order: Word draws them on top, and the shading, borders and lines of the
+    /// paragraphs and tables after their anchor would otherwise cover them (#5534). Those behind
+    /// the text are stacked by their order too, under the text. An object without an order stacks
+    /// above those before it in reading order (on this page or an earlier one), as the writer gives
+    /// it the next order up on save; equal orders keep reading order. Once all pages are laid out,
+    /// so going back to a [`Snap`] still finds the items where they went. Their place in reading
+    /// order stays in [`Page::reading`].
     pub(crate) fn raise_front(&mut self) {
-        for ((pg, ranges), behind) in self.pages.iter_mut().zip(&mut self.front).zip(&self.behind) {
-            if ranges.is_empty() {
+        // The highest order so far in reading order, for each layer: what an object without one stacks at.
+        let (mut top_behind, mut top_front) = (0u32, 0u32);
+        for (((pg, ranges), behind), under_text) in self.pages.iter_mut().zip(&mut self.front).zip(&self.behind).zip(&mut self.behind_z) {
+            let objects = std::mem::take(under_text);
+            if ranges.is_empty() && objects.len() < 2 {
                 continue;
             }
-            let mut raised = vec![false; pg.items.len()];
-            for r in ranges.drain(..) {
-                let (start, end) = (r.start.saturating_add(*behind), r.end.saturating_add(*behind));
-                raised.get_mut(start..end.min(pg.items.len())).into_iter().flatten().for_each(|f| *f = true);
+            let n = pg.items.len();
+            let mut order: Vec<usize> = Vec::with_capacity(n);
+            // Behind the text: the objects' items (at the front of the list) by order, when they account for them all.
+            let held: usize = objects.iter().map(|o| o.0).sum();
+            let behind = (*behind).min(n);
+            if held == behind && objects.len() > 1 {
+                let mut at = 0usize;
+                let mut spans: Vec<(u64, u32, std::ops::Range<usize>)> = objects
+                    .iter()
+                    .map(|&(len, z, seq)| {
+                        let r = at..at + len;
+                        at += len;
+                        (seq, z, r)
+                    })
+                    .collect();
+                spans.sort_by_key(|s| s.0);
+                for s in &mut spans {
+                    if s.1 > 0 {
+                        top_behind = top_behind.max(s.1);
+                    } else {
+                        s.1 = top_behind;
+                    }
+                }
+                spans.sort_by_key(|s| s.1);
+                order.extend(spans.into_iter().flat_map(|s| s.2));
+            } else {
+                order.extend(0..behind);
+                top_behind = objects.iter().fold(top_behind, |t, o| t.max(o.1));
             }
-            let (top, under): (Vec<_>, Vec<_>) = std::mem::take(&mut pg.items).into_iter().zip(raised).enumerate().partition(|(_, (_, up))| *up);
-            (pg.reading, pg.items) = under.into_iter().chain(top).map(|(at, (it, _))| (at, it)).unzip();
+            // In front: the text, then each object's items by order.
+            let mut raised = vec![false; n];
+            let mut spans: Vec<(u32, std::ops::Range<usize>)> = Vec::with_capacity(ranges.len());
+            for (r, z) in ranges.drain(..) {
+                let (start, end) = (r.start.saturating_add(behind).min(n), r.end.saturating_add(behind).min(n));
+                let z = if z > 0 {
+                    top_front = top_front.max(z);
+                    z
+                } else {
+                    top_front
+                };
+                if let Some(rs) = raised.get_mut(start..end) {
+                    rs.iter_mut().for_each(|f| *f = true);
+                    spans.push((z, start..end));
+                }
+            }
+            spans.sort_by_key(|s| s.0);
+            order.extend((behind..n).filter(|i| !raised.get(*i).copied().unwrap_or(false)));
+            order.extend(spans.into_iter().flat_map(|s| s.1));
+            if order.len() != n {
+                continue;
+            }
+            let mut items: Vec<Option<Placed>> = std::mem::take(&mut pg.items).into_iter().map(Some).collect();
+            pg.items = order.iter().filter_map(|&i| items.get_mut(i).and_then(Option::take)).collect();
+            pg.reading = order;
         }
     }
     /// Finish the current page: the lines between its columns, its vertical alignment and its
@@ -397,6 +457,7 @@ impl PageBuilder<'_> {
         self.page_valign = s.valign;
         self.pages.push(Page { w, h, section: self.sect_idx, number: self.number, body, first_block, items: decor, ..Default::default() });
         self.behind.push(0);
+        self.behind_z.push(Vec::new());
         self.front.push(Vec::new());
         self.col = 0;
         self.cols = s.column_boxes();
