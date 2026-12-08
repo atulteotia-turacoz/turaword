@@ -2297,6 +2297,30 @@ fn selection_pane_hides_and_shows_floating_shapes() {
     assert!(s.run("arrange.showObject", &json!({})).is_err(), "Show All needs to say which");
 }
 
+/// Selection Pane rename: the pane lists the new name, an empty one brings the made-up name back, and undo restores it.
+#[test]
+fn selection_pane_renames_an_object() {
+    let names = |s: &mut Session| -> Vec<String> {
+        let list = s.run("arrange.selectionPane", &json!({})).unwrap();
+        list.as_array().unwrap().iter().map(|o| o["name"].as_str().unwrap().to_owned()).collect()
+    };
+    let mut s = Session::new(wordcraft_doc::Document::new());
+    s.run("insert.shape", &json!({"kind": "rectangle"})).unwrap();
+    s.run("insert.shape", &json!({"kind": "ellipse"})).unwrap();
+    let before = names(&mut s);
+    s.run("arrange.renameObject", &json!({"index": 1, "name": "  Logo  "})).unwrap();
+    let after = names(&mut s);
+    assert_eq!(after[1], "Logo", "trimmed");
+    assert_eq!(after[0], before[0], "the other keeps its name");
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!(names(&mut s), before);
+    s.run("edit.redo", &json!({})).unwrap();
+    s.run("arrange.renameObject", &json!({"index": 1, "name": ""})).unwrap();
+    assert_eq!(names(&mut s), before, "an empty name is the made-up one again");
+    assert!(s.run("arrange.renameObject", &json!({"index": 9, "name": "x"})).is_err());
+    assert!(s.run("arrange.renameObject", &json!({"index": 0})).is_err());
+}
+
 /// Grid Settings changes the document's grid spacing, refuses a step out of range and undoes.
 #[test]
 fn grid_settings_change_the_spacing_and_undo() {
