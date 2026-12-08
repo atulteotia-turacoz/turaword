@@ -207,6 +207,10 @@ fn builtin_menu(ui: &mut Ui, cx: &mut BodyCx<'_>, app: &mut WordApp) {
     }
     craft::ui::display::Divider::horizontal().show(ui);
     MenuItem::command(CommandRef::with_params("insert.equation", json!({}))).label(tl!("Insert New Equation").to_string()).show(ui);
+    MenuItem::command(CommandRef::with_params("insert.inkEquation", json!({})))
+        .label(tl!("Ink Equation").to_string())
+        .icon(crate::icons::spec("inkToMath"))
+        .show(ui);
 }
 
 /// Insert › Symbols › Equation: a split button (insert a new equation, or pick a ready-made one).
@@ -323,6 +327,11 @@ pub fn show(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                     .icon(crate::icons::spec("case"))
                     .tooltip(tl!("Type normal (non-math) text in the equation").to_string())
                     .selected(normal_text)
+                    .show(ui);
+                Button::command(CommandRef::with_params("insert.inkEquation", json!({})))
+                    .label(tl!("Ink Equation").to_string())
+                    .icon(crate::icons::spec("inkToMath"))
+                    .tooltip(tl!("Write an equation by hand, then check or type it in linear format").to_string())
                     .show(ui);
             });
         })

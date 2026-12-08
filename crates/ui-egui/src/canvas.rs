@@ -30,6 +30,7 @@ use crate::WordApp;
 
 mod empty;
 pub(crate) use empty::empty_state;
+mod author_blocks;
 mod balloons;
 mod caret;
 mod column_ruler;
@@ -888,6 +889,7 @@ fn show_pages(app: &mut WordApp, ui: &mut Ui, layout: &Arc<DocLayout>, full: Rec
             // Canvas controls take their presses first, then the tool host runs, then the caret shows over them.
             TextMarks::over(body.pages).areas(&areas).show_at(ui, body.rect);
             gridlines::show(app, ui, layout, body);
+            author_blocks::show(app, ui, layout, body);
             crate::content_controls::show(app, ui, layout, body);
             strip_click = equation_frame::show(app, ui, layout, body);
             crate::crop::show(app, ui, layout, body);

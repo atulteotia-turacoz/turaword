@@ -97,6 +97,19 @@ impl Session {
 
     /// Dispatches `id` through the command registry with transactional rollback on failure,
     /// tracking history, undo checkpoints, and IME outcomes.
+    /// Why a command that ran must be taken back: with `guard`, Restrict Editing allows changes
+    /// only inside the exceptions; with `blocks_guard`, another author's blocked paragraphs may not
+    /// change (Block Authors).
+    fn refused_after(&self, id: &str, guard: bool, blocks_guard: bool, before: &wordcraft_doc::Document) -> Option<CmdError> {
+        if guard && !crate::cmd::protect::outside_unchanged(before, &self.doc, &self.author) {
+            return Some(CmdError::Disabled(format!("{id}: only the editable regions of this protected document can change")));
+        }
+        if blocks_guard && let Some(who) = crate::cmd::block_authors::changed_block(before, &self.doc, &self.author) {
+            return Some(crate::cmd::block_authors::refusal(id, &who));
+        }
+        None
+    }
+
     fn run_command(&mut self, id: &str, params: &Value) -> Result<Value, CmdError> {
         // The document the command starts in, and the first id a document it opens can have.
         let home = self.document_id;
@@ -125,6 +138,8 @@ impl Session {
         }
         // Restrict Editing: refused outright, or allowed as long as it only edits the exceptions.
         let guard = if spec.mutates { crate::cmd::protect::check_before(self, id, params)? } else { false };
+        // Block Authors: another author's blocked paragraphs may not change.
+        let blocks_guard = spec.mutates && crate::cmd::block_authors::guards(self, id);
         // Quick Parts aren't part of the document, so a refused edit puts them back itself (the Spike).
         let blocks_before = guard.then(|| self.building_blocks.clone());
         if spec.mutates && self.doc.settings.protection.as_deref() == Some("trackedChanges") {
@@ -250,13 +265,12 @@ impl Session {
                 result,
             );
         }
-        // Restrict Editing: outside the exceptions nothing may change.
+        // Restrict Editing and Block Authors: what the command may not change.
         if result.is_ok()
-            && guard
             && let Some((before, ..)) = &before_doc
-            && !crate::cmd::protect::outside_unchanged(before, &self.doc, &self.author)
+            && let Some(refused) = self.refused_after(id, guard, blocks_guard, before)
         {
-            result = Err(CmdError::Disabled(format!("{id}: only the editable regions of this protected document can change")));
+            result = Err(refused);
         }
         match &result {
             Ok(_) => self.finish_success(SuccessContext {

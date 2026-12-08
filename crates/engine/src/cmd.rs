@@ -3,6 +3,7 @@
 pub mod accessibility;
 pub mod addins;
 pub mod asian_layout;
+pub mod block_authors;
 pub mod canvas;
 pub mod caret;
 pub mod chart;
@@ -21,6 +22,7 @@ pub mod fmt_revisions;
 pub mod font;
 pub mod format;
 pub mod index;
+pub mod ink_math;
 pub mod ink_shape;
 pub mod insert;
 pub mod inspector;
@@ -102,6 +104,8 @@ pub fn registry() -> Registry {
     v.extend(model3d::specs());
     v.extend(screenshot::specs());
     v.extend(addins::specs());
+    v.extend(ink_math::specs());
+    v.extend(block_authors::specs());
     v.extend(references::specs());
     v.extend(fields::specs());
     v.extend(mailings::specs());

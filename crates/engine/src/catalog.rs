@@ -560,9 +560,6 @@ Tools|Views|Full Screen View|view.fullScreenView
 /// an id is stale (`headless_errors`). A missing feature with no mark is `unknown`.
 pub const HEADLESS: &str = "\
 tools.dictate|no|os|speech recognition service
-insert.inkEquation|no|window|drawn with a pen or pointer
-draw.inkToMath|no|os|handwriting recognition service
-review.blockAuthors|no|os|co-authoring service
 ";
 
 /// One feature's RFC-0052 `headless:` value and, for `no`/`partial`, its `reach:` and reason.

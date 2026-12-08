@@ -456,14 +456,10 @@ mod tests {
     fn unimplemented_catalog_commands_publish_disabled_state() {
         let mut app = WordApp::new(Session::new(wordcraft_doc::Document::new()), Default::default());
         let _ = app.command_input();
-        for id in ["tools.dictate", "draw.inkToMath", "review.blockAuthors"] {
-            assert!(app.session.registry.get(id).is_none(), "{id} is still an unimplemented stub");
-            let state = app.command_states.get(&CommandRef::new(id));
-            assert!(
-                state.is_some_and(|s| !s.is_enabled()),
-                "unimplemented catalog command {id} must publish an explicit disabled state, got {state:?}"
-            );
-        }
+        let id = "tools.dictate";
+        assert!(app.session.registry.get(id).is_none(), "{id} is still an unimplemented stub");
+        let state = app.command_states.get(&CommandRef::new(id));
+        assert!(state.is_some_and(|s| !s.is_enabled()), "unimplemented catalog command {id} must publish an explicit disabled state, got {state:?}");
     }
 
     /// Cached `command_input()` keeps steady-state idle calls zero-change while immediately reflecting

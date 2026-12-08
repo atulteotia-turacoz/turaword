@@ -47,6 +47,7 @@ pub mod format_shape;
 pub mod i18n;
 pub mod icons;
 pub mod ink;
+mod ink_equation;
 pub mod keys;
 pub mod keytips;
 pub(crate) mod language_packs;
