@@ -137,6 +137,7 @@ pub(super) fn insert(row: &mut RibbonRow<'_>, app: &mut WordApp) {
         );
         Stack::new().gap(Gap::Tight).show(ui, |ui, _| {
             for (key, label, id) in [
+                ("onlinePicture", "Online Pictures", "insert.onlinePicture"),
                 ("icons", "Icons", "insert.icon"),
                 ("models3d", "3D Models", "insert.model3d"),
                 ("screenshot", "Screenshot", "insert.screenshot"),
@@ -146,6 +147,18 @@ pub(super) fn insert(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                 Button::command(CommandRef::with_params(id, json!({}))).label(crate::tl!(label)).icon(crate::icons::spec(key)).show(ui);
             }
         });
+    });
+    // Add-ins from the person's own store, or a folder or file they have.
+    row.group(RibbonGroup::new("Add-ins", crate::tl!("Add-ins"), crate::icons::spec("addins")), |ui| {
+        Button::command(CommandRef::with_params("addins.get", json!({"open": true})))
+            .label(crate::tl!("Get Add-ins"))
+            .icon(crate::icons::spec("addins"))
+            .arrangement(Arrangement::Stacked)
+            .show(ui);
+        Button::command(CommandRef::with_params("ui.dialog", json!({"name": "addins"})))
+            .label(crate::tl!("My Add-ins"))
+            .icon(crate::icons::spec("addins"))
+            .show(ui);
     });
     row.group(RibbonGroup::new("Links", crate::tl!("Links"), IconId::new("wordcraft.link").into()), |ui| {
         Stack::new().gap(Gap::Tight).show(ui, |ui, _| {

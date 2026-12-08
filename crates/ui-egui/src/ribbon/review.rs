@@ -24,6 +24,11 @@ pub(super) fn review(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                 .label(tl!("Word Count").to_string())
                 .icon(crate::icons::spec("wordCount"))
                 .show(ui);
+            // What the installed proofing add-ins (a grammar checker of the person's choice) find.
+            Button::command(CommandRef::with_params("ui.dialog", json!({"name": "addinIssues"})))
+                .label(tl!("Check with Add-ins").to_string())
+                .icon(crate::icons::spec("addins"))
+                .show(ui);
         });
     });
     row.group(RibbonGroup::new("review.speech", tl!("Speech").to_string(), crate::icons::spec("readAloud")), |ui| {
@@ -41,11 +46,14 @@ pub(super) fn review(row: &mut RibbonRow<'_>, app: &mut WordApp) {
             .show(ui);
     });
     row.group(RibbonGroup::new("review.language", tl!("Language").to_string(), crate::icons::spec("language")), |ui| {
-        Button::command(CommandRef::new("review.translate"))
-            .label(tl!("Translate").to_string())
-            .icon(crate::icons::spec("translate"))
-            .arrangement(Arrangement::Stacked)
-            .show(ui);
+        // Translation is an add-in's work: the menu translates the selection, or gets an add-in that can.
+        let face = Button::new(tl!("Translate").to_string()).icon(crate::icons::spec("translate")).arrangement(Arrangement::Stacked);
+        menu_button(ui, face, tl!("Translate").to_string(), Some("review.translate"), |ui, _| {
+            MenuItem::command(CommandRef::with_params("review.translate", json!({}))).label(tl!("Translate Selection…").to_string()).show(ui);
+            MenuItem::command(CommandRef::with_params("ui.dialog", json!({"name": "addins"})))
+                .label(tl!("Get a Translation Add-in…").to_string())
+                .show(ui);
+        });
         let face = Button::new(tl!("Language").to_string()).icon(crate::icons::spec("language")).arrangement(Arrangement::Stacked);
         menu_button(ui, face, tl!("Language").to_string(), None, |ui, _| language_menu(ui, app));
     });
