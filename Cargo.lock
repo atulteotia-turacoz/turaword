@@ -9134,6 +9134,7 @@ dependencies = [
  "winresource",
  "winsafe",
  "wordcraft-addins",
+ "wordcraft-coauthor",
  "wordcraft-control-key",
  "wordcraft-doc",
  "wordcraft-engine",
@@ -9166,6 +9167,7 @@ dependencies = [
  "serde_json",
  "sys-locale",
  "wordcraft-addins",
+ "wordcraft-coauthor",
  "wordcraft-doc",
  "wordcraft-engine",
  "wordcraft-fonts",
@@ -9174,6 +9176,34 @@ dependencies = [
  "wordcraft-render",
  "wordcraft-validate",
  "wordcraft-zotero",
+]
+
+[[package]]
+name = "wordcraft-coauthor"
+version = "0.20.0"
+dependencies = [
+ "base64 0.23.1",
+ "getrandom 0.3.4",
+ "log",
+ "rustls",
+ "serde",
+ "serde_json",
+ "sha1 0.11.0",
+ "webpki-roots",
+ "wordcraft-engine",
+]
+
+[[package]]
+name = "wordcraft-coauthor-server"
+version = "0.20.0"
+dependencies = [
+ "log",
+ "serde",
+ "serde_json",
+ "toml",
+ "wordcraft-coauthor",
+ "wordcraft-doc",
+ "wordcraft-engine",
 ]
 
 [[package]]
