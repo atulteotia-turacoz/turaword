@@ -1,12 +1,12 @@
 [workspace]
 resolver = "3"
 members = ["crates/*", "apps/*", "xtask"]
-default-members = ["crates/*", "apps/wordcraft", "apps/wordcraft-cli", "xtask"]
+default-members = ["crates/*", "apps/wordcraft", "apps/wordcraft-cli", "apps/wordcraft-coauthor-server", "xtask"]
 
 [workspace.metadata.cl]
 # Port build loop (craft-ui-port-kit): every member but xtask, so the baseline covers the
 # non-UI crates whose framework dependencies the next pin moves too.
-selection = ["wordcraft", "wordcraft-ui-egui", "wordcraft-web", "wordcraft-cli", "wordcraft-control-key", "wordcraft-doc", "wordcraft-docbin", "wordcraft-docx", "wordcraft-engine", "wordcraft-fonts", "wordcraft-formats", "wordcraft-geom", "wordcraft-layout", "wordcraft-mcp", "wordcraft-addins", "wordcraft-pdf", "wordcraft-render", "wordcraft-zotero"]
+selection = ["wordcraft", "wordcraft-ui-egui", "wordcraft-web", "wordcraft-cli", "wordcraft-control-key", "wordcraft-doc", "wordcraft-docbin", "wordcraft-docx", "wordcraft-engine", "wordcraft-fonts", "wordcraft-formats", "wordcraft-geom", "wordcraft-layout", "wordcraft-mcp", "wordcraft-addins", "wordcraft-coauthor", "wordcraft-coauthor-server", "wordcraft-pdf", "wordcraft-render", "wordcraft-zotero"]
 tracked = ["egui", "eframe", "wordcraft-ui-egui"]
 unset_env = ["CARGO_INCREMENTAL", "WORDCRAFT_REQUIRE_WINRES", "CRAFT_FONTS_REQUIRED", "CRAFT_I18N_REQUIRED", "CRAFT_PROOF_EMBED"]
 run_slots = 3
@@ -44,6 +44,7 @@ craft-ssip = { git = "https://github.com/storytold/craft-libs", rev = "5299d8d97
 wordcraft-engine = { path = "crates/engine" }
 wordcraft-mcp = { path = "crates/mcp" }
 wordcraft-addins = { path = "crates/addins" }
+wordcraft-coauthor = { path = "crates/coauthor", default-features = false }
 wordcraft-zotero = { path = "crates/zotero" }
 wordcraft-control-key = { path = "crates/control-key" }
 wordcraft-ui-egui = { path = "crates/ui-egui" }

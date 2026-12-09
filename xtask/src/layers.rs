@@ -48,12 +48,15 @@ pub const TABLE: &[(&str, Class)] = &[
     ("mcp", Class::Layer(5)),
     ("zotero", Class::Layer(5)),
     ("addins", Class::Layer(5)),
+    // Co-authoring: the protocol, WebSocket framing and the client behind the engine's link.
+    ("coauthor", Class::Layer(5)),
     ("ui-egui", Class::Layer(6)),
     ("testkit", Class::Testkit),
     // apps and tooling
     ("wordcraft", Class::Exempt),
     ("cli", Class::Exempt),
     ("web", Class::Exempt),
+    ("coauthor-server", Class::Exempt),
     ("xtask", Class::Exempt),
 ];
 
