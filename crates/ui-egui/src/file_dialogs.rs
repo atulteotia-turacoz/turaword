@@ -73,6 +73,8 @@ pub(crate) enum AfterPick {
     Font,
     /// Put the picked document's text in at the caret (Insert › Object › Text from File).
     TextFromFile,
+    /// Transcribe the picked WAV recording into the document (Home › Voice › Dictate).
+    Dictation,
     /// Make the picked picture the page background (Design › Page Color › Fill Effects), tiled or stretched.
     PageFill { tile: bool },
     /// Draw the picked 3-D model as a picture at the caret (Insert › 3D Models).
@@ -221,6 +223,7 @@ impl WordApp {
                     AfterPick::Picture => self.insert_or_change_picture(json!({"data": data})),
                     AfterPick::Recipients => self.load_recipients(json!({"path": name, "data": data})),
                     AfterPick::TextFromFile => self.run("insert.textFromFile", json!({"path": name, "data": data})),
+                    AfterPick::Dictation => crate::dictation::start(self, &bytes),
                     AfterPick::PageFill { tile } => self.run("design.pageFill", json!({"picture": data, "tile": tile})),
                     AfterPick::Model3d => {
                         let format = name.rsplit_once('.').map(|(_, e)| e.to_ascii_lowercase());
@@ -322,6 +325,10 @@ impl WordApp {
             AfterPick::TextFromFile => {
                 let Some(path) = picked else { return Ok(json!({"cancelled": true})) };
                 self.run("insert.textFromFile", json!({"path": path}))
+            }
+            AfterPick::Dictation => {
+                let Some(path) = picked else { return Ok(json!({"cancelled": true})) };
+                crate::dictation::start_path(self, &path)
             }
             AfterPick::Export { ext } => {
                 let Some(mut path) = picked else {

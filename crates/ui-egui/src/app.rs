@@ -129,6 +129,7 @@ impl WordApp {
             quit_requested: false,
             autosave: true,
             zotero: zotero::ZoteroLink::default(),
+            dictation: Default::default(),
             ctx: None,
             ime_origin: false,
             user_origin: false,
@@ -411,6 +412,7 @@ impl WordApp {
         }
         zotero::poll(self, ctx);
         read_aloud::poll(self, ctx);
+        crate::dictation::poll(self);
         self.clear_stale_change_picture();
         let _ = self.poll_file_dialog();
         self.autosave_tick(monotonic_ms());

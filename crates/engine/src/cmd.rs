@@ -12,6 +12,7 @@ pub mod column;
 pub mod connectors;
 pub mod controls;
 pub mod design;
+pub mod dictate;
 pub mod draw;
 pub mod edit;
 pub mod equation;
@@ -105,6 +106,7 @@ pub fn registry() -> Registry {
     v.extend(screenshot::specs());
     v.extend(addins::specs());
     v.extend(ink_math::specs());
+    v.extend(dictate::specs());
     v.extend(block_authors::specs());
     v.extend(references::specs());
     v.extend(fields::specs());

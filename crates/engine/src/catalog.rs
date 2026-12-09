@@ -558,9 +558,7 @@ Tools|Views|Full Screen View|view.fullScreenView
 /// be an engine command, isn't one yet). `yes` is never written here: a feature is `yes` only when
 /// its id is in the engine registry that `wordcraft-cli` and the MCP server load, and a mark on such
 /// an id is stale (`headless_errors`). A missing feature with no mark is `unknown`.
-pub const HEADLESS: &str = "\
-tools.dictate|no|os|speech recognition service
-";
+pub const HEADLESS: &str = "";
 
 /// One feature's RFC-0052 `headless:` value and, for `no`/`partial`, its `reach:` and reason.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

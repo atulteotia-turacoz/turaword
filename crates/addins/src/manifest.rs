@@ -220,6 +220,8 @@ mod tests {
         assert!(matches!(m.transport, Transport::Program { .. }));
         let m = parse(manifest(r#""endpoint": "https://addins.example.org/reverse", "timeout": 9999"#).as_bytes()).unwrap();
         assert!(m.timeout <= MAX_TIMEOUT, "a long timeout is capped");
+        let speech = br#"{"id": "example.ears", "name": "Ears", "capabilities": ["speech"], "endpoint": "https://addins.example.org/ears"}"#;
+        assert_eq!(parse(speech).unwrap().info.capabilities, vec!["speech"], "a speech add-in is taken for Dictate");
     }
 
     /// Hostile or broken manifests are refused with a reason, never a crash.

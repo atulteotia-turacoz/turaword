@@ -204,7 +204,7 @@ fn run_command(s: &mut Session, v: &Value) -> CmdResult {
 }
 
 /// A language tag as given: letters, digits and `-`, at most 35 characters.
-fn tag(v: &Value, key: &str) -> Result<Option<String>, CmdError> {
+pub(crate) fn tag(v: &Value, key: &str) -> Result<Option<String>, CmdError> {
     match p::str(v, key).map(str::trim).filter(|t| !t.is_empty() && *t != "auto") {
         None => Ok(None),
         Some(t) if t.len() <= 35 && t.chars().all(|c| c.is_ascii_alphanumeric() || c == '-') => Ok(Some(t.to_string())),

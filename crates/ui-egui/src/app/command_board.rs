@@ -414,7 +414,7 @@ mod tests {
     use craft::ui::runtime::frame::FrameOutput;
     use wordcraft_engine::Session;
 
-    use super::{WordApp, json};
+    use super::{WordApp, json, unimplemented_catalog_commands};
 
     /// A size-field gesture is live through `apply_edits`; a fired Undo takes the gesture back first
     /// (`GestureHost::before_undo`), then undoes the step from before it. The gesture's later
@@ -450,16 +450,13 @@ mod tests {
         assert!(app.edits_gesture.is_none());
     }
 
-    /// #7310: unimplemented Word feature catalog commands publish a disabled state so ribbon
-    /// buttons and keytips bound to them resolve disabled instead of falling back to enabled.
+    /// #7310: every Word feature catalog command is registered, so no ribbon button or keytip is a
+    /// disabled stub. A new catalog entry without its command fails here.
     #[test]
-    fn unimplemented_catalog_commands_publish_disabled_state() {
-        let mut app = WordApp::new(Session::new(wordcraft_doc::Document::new()), Default::default());
-        let _ = app.command_input();
-        let id = "tools.dictate";
-        assert!(app.session.registry.get(id).is_none(), "{id} is still an unimplemented stub");
-        let state = app.command_states.get(&CommandRef::new(id));
-        assert!(state.is_some_and(|s| !s.is_enabled()), "unimplemented catalog command {id} must publish an explicit disabled state, got {state:?}");
+    fn every_catalog_command_is_registered() {
+        let app = WordApp::new(Session::new(wordcraft_doc::Document::new()), Default::default());
+        let missing: Vec<_> = unimplemented_catalog_commands(&app.session.registry).collect();
+        assert!(missing.is_empty(), "catalog commands without an engine command: {missing:?}");
     }
 
     /// Cached `command_input()` keeps steady-state idle calls zero-change while immediately reflecting

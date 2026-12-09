@@ -17,6 +17,7 @@ available.
 - **Check with Add-ins** (Review › Proofing) lists what the installed `proofing` add-ins found.
 - A `handwriting` add-in reads drawn math for Ink Equation (Insert › Equation), through the engine's
   `wordcraft_engine::addins::call_capability`.
+- A `speech` add-in transcribes recordings for **Dictate** (Home › Voice).
 
 Before WordCraft installs an add-in, it shows the add-in's name, version and publisher. It also warns that **an
 add-in runs code on this computer with your permissions**. Install add-ins only from publishers you trust.
@@ -54,7 +55,7 @@ Each add-in is a folder named after its id, inside the `add-ins/` folder of the 
 | `name` | yes | At most 100 characters. |
 | `version`, `publisher` | no | At most 32 and 100 characters. The confirmation shows both. |
 | `description` | no | At most 2000 characters. |
-| `capabilities` | yes | One or more of `translate`, `proofing`, `pictures`, `handwriting`, `commands`. WordCraft leaves out names it doesn't know. A manifest with no known capability is refused. |
+| `capabilities` | yes | One or more of `translate`, `proofing`, `pictures`, `handwriting`, `commands`, `speech`. WordCraft leaves out names it doesn't know. A manifest with no known capability is refused. |
 | `run` | one of `run` and `endpoint` | `program`: a path inside the add-in's folder (`bin/checker`), or a program name found on `PATH` (`python3`). `args`: at most 32 arguments. The program starts in the add-in's folder, so arguments can name its files. Absolute paths and `..` are refused. |
 | `endpoint` | one of `run` and `endpoint` | An `https://` address. `http://` is allowed only to this computer (`localhost`, `127.0.0.1`, `[::1]`), for testing. |
 | `commands` | with `commands` | At most 50 items, each `{"id": "...", "label": "..."}`. |
@@ -136,6 +137,23 @@ results. The picture goes in with `title` as its alt text. `credit` is shown bes
 Ink Equation puts `text` in as an equation, written in the linear format that equations are typed in
 (`x^2+\sqrt(y)`).
 
+### `speech`
+
+| | Shape |
+|---|---|
+| method | `transcribe` |
+| params | `{"audio": base64 WAV, "sampleRate": n, "language": language tag}` |
+| result | `{"text": what was said}` |
+
+`audio` is a whole WAV file: a plain 44-byte header, then 16-bit PCM samples, one channel, at `sampleRate` (8000 to
+96000). WordCraft checks the recording and mixes stereo down to one channel before it sends it. A recording is at most
+32 MB. `language` is the editing language (`en-US` when there is none), or what a script gave. WordCraft trims the
+text and types it at the caret, so one Undo takes it out. It puts a space before it when the caret follows a word.
+An empty answer says the add-in heard no speech. The text is at most 1 MB. A long recording can take a while: set
+`timeout` (at most 120 seconds).
+
+Dictate works on a recording. WordCraft can't record from the microphone yet, so it doesn't send live audio.
+
 ### `commands`
 
 | | Shape |
@@ -163,6 +181,7 @@ server:
 | `insert.onlinePicture` | `{"query"}`, then `{"result"}` | Searches, then inserts one result. |
 | `review.addinCheck` | `{"addin"?}` | Returns every proofing add-in's issues, with document positions. |
 | `review.addinFix` | `{"start", "end", "text", "replacement"}` | Applies one suggestion. |
+| `tools.dictate` | `{"audio": base64 WAV}` or `{"path": ".wav file"}`, `"language"?`, `"addin"?` | Transcribes the recording with a `speech` add-in and types the text at the caret. `{"text"}` types a transcript as given. With none of them the window opens the Dictate box. |
 
 An agent limited to its folders (`wordcraft-cli mcp --automation-read-root … --automation-write-root …`) can use
 add-ins. It can't install or remove them.
@@ -289,5 +308,7 @@ with `"endpoint": "http://127.0.0.1:8001/"` in its manifest. A real service must
   as you type, and they aren't in the Editor pane.
 - Only the body is checked: not headers, footers, notes, comments or text boxes.
 - `commands` add-ins run through `addins.run`. Their commands don't get ribbon buttons yet.
+- Dictate can't listen to the microphone: WordCraft has no audio capture yet, so it transcribes recordings only.
+  The operating system's own speech service (on macOS, SFSpeechRecognizer) isn't used either.
 - When several add-ins share a capability, Translate and Online Pictures use the first one by name. Scripts can
   choose one with `addin`.

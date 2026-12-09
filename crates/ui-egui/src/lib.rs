@@ -39,6 +39,7 @@ pub mod control;
 pub mod credits;
 pub mod crop;
 pub mod dialogs;
+pub(crate) mod dictation;
 pub mod documents;
 pub mod equation_tab;
 pub mod file_dialogs;
@@ -499,6 +500,8 @@ pub struct WordApp {
     pub(crate) outline_prev_tab: Option<String>,
     /// Zotero commands in flight (`ui.zotero.*`).
     pub zotero: zotero::ZoteroLink,
+    /// Dictate: a recording the speech add-in is transcribing.
+    pub(crate) dictation: dictation::Dictation,
     /// The egui context, once the first frame has run (background work wakes the UI with it).
     pub(crate) ctx: Option<egui::Context>,
     /// Whether the current command was entered by an input method's own transaction. The engine

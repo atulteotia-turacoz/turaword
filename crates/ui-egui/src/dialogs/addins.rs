@@ -1,6 +1,6 @@
 //! The add-in dialogs: Add-ins (Insert › Get Add-ins and My Add-ins: the installed add-ins, the person's own store,
-//! Install and Remove), Translate (Review › Language), Online Pictures (Insert › Illustrations) and the issues a
-//! proofing add-in found (Review › Proofing). Whatever an add-in is asked runs on a thread of its own ([`Job`]), so a
+//! Install and Remove), Translate (Review › Language), Online Pictures (Insert › Illustrations), the issues a
+//! proofing add-in found (Review › Proofing) and Dictate (Home › Voice). Whatever an add-in is asked runs on a thread of its own ([`Job`]), so a
 //! slow add-in never stops the window; what changes the document or the add-ins runs the engine's commands.
 
 use std::sync::{Arc, Mutex, PoisonError};
@@ -24,7 +24,7 @@ use egui::Ui;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use wordcraft_doc::Path as DocPath;
-use wordcraft_engine::addins::{self, AddinHost, AddinInfo, PICTURES, PROOFING, StoreEntry, TRANSLATE};
+use wordcraft_engine::addins::{self, AddinHost, AddinInfo, PICTURES, PROOFING, SPEECH, StoreEntry, TRANSLATE};
 use wordcraft_engine::cmd::addins::{RUNS_CODE, check_issues, check_request, picture_bytes, picture_search};
 
 use crate::WordApp;
@@ -257,6 +257,7 @@ fn capability_name(c: &str) -> &'static str {
         PROOFING => tl!("check writing"),
         PICTURES => tl!("find pictures"),
         addins::HANDWRITING => tl!("read handwriting"),
+        SPEECH => tl!("transcribe speech"),
         _ => tl!("add commands"),
     }
 }
@@ -577,6 +578,71 @@ impl WordForm for TranslateForm {
             (Filed::Ok, Ok(_)) => app.status(tl!("Replaced the selection with its translation.")),
             _ => {}
         }
+    }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Dictate
+
+/// Home › Voice › Dictate: says that live microphone dictation isn't there yet, names the speech add-in, and offers
+/// to transcribe a WAV recording into the document at the caret ([`crate::dictation`]).
+#[derive(Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub(crate) struct DictateForm {
+    /// The speech add-in's name; `None` when none is installed.
+    #[serde(skip)]
+    recogniser: Option<String>,
+    /// Whether a recording is being transcribed.
+    #[serde(skip)]
+    busy: bool,
+}
+
+impl WordForm for DictateForm {
+    fn key(&self) -> &'static str {
+        "dictate"
+    }
+
+    fn title(&self) -> Label {
+        tl!("Dictate").into()
+    }
+
+    fn buttons(&self) -> FormButtons {
+        FormButtons::Close
+    }
+
+    fn commands(&self) -> Vec<(String, Value)> {
+        Vec::new()
+    }
+
+    fn prepare(&mut self, app: &WordApp) {
+        self.recogniser = addins::host().and_then(|h| addins::pick(h.as_ref(), SPEECH, None).ok()).map(|a| a.name);
+        self.busy = app.dictation.running();
+    }
+
+    fn body(&mut self, ui: &mut Ui, _cx: &mut FormCx<'_, '_>, asks: &mut Vec<Asks>) -> bool {
+        Notice::new(
+            Tone::Neutral,
+            Label::from(tl!("Live dictation from the microphone isn't available yet: WordCraft has no microphone support. You can transcribe a recording instead.").to_string()),
+        )
+        .layout(NoticeLayout::Inline)
+        .show(ui);
+        let Some(recogniser) = self.recogniser.clone() else {
+            let why = if addins::host().is_some() { addins::none_installed(SPEECH) } else { addins::unavailable() };
+            Notice::new(Tone::Neutral, Label::from(crate::i18n::t(&why).to_string())).layout(NoticeLayout::Inline).show(ui);
+            if addins::host().is_some() && Button::new(Label::from(tl!("Get Add-ins…").to_string())).show(ui).clicked() {
+                asks.push(Asks::Open("addins".into(), Value::Null));
+            }
+            return true;
+        };
+        Text::new(Label::from(crate::i18n::fmt(tl!("Speech is transcribed by {addin}."), &[("addin", &recogniser)]))).show(ui);
+        if Button::new(Label::from(tl!("Transcribe an audio file…").to_string())).enabled(!self.busy).show(ui).clicked() {
+            asks.push(Asks::Run("ui.dictateFile".into(), json!({})));
+        }
+        Text::new(Label::from(tl!("A WAV file, 16-bit PCM, mono or stereo, at most 32 MB. The words go in at the caret.").to_string())).show(ui);
+        if self.busy {
+            Text::new(Label::from(crate::i18n::fmt(tl!("{addin} is transcribing the recording…"), &[("addin", &recogniser)]))).show(ui);
+        }
+        true
     }
 }
 
@@ -933,6 +999,7 @@ pub(super) fn open(app: &mut WordApp, name: &str, _params: &Value, parent: Optio
         "translate" => Some(open_form(app, parent, TranslateForm::default())),
         "onlinePictures" => Some(open_form(app, parent, OnlinePicturesForm::default())),
         "addinIssues" => Some(open_form(app, parent, AddinIssuesForm::default())),
+        "dictate" => Some(open_form(app, parent, DictateForm::default())),
         _ => None,
     }
 }
@@ -996,7 +1063,7 @@ mod tests {
     fn the_addin_dialogs_open_and_say_when_there_are_no_addins() {
         let app = WordApp::new(Session::new(wordcraft_doc::Document::from_text("Text")), crate::Services::default());
         let mut h = crate::dialogs::host::testing::harness(app);
-        for name in ["addins", "translate", "onlinePictures", "addinIssues"] {
+        for name in ["addins", "translate", "onlinePictures", "addinIssues", "dictate"] {
             let opened = crate::dialogs::open(h.state_mut(), name, &json!({}));
             assert!(opened.is_some(), "{name} opens");
             h.run_steps(3);

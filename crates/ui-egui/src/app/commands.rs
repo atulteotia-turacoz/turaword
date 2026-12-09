@@ -891,6 +891,13 @@ impl WordApp {
                 let _ = self.ask_file(request, file_dialogs::AfterPick::TextFromFile);
                 json!({"pending": self.file_dialog_open()})
             }
+            // Home › Voice › Dictate's Transcribe an Audio File…: pick a WAV recording; a speech add-in transcribes it
+            // on a thread of its own and the words go in at the caret. Opens system UI, like `ui.openFileDialog`.
+            "ui.dictateFile" => {
+                let request = PickRequest::open("audio").filter(tl!("WAV audio"), &["wav"]);
+                let _ = self.ask_file(request, file_dialogs::AfterPick::Dictation);
+                json!({"pending": self.file_dialog_open() || self.dictation.running()})
+            }
             "ui.openRecipientList" => {
                 self.pick_recipient_list();
                 // Pending while the host's picker is still open; a service that answers at once has loaded the list.

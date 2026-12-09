@@ -1,5 +1,5 @@
 //! Add-ins: tools other people make that WordCraft hands work to (translation, a grammar
-//! checker, a picture library, handwriting recognition, extra commands). See `docs/addins.md`.
+//! checker, a picture library, handwriting recognition, speech recognition, extra commands). See `docs/addins.md`.
 //!
 //! The engine only knows the [`AddinHost`] trait. The desktop app and `wordcraft-cli` install the
 //! native host from the `wordcraft-addins` crate, which reads the add-ins folder and talks to each
@@ -27,8 +27,11 @@ pub const PICTURES: &str = "pictures";
 pub const HANDWRITING: &str = "handwriting";
 /// Offers commands of its own: `command {command, text}` → `{text?, message?}`.
 pub const COMMANDS: &str = "commands";
+/// Turns speech into text for Dictate: `transcribe {audio: base64 WAV (16-bit PCM, mono), sampleRate, language}` →
+/// `{text}`.
+pub const SPEECH: &str = "speech";
 /// Every capability an add-in may declare.
-pub const CAPABILITIES: [&str; 5] = [TRANSLATE, PROOFING, PICTURES, HANDWRITING, COMMANDS];
+pub const CAPABILITIES: [&str; 6] = [TRANSLATE, PROOFING, PICTURES, HANDWRITING, COMMANDS, SPEECH];
 
 /// What an installed add-in (or one about to be installed) says about itself, from its `addin.json`.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -142,6 +145,7 @@ fn what(capability: &str) -> &str {
         PROOFING => "proofing",
         PICTURES => "online pictures",
         HANDWRITING => "handwriting",
+        SPEECH => "speech recognition",
         _ => "command",
     }
 }

@@ -24,6 +24,7 @@ WordCraft can hand work to add-ins: small programs, or web services on your own 
 | Grammar check, as Grammarly does | Review › Proofing › Check with Add-ins | A proofing add-in |
 | Online Pictures | Insert › Illustrations › Online Pictures | A pictures add-in |
 | Handwriting for Ink Equation | Used by Insert › Equation › Ink Equation | A handwriting add-in |
+| Speech for Dictate | Used by Home › Voice › Dictate | A speech add-in |
 
 How to set up your own store:
 
@@ -49,6 +50,7 @@ Not yet: no sandbox and no signature check on downloads. Grammar issues show in 
 
 | Feature | Where | How it works | Not yet |
 |---|---|---|---|
+| Dictate | Home › Voice › Dictate | Pick Transcribe an Audio File… and choose a WAV recording (16-bit PCM, mono or stereo, at most 32 MB). A speech add-in turns it into text, which goes in at the caret; Undo takes it out | Live dictation from the microphone: WordCraft has no microphone support yet. Needs a speech add-in |
 | Asian Layout | Home › Paragraph › Asian Layout | Combine Characters, Two Lines in One, Character Scaling | Fit Text |
 | Set Default Paste | Home › Clipboard › Paste menu › Set Default Paste | Choose what Ctrl+V keeps, from this document and from other programs | Picture placement, style conflicts |
 | Selection Pane | Home › Editing › Select › Selection Pane, or Layout › Arrange › Selection Pane | Select, hide or show objects, listed topmost first. Double-click or F2 to rename; names are saved in .docx. Bring Forward and Send Backward change the stacking order | Objects in tables, headers and text boxes keep their order |
