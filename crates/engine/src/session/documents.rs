@@ -307,6 +307,7 @@ impl Session {
             others: _,
             order: _,
             untitled_count: _,
+            coauthor: _,
             #[cfg(not(target_arch = "wasm32"))]
                 recovery: _,
         } = self;

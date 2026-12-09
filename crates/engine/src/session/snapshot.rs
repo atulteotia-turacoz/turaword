@@ -139,6 +139,8 @@ impl Session {
             others: _,
             order: _,
             untitled_count: _,
+            // The co-authoring connection: not part of the document or its history.
+            coauthor: _,
             ime_body_epoch,
             // The IME revision and its caret token are process-global evidence, not document
             // state: a rollback must not reuse a revision.

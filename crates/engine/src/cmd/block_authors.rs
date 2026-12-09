@@ -9,9 +9,11 @@
 //! exceptions; while the document is protected they keep that meaning and Restrict Editing
 //! enforces them.
 //!
-//! WordCraft has no co-authoring connection yet: blocks are kept in the document and saved with
-//! it, so they hold for whoever opens the file under another user name, but nothing tells other
-//! authors live. `docs/coauthoring-server.md` describes the server side.
+//! Without a co-authoring connection, blocks are kept in the document and saved with it, so they
+//! hold for whoever opens the file under another user name. While co-authoring on a server
+//! (`crate::coauthor`), Block Authors asks the server instead: the server grants the lock, tells
+//! every author, refuses other authors' edits inside it and releases it when its lease runs out.
+//! `docs/coauthoring-server.md` describes the server.
 
 use serde_json::{Value, json};
 use wordcraft_doc::para::{InlineObject, OBJ};
@@ -52,10 +54,13 @@ fn same_author(a: &str, b: &str) -> bool {
     a.trim().eq_ignore_ascii_case(b.trim())
 }
 
-/// The document's blocks, in document order. Empty while editing is restricted: the ranges are
+/// The document's blocks, in document order, then the blocks co-authors hold on the server
+/// (`crate::coauthor`). The document's own are empty while editing is restricted: the ranges are
 /// Restrict Editing's exceptions then.
 pub fn blocks(s: &Session) -> Vec<AuthorBlock> {
-    blocks_of(&s.doc, &s.author)
+    let mut v = blocks_of(&s.doc, &s.author);
+    v.extend(crate::coauthor::sync::net_blocks(s));
+    v
 }
 
 fn blocks_of(doc: &Document, author: &str) -> Vec<AuthorBlock> {
@@ -186,6 +191,10 @@ fn block(s: &mut Session, v: &Value) -> CmdResult {
     if enforced(&s.doc) {
         return Err(CmdError::Disabled("the document is protected: stop protection before blocking authors".into()));
     }
+    // Co-authoring: the server grants and releases the blocks.
+    if let Some(r) = crate::coauthor::sync::block_request(s, p::bool(v, "value")) {
+        return r;
+    }
     let me = s.author.trim().to_string();
     if me.is_empty() {
         return Err(CmdError::Failed("set your user name first (File › Options › General): a block is held in your name".into()));
@@ -238,6 +247,9 @@ fn block(s: &mut Session, v: &Value) -> CmdResult {
 fn unblock_all(s: &mut Session, _: &Value) -> CmdResult {
     if enforced(&s.doc) {
         return Err(CmdError::Disabled("the document is protected: stop protection before unblocking".into()));
+    }
+    if let Some(r) = crate::coauthor::sync::unblock_all_request(s) {
+        return r;
     }
     let ids: Vec<u32> = blocks(s).iter().map(|b| b.id).collect();
     if ids.is_empty() {
