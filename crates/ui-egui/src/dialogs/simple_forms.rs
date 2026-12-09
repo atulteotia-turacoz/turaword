@@ -46,6 +46,7 @@ pub(crate) fn open(app: &mut WordApp, name: &str, _params: &Value, parent: Optio
         "defineNumber" => Some(open_define_number(app, &ctx, parent)),
         "twoLinesInOne" => open_two_lines(app, &ctx, parent),
         "combineCharacters" => open_combine(app, &ctx, parent),
+        "fitText" => open_fit_text(app, &ctx, parent),
         "gridSettings" => Some(open_grid_settings(app, &ctx, parent)),
         "defaultPaste" => Some(open_default_paste(app, &ctx, parent)),
         "fillEffects" => Some(open_fill_effects(app, &ctx, parent)),
@@ -645,6 +646,41 @@ fn settle_combine(app: &mut WordApp, _: &Context, id: DialogId) -> Settle {
         let text = result.fields.text("text").unwrap_or_default().trim().to_string();
         let size = result.fields.number("size").filter(|z| z.is_finite()).unwrap_or(5.0).clamp(1.0, 1584.0);
         app.run("format.combineCharacters", json!({"text": text, "size": size})).map(|_| ())
+    })
+}
+
+/// Home › Paragraph › Asian Layout › Fit Text: the width the selected text is spread out or squeezed to fill, in
+/// points; Remove gives fitted text back its own width. Opens only with text selected.
+fn open_fit_text(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>) -> Option<DialogId> {
+    use wordcraft_doc::props::FitText;
+    if app.session.sel.is_collapsed() {
+        return None;
+    }
+    let current = wordcraft_engine::cmd::asian_layout::fit_text_at(&app.session);
+    let has = current.is_some();
+    let width = current.map_or(72.0, |f| f64::from(f.width));
+    let fields = DialogFields::from_pairs([("width", FieldValue::from(width)), ("remove", FieldValue::from(false))]);
+    let dialog = HostedParamDialog::new(ctx, "fitText", fields, move |fields| {
+        let mut params = vec![
+            Param::number("width", tl!("Fit text to (pt)").to_string(), 72.0, 0.5, 1)
+                .bounds(Some(0.5), Some(f64::from(FitText::MAX_WIDTH)))
+                .enabled_when_in("remove", [false]),
+        ];
+        if has {
+            params.push(Param::new("remove", tl!("Remove").to_string(), ParamKind::bool(false)));
+        }
+        ParamDialog::command("fitText", tl!("Fit Text").to_string(), params).values(Bind::bound(fields)).alt_resets(false)
+    });
+    Some(open_hosted(app, parent, dialog, settle_fit_text))
+}
+
+fn settle_fit_text(app: &mut WordApp, _: &Context, id: DialogId) -> Settle {
+    settle_with(app, id, |app, result| {
+        if result.fields.bool("remove").unwrap_or(false) {
+            return app.run("format.fitText", json!({"remove": true})).map(|_| ());
+        }
+        let width = result.fields.number("width").filter(|w| w.is_finite()).unwrap_or(72.0);
+        app.run("format.fitText", json!({"width": width})).map(|_| ())
     })
 }
 

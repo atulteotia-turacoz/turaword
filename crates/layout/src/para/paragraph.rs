@@ -6,6 +6,7 @@ use super::justify::hyphenation_points;
 use super::lines::break_lines;
 use super::model::{ClKind, Cluster, Enclosed, Glyph, Label, LabelRun, ParaEnv, RubyLayout, undrawable_bullet};
 use super::proof::{ProofRun, is_list_item, proof_issues};
+use wordcraft_doc::props::FitText;
 use wordcraft_fonts::ShapeContext;
 
 use super::{
@@ -92,6 +93,8 @@ struct Shaped<'a> {
     shown_at: usize,
     /// Where in the shown text a letter's context may begin: past the drop cap, once one is drawn.
     shown_floor: usize,
+    /// The Fit Text region being shaped: its first cluster and its width.
+    fit: Option<(usize, FitText)>,
 }
 
 fn is_special(c: char) -> bool {
@@ -202,6 +205,28 @@ impl<'a> Shaped<'a> {
             runs: Vec::new(),
             shown_at: 0,
             shown_floor: 0,
+            fit: None,
+        }
+    }
+
+    /// Before a run with `fit` is shaped: ends the Fit Text region being shaped unless the run joins it, and starts
+    /// one for the run when it has its own.
+    fn fit_before(&mut self, fit: Option<FitText>) {
+        let fit = fit.and_then(FitText::sanitized);
+        if let (Some((_, now)), Some(next)) = (&self.fit, &fit)
+            && now.joins(next)
+        {
+            return;
+        }
+        self.end_fit();
+        self.fit = fit.map(|f| (self.b.clusters.len(), f));
+    }
+
+    /// Fits the region being shaped to its width: its characters and spaces share what it lacks or has over.
+    fn end_fit(&mut self) {
+        let Some((from, fit)) = self.fit.take() else { return };
+        if let Some(clusters) = self.b.clusters.get_mut(from..) {
+            fit_clusters(clusters, fit.width);
         }
     }
 
@@ -724,8 +749,10 @@ pub fn layout_para(p: &Paragraph, env: &ParaEnv) -> ParaLayout {
     let mark_rc = cx.res.char(&p.mark);
     let mark_style = sh.b.style(&mark_rc, None, false);
     for (range, props) in p.run_ranges() {
+        sh.fit_before(props.fit_text);
         sh.run(&cx, range, props);
     }
+    sh.end_fit();
     if rp.snap_to_grid {
         snap_chars(&mut sh.b, &p.text, &env.grid);
     }
@@ -963,6 +990,22 @@ fn break_positions(text: &str, rp: &wordcraft_doc::resolve::ResolvedPara) -> Vec
     // Asian typography: kinsoku and breaking Latin words anywhere.
     crate::kinsoku::apply(text, &mut found, rp.kinsoku, rp.word_wrap);
     found
+}
+
+/// Fit Text (Home › Paragraph › Asian Layout): spreads the characters and spaces of `clusters` evenly so that
+/// together they are `width` wide, as Word does: each gets the same share of what they lack, or gives up the same
+/// share of what they have over (never going below nothing). Tabs, breaks, objects and hidden text keep their widths.
+fn fit_clusters(clusters: &mut [Cluster], width: f32) {
+    let fitted = |c: &Cluster| matches!(c.kind, ClKind::Text | ClKind::Space);
+    let n = clusters.iter().filter(|c| fitted(c)).count();
+    if n == 0 || !width.is_finite() {
+        return;
+    }
+    let natural: f32 = clusters.iter().filter(|c| fitted(c)).map(|c| c.adv).sum();
+    let share = (width - natural) / n as f32;
+    for c in clusters.iter_mut().filter(|c| fitted(c)) {
+        c.adv = (c.adv + share).max(0.0);
+    }
 }
 
 #[cfg(test)]

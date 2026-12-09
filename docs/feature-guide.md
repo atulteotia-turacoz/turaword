@@ -44,7 +44,7 @@ Not yet: no sandbox and no signature check on downloads. Ignore lasts until the 
 |---|---|---|---|
 | Screenshot | Insert › Illustrations › Screenshot | After 3 seconds the screen is captured. Bring the window you want to the front during the countdown. In Screen Clipping, drag (or type X, Y, Width, Height) and pick Insert, or Insert Whole Screen | No list of open windows; only the main screen |
 | 3D Models | Insert › Illustrations › 3D Models | Pick an STL or OBJ file. It goes in as a shaded picture | It can't be turned with the mouse afterwards; one colour; no FBX or GLB |
-| Online Video | Insert › Media › Online Video | Paste the video address or embed code, add a title, Insert. Ctrl+click (⌘+click on a Mac) plays it in the browser | Doesn't play inside the document; Word opens it as a linked picture |
+| Online Video | Insert › Media › Online Video | Paste the video address or embed code, add a title, Insert. Ctrl+click (⌘+click on a Mac) plays it in the browser. Saved as .docx, Word sees an online video it can play | Doesn't play inside the document |
 | Online Pictures | Insert › Illustrations › Online Pictures | Search, pick a result, Insert | Needs a pictures add-in |
 | Ink Equation | Insert › Equation menu › Ink Equation (also Equation › Tools) | Write with mouse or pen (Write, Erase, Clear). Type or correct the equation in the box below, then Insert | Recognition needs a handwriting add-in; without one, type the equation |
 
@@ -53,7 +53,7 @@ Not yet: no sandbox and no signature check on downloads. Ignore lasts until the 
 | Feature | Where | How it works | Not yet |
 |---|---|---|---|
 | Dictate | Home › Voice › Dictate | Pick Transcribe an Audio File… and choose a WAV recording (16-bit PCM, mono or stereo, at most 32 MB). A speech add-in turns it into text, which goes in at the caret; Undo takes it out | Live dictation from the microphone: WordCraft has no microphone support yet. Needs a speech add-in |
-| Asian Layout | Home › Paragraph › Asian Layout | Combine Characters, Two Lines in One, Character Scaling | Fit Text |
+| Asian Layout | Home › Paragraph › Asian Layout | Combine Characters, Two Lines in One, Fit Text (select text, Fit Text…, type the width in points; Remove takes it off), Character Scaling | Fit Text shows no current text width |
 | Set Default Paste | Home › Clipboard › Paste menu › Set Default Paste | Choose what Ctrl+V keeps, from this document and from other programs | Picture placement, style conflicts |
 | Selection Pane | Home › Editing › Select › Selection Pane, or Layout › Arrange › Selection Pane | Select, hide or show objects, listed topmost first. Double-click or F2 to rename; names are saved in .docx. Bring Forward and Send Backward change the stacking order, in the body and inside table cells, headers, footers and text boxes | The pane lists body objects only. An object in a table cell stacks with the other objects of its cell, not with the body's objects around the table |
 | Grid and Guides | Layout › Arrange › Align › Grid Settings | Snap to guides, objects and the grid; grid spacing; grid origin (the margins, or a point you choose); show every Nth line | Paragraph guides |
@@ -87,6 +87,7 @@ Co-authoring on a server is in section 11. How to run the server is in docs/coau
 | Feature | Where | How it works | Not yet |
 |---|---|---|---|
 | Read Mode Layout | View › Views › Read Mode, then View › Layout in Read Mode | Column Layout (text in columns) or Paper Layout (the printed pages, one or two at a time). Arrow keys and Page Up/Down turn pages; with two pages side by side a turn moves both. The status bar's zoom controls are hidden in Paper Layout | The page row's Next button stays on at the last spread when it holds the last page |
+| Move between parts of the window | F6, Shift+F6 | F6 moves the keyboard from the page to the status bar, each open pane, the title bar and the ribbon, then back to the page. Shift+F6 goes the other way | |
 
 ## 9. For scripts and agents
 

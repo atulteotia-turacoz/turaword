@@ -200,3 +200,97 @@ egui_demo_lib = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0
 egui_inspection = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
 winit = { git = "https://github.com/storytold/winit.git", rev = "3fd7ae64762f82a73b78bd24f453f82c4291067d" }
 
+# The internal branch only: craft-libs changes not merged upstream yet (branch `wordcraft-internal` of a local
+# checkout). Every craft-libs crate the build takes is patched to that checkout (inside craft-libs they are path
+# dependencies of each other, so patching only the changed ones would build two copies). The vendored crates (krilla,
+# hayro, linesweeper) stay at the rev.
+# Replace with a craft-libs rev bump once the changes are merged upstream.
+[patch."https://github.com/storytold/craft-libs"]
+craft = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/craft" }
+craft-appkit = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/appkit" }
+craft-atomic = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/atomic" }
+craft-automation = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/automation" }
+craft-behavior = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/behavior" }
+craft-browse = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/browse" }
+craft-cfb = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/cfb" }
+craft-cloud-ui = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/cloud-ui" }
+craft-cms = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/cms" }
+craft-codepage = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/codepage" }
+craft-color = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/color" }
+craft-color-ui = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/color-ui" }
+craft-control = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/control" }
+craft-control-protocol = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/control-protocol" }
+craft-dds = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/dds" }
+craft-dialogs = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/dialogs" }
+craft-doc-binary = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/doc-binary" }
+craft-docpath = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/docpath" }
+craft-docx = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/docx" }
+craft-draw = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/draw" }
+craft-drawingml = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/drawingml" }
+craft-flow = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/flow" }
+craft-font-catalog = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/font-catalog" }
+craft-font-manager = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/font-manager" }
+craft-font-os-windows = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/font-os-windows" }
+craft-font-store = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/font-store" }
+craft-font-subset = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/font-subset" }
+craft-fonts-build = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/fonts-build" }
+craft-gpu = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/gpu" }
+craft-host = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/host" }
+craft-html = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/html" }
+craft-i18n = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/i18n" }
+craft-image-codecs = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/image-codecs" }
+craft-imaging = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/imaging" }
+craft-jpeg = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/jpeg" }
+craft-keymap = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/keymap" }
+craft-latex = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/latex" }
+craft-markdown = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/markdown" }
+craft-math = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/math" }
+craft-mcp-server = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/mcp-server" }
+craft-menu = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/menu" }
+craft-metadata = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/metadata" }
+craft-metafile = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/metafile" }
+craft-mime = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/mime" }
+craft-nightly = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/nightly" }
+craft-odf = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/odf" }
+craft-ods = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/ods" }
+craft-offcrypto = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/offcrypto" }
+craft-opc = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/opc" }
+craft-pages = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/pages" }
+craft-pdf = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/pdf" }
+craft-platform = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/platform" }
+craft-print = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/print" }
+craft-proof = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/proof" }
+craft-quit = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/quit" }
+craft-review = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/review" }
+craft-rtf = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/rtf" }
+craft-settings = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/settings" }
+craft-sheet = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/sheet" }
+craft-ssip = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/ssip" }
+craft-svg = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/svg" }
+craft-table = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/table" }
+craft-text = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/text" }
+craft-theme = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/theme" }
+craft-theme-store = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/theme-store" }
+craft-tiff = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/tiff" }
+craft-time = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/time" }
+craft-timeline = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/timeline" }
+craft-tracked = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/tracked" }
+craft-ui = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/ui" }
+craft-ui-canvas = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/ui-canvas" }
+craft-ui-contract = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/ui-contract" }
+craft-ui-macros = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/ui-macros" }
+craft-ui-panels = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/ui-panels" }
+craft-ui-patterns = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/ui-patterns" }
+craft-ui-shell = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/ui-shell" }
+craft-ui-test-kit = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/ui-test-kit" }
+craft-ui-widgets = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/ui-widgets" }
+craft-update = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/update" }
+craft-web-api = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/web-api" }
+craft-web-host = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/web-host" }
+craft-win32 = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/win32" }
+craft-window = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/window" }
+craft-wordmodel = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/wordmodel" }
+craft-xls = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/xls" }
+craft-xlsx = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/xlsx" }
+craft-xml = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/xml" }
+craft-zip = { path = "/Users/atulteotia/Desktop/Python_Projects/craft-libs/crates/zip" }

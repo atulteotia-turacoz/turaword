@@ -178,6 +178,10 @@ pub struct Float {
     /// made from its kind and place in the document. At most [`MAX_OBJECT_NAME`] characters.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub name: String,
+    /// The online video the picture stands for (Insert › Media › Online Video; Word keeps it in `wp15:webVideoPr`):
+    /// the picture is its poster, and the run's link the video's address.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub web_video: Option<Box<WebVideo>>,
     /// Hidden (`wp:docPr/@hidden`, VML `visibility:hidden`): kept and saved, but neither drawn nor
     /// laid out, as Word for Windows does (Word for Mac draws hidden VML shapes).
     #[serde(skip_serializing_if = "is_false")]
@@ -204,6 +208,17 @@ pub struct Float {
 
 /// Longest object name kept (characters).
 pub const MAX_OBJECT_NAME: usize = 255;
+
+/// An online video a picture stands for: the HTML that plays it (an embed code) and the size of the page that HTML
+/// is shown in, pixels (0: not said).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(default, rename_all = "camelCase")]
+pub struct WebVideo {
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub embedded_html: String,
+    pub w: u32,
+    pub h: u32,
+}
 
 /// Longest alternative text kept (characters): hostile files and commands are capped.
 pub const MAX_ALT_TEXT: usize = 10_000;

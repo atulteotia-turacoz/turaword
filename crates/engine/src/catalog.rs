@@ -104,6 +104,7 @@ Home|Paragraph|Justify|para.justify
 Home|Paragraph|Distributed|para.distribute
 Home|Paragraph|Two Lines in One|format.twoLinesInOne
 Home|Paragraph|Combine Characters|format.combineCharacters
+Home|Paragraph|Fit Text|format.fitText
 Home|Paragraph|Line Spacing|para.lineSpacing
 Home|Paragraph|Add Space Before|para.addSpaceBefore
 Home|Paragraph|Remove Space After|para.removeSpaceAfter

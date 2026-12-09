@@ -351,6 +351,10 @@ pub struct CharProps {
     /// Kept for round trip; layout doesn't apply it yet.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub east_asian_layout: Option<EastAsianLayout>,
+    /// Fit Text (Home › Paragraph › Asian Layout, `w:fitText`): the run's text is spread out or squeezed to fill
+    /// this width. Adjacent runs with the same id share the width.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fit_text: Option<FitText>,
     /// Hyperlink target: a URL, or `#bookmark` for an internal link.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub link: Option<String>,
@@ -387,6 +391,38 @@ pub struct EastAsianLayout {
     /// Compress horizontal-in-vertical text to the line height (`w:vertCompress`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub vert_compress: Option<bool>,
+}
+
+/// Fit Text (ISO/IEC 29500-1 §17.3.2.14, `w:fitText`): the width a run's text is fitted to, and the id that ties
+/// adjacent runs into one fitted region.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, Default)]
+#[serde(default, rename_all = "camelCase")]
+pub struct FitText {
+    /// The width the text fills, points.
+    pub width: f32,
+    /// The fitted region's id (`w:id`): adjacent runs with the same id are fitted together; `None`: adjacent runs
+    /// with the same width are.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub id: Option<i32>,
+}
+
+impl FitText {
+    /// The widest a fitted region may be, points: 22 inches, Word's largest page.
+    pub const MAX_WIDTH: f32 = 1584.0;
+
+    /// `self` with a finite width within `0..=MAX_WIDTH`, or `None` when no width is left.
+    pub fn sanitized(self) -> Option<FitText> {
+        let width = if self.width.is_finite() { self.width.clamp(0.0, FitText::MAX_WIDTH) } else { 0.0 };
+        (width > 0.0).then_some(FitText { width, id: self.id })
+    }
+
+    /// Whether a run with `self` and the run after it with `next` are one fitted region.
+    pub fn joins(&self, next: &FitText) -> bool {
+        match (self.id, next.id) {
+            (Some(a), Some(b)) => a == b,
+            _ => self.width == next.width && self.id == next.id,
+        }
+    }
 }
 
 /// A mark over or under each character (`ST_Em`, ECMA-376 §17.18.24): Word's Font › Emphasis
@@ -572,7 +608,7 @@ impl CharProps {
         // A theme slot stays while its named font does; a same font stays when its slot differs.
         let keep = self.font_ea_theme;
         let ea = self.font_ea.clone();
-        drop_same_fields!(self, base; cs, font_cs, font_ea, font_ea_theme, size_cs, bold_cs, italic_cs, lang_bidi, lang_ea, east_asian_layout);
+        drop_same_fields!(self, base; cs, font_cs, font_ea, font_ea_theme, size_cs, bold_cs, italic_cs, lang_bidi, lang_ea, east_asian_layout, fit_text);
         if self.font_ea.is_none() && keep != base.font_ea_theme {
             self.font_ea = ea;
         }
@@ -614,7 +650,7 @@ impl CharProps {
         if patch.font_ea.is_some() && patch.font_ea_theme.is_none() {
             self.font_ea_theme = None;
         }
-        overlay_fields!(self, patch; cs, font_cs, font_ea, font_ea_theme, size_cs, bold_cs, italic_cs, lang_bidi, lang_ea, east_asian_layout);
+        overlay_fields!(self, patch; cs, font_cs, font_ea, font_ea_theme, size_cs, bold_cs, italic_cs, lang_bidi, lang_ea, east_asian_layout, fit_text);
     }
 
     fn overlay_document_marks(&mut self, patch: &CharProps) {
