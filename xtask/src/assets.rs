@@ -39,7 +39,8 @@ pub fn run(root: &Path) -> Result<(), String> {
     if !out.status.success() {
         return Err(format!("git ls-files failed ({}): {}", out.status, String::from_utf8_lossy(&out.stderr).trim()));
     }
-    let files: Vec<String> = git_paths(&out.stdout).into_iter().filter(|l| root.join(l).exists()).collect();
+    // The libraries in `libs/` carry their own licence and attribution files (libs/README.md).
+    let files: Vec<String> = git_paths(&out.stdout).into_iter().filter(|l| !l.starts_with("libs/") && root.join(l).exists()).collect();
     let md = std::fs::read_to_string(root.join("ATTRIBUTION.md")).map_err(|e| format!("ATTRIBUTION.md: {e}"))?;
     let miss = missing(&files, &md);
     if miss.is_empty() {

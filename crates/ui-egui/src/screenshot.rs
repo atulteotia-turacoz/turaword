@@ -171,7 +171,10 @@ impl ClipForm {
         let tex = shot
             .texture
             .get_or_insert_with(|| {
-                let img = egui::ColorImage::from_rgba_unmultiplied([w as usize, h as usize], &shot.rgba);
+                // The preview is drawn at most VIEW across, and a screen can be larger than the
+                // GPU's biggest texture: upload a copy scaled down to fit both.
+                let limit = ui.ctx().input(|i| i.max_texture_side).max(1) as f32;
+                let img = preview_image(w, h, &shot.rgba, limit.min(VIEW.x.max(VIEW.y) * 2.0) as u32);
                 ui.ctx().load_texture("wordcraft.screenClipping", img, egui::TextureOptions::LINEAR)
             })
             .clone();
@@ -259,9 +262,38 @@ impl WordForm for ClipForm {
     }
 }
 
+/// `rgba` (`w`×`h`) as an image no side of which is longer than `max`: every `step`-th pixel when
+/// it is larger, which is enough for a preview the user drags over.
+fn preview_image(w: u32, h: u32, rgba: &[u8], max: u32) -> egui::ColorImage {
+    let step = w.max(h).div_ceil(max.max(1)).max(1);
+    if step == 1 {
+        return egui::ColorImage::from_rgba_unmultiplied([w as usize, h as usize], rgba);
+    }
+    let (pw, ph) = (w.div_ceil(step), h.div_ceil(step));
+    let mut out = Vec::with_capacity((pw * ph * 4) as usize);
+    for y in (0..h).step_by(step as usize) {
+        for x in (0..w).step_by(step as usize) {
+            let i = ((y * w + x) * 4) as usize;
+            out.extend_from_slice(rgba.get(i..i + 4).unwrap_or(&[0, 0, 0, 0]));
+        }
+    }
+    egui::ColorImage::from_rgba_unmultiplied([pw as usize, ph as usize], &out)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A screen larger than the GPU's biggest texture still previews: the copy uploaded fits.
+    #[test]
+    fn a_large_screen_previews_within_the_texture_limit() {
+        let (w, h) = (2880, 1800);
+        let img = preview_image(w, h, &vec![9; (w * h * 4) as usize], 2048);
+        assert!(img.size[0] <= 2048 && img.size[1] <= 2048, "{:?}", img.size);
+        assert!(img.size[0] > img.size[1], "keeps the shape: {:?}", img.size);
+        let small = preview_image(40, 30, &[9; 40 * 30 * 4], 2048);
+        assert_eq!(small.size, [40, 30]);
+    }
 
     /// Screen Clipping keeps the part marked, kept inside the capture; Insert Whole Screen keeps all of it.
     #[test]

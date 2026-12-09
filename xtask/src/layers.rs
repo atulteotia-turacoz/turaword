@@ -215,7 +215,10 @@ pub fn from_metadata(meta: &Value) -> Result<Vec<Crate>, String> {
                 Some("build") => DepKind::Build,
                 _ => DepKind::Normal,
             };
-            let workspace = members.contains(&dname.as_str()) || d["path"].is_string();
+            // A path dependency is one of ours unless it is a library kept in `libs/` (libs/README.md),
+            // which stands where a crates.io or Git dependency would.
+            let in_libs = d["path"].as_str().is_some_and(|p| std::path::Path::new(p).components().any(|c| c.as_os_str() == "libs"));
+            let workspace = members.contains(&dname.as_str()) || (d["path"].is_string() && !in_libs);
             deps.push(Dep { name: dname, kind, workspace });
         }
         out.push(Crate { name, deps });

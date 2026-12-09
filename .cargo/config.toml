@@ -1,2 +1,8 @@
 [alias]
 xtask = "run --package xtask --"
+
+# Language data (spelling, hyphenation, translations) and the bundled fonts, kept in libs/. A value already set
+# in the environment wins.
+[env]
+CRAFT_I18N_DIR = { value = "libs/craft-i18n", relative = true }
+CRAFT_FONTS_DIR = { value = "libs/craft-fonts", relative = true }
