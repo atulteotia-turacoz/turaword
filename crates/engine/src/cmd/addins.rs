@@ -357,6 +357,164 @@ pub fn check_issues(s: &Session, paths: &[Path], addin: &AddinInfo, answer: &Val
     out
 }
 
+/// A paragraph a proofing add-in checks as you type: where it is and its text when it was sent.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ProofPara {
+    pub story: StoryRef,
+    pub path: Path,
+    pub text: String,
+}
+
+impl ProofPara {
+    /// The paragraph's text as a number, to tell later whether it has changed since.
+    pub fn hash(&self) -> u64 {
+        text_hash(&self.text)
+    }
+}
+
+/// A number for `text` (in this process), to tell a paragraph's text changed without keeping a copy.
+pub fn text_hash(text: &str) -> u64 {
+    use std::hash::{Hash, Hasher};
+    let mut h = std::collections::hash_map::DefaultHasher::new();
+    text.hash(&mut h);
+    h.finish()
+}
+
+/// One issue a proofing add-in found while checking as you type: bytes `start..end` of the paragraph at `path` in
+/// `story`, whose text hashed to `para` when it was checked ([`text_hash`]); it holds only while that text is there.
+#[derive(Clone, Debug, PartialEq)]
+pub struct AddinIssue {
+    pub story: StoryRef,
+    pub path: Path,
+    pub start: usize,
+    pub end: usize,
+    pub para: u64,
+    /// The flagged text.
+    pub text: String,
+    pub addin: String,
+    pub addin_name: String,
+    pub message: String,
+    pub suggestions: Vec<String>,
+    pub kind: String,
+}
+
+impl AddinIssue {
+    /// Whether the paragraph still holds the text the issue was found in.
+    pub fn current(&self, doc: &wordcraft_doc::Document) -> bool {
+        doc.para(self.story, &self.path).is_some_and(|p| text_hash(&p.text) == self.para)
+    }
+
+    /// `review.addinFix`'s parameters to put `replacement` in place of the flagged text.
+    pub fn fix_params(&self, replacement: &str) -> Value {
+        json!({
+            "start": pos_json(&Pos::new(self.story, self.path.clone(), self.start)),
+            "end": pos_json(&Pos::new(self.story, self.path.clone(), self.end)),
+            "text": self.text, "replacement": replacement,
+        })
+    }
+}
+
+/// Most paragraphs sent in one check as you type.
+pub const MAX_PROOF_PARAS: usize = 2000;
+/// Longest paragraph sent, bytes (the built-in proofing skips longer ones too).
+const MAX_PROOF_PARA: usize = 100_000;
+
+/// The stories checked as you type: the body, then the headers, footers, footnotes, endnotes and text boxes, as the
+/// layout underlines spelling in all of them. Comments are left out.
+pub fn proof_stories(doc: &wordcraft_doc::Document) -> Vec<StoryRef> {
+    use wordcraft_doc::PartKind;
+    let mut parts: Vec<u32> = doc
+        .parts
+        .iter()
+        .filter(|(_, p)| matches!(p.kind, PartKind::Header | PartKind::Footer | PartKind::Footnote | PartKind::Endnote | PartKind::TextBox))
+        .map(|(id, _)| *id)
+        .collect();
+    parts.sort_unstable();
+    std::iter::once(StoryRef::Body).chain(parts.into_iter().map(StoryRef::Part)).collect()
+}
+
+/// The paragraphs with text in the stories checked as you type ([`proof_stories`]), in order, at most
+/// [`MAX_PROOF_PARAS`].
+pub fn proof_paragraphs(doc: &wordcraft_doc::Document) -> Vec<ProofPara> {
+    let mut out = Vec::new();
+    for story in proof_stories(doc) {
+        for path in doc.para_paths(story) {
+            let Some(p) = doc.para(story, &path) else { continue };
+            if p.text.trim().is_empty() || p.text.len() > MAX_PROOF_PARA {
+                continue;
+            }
+            out.push(ProofPara { story, path, text: p.text.clone() });
+            if out.len() >= MAX_PROOF_PARAS {
+                return out;
+            }
+        }
+    }
+    out
+}
+
+/// One issue of an answer against the paragraph `text`: its bytes, message, suggestions and kind. `None` when it
+/// points outside the paragraph.
+fn parse_issue(i: &Value, text: &str) -> Option<(usize, usize, String, Vec<String>, String)> {
+    let n = |k: &str| i.get(k).and_then(Value::as_u64).and_then(|x| usize::try_from(x).ok());
+    let (a, b) = (char_to_byte(text, n("start")?)?, char_to_byte(text, n("end")?)?);
+    if a > b {
+        return None;
+    }
+    let message: String = i.get("message").and_then(Value::as_str).unwrap_or_default().chars().take(500).collect();
+    let suggestions: Vec<String> = i
+        .get("suggestions")
+        .and_then(Value::as_array)
+        .map(|v| v.iter().filter_map(Value::as_str).filter(|x| x.len() <= 1000).take(MAX_SUGGESTIONS).map(str::to_string).collect())
+        .unwrap_or_default();
+    let kind: String = i.get("kind").and_then(Value::as_str).unwrap_or("grammar").chars().take(40).collect();
+    Some((a, b, message, suggestions, kind))
+}
+
+/// Checks `paras` with every installed proofing add-in of `host`, in `language`: the issues they found, each on its
+/// paragraph as sent, and the add-ins that failed with why. Touches no session, so it runs on a worker thread with the
+/// host taken on the UI thread ([`addins::host`] is per thread in tests).
+pub fn check_paragraphs(host: &dyn AddinHost, paras: &[ProofPara], language: &str) -> (Vec<AddinIssue>, Vec<String>) {
+    let (mut issues, mut errors) = (Vec::new(), Vec::new());
+    if paras.is_empty() {
+        return (issues, errors);
+    }
+    let texts: Vec<&str> = paras.iter().map(|p| p.text.as_str()).collect();
+    let params = json!({"paragraphs": texts, "language": language});
+    for addin in addins::with_capability(host, PROOFING) {
+        let answer = match host.call(&addin.id, "check", &params) {
+            Ok(answer) => answer,
+            Err(e) => {
+                errors.push(format!("{}: {e}", addin.name));
+                continue;
+            }
+        };
+        let Some(found) = answer.get("issues").and_then(Value::as_array) else { continue };
+        for i in found.iter().take(MAX_ISSUES) {
+            let Some(para) = i.get("paragraph").and_then(Value::as_u64).and_then(|x| usize::try_from(x).ok()).and_then(|k| paras.get(k)) else {
+                continue;
+            };
+            let Some((start, end, message, suggestions, kind)) = parse_issue(i, &para.text) else { continue };
+            issues.push(AddinIssue {
+                story: para.story,
+                path: para.path.clone(),
+                start,
+                end,
+                para: para.hash(),
+                text: para.text.get(start..end).unwrap_or_default().to_string(),
+                addin: addin.id.clone(),
+                addin_name: addin.name.clone(),
+                message,
+                suggestions,
+                kind,
+            });
+            if issues.len() >= MAX_ISSUES {
+                return (issues, errors);
+            }
+        }
+    }
+    (issues, errors)
+}
+
 fn addin_check(s: &mut Session, v: &Value) -> CmdResult {
     let h = host()?;
     let checkers: Vec<AddinInfo> = match p::str(v, "addin") {
@@ -539,6 +697,30 @@ mod tests {
         s.run("review.addinFix", &fix).unwrap();
         assert!(s.doc.plain_text(StoryRef::Body).contains("Ünïcode the end"));
         assert!(s.run("review.addinFix", &fix).is_err(), "the text there changed");
+    }
+
+    /// Checking as you type covers headers and footers too, and an issue holds only while its paragraph's text does.
+    #[test]
+    fn background_checks_cover_headers_and_go_stale_when_the_text_changes() {
+        let mut doc = wordcraft_doc::Document::from_text("Body teh text");
+        let id = doc.add_part(
+            wordcraft_doc::PartKind::Header,
+            vec![wordcraft_doc::para_block(wordcraft_doc::Paragraph::with_text("teh head", Default::default()))],
+        );
+        doc.last_section.headers.default = Some(id);
+        let paras = proof_paragraphs(&doc);
+        assert!(paras.iter().any(|p| p.story == StoryRef::Part(id)), "the header is sent");
+        let fake = Fake::with(&[("g", PROOFING), ("t", TRANSLATE)]);
+        let (issues, errors) = check_paragraphs(fake.as_ref(), &paras, "en-US");
+        assert!(errors.is_empty());
+        assert_eq!(issues.len(), 2, "one in the body, one in the header; out-of-range ones dropped: {issues:?}");
+        assert!(issues.iter().all(|i| i.text == "teh" && i.addin_name == "g add-in" && i.current(&doc)));
+        assert_eq!(fake.calls.lock().unwrap().len(), 1, "only the proofing add-in is asked");
+        let mut s = Session::new(doc);
+        let body = issues.iter().find(|i| i.story == StoryRef::Body).unwrap().clone();
+        s.run("review.addinFix", &body.fix_params("the")).unwrap();
+        assert!(!body.current(&s.doc), "the paragraph changed: the issue is stale");
+        assert!(issues.iter().find(|i| i.story != StoryRef::Body).unwrap().current(&s.doc), "the header's still holds");
     }
 
     /// Installing describes the add-in first and installs only when confirmed; an agent limited to folders can't.

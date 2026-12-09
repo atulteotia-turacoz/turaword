@@ -33,7 +33,9 @@ How to set up your own store:
 
 The file formats and a small example add-in are in docs/addins.md. Plain http works only to this computer (127.0.0.1), for testing.
 
-Not yet: no sandbox and no signature check on downloads. Grammar issues show in their own list, not underlined as you type.
+Proofing add-ins also check as you type: about 2 seconds after you stop typing, the changed paragraphs (body, headers, footers, footnotes, endnotes and text boxes) go to them in the background. What they find is underlined with a dashed line in the theme's caution colour; point at it to see the add-in's name and message. The Editor pane (Review › Spelling & Grammar) lists these issues under Add-in suggestions, with Change and Ignore.
+
+Not yet: no sandbox and no signature check on downloads. Ignore lasts until the document is closed. Comments are not checked.
 
 ## 3. Insert tab
 
@@ -74,7 +76,7 @@ Not yet: no sandbox and no signature check on downloads. Grammar issues show in 
 |---|---|---|---|
 | Block Authors | Review › Protect › Block Authors (menu: Unblock All) | Locks the selected paragraphs for your user name. Other authors can't change them. A lock with your name shows in the margin. Saved in .docx | Only on this computer; there is no network co-authoring yet |
 | Translate | Review › Language › Translate | Pick the target language, then Insert or Copy | Needs a translate add-in |
-| Check with Add-ins | Review › Proofing › Check with Add-ins | Lists what proofing add-ins found | Needs a proofing add-in |
+| Check with Add-ins | Review › Proofing › Check with Add-ins; also as you type | Lists what proofing add-ins found. As you type, their issues are underlined and listed in the Editor pane with Change and Ignore | Needs a proofing add-in; the Check with Add-ins dialog checks the body only |
 
 The design for a co-authoring server is in docs/coauthoring-server.md. It covers what runs on the server, the messages, how locks are given and released, security, and deploying on Linux.
 

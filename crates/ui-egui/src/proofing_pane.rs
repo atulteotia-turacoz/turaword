@@ -149,8 +149,64 @@ const MORE_OPTIONS: u8 = 2;
 pub fn show(app: &mut WordApp, ui: &mut Ui) {
     // The form leaves the app while the body runs, so the body can call `app.run`.
     let Some(mut form) = app.spelling_review.take() else { return };
-    Stack::new().show(ui, |ui, _| body(app, ui, &mut form));
+    Stack::new().show(ui, |ui, _| {
+        body(app, ui, &mut form);
+        addin_issues(app, ui);
+    });
     app.spelling_review = Some(form);
+}
+
+/// Most add-in issues listed at once.
+const ADDIN_ROWS: usize = 30;
+
+/// What a row of the add-in list asks for.
+enum AddinAsk {
+    Change(wordcraft_engine::cmd::addins::AddinIssue, String),
+    Ignore(wordcraft_engine::cmd::addins::AddinIssue),
+}
+
+/// The proofing add-ins' issues (checked as you type), each with Change (its first suggestion) and Ignore. Nothing
+/// shows without a proofing add-in's issues.
+fn addin_issues(app: &mut WordApp, ui: &mut Ui) {
+    let issues: Vec<_> = app.addin_proofing.shown().take(ADDIN_ROWS).cloned().collect();
+    let errors = app.addin_proofing.errors.clone();
+    if issues.is_empty() && errors.is_empty() {
+        return;
+    }
+    Text::new(tl!("Add-in suggestions"))
+        .role(TypeRole::Heading)
+        .tooltip(tl!("Found by your proofing add-ins and underlined with dashes in the document."))
+        .show(ui);
+    let mut ask = None;
+    for (k, issue) in issues.iter().enumerate() {
+        let says = if issue.message.is_empty() { issue.kind.clone() } else { issue.message.clone() };
+        Text::new(format!("{} — {says}", issue.text)).show(ui);
+        Text::new(issue.addin_name.clone()).shade(Shade::Muted).show(ui);
+        Row::new().show(ui, |ui, _| {
+            if let Some(first) = issue.suggestions.first()
+                && Button::new(format!("{} {first}", tl!("Change to"))).id_salt(("addinChange", k)).show(ui).clicked()
+            {
+                ask = Some(AddinAsk::Change(issue.clone(), first.clone()));
+            }
+            if Button::new(tl!("Ignore")).id_salt(("addinIgnore", k)).show(ui).clicked() {
+                ask = Some(AddinAsk::Ignore(issue.clone()));
+            }
+        });
+    }
+    for e in errors {
+        Notice::new(Tone::Bad, e).show(ui);
+    }
+    match ask {
+        Some(AddinAsk::Change(issue, to)) => {
+            if !issue.current(&app.session.doc) {
+                app.addin_proofing.issues.retain(|i| *i != issue);
+            } else if let Err(e) = app.run("review.addinFix", issue.fix_params(&to)) {
+                log::warn!("add-in fix: {e}");
+            }
+        }
+        Some(AddinAsk::Ignore(issue)) => app.addin_proofing.ignore(&issue),
+        None => {}
+    }
 }
 
 fn body(app: &mut WordApp, ui: &mut Ui, form: &mut SpellingForm) {
@@ -431,6 +487,43 @@ mod tests {
         h.get_by_label("Close").click();
         h.run_steps(2);
         assert!(h.state().spelling_review.is_none());
+    }
+
+    /// The Editor pane lists a proofing add-in's issues with Change and Ignore: Change puts the suggestion in, Ignore
+    /// hides the issue.
+    #[test]
+    fn the_pane_lists_addin_issues_with_change_and_ignore() {
+        let mut a = app("One teh two and teh end.");
+        let paras = wordcraft_engine::cmd::addins::proof_paragraphs(&a.session.doc);
+        let issue = |start: usize| wordcraft_engine::cmd::addins::AddinIssue {
+            story: StoryRef::Body,
+            path: wordcraft_doc::Path::top(0),
+            start,
+            end: start + 3,
+            para: paras[0].hash(),
+            text: "teh".into(),
+            addin: "g".into(),
+            addin_name: "Grammar Helper".into(),
+            message: if start == 4 { "Misspelt".into() } else { "Again".into() },
+            suggestions: vec!["the".into()],
+            kind: "spelling".into(),
+        };
+        a.addin_proofing.issues = vec![issue(4), issue(16)];
+        a.run("review.spelling", json!({})).unwrap();
+        let mut h = crate::test_harness::builder().with_size(egui::vec2(1440.0, 900.0)).build_ui_state(frame, a);
+        h.run_steps(4);
+        assert!(h.query_by_label("Add-in suggestions").is_some());
+        assert!(h.query_all_by_label("Grammar Helper").next().is_some(), "the rows name the add-in");
+        {
+            let ignore: Vec<_> = h.query_all_by_label("Ignore").collect();
+            let Some(last) = ignore.last() else { panic!("no Ignore") };
+            last.click();
+        }
+        h.run_steps(3);
+        assert_eq!(h.state().addin_proofing.shown().count(), 1, "Ignore hides it");
+        h.get_by_label("Change to the").click();
+        h.run_steps(3);
+        assert_eq!(h.state().session.doc.plain_text(StoryRef::Body), "One the two and teh end.");
     }
 
     #[test]
