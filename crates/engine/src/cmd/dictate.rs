@@ -157,12 +157,8 @@ fn recording(v: &Value) -> Result<Option<Vec<u8>>, CmdError> {
         return base64_decode(data.trim()).map(Some).ok_or_else(|| CmdError::Params("`audio`: base64 WAV".into()));
     }
     let Some(path) = p::str(v, "path") else { return Ok(None) };
-    crate::file_access::check_read(path).map_err(CmdError::Failed)?;
-    let size = std::fs::metadata(path).map_err(|e| CmdError::Failed(format!("can't read {path}: {e}")))?.len();
-    if size > MAX_WAV as u64 {
-        return Err(CmdError::Failed("the recording is larger than 32 MB: split it into shorter recordings".into()));
-    }
-    std::fs::read(path).map(Some).map_err(|e| CmdError::Failed(format!("can't read {path}: {e}")))
+    // The checked gateway: read access, a regular file, and the 32 MB cap before anything is read.
+    crate::io::read_file_capped(path, MAX_WAV as u64, "recording").map(Some).map_err(CmdError::Failed)
 }
 
 /// Types `text` at the caret, with a space before it when it would run on from a word.
