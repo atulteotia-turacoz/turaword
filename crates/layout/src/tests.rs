@@ -9466,6 +9466,43 @@ fn floats_of_different_paragraphs_stack_by_their_order() {
     }
 }
 
+/// Inside a header and a table cell the floating objects stack by their order as in the body: of two overlapping
+/// shapes anchored in different paragraphs, the one higher in the stack is drawn later, whichever paragraph comes
+/// first, and those in front of the text are drawn over all of the box's text.
+#[test]
+fn floats_in_headers_and_cells_stack_by_their_order() {
+    crate::test_fonts();
+    use wordcraft_doc::para::{Float, Wrap};
+    for wrap in [Wrap::InFrontOfText, Wrap::BehindText] {
+        let at = |x: f32, y: f32, z: u32| rect_shape(100.0, 100.0, Float { z, wrap, ..page_float(x, y) });
+        let paras = |a: (f32, f32), b: (f32, f32)| {
+            let mut one = wordcraft_doc::Paragraph::with_text("One", Default::default());
+            one.insert_object(3, at(a.0, a.1, 20), &Default::default()).unwrap();
+            let mut two = wordcraft_doc::Paragraph::with_text("Two", Default::default());
+            two.insert_object(3, at(b.0, b.1, 10), &Default::default()).unwrap();
+            vec![wordcraft_doc::para_block(one), wordcraft_doc::para_block(two)]
+        };
+        let mut d = Document::from_text("Body text.");
+        let id = d.add_part(wordcraft_doc::PartKind::Header, paras((100.0, 20.0), (150.0, 20.0)));
+        d.last_section.headers.default = Some(id);
+        let mut t = Table::new(1, 1, 468.0);
+        t.rows[0].cells[0].blocks = paras((100.0, 400.0), (150.0, 400.0));
+        d.insert_block(StoryRef::Body, &Path::top(1), wordcraft_doc::Block::Table(t)).unwrap();
+        let l = lay(&d);
+        let xs = |items: &[Placed]| shapes(items).iter().map(|r| r.x).collect::<Vec<f32>>();
+        assert_eq!(xs(&l.pages[0].header), [150.0, 100.0], "{wrap:?}: in a header the lower one is drawn first");
+        // In a cell the shapes sit from the cell's own corner: the paragraph-two one (50 pt to the right) first.
+        let cell = xs(&l.pages[0].items);
+        assert!(cell.len() == 2 && (cell[0] - cell[1] - 50.0).abs() < 0.01, "{wrap:?}: in a cell the lower one is drawn first: {cell:?}");
+        if wrap == Wrap::InFrontOfText {
+            let header = &l.pages[0].header;
+            let last_text = header.iter().rposition(|it| matches!(it, Placed::Lines { .. }));
+            let first_shape = header.iter().position(|it| matches!(it, Placed::Shape { .. }));
+            assert!(first_shape > last_text, "in front of all the header's text");
+        }
+    }
+}
+
 #[test]
 fn floats_in_headers_and_table_cells_are_drawn() {
     crate::test_fonts();

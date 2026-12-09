@@ -1,6 +1,6 @@
 use super::ctx::{Ctx, Joining, page_anchored};
 use super::floats::{
-    ObjFrame, ObjectPlacement, WrapArea, align_in, float_rect, floating, left_out_objects, place_objects, rel_exclusions, wrap_area,
+    ObjFrame, ObjectPlacement, WrapArea, align_in, float_rect, floating, left_out_objects, place_objects_stacked, rel_exclusions, wrap_area,
 };
 use super::flow::again;
 use super::page::PageFrame;
@@ -233,6 +233,8 @@ pub(crate) fn layout_box(ctx: &mut Ctx, input: BoxInput<'_>) -> BoxLayout {
     let mut items = Vec::new();
     // Pictures behind the text go first; `behind` counts them.
     let mut behind = 0;
+    // The box's floating objects, stacked by their order once all are placed.
+    let mut stack = BoxStack::default();
     // Wrap areas of the box's floating objects.
     let mut excl: Vec<WrapArea> = Vec::new();
     // Areas of the box's floating tables, which other floating tables may have to avoid.
@@ -395,7 +397,7 @@ pub(crate) fn layout_box(ctx: &mut Ctx, input: BoxInput<'_>) -> BoxLayout {
                         pinned: Some(&pinned),
                         late: None,
                     };
-                    let (back, front) = place_objects(
+                    let (back, front, shares) = place_objects_stacked(
                         ctx,
                         &ObjectPlacement {
                             story,
@@ -419,6 +421,7 @@ pub(crate) fn layout_box(ctx: &mut Ctx, input: BoxInput<'_>) -> BoxLayout {
                     let at = behind.min(items.len());
                     behind += back.len();
                     items.splice(at..at, back);
+                    stack.note(&shares, items.len().saturating_sub(behind));
                     items.extend(front);
                 }
                 // Automatic space after: none after the last paragraph of a cell or box. Nor
@@ -460,10 +463,51 @@ pub(crate) fn layout_box(ctx: &mut Ctx, input: BoxInput<'_>) -> BoxLayout {
         }
     }
     y = y.max(legacy_header_reach(y, &legacy_reach));
+    stack.apply(&mut items, behind);
     let floats_bottom = float_tables.iter().map(|r| r.bottom()).fold(float_objects_bottom, f32::max);
     ctx.hide_deleted = outer_hide;
     ctx.joined = outer_joined;
     BoxLayout { items, height: y.max(0.0), floats_bottom, last_top: last_top.max(0.0), table_areas, page_table_wraps }
+}
+
+/// A box's floating objects, to stack by their order once all are placed, as the page does with the body's
+/// ([`crate::page::stack_order`]).
+#[derive(Default)]
+struct BoxStack {
+    /// Those behind the text: item count, order, place.
+    under: Vec<(usize, u32, u64)>,
+    /// Those in front: their items' start less the items behind the text then, count, order.
+    over: Vec<(usize, usize, u32)>,
+}
+
+impl BoxStack {
+    /// A paragraph's objects' `shares` ([`crate::floats::place_objects_stacked`]), the first of those in front starting
+    /// at `start` (counted after the items behind the text).
+    fn note(&mut self, shares: &[crate::floats::Stacked], mut start: usize) {
+        for &(z, nb, nf) in shares {
+            if nb > 0 {
+                self.under.push((nb, z, self.under.len() as u64));
+            }
+            if nf > 0 {
+                self.over.push((start, nf, z));
+                start += nf;
+            }
+        }
+    }
+
+    /// Puts `items` (the first `behind` of them behind the text) in the box's stacking order: those in front of the
+    /// text over all of its text, by order, those behind it under, by order.
+    fn apply(self, items: &mut Vec<Placed>, behind: usize) {
+        if self.over.is_empty() && self.under.len() < 2 {
+            return;
+        }
+        let fronts = self.over.iter().map(|&(start, n, z)| (start..start + n, z)).collect();
+        let (mut top_behind, mut top_front) = (0, 0);
+        if let Some(order) = crate::page::stack_order(items.len(), behind, &self.under, fronts, (&mut top_behind, &mut top_front)) {
+            let mut all: Vec<Option<Placed>> = std::mem::take(items).into_iter().map(Some).collect();
+            *items = order.iter().filter_map(|&i| all.get_mut(i).and_then(Option::take)).collect();
+        }
+    }
 }
 
 /// The width a text frame without one takes: its widest line, with the paragraph's indents.

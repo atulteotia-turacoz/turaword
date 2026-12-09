@@ -51,7 +51,7 @@ Not yet: no sandbox and no signature check on downloads. Grammar issues show in 
 |---|---|---|---|
 | Asian Layout | Home › Paragraph › Asian Layout | Combine Characters, Two Lines in One, Character Scaling | Fit Text |
 | Set Default Paste | Home › Clipboard › Paste menu › Set Default Paste | Choose what Ctrl+V keeps, from this document and from other programs | Picture placement, style conflicts |
-| Selection Pane | Home › Editing › Select › Selection Pane, or Layout › Arrange › Selection Pane | Select, hide or show objects, listed topmost first. Double-click or F2 to rename; names are saved in .docx. Bring Forward and Send Backward change the stacking order | Objects in tables, headers and text boxes keep their order |
+| Selection Pane | Home › Editing › Select › Selection Pane, or Layout › Arrange › Selection Pane | Select, hide or show objects, listed topmost first. Double-click or F2 to rename; names are saved in .docx. Bring Forward and Send Backward change the stacking order, in the body and inside table cells, headers, footers and text boxes | The pane lists body objects only. An object in a table cell stacks with the other objects of its cell, not with the body's objects around the table |
 | Grid and Guides | Layout › Arrange › Align › Grid Settings | Snap to guides, objects and the grid; grid spacing; grid origin (the margins, or a point you choose); show every Nth line | Paragraph guides |
 
 ## 5. Design tab
@@ -93,7 +93,9 @@ Every feature above is also a command: wordcraft-cli run, the MCP server, and th
 Layout › Arrange has these choices, in the Bring Forward and Send Backward buttons and their menus:
 
 - Bring Forward and Send Backward move an object one step up or down among the objects on its page.
-- Bring to Front and Send to Back move it to the top or the bottom.
+- Bring to Front and Send to Back move it to the top or the bottom of its whole layer (the body with its tables, or one header, footer or text box), as Word does, so it stays on top whichever page its text moves to.
+
+This works the same in the body, in table cells, in headers and footers, and in text boxes.
 - Bring in Front of Text and Send Behind Text move it between the layer in front of the text and the layer behind it.
 
 The order is saved in .docx.
