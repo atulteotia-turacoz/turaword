@@ -549,7 +549,7 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
     });
 }
 
-/// Home › Paragraph › Asian Layout: Combine Characters…, Two Lines in One… (with text selected) and Character
+/// Home › Paragraph › Asian Layout: Combine Characters…, Two Lines in One… and Fit Text… (with text selected) and Character
 /// Scaling's widths.
 fn asian_layout_menu(ui: &mut Ui, app: &mut WordApp) {
     let selected = !app.session.sel.is_collapsed();
@@ -560,6 +560,10 @@ fn asian_layout_menu(ui: &mut Ui, app: &mut WordApp) {
             .show(ui);
         MenuItem::command(CommandRef::with_params("ui.dialog", json!({"name": "twoLinesInOne"})))
             .label(tl!("Two Lines in One…").to_string())
+            .enabled(selected)
+            .show(ui);
+        MenuItem::command(CommandRef::with_params("ui.dialog", json!({"name": "fitText"})))
+            .label(tl!("Fit Text…").to_string())
             .enabled(selected)
             .show(ui);
         Menu::submenu_row(ui, tl!("Character Scaling"), |ui, _| {

@@ -983,3 +983,57 @@ fn recent_list_edits_work_without_a_document() {
     assert_eq!(a.run("ui.recentRemove", json!({"path": "/tmp/alpha.docx"})).unwrap()["removed"], 1);
     assert_eq!(a.run("ui.recentClear", json!({})).unwrap()["removed"], 0);
 }
+
+/// The part of the window that has the keyboard: the page, the Navigation pane, a ribbon tab, the status bar under the
+/// page, or something else (the title bar's controls), named by what the framework and the access tree say.
+fn focused_part(h: &egui_kittest::Harness<'static, WordApp>) -> &'static str {
+    if h.state().canvas.focused(&h.ctx) {
+        return "document";
+    }
+    let Some(node) = h.query_all(By::new()).find(|n| n.is_focused()) else { return "nothing" };
+    let page = h.state().canvas.canvas_rect().expect("the page is shown");
+    if h.query_all(By::new().role(egui::accesskit::Role::TextInput).label("Search document")).any(|n| n.is_focused()) {
+        "navigation"
+    } else if h.query_all(By::new().role(egui::accesskit::Role::Tab)).any(|n| n.is_focused()) {
+        "ribbon"
+    } else if node.rect().min.y >= page.max.y {
+        "status bar"
+    } else {
+        "other"
+    }
+}
+
+/// Presses F6 with `modifiers` and says which part of the window has the keyboard after.
+fn press_f6(h: &mut egui_kittest::Harness<'static, WordApp>, modifiers: egui::Modifiers) -> &'static str {
+    for pressed in [true, false] {
+        h.event(egui::Event::Key { key: egui::Key::F6, physical_key: None, pressed, repeat: false, modifiers });
+    }
+    crate::test_harness::frames(h, 3);
+    focused_part(h)
+}
+
+/// F6 moves the keyboard through the window's parts as in Word: from the page to the status bar, the open Navigation
+/// pane, the ribbon and back to the page, each once a round; Shift+F6 walks the same round backwards. The page sits
+/// beside the docked pane in the window's body, and F6 still stops on it.
+#[test]
+fn f6_cycles_through_the_ribbon_the_page_the_status_bar_and_an_open_pane() {
+    let mut a = app();
+    a.run("view.navigationPane", json!({"value": true})).unwrap();
+    let mut h = harness(a);
+    h.run_steps(6);
+    let ctx = h.ctx.clone();
+    h.state_mut().canvas.focus_page(&ctx);
+    crate::test_harness::frames(&mut h, 3);
+    assert_eq!(focused_part(&h), "document");
+    let mut forward = Vec::new();
+    while forward.last() != Some(&"document") && forward.len() < 12 {
+        forward.push(press_f6(&mut h, egui::Modifiers::NONE));
+    }
+    for part in ["status bar", "navigation", "ribbon", "document"] {
+        assert_eq!(forward.iter().filter(|p| **p == part).count(), 1, "F6 stops on the {part} once a round: {forward:?}");
+    }
+    let backward: Vec<&str> = (0..forward.len()).map(|_| press_f6(&mut h, egui::Modifiers::SHIFT)).collect();
+    let mut expected: Vec<&str> = forward.iter().rev().skip(1).copied().collect();
+    expected.push("document");
+    assert_eq!(backward, expected, "Shift+F6 walks the round backwards, F6 went {forward:?}");
+}

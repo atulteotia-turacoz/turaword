@@ -1844,9 +1844,17 @@ fn every_dialog_name_opens_its_dialog_or_none() {
         assert!(is_open(&a, "find"), "{name} opens the one Find and Replace dialog");
     }
     // Needs a selected chart, or for Save as Quick Part a selection: nothing opens without one.
-    for name in
-        ["changeChartType", "chartData", "saveQuickPart", "setNumberingValue", "advancedLayout", "twoLinesInOne", "combineCharacters", "nonsense"]
-    {
+    for name in [
+        "changeChartType",
+        "chartData",
+        "saveQuickPart",
+        "setNumberingValue",
+        "advancedLayout",
+        "twoLinesInOne",
+        "combineCharacters",
+        "fitText",
+        "nonsense",
+    ] {
         let mut a = app_with("x");
         assert!(super::open(&mut a, name, &json!({})).is_none(), "{name}: no dialog");
         assert!(open_keys(&a).is_empty(), "{name}: nothing is open");
@@ -2990,6 +2998,29 @@ fn two_lines_in_one_sets_the_selection_between_brackets() {
     set_field(&mut h, "twoLinesInOne", "on", json!(false));
     press(&mut h, "OK");
     assert!(!wordcraft_engine::cmd::asian_layout::two_lines_at(&h.state().session).0);
+}
+
+/// Asian Layout › Fit Text: OK fits the selected text to the width typed; opened again on it, the dialog shows that
+/// width and offers Remove, which gives the text its own width back.
+#[test]
+fn fit_text_fits_the_selection_and_removes_it_again() {
+    use wordcraft_engine::cmd::asian_layout::fit_text_at;
+    let mut app = app_with("before WXYZ after");
+    app.run("select.text", json!({"text": "WXYZ"})).unwrap();
+    crate::dialogs::open(&mut app, "fitText", &json!({}));
+    let mut h = app_harness(app);
+    h.run_steps(4);
+    assert!(is_open(h.state(), "fitText"));
+    set_field(&mut h, "fitText", "width", json!(100.0));
+    press(&mut h, "OK");
+    assert!(!is_open(h.state(), "fitText"));
+    let fit = fit_text_at(&h.state().session).expect("the selection is fitted");
+    assert!((fit.width - 100.0).abs() < 0.01, "{fit:?}");
+    crate::dialogs::open(h.state_mut(), "fitText", &json!({}));
+    h.run_steps(4);
+    set_field(&mut h, "fitText", "remove", json!(true));
+    press(&mut h, "OK");
+    assert_eq!(fit_text_at(&h.state().session), None);
 }
 
 /// Asian Layout › Combine Characters: OK combines the selected characters at the size given; opened again on them, it

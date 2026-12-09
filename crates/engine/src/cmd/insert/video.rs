@@ -3,11 +3,12 @@
 //! WordCraft has no web view, so the video is never played inside the document: the picture is a poster WordCraft
 //! draws (a dark 16:9 frame, a play button and the video's title or the site's name), linked to the video's address,
 //! and Ctrl/⌘+click opens it in the system browser. In a .docx the address is the picture's hyperlink
-//! (`wp:docPr/a:hlinkClick`) and the title its `wp:docPr/@title`. Word's own web-video properties
-//! (`wp15:webVideoPr`, with the embed code) are not written or read: the DOCX writer has no place for them yet, so
-//! Word opens the file with a linked picture rather than a playable video.
+//! (`wp:docPr/a:hlinkClick`), the title its `wp:docPr/@title`, and the embed code with its size Word's web-video
+//! properties (`wp15:webVideoPr`), so Word shows a video it can play. A plain address gets an embed code that
+//! frames it; whether a site plays inside such a frame is the site's choice.
 
 use super::{CmdError, CmdResult, Float, InlineObject, Rgb, Selection, Session, Value, delete_selection, json, p};
+use wordcraft_doc::para::WebVideo;
 use wordcraft_doc::props::{Align, CharProps, TextColor};
 
 /// The longest video address taken, in bytes.
@@ -29,14 +30,13 @@ pub const PLAYS_IN_BROWSER: &str =
     "WordCraft can't play video inside the document: Ctrl+click (⌘+click on a Mac) the picture to watch it in your browser";
 
 pub(super) fn video(s: &mut Session, v: &Value) -> CmdResult {
-    let url = match (p::str(v, "url").map(str::trim).filter(|u| !u.is_empty()), p::str(v, "embed").map(str::trim).filter(|e| !e.is_empty())) {
+    let embed = p::str(v, "embed").map(str::trim).filter(|e| !e.is_empty());
+    if embed.is_some_and(|e| e.len() > MAX_EMBED) {
+        return Err(CmdError::Params(format!("`embed` is longer than {MAX_EMBED} bytes")));
+    }
+    let url = match (p::str(v, "url").map(str::trim).filter(|u| !u.is_empty()), embed) {
         (Some(url), _) => url.to_string(),
-        (None, Some(embed)) => {
-            if embed.len() > MAX_EMBED {
-                return Err(CmdError::Params(format!("`embed` is longer than {MAX_EMBED} bytes")));
-            }
-            embed_source(embed).ok_or_else(|| CmdError::Params("the embed code has no src=\"http(s)://…\" address".into()))?
-        }
+        (None, Some(embed)) => embed_source(embed).ok_or_else(|| CmdError::Params("the embed code has no src=\"http(s)://…\" address".into()))?,
         (None, None) => {
             s.push_ui_request(json!({"open": "insertVideo"}));
             return Ok(json!({"note": PLAYS_IN_BROWSER}));
@@ -53,6 +53,13 @@ pub(super) fn video(s: &mut Session, v: &Value) -> CmdResult {
     let media = s.doc.add_media(poster, "png");
     let mut float = Float::default();
     float.alt.title = title.clone();
+    // Word's web-video properties: the embed code given, else one that frames the address, at the picture's size.
+    let px = |pt: f32| (pt * 96.0 / 72.0).round() as u32;
+    let embedded_html = match embed {
+        Some(e) if embed_source(e).is_some() => e.to_string(),
+        _ => frame_for(&url, px(w), px(h)),
+    };
+    float.web_video = Some(Box::new(WebVideo { embedded_html, w: px(w), h: px(h) }));
     let obj = InlineObject::Image {
         media: media.clone(),
         w,
@@ -76,7 +83,7 @@ pub(super) fn video(s: &mut Session, v: &Value) -> CmdResult {
         "title": title,
         "plays": "browser",
         "note": PLAYS_IN_BROWSER,
-        "missing": "Word's web-video properties (wp15:webVideoPr) and the embed code are not saved: Word sees a picture linked to the video",
+        "missing": "WordCraft doesn't play the video inside the document; Word, which reads the saved embed code, does",
     }))
 }
 
@@ -99,6 +106,12 @@ pub fn video_url(url: &str) -> Result<String, String> {
         return Err("the video's address has no site name".into());
     }
     Ok(url)
+}
+
+/// An embed code that frames `url` at `w` × `h` pixels, the address escaped for the attribute.
+pub fn frame_for(url: &str, w: u32, h: u32) -> String {
+    let src = url.replace('&', "&amp;").replace('"', "&quot;").replace('<', "&lt;").replace('>', "&gt;");
+    format!(r#"<iframe width="{w}" height="{h}" src="{src}" frameborder="0" allowfullscreen></iframe>"#)
 }
 
 /// The site's name in `url`: what is between `://` and the path, without a user name, port or `www.`.

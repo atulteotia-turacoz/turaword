@@ -12679,6 +12679,39 @@ fn two_lines_in_one_sets_the_run_on_two_half_size_lines() {
     assert!(brackets.0 > 11.0, "{brackets:?}");
 }
 
+/// Fit Text: the fitted run fills the width it is given, wider or narrower than its own, and the text after it
+/// moves with it; two runs of one region share the width, and a run of another region fits on its own.
+#[test]
+fn fit_text_spreads_or_squeezes_the_run_to_its_width() {
+    crate::test_fonts();
+    use wordcraft_doc::props::{CharProps, FitText};
+    let doc = |fit: Option<FitText>| {
+        let mut d = Document::from_text("ab  cd");
+        d.insert_text(&Pos::body(0, 3), "WXYZ", &CharProps { fit_text: fit, ..Default::default() }).unwrap();
+        d
+    };
+    let run_w = |l: &DocLayout| l.caret(&Pos::body(0, 7)).unwrap().x - l.caret(&Pos::body(0, 3)).unwrap().x;
+    let after = |l: &DocLayout| l.caret(&Pos::body(0, 9)).unwrap().x;
+    let own = lay(&doc(None));
+    let natural = run_w(&own);
+    for asked in [natural * 2.5, natural * 0.6] {
+        let fitted = lay(&doc(Some(FitText { width: asked, id: Some(1) })));
+        assert!((run_w(&fitted) - asked).abs() < 0.5, "asked {asked}, got {} (own {natural})", run_w(&fitted));
+        assert!((after(&fitted) - after(&own)) * (asked - natural) > 0.0, "the text after it moves the same way");
+    }
+
+    // "WX" and "YZ" in one region (same id) share one width; with different ids each takes it.
+    let split = |second: i32| {
+        let mut d = doc(Some(FitText { width: natural * 2.0, id: Some(1) }));
+        let fit = FitText { width: natural * 2.0, id: Some(second) };
+        d.format_range(&Pos::body(0, 5), &Pos::body(0, 7), &|c: &mut CharProps| c.fit_text = Some(fit)).unwrap();
+        run_w(&lay(&d))
+    };
+    let (one, two) = (split(1), split(2));
+    assert!((one - natural * 2.0).abs() < 0.5, "one region: {one}");
+    assert!(two > one * 1.5, "two regions take the width each: {two} vs {one}");
+}
+
 /// #354: `wrapText`. Left: text only to the left of a centred object (Square or Tight); Right:
 /// only to its right; Largest: only on its wider side.
 #[test]

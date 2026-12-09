@@ -476,4 +476,20 @@ fn online_video_is_a_linked_poster_that_round_trips_through_docx() {
     assert_eq!(para.props_of_char(0).link.as_deref(), Some("https://www.example.com/watch?v=abc"));
     let Some(InlineObject::Image { float, .. }) = para.objects.first() else { panic!("the poster is a picture") };
     assert_eq!(float.alt.title, "Launch talk");
+    // Word's web-video properties come back: a frame around the address for the first, the embed code itself for
+    // the second, each as wide as its picture or wider (pixels against points).
+    let videos: Vec<(f32, wordcraft_doc::para::WebVideo)> = back
+        .body
+        .iter()
+        .filter_map(|b| b.as_para())
+        .flat_map(|p| p.objects.iter())
+        .filter_map(|o| match o {
+            InlineObject::Image { w, float, .. } => float.web_video.as_deref().map(|v| (*w, v.clone())),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(videos.len(), 2, "{videos:?}");
+    let framed = videos.iter().find(|(_, v)| v.embedded_html.contains("watch?v=abc")).expect("the address's frame");
+    assert!(framed.1.embedded_html.starts_with("<iframe") && framed.1.w as f32 >= framed.0 && framed.1.w > framed.1.h, "{framed:?}");
+    assert!(videos.iter().any(|(_, v)| v.embedded_html == embed), "the embed code as given: {videos:?}");
 }

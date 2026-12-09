@@ -80,7 +80,7 @@ fn route(app: &mut WordApp, name: &str, params: &Value, parent: Option<DialogId>
         "renameDocument" | "insertTable" | "watermark" | "fieldCode" | "editFieldCode" | "tableCellMargins" | "adjustListIndents"
         | "addressBlock" | "greetingLine" | "saveQuickPart" | "signatureLine" | "markTocEntry" | "markCitation" | "tableOfAuthorities"
         | "setNumberingValue" | "docProperty" | "defineNumber" | "twoLinesInOne" | "combineCharacters" | "gridSettings" | "defaultPaste"
-        | "fillEffects" | "insertVideo" => simple_forms::open(app, name, params, parent),
+        | "fillEffects" | "insertVideo" | "fitText" => simple_forms::open(app, name, params, parent),
         quick_parts::KEY => Some(quick_parts::open(app, parent)),
         advanced_layout::KEY => advanced_layout::open(app, &app.ctx.clone().unwrap_or_default(), parent),
         "wordCount" | "zoom" => dialogs_view::open(app, name, params, parent),

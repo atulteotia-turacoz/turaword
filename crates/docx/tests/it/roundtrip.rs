@@ -145,6 +145,7 @@ fn every_char_prop_round_trips() {
             vert: Some(false),
             vert_compress: Some(true),
         }),
+        fit_text: Some(wordcraft_doc::props::FitText { width: 72.0, id: Some(4) }),
         link: None,
         ins: None,
         del: None,

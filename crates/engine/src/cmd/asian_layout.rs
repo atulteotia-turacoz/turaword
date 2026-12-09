@@ -3,7 +3,7 @@
 //! characters in one character's cell, in two lines (an `EQ \o\ad` field, see [`wordcraft_doc::eq::combine_instr`]).
 
 use serde_json::{Value, json};
-use wordcraft_doc::props::{CharProps, CombineBrackets, EastAsianLayout};
+use wordcraft_doc::props::{CharProps, CombineBrackets, EastAsianLayout, FitText};
 
 use super::format::apply;
 use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, p};
@@ -16,6 +16,8 @@ pub(super) fn specs() -> Vec<CommandSpec> {
             .params(r#"{"value"?: bool (default true; false sets the text on one line again), "brackets"?: "none|round|square|angle|curly"} — without a selection: what the caret's text has, {"value": bool, "brackets": …}"#),
         CommandSpec::new("format.combineCharacters", "Combine Characters", "Home › Paragraph › Asian Layout", combine_characters)
             .params(r#"{"text"?: string (up to 6 characters; default the selection's), "size"?: pt (the combined characters' size; default half the text's), "remove"?: bool (combined characters at the selection back to plain text)} — without params and nothing selected: the combined characters at the caret, {"text", "size"} or null"#),
+        CommandSpec::new("format.fitText", "Fit Text", "Home › Paragraph › Asian Layout", fit_text)
+            .params(r#"{"width": pt (the selected text is spread out or squeezed to fill it, more than 0 and at most 1584), "remove"?: bool (the selection back to its own width)} — without params and nothing selected: the width the caret's text is fitted to, {"width"} or null"#),
     ]
 }
 
@@ -126,6 +128,48 @@ fn two_lines_in_one(s: &mut Session, v: &Value) -> CmdResult {
     })
 }
 
+/// The Fit Text of the text at the selection's start: the width it is fitted to.
+pub fn fit_text_at(s: &Session) -> Option<FitText> {
+    let (a, _) = s.sel.ordered();
+    s.doc.para_at(&a).and_then(|p| p.props_of_char(a.off).fit_text)
+}
+
+/// An id no fitted text in the selection's story has, so that a new fitted region never joins one beside it.
+fn new_fit_id(s: &Session) -> i32 {
+    let story = s.sel.ordered().0.story;
+    let most = s
+        .doc
+        .para_paths(story)
+        .iter()
+        .filter_map(|path| s.doc.para(story, path))
+        .flat_map(|p| p.runs.iter().filter_map(|r| r.props.fit_text.and_then(|f| f.id)))
+        .max()
+        .unwrap_or(0);
+    most.saturating_add(1)
+}
+
+fn fit_text(s: &mut Session, v: &Value) -> CmdResult {
+    let remove = p::bool(v, "remove") == Some(true);
+    let width = p::f32(v, "width");
+    if s.sel.is_collapsed() {
+        if !remove && width.is_none() {
+            return Ok(fit_text_at(s).map_or(Value::Null, |f| json!({"width": f.width})));
+        }
+        return Err(CmdError::Disabled("select the text to fit first".into()));
+    }
+    let fit = if remove {
+        None
+    } else {
+        let width = width.ok_or_else(|| CmdError::Params("`width` (points) is required".into()))?;
+        let fit = FitText { width, id: Some(new_fit_id(s)) }.sanitized();
+        if fit.is_none() || !width.is_finite() || width > FitText::MAX_WIDTH {
+            return Err(CmdError::Params(format!("`width` must be more than 0 and at most {} pt", FitText::MAX_WIDTH)));
+        }
+        fit
+    };
+    apply(s, &|c: &mut CharProps| c.fit_text = fit)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -150,6 +194,35 @@ mod tests {
         s.run("caret.docStart", &json!({})).unwrap();
         assert_eq!(s.run("format.twoLinesInOne", &json!({})).unwrap(), json!({"value": false, "brackets": "none"}));
         assert!(s.run("format.twoLinesInOne", &json!({"value": true})).is_err(), "nothing selected");
+    }
+
+    /// Fit Text marks only the selection with the width asked, gives each new region its own id so it never joins
+    /// the one beside it, survives saving as .docx, refuses a width out of range, and Remove takes it off.
+    #[test]
+    fn fit_text_fits_the_selection_and_comes_off_again() {
+        let mut s = Session::new(wordcraft_doc::Document::from_text("before WXYZ after"));
+        let fit = |s: &Session, off| s.doc.para_at(&wordcraft_doc::Pos::body(0, off)).unwrap().props_of_char(off).fit_text;
+        s.run("select.text", &json!({"text": "WX"})).unwrap();
+        s.run("format.fitText", &json!({"width": 72})).unwrap();
+        s.run("select.text", &json!({"text": "YZ"})).unwrap();
+        s.run("format.fitText", &json!({"width": 72})).unwrap();
+        let (first, second) = (fit(&s, 7).expect("WX is fitted"), fit(&s, 9).expect("YZ is fitted"));
+        assert_eq!(fit(&s, 0), None, "only the selection");
+        assert!(first.width > 0.0 && first.width == second.width);
+        assert!(!first.joins(&second), "two fittings are two regions: {first:?} {second:?}");
+
+        let back = wordcraft_docx::read(&wordcraft_docx::write(&s.doc).unwrap()).unwrap();
+        assert_eq!(back.para_at(&wordcraft_doc::Pos::body(0, 7)).unwrap().props_of_char(7).fit_text, Some(first));
+
+        assert!(s.run("format.fitText", &json!({"width": 0})).is_err());
+        assert!(s.run("format.fitText", &json!({"width": 99999})).is_err());
+        assert!(s.run("format.fitText", &json!({})).is_err(), "no width");
+        s.run("format.fitText", &json!({"remove": true})).unwrap();
+        assert_eq!(fit(&s, 9), None);
+        s.run("select.text", &json!({"text": "WX"})).unwrap();
+        s.run("caret.left", &json!({})).unwrap();
+        s.run("caret.right", &json!({})).unwrap();
+        assert_eq!(s.run("format.fitText", &json!({})).unwrap(), json!({"width": 72.0}));
     }
 
     /// Combine Characters puts the selection in one field that reads back its text at half the size, refuses more

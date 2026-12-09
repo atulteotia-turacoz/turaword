@@ -49,7 +49,7 @@ pub fn specs() -> Vec<CommandSpec> {
         // A picture standing for a web video, linked to it: WordCraft has no web view, so the video plays in the
         // browser (Ctrl/⌘+click the picture), never inside the document.
         CommandSpec::new("insert.video", "Online Video", "Insert › Media", video::video).params(
-            r#"{"url"?: "http(s)://…" (at most 2048 bytes), "embed"?: "<iframe src=…>" (its src is the address), "title"?: string, "width"?: pt} (no url or embed: the Online Video dialog). The picture is a poster WordCraft draws, linked to the video; the video plays in the browser, not in the document. Saved in .docx as the picture's link and title, not as Word's web-video properties"#,
+            r#"{"url"?: "http(s)://…" (at most 2048 bytes), "embed"?: "<iframe src=…>" (its src is the address), "title"?: string, "width"?: pt} (no url or embed: the Online Video dialog). The picture is a poster WordCraft draws, linked to the video; the video plays in the browser, not in the document. Saved in .docx as the picture's link and title and as Word's web-video properties with the embed code (a frame around the address when only a url is given), so Word plays it"#,
         ),
         CommandSpec::new("insert.icon", "Icons", "Insert › Illustrations", icon)
             .params(r#"{"id"?: string (omit to list the library), "color"?: "RRGGBB", "size"?: pt, "query"?: string, "category"?: string}"#),
