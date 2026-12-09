@@ -11,6 +11,7 @@
 
 use serde_json::{Value, json};
 use wordcraft_layout::DocLayout;
+pub use wordcraft_pdf::feed::Turn;
 pub use wordcraft_pdf::imposition::{Imposition, Sheet};
 
 use crate::{CmdError, Session, p};
@@ -207,6 +208,58 @@ pub fn feed_placements(doc: &wordcraft_doc::Document, lay: &DocLayout, pages: &[
 /// Layout page index → where printing puts it on its paper.
 pub type FeedPlacements = std::collections::HashMap<usize, wordcraft_pdf::feed::Placement>;
 
+/// What a print job with several pages per sheet (or a booklet) can't do: feed an envelope. An envelope goes through
+/// the printer on its own, so a job that has a kept envelope feed ([`wordcraft_doc::Settings::envelope_feed`]) and
+/// puts the envelope section's pages several to a sheet is refused, saying why, rather than printed with the envelope
+/// shrunk onto a sheet the printer can't feed as one. Without a feed, or without the envelope's pages, it is fine.
+pub fn refuse_fed_envelope_in_n_up(doc: &wordcraft_doc::Document, lay: &DocLayout, pages: &[usize], v: &Value) -> Result<(), CmdError> {
+    if doc.settings.envelope_feed.is_none() || imposition(v)? == Imposition::Single {
+        return Ok(());
+    }
+    let sections = doc.sections();
+    let envelope = pages.iter().filter_map(|&i| lay.pages.get(i)).any(|pg| sections.get(pg.section).is_some_and(|(_, s)| s.envelope));
+    if envelope {
+        return Err(CmdError::Params("the envelope is fed on its own: print it with 1 page per sheet, or choose pages without the envelope".into()));
+    }
+    Ok(())
+}
+
+/// One sheet of File › Print's preview, as it prints: the sheet, and the quarter turn the page in its one slot is
+/// drawn with (an envelope fed standing up; [`feed_placements`]).
+#[derive(Clone, Debug, PartialEq)]
+pub struct PreviewSheet {
+    pub sheet: Sheet,
+    pub turn: wordcraft_pdf::feed::Turn,
+}
+
+/// The sheets of print job `v` as [`sheets`] plans them, with the envelope feed applied as printing applies it: an
+/// envelope page's sheet is its printed paper, the page placed and turned on it as the feed says. Refuses, as printing
+/// does, a fed envelope with several pages per sheet ([`refuse_fed_envelope_in_n_up`]).
+pub fn preview_sheets(doc: &wordcraft_doc::Document, v: &Value, lay: &DocLayout, current: (usize, usize)) -> Result<Vec<PreviewSheet>, CmdError> {
+    let planned = sheets(v, lay, current)?;
+    let pages: Vec<usize> = planned.iter().flat_map(|s| s.slots.iter().map(|slot| slot.page)).collect();
+    refuse_fed_envelope_in_n_up(doc, lay, &pages, v)?;
+    let placements = feed_placements(doc, lay, &pages, v)?;
+    Ok(planned
+        .into_iter()
+        .map(|sheet| {
+            let at = match sheet.slots.as_slice() {
+                [slot] => placements.get(&slot.page).map(|at| (slot.page, *at)),
+                _ => None,
+            };
+            match at {
+                Some((page, at)) => {
+                    let (w, h) = lay.pages.get(page).map_or((0.0, 0.0), |p| (p.w - p.markup, p.h));
+                    let (w, h) = if at.turn == wordcraft_pdf::feed::Turn::None { (w, h) } else { (h, w) };
+                    let slot = wordcraft_pdf::imposition::Slot { page, x: at.x, y: at.y, width: w, height: h };
+                    PreviewSheet { sheet: Sheet { width: at.paper_w, height: at.paper_h, slots: vec![slot] }, turn: at.turn }
+                }
+                None => PreviewSheet { sheet, turn: wordcraft_pdf::feed::Turn::None },
+            }
+        })
+        .collect())
+}
+
 /// Plan physical sheet sides for one copy, using the same selection and geometry as printing.
 pub fn sheets(v: &Value, lay: &DocLayout, current: (usize, usize)) -> Result<Vec<wordcraft_pdf::imposition::Sheet>, CmdError> {
     if !v.is_object() {
@@ -257,6 +310,7 @@ impl Session {
         single["copies"] = json!(1);
         let single_plan = self::plan(&single, lay.pages.len(), self.current_pages(&lay))?;
         let paper = imposed_paper(v, &lay, &single_plan.pages)?;
+        refuse_fed_envelope_in_n_up(doc, &lay, &single_plan.pages, v)?;
         let placements = feed_placements(doc, &lay, &single_plan.pages, v)?;
         let opts = wordcraft_pdf::PdfOptions {
             placements,
@@ -444,6 +498,51 @@ mod tests {
         let exported = wordcraft_pdf::export_layout(&s.doc, &s.export_layout(), &wordcraft_pdf::PdfOptions::default()).unwrap();
         let first = media(&exported)[0];
         assert!(first.0 > first.1, "an exported envelope stays landscape: {first:?}");
+    }
+
+    /// File › Print's preview shows the envelope as it prints: its sheet is the fed paper, a standing feed turns it,
+    /// and the letter's sheets are as planned. With several pages per sheet a fed envelope is refused, in the preview
+    /// and when printing, saying why; the letter alone still prints that way.
+    #[test]
+    fn the_preview_shows_the_fed_envelope_and_n_up_refuses_it() {
+        let mut s = Session::new(wordcraft_doc::Document::from_text("Dear reader"));
+        let feed = json!({"method": "verticalCenter", "faceDown": false, "clockwise": true});
+        s.run("mailings.envelopes", &json!({"delivery": "Ada\nStreet", "add": true, "feed": feed})).unwrap();
+        let lay = s.export_layout();
+        let job = json!({"paper": "Letter"});
+        let shown = preview_sheets(&s.doc, &job, &lay, (0, 0)).unwrap();
+        let planned = sheets(&job, &lay, (0, 0)).unwrap();
+        assert_eq!(shown.len(), planned.len());
+        let envelope = &shown[0];
+        assert_eq!(envelope.turn, wordcraft_pdf::feed::Turn::Clockwise);
+        assert!(envelope.sheet.height > envelope.sheet.width, "a standing envelope's sheet is upright: {:?}", envelope.sheet);
+        let slot = &envelope.sheet.slots[0];
+        assert!(slot.x > 0.0 && slot.x + slot.width <= envelope.sheet.width + 0.01, "placed across the path: {slot:?}");
+        assert!(slot.height > slot.width, "the turned page stands");
+        assert_eq!(shown[1].sheet, planned[1], "the letter's sheet is as planned");
+        assert_eq!(shown[1].turn, wordcraft_pdf::feed::Turn::None);
+        let two = json!({"pagesPerSheet": 2});
+        let refused = preview_sheets(&s.doc, &two, &lay, (0, 0)).unwrap_err().to_string();
+        assert!(refused.contains("1 page per sheet"), "{refused}");
+        assert!(s.print_pdf(&two).is_err(), "printing refuses it too");
+        assert!(s.print_pdf(&json!({"pagesPerSheet": 2, "pages": "2"})).is_ok(), "the letter alone prints two to a sheet");
+    }
+
+    /// A section break in the envelope's section leaves the envelope mark on the section before it only.
+    #[test]
+    fn a_section_break_in_the_envelope_keeps_the_mark_on_the_first_section() {
+        let mut s = Session::new(wordcraft_doc::Document::from_text("Dear reader"));
+        s.run("mailings.envelopes", &json!({"delivery": "Ada\nStreet", "add": true})).unwrap();
+        let marked = |s: &Session| s.doc.sections().iter().filter(|(_, p)| p.envelope).count();
+        assert_eq!(marked(&s), 1);
+        let first = s.doc.para_paths(wordcraft_doc::StoryRef::Body).into_iter().next().unwrap();
+        let end = s.doc.para(wordcraft_doc::StoryRef::Body, &first).map_or(0, |p| p.text.len());
+        s.sel = crate::Selection::caret(wordcraft_doc::Pos { story: wordcraft_doc::StoryRef::Body, path: first, off: end });
+        let before = s.doc.sections().len();
+        s.run("layout.break", &json!({"kind": "nextPage"})).unwrap();
+        assert_eq!(s.doc.sections().len(), before + 1);
+        assert_eq!(marked(&s), 1, "only one section is the envelope");
+        assert!(s.doc.sections()[0].1.envelope, "the first keeps it");
     }
 
     /// `file.printPdf` writes only inside the automation write root when there is one (#769).

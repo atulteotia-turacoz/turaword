@@ -761,6 +761,9 @@ fn breaks(s: &mut Session, v: &Value) -> CmdResult {
     let next_block = new.path.last();
     para.section = Some(Box::new(props.clone()));
     props.start = start;
+    // An envelope (Mailings › Envelopes) is the section it was made as: the break's first section keeps the mark, so
+    // printing places one envelope, not the pages after it too.
+    props.envelope = false;
     *s.doc.section_mut(next_block) = props;
     // The selection keeps its text, which now starts the new section.
     let first = Pos { off: 0, ..new };

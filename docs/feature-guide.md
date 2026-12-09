@@ -65,7 +65,7 @@ Not yet: no sandbox and no signature check on downloads. Grammar issues show in 
 | Feature | Where | How it works | Not yet |
 |---|---|---|---|
 | Envelope Options | Mailings › Create › Envelopes: the Delivery and Return address options sections | Font, size, and place from the left and top edge for each address | |
-| Envelope printing options | Mailings › Create › Envelopes: Printing options section | Feed method, face up or down, clockwise. When you print (or Save these pages as PDF), the envelope page is turned and placed for the feed; the letter's pages are unchanged | Face up or down is left to the printer; left, center and right differ only when a paper size is chosen in the print settings |
+| Envelope printing options | Mailings › Create › Envelopes: Printing options section | Feed method, face up or down, clockwise. When you print (or Save these pages as PDF), the envelope page is turned and placed for the feed; the letter's pages are unchanged. File › Print's preview shows the envelope the same way. With several pages per sheet, printing the envelope is refused with a message: print it 1 page per sheet, or choose pages without it | Face up or down is left to the printer; left, center and right differ only when a paper size is chosen in the print settings |
 | Custom labels | Mailings › Create › Labels: Label › Custom label… | Page size, label size, margins, pitches, number across and down. A sheet that doesn't fit is refused | Label vendors' lists |
 
 ## 7. Review tab
