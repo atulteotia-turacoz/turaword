@@ -34,7 +34,9 @@ How to set up your own store:
 
 The file formats and a small example add-in are in docs/addins.md. Plain http works only to this computer (127.0.0.1), for testing.
 
-Not yet: no sandbox and no signature check on downloads. Grammar issues show in their own list, not underlined as you type.
+Proofing add-ins also check as you type: about 2 seconds after you stop typing, the changed paragraphs (body, headers, footers, footnotes, endnotes and text boxes) go to them in the background. What they find is underlined with a dashed line in the theme's caution colour; point at it to see the add-in's name and message. The Editor pane (Review › Spelling & Grammar) lists these issues under Add-in suggestions, with Change and Ignore.
+
+Not yet: no sandbox and no signature check on downloads. Ignore lasts until the document is closed. Comments are not checked.
 
 ## 3. Insert tab
 
@@ -53,7 +55,7 @@ Not yet: no sandbox and no signature check on downloads. Grammar issues show in 
 | Dictate | Home › Voice › Dictate | Pick Transcribe an Audio File… and choose a WAV recording (16-bit PCM, mono or stereo, at most 32 MB). A speech add-in turns it into text, which goes in at the caret; Undo takes it out | Live dictation from the microphone: WordCraft has no microphone support yet. Needs a speech add-in |
 | Asian Layout | Home › Paragraph › Asian Layout | Combine Characters, Two Lines in One, Character Scaling | Fit Text |
 | Set Default Paste | Home › Clipboard › Paste menu › Set Default Paste | Choose what Ctrl+V keeps, from this document and from other programs | Picture placement, style conflicts |
-| Selection Pane | Home › Editing › Select › Selection Pane, or Layout › Arrange › Selection Pane | Select, hide or show objects, listed topmost first. Double-click or F2 to rename; names are saved in .docx. Bring Forward and Send Backward change the stacking order | Objects in tables, headers and text boxes keep their order |
+| Selection Pane | Home › Editing › Select › Selection Pane, or Layout › Arrange › Selection Pane | Select, hide or show objects, listed topmost first. Double-click or F2 to rename; names are saved in .docx. Bring Forward and Send Backward change the stacking order, in the body and inside table cells, headers, footers and text boxes | The pane lists body objects only. An object in a table cell stacks with the other objects of its cell, not with the body's objects around the table |
 | Grid and Guides | Layout › Arrange › Align › Grid Settings | Snap to guides, objects and the grid; grid spacing; grid origin (the margins, or a point you choose); show every Nth line | Paragraph guides |
 
 ## 5. Design tab
@@ -67,7 +69,7 @@ Not yet: no sandbox and no signature check on downloads. Grammar issues show in 
 | Feature | Where | How it works | Not yet |
 |---|---|---|---|
 | Envelope Options | Mailings › Create › Envelopes: the Delivery and Return address options sections | Font, size, and place from the left and top edge for each address | |
-| Envelope printing options | Mailings › Create › Envelopes: Printing options section | Feed method, face up or down, clockwise. When you print (or Save these pages as PDF), the envelope page is turned and placed for the feed; the letter's pages are unchanged | Face up or down is left to the printer; left, center and right differ only when a paper size is chosen in the print settings |
+| Envelope printing options | Mailings › Create › Envelopes: Printing options section | Feed method, face up or down, clockwise. When you print (or Save these pages as PDF), the envelope page is turned and placed for the feed; the letter's pages are unchanged. File › Print's preview shows the envelope the same way. With several pages per sheet, printing the envelope is refused with a message: print it 1 page per sheet, or choose pages without it | Face up or down is left to the printer; left, center and right differ only when a paper size is chosen in the print settings |
 | Custom labels | Mailings › Create › Labels: Label › Custom label… | Page size, label size, margins, pitches, number across and down. A sheet that doesn't fit is refused | Label vendors' lists |
 
 ## 7. Review tab
@@ -76,7 +78,7 @@ Not yet: no sandbox and no signature check on downloads. Grammar issues show in 
 |---|---|---|---|
 | Block Authors | Review › Protect › Block Authors (menu: Unblock All) | Locks the selected paragraphs for your user name. Other authors can't change them. A lock with your name shows in the margin. Saved in .docx | Only on this computer; there is no network co-authoring yet |
 | Translate | Review › Language › Translate | Pick the target language, then Insert or Copy | Needs a translate add-in |
-| Check with Add-ins | Review › Proofing › Check with Add-ins | Lists what proofing add-ins found | Needs a proofing add-in |
+| Check with Add-ins | Review › Proofing › Check with Add-ins; also as you type | Lists what proofing add-ins found. As you type, their issues are underlined and listed in the Editor pane with Change and Ignore | Needs a proofing add-in; the Check with Add-ins dialog checks the body only |
 
 The design for a co-authoring server is in docs/coauthoring-server.md. It covers what runs on the server, the messages, how locks are given and released, security, and deploying on Linux.
 
@@ -84,7 +86,7 @@ The design for a co-authoring server is in docs/coauthoring-server.md. It covers
 
 | Feature | Where | How it works | Not yet |
 |---|---|---|---|
-| Read Mode Layout | View › Views › Read Mode, then View › Layout in Read Mode | Column Layout (text in columns) or Paper Layout (the printed pages, one or two at a time). Arrow keys and Page Up/Down turn pages | Paper Layout turns one page at a time |
+| Read Mode Layout | View › Views › Read Mode, then View › Layout in Read Mode | Column Layout (text in columns) or Paper Layout (the printed pages, one or two at a time). Arrow keys and Page Up/Down turn pages; with two pages side by side a turn moves both. The status bar's zoom controls are hidden in Paper Layout | The page row's Next button stays on at the last spread when it holds the last page |
 
 ## 9. For scripts and agents
 
@@ -95,7 +97,9 @@ Every feature above is also a command: wordcraft-cli run, the MCP server, and th
 Layout › Arrange has these choices, in the Bring Forward and Send Backward buttons and their menus:
 
 - Bring Forward and Send Backward move an object one step up or down among the objects on its page.
-- Bring to Front and Send to Back move it to the top or the bottom.
+- Bring to Front and Send to Back move it to the top or the bottom of its whole layer (the body with its tables, or one header, footer or text box), as Word does, so it stays on top whichever page its text moves to.
+
+This works the same in the body, in table cells, in headers and footers, and in text boxes.
 - Bring in Front of Text and Send Behind Text move it between the layer in front of the text and the layer behind it.
 
 The order is saved in .docx.

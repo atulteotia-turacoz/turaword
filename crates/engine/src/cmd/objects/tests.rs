@@ -2447,3 +2447,119 @@ fn front_back_and_layer_commands_restack() {
     assert_eq!(behind(&s), 0);
     assert_eq!(grabbed(&mut s), 1, "in front again, on top of the objects there");
 }
+
+/// Two overlapping page-placed shapes in front of the text, one per paragraph, in a header and in a table cell: the
+/// first paragraph's on top (order 20 over 10). Returns the session and the two stories' second shapes.
+fn overlapping_in_containers() -> (Session, Pos, Pos) {
+    let shape = |x: f32, y: f32, z: u32| InlineObject::Shape {
+        kind: wordcraft_doc::para::ShapeKind::Rectangle,
+        w: 100.0,
+        h: 100.0,
+        fill: None,
+        stroke: None,
+        stroke_width: 1.0,
+        float: wordcraft_doc::para::Float {
+            wrap: Wrap::InFrontOfText,
+            h_rel: wordcraft_doc::para::Anchor::Page,
+            v_rel: wordcraft_doc::para::Anchor::Page,
+            x,
+            y,
+            z,
+            ..Default::default()
+        },
+        story: None,
+        freeform: None,
+        effects: Default::default(),
+        extra: Default::default(),
+    };
+    let paras = |y: f32| {
+        let mut one = wordcraft_doc::Paragraph::with_text("One", Default::default());
+        one.insert_object(3, shape(100.0, y, 20), &Default::default()).unwrap();
+        let mut two = wordcraft_doc::Paragraph::with_text("Two", Default::default());
+        two.insert_object(3, shape(150.0, y, 10), &Default::default()).unwrap();
+        vec![wordcraft_doc::para_block(one), wordcraft_doc::para_block(two)]
+    };
+    let mut doc = wordcraft_doc::Document::from_text("Body");
+    let id = doc.add_part(wordcraft_doc::PartKind::Header, paras(20.0));
+    doc.last_section.headers.default = Some(id);
+    let mut t = wordcraft_doc::Table::new(1, 1, 468.0);
+    t.rows[0].cells[0].blocks = paras(400.0);
+    doc.insert_block(StoryRef::Body, &wordcraft_doc::Path::top(1), wordcraft_doc::Block::Table(t)).unwrap();
+    let header = Pos { story: StoryRef::Part(id), path: wordcraft_doc::Path::top(1), off: 3 };
+    let cell = Pos { story: StoryRef::Body, path: wordcraft_doc::Path(vec![1, 0, 0, 1]), off: 3 };
+    (Session::new(doc), header, cell)
+}
+
+/// Whether the first paragraph's shape (the one further left) is drawn last of the two in `items`, so on top.
+fn first_on_top(items: &[wordcraft_layout::Placed]) -> bool {
+    let xs: Vec<f32> = items.iter().filter_map(|i| if let wordcraft_layout::Placed::Shape { rect, .. } = i { Some(rect.x) } else { None }).collect();
+    assert_eq!(xs.len(), 2, "two shapes drawn: {xs:?}");
+    xs[1] < xs[0]
+}
+
+/// Bring Forward, Send Backward, Bring to Front and Send to Back work on objects in a header and in a table cell, and
+/// the layout draws them in the new order there.
+#[test]
+fn restacking_works_in_headers_and_table_cells() {
+    let (mut s, header, cell) = overlapping_in_containers();
+    assert!(first_on_top(&s.layout().pages[0].header), "the first paragraph's shape starts on top");
+    assert!(first_on_top(&s.layout().pages[0].items));
+    for pos in [&header, &cell] {
+        super::select::select_object(&mut s, pos);
+        assert!(s.why_disabled("arrange.bringForward").is_none(), "{pos:?}: offered");
+        assert_eq!(s.run("arrange.bringForward", &json!({})).unwrap()["moved"], json!(true), "{pos:?}");
+    }
+    assert!(!first_on_top(&s.layout().pages[0].header), "brought forward in the header, it is on top");
+    assert!(!first_on_top(&s.layout().pages[0].items), "and in the cell");
+    for pos in [&header, &cell] {
+        super::select::select_object(&mut s, pos);
+        s.run("arrange.sendToBack", &json!({})).unwrap();
+    }
+    assert!(first_on_top(&s.layout().pages[0].header), "sent to back in the header");
+    assert!(first_on_top(&s.layout().pages[0].items), "sent to back in the cell");
+}
+
+/// Bring Forward steps only past objects on the same page: an object on another page in between is passed over.
+#[test]
+fn bring_forward_steps_among_the_objects_of_its_page() {
+    let shape = |z: u32| InlineObject::Shape {
+        kind: wordcraft_doc::para::ShapeKind::Rectangle,
+        w: 50.0,
+        h: 50.0,
+        fill: None,
+        stroke: None,
+        stroke_width: 1.0,
+        float: wordcraft_doc::para::Float {
+            wrap: Wrap::InFrontOfText,
+            h_rel: wordcraft_doc::para::Anchor::Column,
+            v_rel: wordcraft_doc::para::Anchor::Paragraph,
+            z,
+            ..Default::default()
+        },
+        story: None,
+        freeform: None,
+        effects: Default::default(),
+        extra: Default::default(),
+    };
+    let mut doc = wordcraft_doc::Document::from_text("One");
+    doc.body.push(wordcraft_doc::para_block(wordcraft_doc::Paragraph::with_text("Two", Default::default())));
+    let mut broken = wordcraft_doc::Paragraph::with_text("Three", Default::default());
+    broken.props.page_break_before = Some(true);
+    doc.body.push(wordcraft_doc::para_block(broken));
+    // Page 1: orders 1 and 3; page 2: order 2.
+    doc.insert_object(&Pos::body(0, 3), shape(1), &Default::default()).unwrap();
+    doc.insert_object(&Pos::body(1, 3), shape(3), &Default::default()).unwrap();
+    doc.insert_object(&Pos::body(2, 5), shape(2), &Default::default()).unwrap();
+    let mut s = Session::new(doc);
+    assert!(s.layout().pages.len() >= 2);
+    super::select::select_object(&mut s, &Pos::body(0, 3));
+    let r = s.run("arrange.bringForward", &json!({})).unwrap();
+    assert_eq!(r["moved"], json!(true));
+    let z = |s: &Session, p: usize, off: usize| {
+        s.doc.para(StoryRef::Body, &wordcraft_doc::Path::top(p)).and_then(|p| p.object_at(off)).and_then(|o| o.frame()).map(|(_, _, f)| f.z)
+    };
+    assert!(z(&s, 0, 3) > z(&s, 1, 3), "past the other object of its page");
+    assert!(z(&s, 0, 3) > z(&s, 2, 5), "and so past the one between them on page 2 too");
+    // Already on top of its page.
+    assert_eq!(s.run("arrange.bringForward", &json!({})).unwrap()["moved"], json!(false));
+}

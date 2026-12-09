@@ -74,17 +74,25 @@ pub(crate) fn pane_order(s: &Session) -> Vec<(Pos, InlineObject)> {
     out
 }
 
-/// The pages each object of `story` is drawn on, by position.
+/// The pages each object of `story` is drawn on, by position: an object in a table cell (drawn inside the cell's clip)
+/// or a text box counts too, and one in a header or footer is on every page that shows it.
 fn pages_of(s: &mut Session, story: StoryRef) -> Vec<(Pos, usize)> {
+    fn walk(items: &[wordcraft_layout::Placed], story: StoryRef, page: usize, out: &mut Vec<(Pos, usize)>) {
+        for it in items {
+            match it {
+                wordcraft_layout::Placed::Object { story: st, path, off, .. } if *st == story => {
+                    out.push((Pos { story, path: path.clone(), off: *off }, page));
+                }
+                wordcraft_layout::Placed::Clip { items, .. } => walk(items, story, page, out),
+                _ => {}
+            }
+        }
+    }
     let layout = s.layout();
     let mut out = Vec::new();
     for (i, pg) in layout.pages.iter().enumerate() {
-        for it in pg.items.iter().chain(&pg.header).chain(&pg.footer) {
-            if let wordcraft_layout::Placed::Object { story: st, path, off, .. } = it
-                && *st == story
-            {
-                out.push((Pos { story, path: path.clone(), off: *off }, i));
-            }
+        for list in [&pg.items, &pg.header, &pg.footer] {
+            walk(list, story, i, &mut out);
         }
     }
     out
@@ -101,8 +109,10 @@ pub(super) fn can_restack(s: &Session) -> Option<&'static str> {
     }
 }
 
-/// Move the selected floating object in the stacking order of its layer, among the floating objects of its story;
-/// Forward and Backward step past the next object of its page above or below it.
+/// Move the selected floating object in the stacking order of its layer, among the floating objects of its story (the
+/// body with its tables, or one header, footer or text box): Forward and Backward step past the next object above or
+/// below it on its page, Front and Back go to the top or bottom of the whole story's layer, as Word's Bring to Front
+/// and Send to Back do, so the object stays there on whichever page its text moves to.
 pub(super) fn restack(s: &mut Session, step: Step) -> CmdResult {
     if let Some(why) = can_restack(s) {
         return Err(CmdError::Disabled(why.into()));
@@ -119,9 +129,10 @@ fn restack_at(s: &mut Session, pos: &Pos, step: Step) -> CmdResult {
     let i = list.iter().position(|(p, _)| p == pos).ok_or_else(|| CmdError::Failed("the object is not in the stacking order".into()))?;
     // The objects sharing its page: the steps that count. Without a page (not laid out), all of them.
     let pages = if matches!(step, Step::Forward | Step::Backward) { pages_of(s, pos.story) } else { Vec::new() };
-    let page_of = |p: &Pos| pages.iter().find(|(q, _)| q == p).map(|(_, n)| *n);
-    let mine = page_of(pos);
-    let peer = |p: &Pos| mine.is_none() || page_of(p) == mine;
+    let pages_of_pos = |p: &Pos| pages.iter().filter(|(q, _)| q == p).map(|(_, n)| *n).collect::<Vec<usize>>();
+    let mine = pages_of_pos(pos);
+    // Another object counts when it is drawn on one of the pages this one is on.
+    let peer = |p: &Pos| mine.is_empty() || pages_of_pos(p).iter().any(|n| mine.contains(n));
     let to = match step {
         Step::Front => list.len().saturating_sub(1),
         Step::Back => 0,

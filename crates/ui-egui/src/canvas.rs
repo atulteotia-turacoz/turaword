@@ -69,7 +69,7 @@ pub use navigation::page_to_screen;
 use navigation::viewed_page;
 pub(crate) use pages::{PageKeys, dark_page, page_doc, page_screen_scale, preview_sel, screen_render_options};
 use pages::{page_render_options, shown_layout};
-use reading::{paper_fit, reading_anchor_page, reading_page_start, web_layout_width};
+use reading::{paper_fit, paper_spread, reading_anchor_page, reading_page_start, spread_turn, web_layout_width};
 use story::dims_body;
 pub use story::{editing_header_footer, in_text_box};
 pub(crate) use story::{part_kind, text_box_host};
@@ -761,7 +761,18 @@ fn show_reading(app: &mut WordApp, ui: &mut Ui, layout: &Arc<DocLayout>, full: R
         }
         _ => (zoom, columns),
     };
+    // Two printed pages side by side turn together, a spread at a time, as in Word.
+    let spread = match (app.session.view.read_layout, layout.pages.first()) {
+        (wordcraft_engine::cmd::view::ReadLayout::Paper, Some(page)) => {
+            let scale = ReadingView::screen_scale(zoom);
+            paper_spread(shown, page.w * scale, metrics.column_gap, scale)
+        }
+        _ => 1,
+    };
     let mut state = std::mem::take(&mut app.canvas.reading);
+    let count = layout.pages.len();
+    state.column = spread_turn(state.column, state.column, spread, count);
+    let before = state.column;
     let source = source::WordPages::new(app, layout, false, None);
     let out = ReadingView::new(tl!("Document"), &source, &mut state, paper).zoom(zoom).show_at(ui, shown);
     // The page-turn row sits at the bottom right, as in v0.19.1 (the far end, so the bottom left in a right-to-left UI),
@@ -775,9 +786,10 @@ fn show_reading(app: &mut WordApp, ui: &mut Ui, layout: &Arc<DocLayout>, full: R
     };
     let nav = ui
         .scope_builder(egui::UiBuilder::new().max_rect(footer).layout(far), |ui| {
-            ReadingNav::new(&mut state, layout.pages.len()).position(true).action(tl!("Edit Document")).show(ui)
+            ReadingNav::new(&mut state, count).position(true).action(tl!("Edit Document")).show(ui)
         })
         .inner;
+    state.column = spread_turn(before, state.column, spread, count);
     app.canvas.page_keys = source.into_keys();
     app.canvas.reading = state;
     app.canvas.shown = ShownPages { rect: columns, pages: Vec::new(), laid: Vec::new(), view: columns, canvas: Some(out.response.id) };
@@ -890,6 +902,7 @@ fn show_pages(app: &mut WordApp, ui: &mut Ui, layout: &Arc<DocLayout>, full: Rec
             TextMarks::over(body.pages).areas(&areas).show_at(ui, body.rect);
             gridlines::show(app, ui, layout, body);
             author_blocks::show(app, ui, layout, body);
+            crate::addin_proofing::show(app, ui, layout, body);
             crate::content_controls::show(app, ui, layout, body);
             strip_click = equation_frame::show(app, ui, layout, body);
             crate::crop::show(app, ui, layout, body);

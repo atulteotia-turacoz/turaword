@@ -55,6 +55,7 @@ impl WordApp {
             canvas,
             restrict,
             spelling_review,
+            addin_proofing,
             status,
             announcement,
             previews,
@@ -149,6 +150,7 @@ impl WordApp {
             canvas,
             restrict,
             spelling_review,
+            addin_proofing,
             status,
             announcement,
             previews,
@@ -337,6 +339,7 @@ impl WordApp {
         }
         updates_ui::tick(self, ctx);
         crate::language_packs::tick(self);
+        crate::addin_proofing::tick(self, ctx);
         // PDFs and prints show a page reference or a REF to a missing bookmark in the
         // interface's language, as Word prints them in its own.
         wordcraft_engine::set_bookmark_error(i18n::tr(lang, "Error! Bookmark not defined."));

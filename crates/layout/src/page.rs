@@ -363,57 +363,8 @@ impl PageBuilder<'_> {
             if ranges.is_empty() && objects.len() < 2 {
                 continue;
             }
-            let n = pg.items.len();
-            let mut order: Vec<usize> = Vec::with_capacity(n);
-            // Behind the text: the objects' items (at the front of the list) by order, when they account for them all.
-            let held: usize = objects.iter().map(|o| o.0).sum();
-            let behind = (*behind).min(n);
-            if held == behind && objects.len() > 1 {
-                let mut at = 0usize;
-                let mut spans: Vec<(u64, u32, std::ops::Range<usize>)> = objects
-                    .iter()
-                    .map(|&(len, z, seq)| {
-                        let r = at..at + len;
-                        at += len;
-                        (seq, z, r)
-                    })
-                    .collect();
-                spans.sort_by_key(|s| s.0);
-                for s in &mut spans {
-                    if s.1 > 0 {
-                        top_behind = top_behind.max(s.1);
-                    } else {
-                        s.1 = top_behind;
-                    }
-                }
-                spans.sort_by_key(|s| s.1);
-                order.extend(spans.into_iter().flat_map(|s| s.2));
-            } else {
-                order.extend(0..behind);
-                top_behind = objects.iter().fold(top_behind, |t, o| t.max(o.1));
-            }
-            // In front: the text, then each object's items by order.
-            let mut raised = vec![false; n];
-            let mut spans: Vec<(u32, std::ops::Range<usize>)> = Vec::with_capacity(ranges.len());
-            for (r, z) in ranges.drain(..) {
-                let (start, end) = (r.start.saturating_add(behind).min(n), r.end.saturating_add(behind).min(n));
-                let z = if z > 0 {
-                    top_front = top_front.max(z);
-                    z
-                } else {
-                    top_front
-                };
-                if let Some(rs) = raised.get_mut(start..end) {
-                    rs.iter_mut().for_each(|f| *f = true);
-                    spans.push((z, start..end));
-                }
-            }
-            spans.sort_by_key(|s| s.0);
-            order.extend((behind..n).filter(|i| !raised.get(*i).copied().unwrap_or(false)));
-            order.extend(spans.into_iter().flat_map(|s| s.1));
-            if order.len() != n {
-                continue;
-            }
+            let tops = (&mut top_behind, &mut top_front);
+            let Some(order) = stack_order(pg.items.len(), *behind, &objects, std::mem::take(ranges), tops) else { continue };
             let mut items: Vec<Option<Placed>> = std::mem::take(&mut pg.items).into_iter().map(Some).collect();
             pg.items = order.iter().filter_map(|&i| items.get_mut(i).and_then(Option::take)).collect();
             pg.reading = order;
@@ -735,4 +686,68 @@ impl PageFrame<'_> {
 /// The page `pb` is filling, for placing floating objects on it (`mirror`: [`Ctx::mirror`]).
 pub(crate) fn page_frame<'a>(pb: &PageBuilder<'a>, mirror: bool) -> PageFrame<'a> {
     PageFrame { sect: pb.sect, margin_top: None, origin: (0.0, 0.0), number: pb.number, mirror }
+}
+
+/// The order to draw `n` items in so their floating objects stack by their order (`Float::z`): the items of the
+/// objects behind the text come first (`behind` of them, at the front of the list, each object's item count, order
+/// and reading-order place in `objects`), stacked by order; then the rest, less the `fronts` (each object's items in
+/// front of the text, indices counted after those behind, with its order), which follow by order. An object without
+/// an order stacks at the highest order before it in reading order, kept for each layer in `tops` (behind, in front)
+/// so it carries across pages; equal orders keep reading order. `None` if the ranges do not account for the items.
+pub(crate) fn stack_order(
+    n: usize,
+    behind: usize,
+    objects: &[(usize, u32, u64)],
+    fronts: Vec<(std::ops::Range<usize>, u32)>,
+    tops: (&mut u32, &mut u32),
+) -> Option<Vec<usize>> {
+    let (top_behind, top_front) = tops;
+    let mut order: Vec<usize> = Vec::with_capacity(n);
+    // Behind the text: the objects' items (at the front of the list) by order, when they account for them all.
+    let held: usize = objects.iter().map(|o| o.0).sum();
+    let behind = behind.min(n);
+    if held == behind && objects.len() > 1 {
+        let mut at = 0usize;
+        let mut spans: Vec<(u64, u32, std::ops::Range<usize>)> = objects
+            .iter()
+            .map(|&(len, z, seq)| {
+                let r = at..at + len;
+                at += len;
+                (seq, z, r)
+            })
+            .collect();
+        spans.sort_by_key(|s| s.0);
+        for s in &mut spans {
+            if s.1 > 0 {
+                *top_behind = (*top_behind).max(s.1);
+            } else {
+                s.1 = *top_behind;
+            }
+        }
+        spans.sort_by_key(|s| s.1);
+        order.extend(spans.into_iter().flat_map(|s| s.2));
+    } else {
+        order.extend(0..behind);
+        *top_behind = objects.iter().fold(*top_behind, |t, o| t.max(o.1));
+    }
+    // In front: the text, then each object's items by order.
+    let mut raised = vec![false; n];
+    let mut spans: Vec<(u32, std::ops::Range<usize>)> = Vec::with_capacity(fronts.len());
+    for (r, z) in fronts {
+        let (start, end) = (r.start.saturating_add(behind).min(n), r.end.saturating_add(behind).min(n));
+        let z = if z > 0 {
+            *top_front = (*top_front).max(z);
+            z
+        } else {
+            *top_front
+        };
+        if let Some(rs) = raised.get_mut(start..end) {
+            rs.iter_mut().for_each(|f| *f = true);
+            spans.push((z, start..end));
+        }
+    }
+    spans.sort_by_key(|s| s.0);
+    order.extend((behind..n).filter(|i| !raised.get(*i).copied().unwrap_or(false)));
+    order.extend(spans.into_iter().flat_map(|s| s.1));
+    (order.len() == n).then_some(order)
 }

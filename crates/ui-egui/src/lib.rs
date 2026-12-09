@@ -33,6 +33,7 @@ pub mod canvas;
 pub mod caret_glide;
 pub mod chrome;
 // PLAN: the `colors` module line stays because `more_colors` (ribbon-w11, rb.A4) names `colors::Target`; the sheet's removal list assumed the dialog went with it.
+pub mod addin_proofing;
 pub mod colors;
 pub mod content_controls;
 pub mod control;
@@ -428,6 +429,8 @@ pub struct WordApp {
     pub(crate) restrict: restrict_pane::RestrictPane,
     /// The language-aware spelling and grammar task pane.
     pub spelling_review: Option<proofing_pane::SpellingForm>,
+    /// Proofing add-ins checking as you type: their issues, underlined and listed in the Editor pane.
+    pub addin_proofing: addin_proofing::AddinProofing,
     /// The status bar's message, until its `until` passes.
     pub(crate) status: Option<Status>,
     /// The latest formatting shortcut announcement for the active window.

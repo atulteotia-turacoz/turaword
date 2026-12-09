@@ -11,6 +11,7 @@ use craft::ui::layout_components::{Row, Stack};
 use craft::ui::patterns::form_dialogs::{PreviewPane, PreviewState, PreviewZoom};
 use craft::ui::primitives::textures::{Priority, Revision, TextureState, ThumbRender, ThumbRequest, ThumbSource, ThumbnailOptions, Thumbnails};
 use egui::{Color32, ColorImage, Ui};
+use wordcraft_engine::print::Turn;
 use wordcraft_layout::DocLayout;
 
 use super::{PrintPage, layout_key, preview_options};
@@ -36,13 +37,13 @@ pub(super) fn inputs(app: &WordApp) -> Revision {
 pub(super) struct SheetSource<'a> {
     app: &'a WordApp,
     lay: &'a Arc<DocLayout>,
-    sheets: &'a [wordcraft_engine::print::Sheet],
+    sheets: &'a [wordcraft_engine::print::PreviewSheet],
     inputs: Revision,
 }
 
 impl<'a> SheetSource<'a> {
     /// A source over `sheets` of `lay`.
-    pub(super) fn new(app: &'a WordApp, lay: &'a Arc<DocLayout>, sheets: &'a [wordcraft_engine::print::Sheet]) -> Self {
+    pub(super) fn new(app: &'a WordApp, lay: &'a Arc<DocLayout>, sheets: &'a [wordcraft_engine::print::PreviewSheet]) -> Self {
         SheetSource { app, lay, sheets, inputs: inputs(app) }
     }
 }
@@ -53,7 +54,8 @@ impl ThumbSource<usize> for SheetSource<'_> {
     }
 
     fn render(&self, key: &usize, request: &ThumbRequest) -> ThumbRender {
-        let Some(sheet) = self.sheets.get(*key) else { return ThumbRender::Blank };
+        let Some(shown) = self.sheets.get(*key) else { return ThumbRender::Blank };
+        let sheet = &shown.sheet;
         let side = request.side.max(1) as usize;
         let scale = side as f32 / sheet.width.max(sheet.height).max(1.0);
         let w = ((sheet.width * scale).round() as usize).clamp(1, side);
@@ -61,24 +63,30 @@ impl ThumbSource<usize> for SheetSource<'_> {
         let mut image = ColorImage::filled([w, h], Color32::WHITE);
         for slot in &sheet.slots {
             let Some(pg) = self.lay.pages.get(slot.page) else { continue };
-            let k = (slot.width / pg.w).min(slot.height / pg.h);
+            // A fed envelope stands on its paper a quarter turn round: the page's sides swap in its slot.
+            let turned = shown.turn != Turn::None;
+            let (pw, ph) = if turned { (pg.h, pg.w) } else { (pg.w, pg.h) };
+            let k = (slot.width / pw).min(slot.height / ph);
             let page_scale = k * scale;
             if !(page_scale.is_finite() && page_scale > 0.0) {
                 continue;
             }
-            let x0 = ((slot.x + (slot.width - pg.w * k) / 2.0) * scale).round() as i64;
-            let y0 = ((slot.y + (slot.height - pg.h * k) / 2.0) * scale).round() as i64;
+            let x0 = ((slot.x + (slot.width - pw * k) / 2.0) * scale).round() as i64;
+            let y0 = ((slot.y + (slot.height - ph * k) / 2.0) * scale).round() as i64;
             let page = wordcraft_render::render_page(&self.app.session.doc, pg, page_scale, &preview_options(self.app));
             let straight = page.to_straight();
-            let row_len = (page.width as usize).max(1) * 4;
+            let (src_w, src_h) = ((page.width as usize).max(1), (page.height as usize).max(1));
+            let row_len = src_w * 4;
             for (row, line) in straight.chunks_exact(row_len).enumerate() {
-                let y = y0 + row as i64;
-                if y < 0 || y >= h as i64 {
-                    continue;
-                }
                 for (col, px) in line.as_chunks::<4>().0.iter().enumerate() {
-                    let x = x0 + col as i64;
-                    if x < 0 || x >= w as i64 {
+                    // Where this pixel of the upright page lands once turned.
+                    let (dx, dy) = match shown.turn {
+                        Turn::None => (col, row),
+                        Turn::Clockwise => (src_h.saturating_sub(1).saturating_sub(row), col),
+                        Turn::Anticlockwise => (row, src_w.saturating_sub(1).saturating_sub(col)),
+                    };
+                    let (x, y) = (x0 + dx as i64, y0 + dy as i64);
+                    if x < 0 || x >= w as i64 || y < 0 || y >= h as i64 {
                         continue;
                     }
                     let Some(dst) = image.pixels.get_mut(y as usize * w + x as usize) else { continue };
@@ -96,7 +104,8 @@ impl ThumbSource<usize> for SheetSource<'_> {
 /// the sheet pans.
 pub(super) fn show(app: &mut WordApp, ui: &mut Ui, lay: &Arc<DocLayout>) {
     let params = app.print.settings.params();
-    let sheets = match wordcraft_engine::print::sheets(&params, lay, app.session.current_pages(lay)) {
+    // As it prints: an envelope page on its fed paper, turned as the feed says.
+    let sheets = match wordcraft_engine::print::preview_sheets(&app.session.doc, &params, lay, app.session.current_pages(lay)) {
         Ok(sheets) => sheets,
         Err(error) => {
             Text::new(error.to_string()).show(ui);
