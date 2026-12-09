@@ -72,7 +72,7 @@ fn sample() -> Document {
     let n = h1.len();
     h1.insert_object(n, InlineObject::BookmarkStart { name: "intro".into() }, &CharProps::default()).unwrap();
     b.push(para_block(h1));
-    let mut p = Paragraph::with_text("Hello WordCraft, ", CharProps::default());
+    let mut p = Paragraph::with_text("Hello TuraWord, ", CharProps::default());
     let n = p.len();
     p.insert_text(n, "bold words", &CharProps { bold: Some(true), ..Default::default() }).unwrap();
     let n = p.len();
@@ -242,22 +242,12 @@ fn exports_pages_text_and_structure() {
     assert_eq!(pdf.pages().len(), lay.pages.len());
     let text = extract_text(&bytes);
     let all = squash(&text.concat());
-    for w in [
-        "Introduction",
-        "Hello WordCraft,",
-        "bold words",
-        "website",
-        "Details",
-        "alpha item",
-        "beta item",
-        "Cell00",
-        "Cell11",
-        "Second page",
-        "DRAFT",
-    ] {
+    for w in
+        ["Introduction", "Hello TuraWord,", "bold words", "website", "Details", "alpha item", "beta item", "Cell00", "Cell11", "Second page", "DRAFT"]
+    {
         assert!(all.contains(w), "{w:?} missing from {all:?}");
     }
-    assert!(squash(&text[0]).contains("Hello WordCraft, bold words and a website back to top"), "{:?}", text[0]);
+    assert!(squash(&text[0]).contains("Hello TuraWord, bold words and a website back to top"), "{:?}", text[0]);
 
     let raw = String::from_utf8_lossy(&export(&d, &PdfOptions { compress: false, ..Default::default() }).unwrap()).into_owned();
     assert!(raw.contains("/FontFile2") || raw.contains("/FontFile3"), "embedded fonts");
@@ -3138,7 +3128,7 @@ fn described_shapes_are_figures_with_their_description() {
 #[test]
 fn a_watermark_fills_its_box() {
     // Word stretches the watermark's text over its shape (`fitshape`): one em down the box's
-    // height, the advance across its width, the box centred on the margins. WordCraft made the
+    // height, the advance across its width, the box centred on the margins. TuraWord made the
     // text 70 % of the page diagonal, whatever the box.
     let mut d = Document::new();
     d.body = vec![para_block(Paragraph::with_text("Body", CharProps::default()))];
@@ -3650,9 +3640,10 @@ fn undecodable_pictures_keep_their_grey_box_bytes() {
     assert_eq!(a, export(&d, &opts).unwrap(), "the export must be deterministic for the golden hash to mean anything");
     let text = String::from_utf8_lossy(&a);
     assert!(text.contains("0.8157 0.8157 0.8157") || text.contains(".81"), "the grey box is drawn: {}", text.len());
-    // FNV-1a of the file, recorded from the export before the shared decode check existed.
+    // FNV-1a of the file, recorded from the export before the shared decode check existed, and
+    // again when the creator and producer became TuraWord (the only change in the file).
     let h = a.iter().fold(0xcbf29ce484222325u64, |h, b| (h ^ u64::from(*b)).wrapping_mul(0x100000001b3));
-    assert_eq!(h, 0x1edbbffab353d744, "{h:#x}");
+    assert_eq!(h, 0xe273acbf3453e863, "{h:#x}");
 }
 
 /// A page with a chart label and an equation, exported without compression. Chart and equation

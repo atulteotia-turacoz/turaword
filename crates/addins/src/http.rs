@@ -4,7 +4,7 @@
 use std::time::Duration;
 
 /// The User-Agent every request sends: the program and its version, nothing about the person.
-pub const USER_AGENT: &str = concat!("WordCraft-addins/", env!("CARGO_PKG_VERSION"));
+pub const USER_AGENT: &str = concat!("TuraWord-addins/", env!("CARGO_PKG_VERSION"));
 
 /// The HTTP client. Clones share nothing that matters (agents are cheap to clone).
 #[derive(Clone)]

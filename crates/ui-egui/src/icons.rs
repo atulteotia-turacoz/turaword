@@ -1,4 +1,4 @@
-//! WordCraft's icon set: SVG documents on a 20×20 view box, registered as the app icon set beside
+//! TuraWord's icon set: SVG documents on a 20×20 view box, registered as the app icon set beside
 //! the framework's catalog, plus the Insert › Icons library glyph.
 
 use std::borrow::Cow;
@@ -91,8 +91,6 @@ static WORDCRAFT_ICONS_TABLE: &[(&str, &[u8])] = &[
     ("demote", include_bytes!("../icons/demote.svg")),
     ("designMode", include_bytes!("../icons/designMode.svg")),
     ("dictate", include_bytes!("../icons/dictate.svg")),
-    ("discord", include_bytes!("../icons/discord.svg")),
-    ("discordPill", include_bytes!("../icons/discordPill.svg")),
     ("distributeCols", include_bytes!("../icons/distributeCols.svg")),
     ("distributeRows", include_bytes!("../icons/distributeRows.svg")),
     ("distributed", include_bytes!("../icons/distributed.svg")),
@@ -403,7 +401,7 @@ const OWN_OVER_CATALOG: &[(&str, &str)] = &[
     ("undo", "wordcraft.undo"),
 ];
 
-/// The icon WordCraft draws for `name`: its own drawing where the framework's catalog has the
+/// The icon TuraWord draws for `name`: its own drawing where the framework's catalog has the
 /// same name, else `name` itself.
 pub fn id(name: &'static str) -> IconId {
     match OWN_OVER_CATALOG.iter().find(|(plain, _)| *plain == name) {

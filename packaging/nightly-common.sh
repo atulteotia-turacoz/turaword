@@ -35,7 +35,7 @@ nightly_init() {
 # Compile only: macOS runs the version query after signing (packaging/macos/nightly-verify.sh).
 # The channel and the exact feed version are passed explicitly: apps/wordcraft/build.rs reads
 # WORDCRAFT_BUILD_CHANNEL and WORDCRAFT_VERSION (not the older WORDCRAFT_OVERRIDE_VERSION), and
-# the built binary answers `--version` with `build_flavor::version`, i.e. "WordCraft <version>
+# the built binary answers `--version` with `build_flavor::version`, i.e. "TuraWord <version>
 # (nightly-v1)". A stable compile here would print the Cargo version and fail the check below.
 nightly_compile_gui() {
   # The guard sits here as well as in the entrypoints: no caller may compile with signing material.
@@ -51,7 +51,7 @@ nightly_build_gui() {
   nightly_compile_gui
   local actual
   actual="$("$NIGHTLY_GUI" --version)" || nightly_die 'side-effect-free nightly version verification failed'
-  [[ "$actual" == "WordCraft $VERSION (nightly-v1)" ]] || nightly_die 'the built version/flavor is not the prepared identity'
+  [[ "$actual" == "TuraWord $VERSION (nightly-v1)" ]] || nightly_die 'the built version/flavor is not the prepared identity'
   [[ "$(git -C "$ROOT" rev-parse HEAD)" == "$WORDCRAFT_BUILD_SHA" && -z "$(git -C "$ROOT" status --porcelain)" ]] || nightly_die 'source changed during the version query'
 }
 

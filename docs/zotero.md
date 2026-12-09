@@ -1,6 +1,6 @@
 # Zotero
 
-WordCraft works with the [Zotero](https://www.zotero.org) desktop app the way Word does: Zotero's
+TuraWord works with the [Zotero](https://www.zotero.org) desktop app the way Word does: Zotero's
 own citation dialog, all of its citation styles, automatic bibliography and refresh. Nothing to
 install in Zotero; it only has to be running. The **Citations** tab in the ribbon (Zotero is the citation provider) has the buttons:
 Add/Edit Citation, Add Note, Add/Edit Bibliography, Refresh, Document Preferences and Unlink
@@ -22,7 +22,7 @@ with one checked item, Zotero, the only citation provider for now (`ui.citations
 | `ui.zotero.answer` | `{"button": n}`: answer a question Zotero is asking (OK/Yes 1, No/Cancel 0; with Yes/No/Cancel: Yes 2, No 1, Cancel 0) |
 
 They run in the app (and through the control channel and MCP bridged to the app). The six Zotero
-actions return at once with `{"started": …}`; Zotero then works in its own window and WordCraft
+actions return at once with `{"started": …}`; Zotero then works in its own window and TuraWord
 answers it in the background. All changes from one action are one undo step. If New or Open
 replaces the document while an action is running, Zotero's remaining calls for it get an error
 and the new document is left as it is.
@@ -56,8 +56,8 @@ were; a note that held only the citation is removed.
 Citations are stored as Word's Zotero plugin stores them — fields with the code
 `ADDIN ZOTERO_ITEM CSL_CITATION {…}`, the bibliography as `ADDIN ZOTERO_BIBL … CSL_BIBLIOGRAPHY`,
 document preferences in the custom properties `ZOTERO_PREF_1…n` — so one document can be edited
-in Word and WordCraft in turn, with Zotero working in both. (Zotero talks to WordCraft over the
-protocol it uses for LibreOffice and calls the field type "Reference Mark" there; WordCraft keeps
+in Word and TuraWord in turn, with Zotero working in both. (Zotero talks to TuraWord over the
+protocol it uses for LibreOffice and calls the field type "Reference Mark" there; TuraWord keeps
 Word's "Field" in the file.)
 
 ## Limits
@@ -69,22 +69,22 @@ Word's "Field" in the file.)
 ## Who can drive the document
 
 Zotero's protocol has no handshake that proves the program on port 23116 is Zotero, and that
-program can read the citations and edit the open document. WordCraft limits who that can be.
+program can read the citations and edit the open document. TuraWord limits who that can be.
 In short: **every system** gets the loopback rule; **only Linux** also checks that the listener
 isn't another user's. On Windows and macOS (and the BSDs) the loopback rule is the only check.
 
 - Every system: it only connects to this computer (a loopback address such as `127.0.0.1`);
   any other address is refused before connecting.
 - Linux only: it checks, in the kernel's socket table (`/proc/net/tcp`, `/proc/net/tcp6`), that the
-  program listening on the port runs as the same user as WordCraft, before sending anything. If
-  another account on a shared machine took the port while Zotero wasn't running, WordCraft
+  program listening on the port runs as the same user as TuraWord, before sending anything. If
+  another account on a shared machine took the port while Zotero wasn't running, TuraWord
   refuses with an error and the document isn't touched. When the table doesn't show the
   listener (WSL2 mirrored networking with Zotero running on Windows, a local proxy), its owner
   is unknown and only the loopback rule applies, as below. That holds only when the tables were
   read in full: a read error, or an open error other than "not found", **refuses**. Sandboxes
   that deny `/proc/net/tcp` (some AppArmor or Snap profiles, for example) are therefore refused.
 - Windows, macOS and the BSDs: **no same-user check.** They have no such table to read
-  without OS calls WordCraft doesn't make (it uses no `unsafe` code), so only the loopback rule
+  without OS calls TuraWord doesn't make (it uses no `unsafe` code), so only the loopback rule
   applies there (and on Linux when the listener isn't in the table). Remaining risk: on a
   computer shared with other accounts, a program another user leaves on port 23116 while
   Zotero is closed would be taken for Zotero. An owner check for these systems is tracked in

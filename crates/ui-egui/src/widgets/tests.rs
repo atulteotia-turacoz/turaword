@@ -231,8 +231,8 @@ fn drawn_buttons_fade_in_on_hover_and_darken_while_pressed() {
     assert_eq!(fill_after, None, "Save button must clear hover fill after unhovering");
 }
 
-/// #7317 / #8447: typing in WordCraft's `font_box` updates the popup list on the same frame as
-/// the keystroke, shows the Recently Used Fonts section (and WordCraft's `Add Font…` action row)
+/// #7317 / #8447: typing in TuraWord's `font_box` updates the popup list on the same frame as
+/// the keystroke, shows the Recently Used Fonts section (and TuraWord's `Add Font…` action row)
 /// again when cleared, and narrows immediately on subsequent typing.
 #[test]
 fn the_typed_list_shows_on_the_frame_of_the_keystroke() {
@@ -326,7 +326,7 @@ fn the_typed_list_shows_on_the_frame_of_the_keystroke() {
         }
     }
 
-    // Clearing `"int"` restores the full list with WordCraft's `Add Font…` action row at the end.
+    // Clearing `"int"` restores the full list with TuraWord's `Add Font…` action row at the end.
     for _ in 0..3 {
         send(&mut h, erase());
     }
@@ -347,6 +347,6 @@ fn the_typed_list_shows_on_the_frame_of_the_keystroke() {
     }
     assert!(
         h.query_by_role_and_label(Role::TreeItem, "Add Font…").is_some(),
-        "expected WordCraft's Add Font… action row at the end of font_box's cleared list"
+        "expected TuraWord's Add Font… action row at the end of font_box's cleared list"
     );
 }

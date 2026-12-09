@@ -1,4 +1,4 @@
-//! WordCraft's reference co-authoring server: one room per document id, each with a
+//! TuraWord's reference co-authoring server: one room per document id, each with a
 //! server-ordered log of paragraph operations, the people connected, and Block Authors locks
 //! with leases. Clients speak the protocol in `wordcraft_coauthor::protocol` over WebSocket.
 //!
@@ -224,7 +224,7 @@ fn connection(mut stream: TcpStream, shared: &Shared) -> Result<(), String> {
             let answer = if health {
                 ws::plain_response("200 OK", "ok\n")
             } else {
-                ws::plain_response("400 Bad Request", "WordCraft co-authoring server: connect with WebSocket\n")
+                ws::plain_response("400 Bad Request", "TuraWord co-authoring server: connect with WebSocket\n")
             };
             let _ = stream.write_all(answer.as_bytes());
             return if health { Ok(()) } else { Err(e.to_string()) };

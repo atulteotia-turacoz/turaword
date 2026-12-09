@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build and package WordCraft for Linux (<arch> is x86_64 or aarch64, or riscv64 when cross-compiling):
+# Build and package TuraWord for Linux (<arch> is x86_64 or aarch64, or riscv64 when cross-compiling):
 #
 #   $DIST/wordcraft-<version>-linux-<arch>.AppImage  any distro with glibc >= the build host's
 #   $DIST/wordcraft-<version>-linux-<arch>.AppImage.zsync  delta updates (needs zsyncmake)
@@ -17,7 +17,7 @@ set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
 HERE="$ROOT/packaging/linux"
-APP_ID=ai.storyteller.wordcraft
+APP_ID=com.turacoz.turaword
 
 SKIP_BUILD=0
 FORMATS="appimage deb rpm tar"
@@ -43,7 +43,7 @@ case "$ARCH" in
   aarch64 | arm64) ARCH=aarch64; DEB_ARCH=arm64 ;;
   *) echo "unsupported architecture $ARCH" >&2; exit 2 ;;
 esac
-export WORDCRAFT_MAINTAINER="${WORDCRAFT_MAINTAINER:-WordCraft maintainers <wordcraft@storyteller.ai>}"
+export WORDCRAFT_MAINTAINER="${WORDCRAFT_MAINTAINER:-TuraWord maintainers <wordcraft@storyteller.ai>}"
 IS_NIGHTLY=0
 if [[ "${WORDCRAFT_BUILD_CHANNEL:-}" == nightly-v1 || "$VERSION" == *-nightly* ]]; then
   IS_NIGHTLY=1
@@ -60,7 +60,7 @@ if [[ -n "$ARCH_TAR_DIR" && "$IS_NIGHTLY" != 1 ]]; then
   exit 2
 fi
 
-echo "==> WordCraft $VERSION for Linux $ARCH ($FORMATS, channel=${WORDCRAFT_BUILD_CHANNEL:-stable})"
+echo "==> TuraWord $VERSION for Linux $ARCH ($FORMATS, channel=${WORDCRAFT_BUILD_CHANNEL:-stable})"
 
 if [[ "$SKIP_BUILD" = 0 ]]; then
   if [[ -n "${CROSS_TARGET:-}" ]]; then
@@ -80,7 +80,7 @@ install -Dm755 "$BIN/wordcraft-cli" "$STAGE/usr/bin/wordcraft-cli"
 "${CROSS_COMPILE:-}strip" "$STAGE/usr/bin/wordcraft" "$STAGE/usr/bin/wordcraft-cli" 2>/dev/null || true
 install -Dm644 "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
 if [[ "$IS_NIGHTLY" = 1 ]]; then
-  sed -e 's|^StartupWMClass=.*|StartupWMClass=ai.storyteller.wordcraft.nightly-v1|' \
+  sed -e 's|^StartupWMClass=.*|StartupWMClass=com.turacoz.turaword.nightly-v1|' \
       "$STAGE/usr/share/applications/$APP_ID.desktop" >"$STAGE/usr/share/applications/$APP_ID.desktop.tmp"
   mv "$STAGE/usr/share/applications/$APP_ID.desktop.tmp" "$STAGE/usr/share/applications/$APP_ID.desktop"
 fi
@@ -167,12 +167,12 @@ if has deb || has rpm; then
     sed -e "s#^Exec=wordcraft\([[:space:]]\|$\)#Exec=$NFPM_BIN\1#" \
         -e "s|^TryExec=wordcraft$|TryExec=$NFPM_BIN|" \
         -e "s|^Icon=$APP_ID$|Icon=$NIGHTLY_DESK_ID|" \
-        -e "s|^Name=WordCraft$|Name=WordCraft Nightly|" \
+        -e "s|^Name=TuraWord$|Name=TuraWord Nightly|" \
         -e '/^MimeType=/d' \
         "$NFPM_STAGE/usr/share/applications/$APP_ID.desktop" >"$NFPM_STAGE/usr/share/applications/$NIGHTLY_DESK_ID.desktop"
     rm -f "$NFPM_STAGE/usr/share/applications/$APP_ID.desktop"
     sed -e "s|<id>$APP_ID</id>|<id>$NIGHTLY_DESK_ID</id>|g" \
-        -e "s|<name>WordCraft</name>|<name>WordCraft Nightly</name>|g" \
+        -e "s|<name>TuraWord</name>|<name>TuraWord Nightly</name>|g" \
         -e "s|<launchable type=\"desktop-id\">$APP_ID.desktop</launchable>|<launchable type=\"desktop-id\">$NIGHTLY_DESK_ID.desktop</launchable>|g" \
         -e "s|<icon type=\"stock\">$APP_ID</icon>|<icon type=\"stock\">$NIGHTLY_DESK_ID</icon>|g" \
         -e "s|<binary>wordcraft</binary>|<binary>$NFPM_BIN</binary>|g" \
@@ -232,7 +232,7 @@ if has appimage; then
     printf '%s  %s\n' "$expected_sha" "$target" | sha256sum -c -
     return 0
   }
-  APPDIR="$WORK/WordCraft.AppDir"
+  APPDIR="$WORK/TuraWord.AppDir"
   cp -R "$STAGE" "$APPDIR"
   if [[ "$IS_NIGHTLY" = 1 ]]; then
     APPIMAGE_ID="$APP_ID.nightly-v1"
@@ -241,7 +241,7 @@ if has appimage; then
     # usr/bin/wordcraft inside this AppDir.
     nightly_launcher "$APPDIR/AppRun"
     sed -e "s|^Icon=$APP_ID$|Icon=$APPIMAGE_ID|" \
-        -e "s|^Name=WordCraft$|Name=WordCraft Nightly|" \
+        -e "s|^Name=TuraWord$|Name=TuraWord Nightly|" \
         -e '/^MimeType=/d' \
         "$APPDIR/usr/share/applications/$APP_ID.desktop" >"$APPDIR/usr/share/applications/$APPIMAGE_ID.desktop"
     rm -f "$APPDIR/usr/share/applications/$APP_ID.desktop"
@@ -285,7 +285,7 @@ if has appimage; then
   # fetch only the blocks that changed in a newer release, through the .zsync published next to
   # each AppImage on GitHub Releases. `latest` is the newest published release that is not a
   # pre-release. A fork's builds point at its own releases through GITHUB_REPOSITORY.
-  REPO="${GITHUB_REPOSITORY:-storytold/wordcraft}"
+  REPO="${GITHUB_REPOSITORY:-atulteotia-turacoz/wordcraft}"
   UPDATE_ARGS=()
   if [[ "$IS_NIGHTLY" = 0 ]]; then
     UPDATE_INFO="gh-releases-zsync|${REPO%%/*}|${REPO#*/}|latest|wordcraft-*-linux-$ARCH.AppImage.zsync"

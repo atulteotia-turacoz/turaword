@@ -1,4 +1,4 @@
-# Română (ro) interface catalog for WordCraft.
+# Română (ro) interface catalog for TuraWord.
 # Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
 #   context  usually empty. `@plural`, `@id` and `@msg` mean something to the apps; any other
 #            word is a label that tells apart two meanings of the same English.
@@ -60,7 +60,7 @@
 	AaBbCcDd	AaBbCcDd
 	AaBbYyZz	AaBbYyZz
 	About	Despre
-	About WordCraft	Despre WordCraft
+	About TuraWord	Despre TuraWord
 	Above Chart	Deasupra graficului
 	Above the item	Deasupra elementului
 	Absolute value cases	Valoare absolută pe cazuri
@@ -124,7 +124,7 @@
 	Advanced Find…	Căutare avansată…
 	After:	După:
 	Agents	Agenți
-	Agents connected to WordCraft can show you messages through the Assistant. Muted, they're told you'd rather not.	Agenții conectați la WordCraft vă pot afișa mesaje prin Asistent. Dacă le dezactivați mesajele, li se spune că preferați să nu fiți deranjat.
+	Agents connected to TuraWord can show you messages through the Assistant. Muted, they're told you'd rather not.	Agenții conectați la TuraWord vă pot afișa mesaje prin Asistent. Dacă le dezactivați mesajele, li se spune că preferați să nu fiți deranjat.
 	Ah, Latin. The language of deadlines.	Ah, latina. Limba maternă a termenelor-limită.
 	Ah, the editing phase. My favourite. Very decisive.	Ah, etapa de revizuire. Preferata mea. Foarte hotărâtă.
 	Align	Aliniere
@@ -249,7 +249,7 @@
 	Automatically Update Document Styles	Actualizați automat stilurile documentului
 	Automatically update document styles	Actualizați automat stilurile documentului
 	AutoSave	Salvare automată
-	AutoSave documents you have saved in WordCraft	Salvează automat documentele pe care le-ați salvat în WordCraft
+	AutoSave documents you have saved in TuraWord	Salvează automat documentele pe care le-ați salvat în TuraWord
 	AutoSave failed: {error}. Save the document to turn AutoSave back on.	Salvarea automată a eșuat: {error}. Salvați documentul pentru a reactiva salvarea automată.
 	AutoSave isn't available in the browser: it can't write to your files. Save downloads a copy.	Salvarea automată nu e disponibilă în browser: nu poate scrie în fișierele dvs. Salvarea descarcă o copie.
 	AutoSave only keeps .docx, .odt and .rtf files; {name} can't keep all formatting. Save as .docx to turn on AutoSave.	Salvarea automată păstrează doar fișiere .docx, .odt și .rtf; {name} nu poate păstra toată formatarea. Salvați ca .docx pentru a activa salvarea automată.
@@ -330,7 +330,7 @@
 	Breaks	Întreruperi
 	Breve	Breve
 	Bring Forward	Aducere în față
-	Browse in WordCraft…	Răsfoire în WordCraft…
+	Browse in TuraWord…	Răsfoire în TuraWord…
 	Browse…	Răsfoire…
 	Building Block Gallery Content Control	Control de conținut pentru galeria de blocuri de construcție
 	Built-In	Încorporat
@@ -581,7 +581,7 @@
 	Cosine Function	Funcția cosinus
 	Cotangent Function	Funcția cotangentă
 	Couldn't download {name}: {error}	Nu s-a putut descărca {name}: {error}
-	Couldn't make WordCraft the default: {error}	Nu s-a putut seta WordCraft ca implicit: {error}
+	Couldn't make TuraWord the default: {error}	Nu s-a putut seta TuraWord ca implicit: {error}
 	Couldn't open {path}: {error}	Nu s-a putut deschide {path}: {error}
 	Count by:	Numărare după:
 	Count words in text boxes and notes	Numără cuvintele din casetele de text și din note
@@ -1160,7 +1160,7 @@
 	Immersive Reader	Cititor imersiv
 	Immersive\nReader	Cititor\nimersiv
 	Import…	Import…
-	In Default apps, choose WordCraft for the document types you want it to open.	În Aplicații implicite, alegeți WordCraft pentru tipurile de documente pe care doriți să le deschidă.
+	In Default apps, choose TuraWord for the document types you want it to open.	În Aplicații implicite, alegeți TuraWord pentru tipurile de documente pe care doriți să le deschidă.
 	In equations, typing a name after a backslash replaces it with its symbol.	În ecuații, dacă scrieți un nume după o bară oblică inversă, acesta este înlocuit cu simbolul său.
 	In Front of Text	În fața textului
 	In Line with Text	În linie cu textul
@@ -1299,7 +1299,7 @@
 	Keep lines together	Păstrați rândurile împreună
 	Keep me around	Rămâi prin preajmă
 	Keep Text Only	Păstrare doar text
-	Keep the password somewhere safe: without it nobody, WordCraft included, can open the document. Leave both boxes empty to remove the password.	Păstrați parola într-un loc sigur: fără ea nimeni, nici măcar WordCraft, nu poate deschide documentul. Lăsați ambele casete goale pentru a elimina parola.
+	Keep the password somewhere safe: without it nobody, TuraWord included, can open the document. Leave both boxes empty to remove the password.	Păstrați parola într-un loc sigur: fără ea nimeni, nici măcar TuraWord, nu poate deschide documentul. Lăsați ambele casete goale pentru a elimina parola.
 	Keep with Next	Păstrare cu următorul
 	Keep with next	Păstrați cu următorul
 	Keeps the fonts and formatting of the copied text.	Păstrează fonturile și formatarea textului copiat.
@@ -1463,7 +1463,7 @@ template	Letter	Scrisoare
 	Mail Merge	Îmbinare corespondență
 	Mailings	Corespondență
 	Main entry:	Intrare principală:
-	Make WordCraft the default for Word documents…	Setați WordCraft ca implicit pentru documentele Word…
+	Make TuraWord the default for Word documents…	Setați TuraWord ca implicit pentru documentele Word…
 	Makes the ribbon, menus and dialogs larger or smaller. Auto follows your system's display scaling; 100% is one screen pixel per point. Document zoom is separate.	Face panglica, meniurile și dialogurile mai mari sau mai mici. Auto urmează scalarea ecranului din sistem; 100% înseamnă un pixel de ecran pe punct. Zoomul documentului este separat.
 	Manage Sources	Gestionare surse
 	Manage Styles	Gestionare stiluri
@@ -1515,7 +1515,7 @@ template	Letter	Scrisoare
 	Mirror indents	Indenturi în oglindă
 	Mirror margins	Margini în oglindă
 	Mirrored	În oglindă
-	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team și contribuitorii WordCraft.
+	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the TuraWord contributors.	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team și contribuitorii TuraWord.
 	MLA	MLA
 	mm	mm
 	Model	Model
@@ -1581,8 +1581,8 @@ template	Letter	Scrisoare
 	New documents will use this page setup.	Documentele noi vor folosi această configurare a paginii.
 	New documents will use this paragraph formatting.	Documentele noi vor folosi această formatare a paragrafului.
 	New documents will use this style.	Documentele noi vor folosi acest stil.
-	New documents will use WordCraft's built-in formatting.	Documentele noi vor folosi formatarea încorporată a WordCraft.
-	New documents will use WordCraft's built-in formatting. Your saved defaults can't be recovered. Reset?	Documentele noi vor folosi formatarea încorporată a WordCraft. Setările implicite salvate nu vor mai putea fi recuperate. Resetați?
+	New documents will use TuraWord's built-in formatting.	Documentele noi vor folosi formatarea încorporată a TuraWord.
+	New documents will use TuraWord's built-in formatting. Your saved defaults can't be recovered. Reset?	Documentele noi vor folosi formatarea încorporată a TuraWord. Setările implicite salvate nu vor mai putea fi recuperate. Resetați?
 	New Drawing Canvas	Canvas de desen nou
 	New Entry	Intrare nouă
 	New from Template	Nou din șablon
@@ -1632,7 +1632,7 @@ template	Letter	Scrisoare
 	No limit	Fără limită
 	No Markup	Fără marcaj
 	No model credits were built into this copy.	Această copie nu include mențiuni despre modele.
-	No other WordCraft windows are open.	Nu sunt deschise alte ferestre WordCraft.
+	No other TuraWord windows are open.	Nu sunt deschise alte ferestre TuraWord.
 	No Outline	Fără contur
 	No Paragraph Space	Fără spațiu între paragrafe
 	No printers found. Configure a system printer or export a PDF.	Nu s-au găsit imprimante. Configurează o imprimantă de sistem sau exportă un PDF.
@@ -1641,7 +1641,7 @@ template	Letter	Scrisoare
 	No Soft Edges	Fără margini estompate
 	No sources yet.	Nicio sursă încă.
 	No Spacing	Fără spațiere
-	No spelling dictionary for {language} is installed, so it isn't checked. WordCraft looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	Nu este instalat niciun dicționar ortografic pentru {language}, așa că nu se verifică. WordCraft caută dicționarul Hunspell {name} în folderul WORDCRAFT_DICTIONARIES și în locurile uzuale ale sistemului.
+	No spelling dictionary for {language} is installed, so it isn't checked. TuraWord looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	Nu este instalat niciun dicționar ortografic pentru {language}, așa că nu se verifică. TuraWord caută dicționarul Hunspell {name} în folderul WORDCRAFT_DICTIONARIES și în locurile uzuale ale sistemului.
 	No templates match your search.	Niciun șablon nu se potrivește căutării.
 	No Transform	Fără transformare
 	No words yet. Add to Dictionary on a misspelled word puts it here.	Niciun cuvânt încă. „Adăugați în dicționar” pe un cuvânt scris greșit îl pune aici.
@@ -1719,7 +1719,7 @@ template	Letter	Scrisoare
 	Omit	Omitere
 	On	Activat
 	On: the caret glides to its new place when you type or use the arrow keys, and its blink fades. Off: it jumps and blinks on and off.	Activat: cursorul alunecă în noul loc când scrieți sau folosiți tastele săgeți, iar clipirea lui se estompează. Dezactivat: sare și clipește.
-	On: WordCraft opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	Activat: WordCraft se deschide la Fișier › Pornire, cu un document gol, șabloanele și documentele dvs. recente. Dezactivat: se deschide un document gol.
+	On: TuraWord opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	Activat: TuraWord se deschide la Fișier › Pornire, cu un document gol, șabloanele și documentele dvs. recente. Dezactivat: se deschide un document gol.
 	One	Unu
 	One half	O jumătate
 	One label per recipient	O etichetă per destinatar
@@ -1737,11 +1737,11 @@ template	Letter	Scrisoare
 	Only web (http, https) and email (mailto) links can be followed	Se pot urma doar linkurile web (http, https) și de e-mail (mailto)
 	Open	Deschidere
 	Open a document first	Deschideți mai întâi un document
-	Open a file with WordCraft's own browser when the system file dialog doesn't appear.	Deschideți un fișier cu propriul browser al WordCraft când dialogul de fișiere al sistemului nu apare.
+	Open a file with TuraWord's own browser when the system file dialog doesn't appear.	Deschideți un fișier cu propriul browser al TuraWord când dialogul de fișiere al sistemului nu apare.
 	OpenDocument Text (*.odt)	Text OpenDocument (*.odt)
 	Opening print dialog…	Se deschide dialogul de imprimare…
-	Opens .docx, .doc, .rtf and .odt files and Word templates with WordCraft from now on.	De acum, deschide fișierele .docx, .doc, .rtf și .odt și șabloanele Word cu WordCraft.
-	Opens Settings › Default apps, where you choose WordCraft for .docx and the other document types.	Deschide Setări › Aplicații implicite, unde alegeți WordCraft pentru .docx și celelalte tipuri de documente.
+	Opens .docx, .doc, .rtf and .odt files and Word templates with TuraWord from now on.	De acum, deschide fișierele .docx, .doc, .rtf și .odt și șabloanele Word cu TuraWord.
+	Opens Settings › Default apps, where you choose TuraWord for .docx and the other document types.	Deschide Setări › Aplicații implicite, unde alegeți TuraWord pentru .docx și celelalte tipuri de documente.
 	Operator	Operator
 	Operator Structures	Structuri de operatori
 	Operators	Operatori
@@ -2050,7 +2050,7 @@ template	Letter	Scrisoare
 	Report	Raport
 	Research	Cercetare
 	Researcher	Cercetător
-	Researcher needs an online service; WordCraft keeps your documents offline.	Cercetătorul necesită un serviciu online; WordCraft vă păstrează documentele offline.
+	Researcher needs an online service; TuraWord keeps your documents offline.	Cercetătorul necesită un serviciu online; TuraWord vă păstrează documentele offline.
 	Reset	Resetare
 	Reset All…	Resetare totală…
 	Reset Character Formatting	Resetare formatare caractere
@@ -2291,7 +2291,7 @@ template	Letter	Scrisoare
 	Show the equation on a line of its own	Afișați ecuația pe un rând separat
 	Show the mini toolbar when text is selected	Afișați mini-bara de instrumente când este selectat text
 	Show the ribbon	Afișare panglică
-	Show the Start screen when WordCraft starts	Afișați ecranul de start când pornește WordCraft
+	Show the Start screen when TuraWord starts	Afișați ecranul de start când pornește TuraWord
 	Show the tips you asked not to see again.	Afișează din nou sfaturile pe care ați cerut să nu le mai vedeți.
 	Show/Hide ¶	Afișare/ascundere ¶
 	Show/Hide ¶ ({key}) shows the spaces, tabs and breaks hiding in your text.	Afișare/ascundere ¶ ({key}) arată spațiile, tabulatorii și întreruperile ascunse în text.
@@ -2361,7 +2361,7 @@ template	Letter	Scrisoare
 	Sort by:	Sortează după:
 	Sort order:	Ordinea de sortare:
 	Sort Recipients	Sortare destinatari
-	Source code: github.com/storytold/wordcraft	Cod sursă: github.com/storytold/wordcraft
+	Source code: github.com/atulteotia-turacoz/wordcraft	Cod sursă: github.com/atulteotia-turacoz/wordcraft
 	Source Manager	Manager de surse
 	Source type:	Tipul sursei:
 	Sources in this document:	Surse din acest document:
@@ -2560,7 +2560,7 @@ template	Letter	Scrisoare
 	The margins don't fit on a page this size; make the margins smaller first.	Marginile nu încap pe o pagină de această dimensiune; micșorează mai întâi marginile.
 	The measurement must be between {min} and {max}.	Măsura trebuie să fie între {min} și {max}.
 	The new style takes the formatting of the current paragraph.	Stilul nou preia formatarea paragrafului curent.
-	The Normal template couldn't be read, so this document uses WordCraft's built-in formatting.	Șablonul „Normală” nu a putut fi citit, așa că acest document folosește formatarea încorporată a WordCraft.
+	The Normal template couldn't be read, so this document uses TuraWord's built-in formatting.	Șablonul „Normală” nu a putut fi citit, așa că acest document folosește formatarea încorporată a TuraWord.
 	The number must be between 1 and {max}.	Numărul trebuie să fie între 1 și {max}.
 	the paragraph is empty	paragraful este gol
 	the paragraph starts with a space	paragraful începe cu un spațiu
@@ -2571,7 +2571,7 @@ template	Letter	Scrisoare
 	The recipient-list field that fills each part of an address block and greeting line.	Câmpul din lista de destinatari care completează fiecare parte a unui bloc de adresă și a unui rând de salut.
 	The spelling and grammar check is complete.	Verificarea ortografiei și a gramaticii s-a terminat.
 	the Spike is empty	spike-ul este gol
-	The system file dialog isn't available, so WordCraft shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	Dialogul de fișiere al sistemului nu este disponibil, așa că WordCraft îl afișează pe al lui. Pentru a obține dialogul sistemului, instalați un portal de selectare a fișierelor (cum ar fi xdg-desktop-portal-gtk) sau zenity.
+	The system file dialog isn't available, so TuraWord shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	Dialogul de fișiere al sistemului nu este disponibil, așa că TuraWord îl afișează pe al lui. Pentru a obține dialogul sistemului, instalați un portal de selectare a fișierelor (cum ar fi xdg-desktop-portal-gtk) sau zenity.
 	The text at the insertion point is marked Do not check spelling or grammar.	Textul de la punctul de inserare este marcat: Nu verifica ortografia și gramatica.
 	The time right now	Ora de acum
 	Theme Colors	Culori de temă
@@ -2589,7 +2589,7 @@ template	Letter	Scrisoare
 	These settings will be used for new documents.	Aceste setări vor fi folosite pentru documentele noi.
 	Thick	Groasă
 	Thickness	Grosime
-	this chart was made in another program: WordCraft shows it but can't edit it	această diagramă a fost creată în alt program: WordCraft o afișează, dar nu o poate edita
+	this chart was made in another program: TuraWord shows it but can't edit it	această diagramă a fost creată în alt program: TuraWord o afișează, dar nu o poate edita
 	This document	Acest document
 	This document has no bookmarks.	Acest document nu are marcaje.
 	This document only?	Doar acest document?
@@ -2603,7 +2603,7 @@ template	Letter	Scrisoare
 	This section	Această secțiune
 	this session has no Normal template (headless or without preferences)	această sesiune nu are șablonul „Normală” (fără interfață sau fără preferințe)
 	this session has no Normal template (headless or without preferences): use "scope": "document"	această sesiune nu are șablonul „Normală” (fără interfață sau fără preferințe): folosiți "scope": "document"
-	this SmartArt was made in another program: WordCraft shows it but can't edit it	acest SmartArt a fost creat în alt program: WordCraft îl afișează, dar nu îl poate edita
+	this SmartArt was made in another program: TuraWord shows it but can't edit it	acest SmartArt a fost creat în alt program: TuraWord îl afișează, dar nu îl poate edita
 	this text box is already linked: break the link first	această casetă de text este deja legată: întrerupeți mai întâi legătura
 	Three	Trei
 	Through	Prin
@@ -2616,7 +2616,7 @@ preview	Title	Titlu
 	Title Bar	Bară de titlu
 	Title from the document properties	Titlu din proprietățile documentului
 	Title:	Titlu:
-	To open Word documents with WordCraft by default: select one in Finder, choose File › Get Info, pick WordCraft under Open with, then click Change All.	Pentru a deschide implicit documentele Word cu WordCraft: selectați unul în Finder, alegeți Fișier › Obține informații, alegeți WordCraft la Deschide cu, apoi faceți clic pe Schimbă tot.
+	To open Word documents with TuraWord by default: select one in Finder, choose File › Get Info, pick TuraWord under Open with, then click Change All.	Pentru a deschide implicit documentele Word cu TuraWord: selectați unul în Finder, alegeți Fișier › Obține informații, alegeți TuraWord la Deschide cu, apoi faceți clic pe Schimbă tot.
 	To:	Până la:
 	TOA Heading	Titlu TOA
 	TOC Heading	Titlu cuprins
@@ -2820,8 +2820,8 @@ preview	Title	Titlu
 	Word XML Document (*.xml)	Document XML Word (*.xml)
 	WordArt	WordArt
 	WordArt Styles	Stiluri WordArt
-	WordCraft	WordCraft
-	WordCraft is now the default app for Word documents.	WordCraft este acum aplicația implicită pentru documentele Word.
+	TuraWord	TuraWord
+	TuraWord is now the default app for Word documents.	TuraWord este acum aplicația implicită pentru documentele Word.
 	Words	Cuvinte
 	Words only	Doar cuvinte
 	Wrap Text	Încadrare text
@@ -2867,7 +2867,7 @@ preview	Title	Titlu
 	{language} (no dictionary)	{language} (fără dicționar)
 	{language} is now the document's default language.	{language} este acum limba implicită a documentului.
 	{language}: no dictionary found	{language}: nu s-a găsit niciun dicționar
-	{language}: WordCraft doesn't check spelling or grammar in this language yet.	{language}: WordCraft nu verifică încă ortografia și gramatica în această limbă.
+	{language}: TuraWord doesn't check spelling or grammar in this language yet.	{language}: TuraWord nu verifică încă ortografia și gramatica în această limbă.
 	{language}: {file}	{language}: {file}
 	{names} and {n} more	{names} și încă {n}
 	{name}   {height} × {width} in	{name}   {height} × {width} in
@@ -2892,7 +2892,7 @@ preview	Title	Titlu
 	➕ New comment	➕ Comentariu nou
 	📂  Browse…	📂  Răsfoire…
 
-# Manual Viewing interaction mode (WordCraft companion change).
+# Manual Viewing interaction mode (TuraWord companion change).
 	Viewing	Vizualizare
 	Viewing — view the file but make no changes	Vizualizare — vezi documentul cu editarea blocată
 	Editing is blocked in Viewing mode.	Editarea este blocată în modul Vizualizare.
@@ -2910,7 +2910,7 @@ preview	Title	Titlu
 	Grammar built in	Gramatică încorporată
 	Install spelling ({size})	Instalează ortografia ({size})
 	Its dictionary couldn't be read: {reason}	Dicționarul ei nu a putut fi citit: {reason}
-	Downloading is off. Clicking Add a language… or Install turns it on: WordCraft then downloads language packs and fonts from GitHub.	Descărcarea este dezactivată. Un clic pe „Adaugă o limbă…” sau „Instalează” o activează: WordCraft descarcă apoi pachete de limbă și fonturi de pe GitHub.
+	Downloading is off. Clicking Add a language… or Install turns it on: TuraWord then downloads language packs and fonts from GitHub.	Descărcarea este dezactivată. Un clic pe „Adaugă o limbă…” sau „Instalează” o activează: TuraWord descarcă apoi pachete de limbă și fonturi de pe GitHub.
 	Search:	Căutare:
 	Dutch, Nederlands or nl	Olandeză, Nederlands sau nl
 	No languages to show yet.	Încă nu există limbi de afișat.
@@ -3023,7 +3023,7 @@ preview	Title	Titlu
 	Decorative Text	Text decorativ
 	Decorative Text Styles	Stiluri de text decorativ
 	select a diagram first	selectați mai întâi o diagramă
-	this diagram was made in another program: WordCraft shows it but can't edit it	această diagramă a fost creată în alt program: WordCraft o afișează, dar nu o poate edita
+	this diagram was made in another program: TuraWord shows it but can't edit it	această diagramă a fost creată în alt program: TuraWord o afișează, dar nu o poate edita
 	this diagram can't be edited	această diagramă nu poate fi editată
 @msg	a diagram holds at most {MAX_ITEMS} items	o diagramă poate conține cel mult {MAX_ITEMS} elemente
 @msg	unknown decorative text style `{id}`	stil de text decorativ necunoscut `{id}`

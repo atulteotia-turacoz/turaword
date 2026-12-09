@@ -1,4 +1,4 @@
-# 日本語 (ja) interface catalog for WordCraft.
+# 日本語 (ja) interface catalog for TuraWord.
 # Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
 #   context  usually empty. `@plural`, `@id` and `@msg` mean something to the apps; any other
 #            word is a label that tells apart two meanings of the same English.
@@ -42,7 +42,7 @@
 	a, b, c, …	a, b, c, …
 	AaBbYyZz	AaBbYyZz あア亜
 	About	情報
-	About WordCraft	WordCraft について
+	About TuraWord	TuraWord について
 	Above Chart	グラフの上
 	Above the item	項目の上
 	Accent	アクセント
@@ -99,7 +99,7 @@
 	Advanced Find…	高度な検索…
 	After:	段落後:
 	Agents	エージェント
-	Agents connected to WordCraft can show you messages through the Assistant. Muted, they're told you'd rather not.	WordCraft に接続したエージェントは、アシスタントを通じてメッセージを表示できます。ミュートすると、エージェントには受け取りたくないことが伝えられます。
+	Agents connected to TuraWord can show you messages through the Assistant. Muted, they're told you'd rather not.	TuraWord に接続したエージェントは、アシスタントを通じてメッセージを表示できます。ミュートすると、エージェントには受け取りたくないことが伝えられます。
 	Ah, Latin. The language of deadlines.	おっ、ラテン語。しめ切り直前によく使われる言語ですね。
 	Ah, the editing phase. My favourite. Very decisive.	おっ、編集の時間ですね。わたしのお気に入りです。決めるのが早い。
 	Align	配置
@@ -194,7 +194,7 @@
 	Automatically Update Document Styles	文書のスタイルを自動的に更新
 	Automatically update document styles	文書のスタイルを自動的に更新する
 	AutoSave	自動保存
-	AutoSave documents you have saved in WordCraft	WordCraft で保存した文書を自動保存する
+	AutoSave documents you have saved in TuraWord	TuraWord で保存した文書を自動保存する
 	AutoSave failed: {error}. Save the document to turn AutoSave back on.	自動保存できませんでした: {error}。文書を保存し直すと、自動保存が再開します。
 	AutoSave isn't available in the browser: it can't write to your files. Save downloads a copy.	ブラウザーでは自動保存を使えません（ファイルに書き込めないため）。保存するとコピーがダウンロードされます。
 	AutoSave only keeps .docx, .odt and .rtf files; {name} can't keep all formatting. Save as .docx to turn on AutoSave.	自動保存の対象は .docx、.odt、.rtf ファイルだけです。{name} ではすべての書式を保持できません。自動保存をオンにするには .docx として保存してください。
@@ -251,7 +251,7 @@
 	Break Link	リンクの解除
 	Breaks	区切り
 	Bring Forward	前面へ移動
-	Browse in WordCraft…	WordCraft で参照…
+	Browse in TuraWord…	TuraWord で参照…
 	Building Block Gallery Content Control	構成要素ギャラリー コンテンツ コントロール
 	Built-In	組み込み
 	Built-in style	組み込みスタイル
@@ -430,7 +430,7 @@
 	Correct TWo INitial CApitals	先頭 2 文字の大文字を修正する
 	Corrections	修整
 	Couldn't download {name}: {error}	{name} をダウンロードできませんでした: {error}
-	Couldn't make WordCraft the default: {error}	WordCraft を既定のアプリにできませんでした: {error}
+	Couldn't make TuraWord the default: {error}	TuraWord を既定のアプリにできませんでした: {error}
 	Couldn't open {path}: {error}	{path} を開けませんでした: {error}
 	Count by:	増分:
 	Count words in text boxes and notes	テキスト ボックス、脚注、文末脚注の単語も数える
@@ -869,7 +869,7 @@
 	Immersive Reader	イマーシブ リーダー
 	Immersive\nReader	イマーシブ リーダー
 	Import…	インポート…
-	In Default apps, choose WordCraft for the document types you want it to open.	既定のアプリで、WordCraft で開きたい文書の種類ごとに WordCraft を選んでください。
+	In Default apps, choose TuraWord for the document types you want it to open.	既定のアプリで、TuraWord で開きたい文書の種類ごとに TuraWord を選んでください。
 	In equations, typing a name after a backslash replaces it with its symbol.	数式では、円記号 (バックスラッシュ) の後に名前を入力すると記号に置き換わります。
 	In Front of Text	前面
 	In Line with Text	行内
@@ -967,7 +967,7 @@
 	Keep lines together	段落を分割しない
 	Keep me around	近くにいて
 	Keep Text Only	テキストのみ保持
-	Keep the password somewhere safe: without it nobody, WordCraft included, can open the document. Leave both boxes empty to remove the password.	パスワードは安全な場所に保管してください。パスワードがないと、WordCraft を含め誰も文書を開けません。パスワードを削除するには両方のボックスを空にします。
+	Keep the password somewhere safe: without it nobody, TuraWord included, can open the document. Leave both boxes empty to remove the password.	パスワードは安全な場所に保管してください。パスワードがないと、TuraWord を含め誰も文書を開けません。パスワードを削除するには両方のボックスを空にします。
 	Keep with Next	次の段落と分離しない
 	Keep with next	次の段落と分離しない
 	Keeps the fonts and formatting of the copied text.	コピーしたテキストのフォントと書式を保持します。
@@ -1071,7 +1071,7 @@
 	Mail Merge	差し込み印刷
 	Mailings	差し込み文書
 	Main entry:	主項目:
-	Make WordCraft the default for Word documents…	WordCraft を Word 文書の既定のアプリにする…
+	Make TuraWord the default for Word documents…	TuraWord を Word 文書の既定のアプリにする…
 	Makes the ribbon, menus and dialogs larger or smaller. Auto follows your system's display scaling; 100% is one screen pixel per point. Document zoom is separate.	リボン、メニュー、ダイアログを拡大または縮小します。自動はシステムの表示倍率に従います。100% は 1 ポイントあたり画面の 1 ピクセルです。文書のズームは別に設定します。
 	Manage Sources	資料文献の管理
 	Manage Styles	スタイルの管理
@@ -1110,7 +1110,7 @@
 	Mirror indents	左右対称のインデント
 	Mirror margins	見開きページ
 	Mirrored	見開きページ
-	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.	MIT OR Apache-2.0。Copyright (c) 2026 ArtCraft チームおよび WordCraft の貢献者。
+	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the TuraWord contributors.	MIT OR Apache-2.0。Copyright (c) 2026 ArtCraft チームおよび TuraWord の貢献者。
 	mm	mm
 	Moderate	やや狭い
 	Modify Style	スタイルの変更
@@ -1164,8 +1164,8 @@
 	New documents will use this page setup.	新しい文書ではこのページ設定が使われます。
 	New documents will use this paragraph formatting.	新しい文書ではこの段落書式が使われます。
 	New documents will use this style.	新しい文書ではこのスタイルが使われます。
-	New documents will use WordCraft's built-in formatting.	新しい文書では WordCraft の組み込みの書式が使われます。
-	New documents will use WordCraft's built-in formatting. Your saved defaults can't be recovered. Reset?	新しい文書では WordCraft の組み込みの書式が使われます。保存した既定の設定は元に戻せません。リセットしますか?
+	New documents will use TuraWord's built-in formatting.	新しい文書では TuraWord の組み込みの書式が使われます。
+	New documents will use TuraWord's built-in formatting. Your saved defaults can't be recovered. Reset?	新しい文書では TuraWord の組み込みの書式が使われます。保存した既定の設定は元に戻せません。リセットしますか?
 	New Drawing Canvas	新しい描画キャンバス
 	New Entry	新しいエントリ
 	New Group	新しいグループ
@@ -1209,7 +1209,7 @@
 	No icons match your search.	検索に一致するアイコンはありません。
 	No Markup	変更履歴/コメントなし
 	No model credits were built into this copy.	このビルドにはモデルのクレジットが含まれていません。
-	No other WordCraft windows are open.	ほかに開いている WordCraft のウィンドウはありません。
+	No other TuraWord windows are open.	ほかに開いている TuraWord のウィンドウはありません。
 	No Outline	輪郭なし
 	No Paragraph Space	段落間隔なし
 	No printers found. Configure a system printer or export a PDF.	プリンターが見つかりません。システムにプリンターを設定するか、PDF をエクスポートしてください。
@@ -1217,7 +1217,7 @@
 	No Shadow	影なし
 	No Soft Edges	ぼかしなし
 	No sources yet.	資料文献はまだありません。
-	No spelling dictionary for {language} is installed, so it isn't checked. WordCraft looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	{language}のスペルチェック辞書がインストールされていないため、チェックされません。WordCraft は Hunspell 辞書 {name} を WORDCRAFT_DICTIONARIES フォルダーと通常のシステムの場所から探します。
+	No spelling dictionary for {language} is installed, so it isn't checked. TuraWord looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	{language}のスペルチェック辞書がインストールされていないため、チェックされません。TuraWord は Hunspell 辞書 {name} を WORDCRAFT_DICTIONARIES フォルダーと通常のシステムの場所から探します。
 	No templates match your search.	検索に一致するテンプレートはありません。
 	No Transform	変形なし
 	No words yet. Add to Dictionary on a misspelled word puts it here.	まだ単語はありません。スペルミスの単語で [辞書に追加] を選ぶと、ここに追加されます。
@@ -1280,7 +1280,7 @@
 	Offset: Top Right	オフセット: 右上
 	Old menu keys: Alt, {keys}. Keep typing, or press Esc to cancel.	旧メニュー キー: Alt, {keys}。続けて入力するか、Esc キーで取り消します。
 	On: the caret glides to its new place when you type or use the arrow keys, and its blink fades. Off: it jumps and blinks on and off.	オン: 入力や矢印キーの操作でカーソルが新しい位置へ滑らかに移動し、点滅もフェードします。オフ: カーソルは瞬時に移動し、点滅は表示と非表示が切り替わるだけです。
-	On: WordCraft opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	オン: WordCraft は [ファイル] › [ホーム] で開き、白紙の文書、テンプレート、最近使った文書を表示します。オフ: 白紙の文書を開きます。
+	On: TuraWord opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	オン: TuraWord は [ファイル] › [ホーム] で開き、白紙の文書、テンプレート、最近使った文書を表示します。オフ: 白紙の文書を開きます。
 	One	1 段
 	One label per recipient	宛先ごとに 1 枚のラベル
 	One line per item. Enter adds an item.	1 行に 1 項目。Enter キーで項目を追加します。
@@ -1295,11 +1295,11 @@
 	Only the allowed styles can be applied.	使用を許可されたスタイルだけを適用できます。
 	Only web (http, https) and email (mailto) links can be followed	開けるのは Web（http、https）とメール（mailto）のリンクだけです
 	Open a document first	先に文書を開いてください
-	Open a file with WordCraft's own browser when the system file dialog doesn't appear.	システムのファイル ダイアログが表示されないときに、WordCraft 独自のブラウザーでファイルを開きます。
+	Open a file with TuraWord's own browser when the system file dialog doesn't appear.	システムのファイル ダイアログが表示されないときに、TuraWord 独自のブラウザーでファイルを開きます。
 	OpenDocument Text (*.odt)	OpenDocument テキスト (*.odt)
 	Opening print dialog…	印刷ダイアログを開いています…
-	Opens .docx, .doc, .rtf and .odt files and Word templates with WordCraft from now on.	今後、.docx、.doc、.rtf、.odt ファイルと Word テンプレートを WordCraft で開きます。
-	Opens Settings › Default apps, where you choose WordCraft for .docx and the other document types.	設定 › 既定のアプリ を開きます。そこで .docx などの文書の種類ごとに WordCraft を選びます。
+	Opens .docx, .doc, .rtf and .odt files and Word templates with TuraWord from now on.	今後、.docx、.doc、.rtf、.odt ファイルと Word テンプレートを TuraWord で開きます。
+	Opens Settings › Default apps, where you choose TuraWord for .docx and the other document types.	設定 › 既定のアプリ を開きます。そこで .docx などの文書の種類ごとに TuraWord を選びます。
 	Operator	演算子
 	Optional Hyphen	任意指定のハイフン
 	Or	または
@@ -1547,7 +1547,7 @@
 	Replay	再生
 	Research	調査
 	Researcher	リサーチツール
-	Researcher needs an online service; WordCraft keeps your documents offline.	リサーチツールにはオンライン サービスが必要です。WordCraft では文書はオフラインのままです。
+	Researcher needs an online service; TuraWord keeps your documents offline.	リサーチツールにはオンライン サービスが必要です。TuraWord では文書はオフラインのままです。
 	Reset All…	すべてリセット…
 	Reset Character Formatting	文字書式のリセット
 	Reset Crop	トリミングのリセット
@@ -1757,7 +1757,7 @@
 	Show the community button in the title bar	タイトル バーにコミュニティ ボタンを表示する
 	Show the mini toolbar when text is selected	テキストを選択したときにミニ ツール バーを表示する
 	Show the ribbon	リボンを表示
-	Show the Start screen when WordCraft starts	WordCraft の起動時にスタート画面を表示する
+	Show the Start screen when TuraWord starts	TuraWord の起動時にスタート画面を表示する
 	Show the tips you asked not to see again.	非表示にしたヒントをもう一度表示します。
 	Show/Hide ¶	編集記号の表示/非表示 ¶
 	Show/Hide ¶ ({key}) shows the spaces, tabs and breaks hiding in your text.	編集記号の表示/非表示 ¶ ({key}) で、文章に隠れているスペース、タブ、改行が見えます。
@@ -1807,7 +1807,7 @@
 	Sort by:	並べ替え:
 	Sort order:	並べ替え順:
 	Sort Recipients	宛先の並べ替え
-	Source code: github.com/storytold/wordcraft	ソース コード: github.com/storytold/wordcraft
+	Source code: github.com/atulteotia-turacoz/wordcraft	ソース コード: github.com/atulteotia-turacoz/wordcraft
 	Source Manager	資料文献の管理
 	Source type:	資料文献の種類:
 	Sources in this document:	この文書の資料文献:
@@ -1944,7 +1944,7 @@
 	The margins don't fit on a page this size; make the margins smaller first.	この用紙サイズには余白が収まりません。先に余白を小さくしてください。
 	The measurement must be between {min} and {max}.	{min} から {max} までの値を指定してください。
 	The new style takes the formatting of the current paragraph.	新しいスタイルには現在の段落の書式が使われます。
-	The Normal template couldn't be read, so this document uses WordCraft's built-in formatting.	通常テンプレートを読み込めなかったため、この文書では WordCraft の組み込みの書式を使用しています。
+	The Normal template couldn't be read, so this document uses TuraWord's built-in formatting.	通常テンプレートを読み込めなかったため、この文書では TuraWord の組み込みの書式を使用しています。
 	The number must be between 1 and {max}.	1 から {max} までの数値を指定してください。
 	the paragraph is empty	段落が空です
 	the paragraph starts with a space	段落がスペースで始まっています
@@ -1953,7 +1953,7 @@
 	The printer, two-sided printing and pages per sheet are chosen in that dialog.	プリンター、両面印刷、1 枚あたりのページ数は、そのダイアログで選択します。
 	The recipient-list field that fills each part of an address block and greeting line.	住所ブロックとあいさつ文の各部分に使われる宛先リストのフィールドです。
 	the Spike is empty	スパイクは空です
-	The system file dialog isn't available, so WordCraft shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	システムのファイル ダイアログを利用できないため、WordCraft 独自のダイアログを表示しています。システムのダイアログを使うには、ファイル選択ポータル (xdg-desktop-portal-gtk など) または zenity をインストールしてください。
+	The system file dialog isn't available, so TuraWord shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	システムのファイル ダイアログを利用できないため、TuraWord 独自のダイアログを表示しています。システムのダイアログを使うには、ファイル選択ポータル (xdg-desktop-portal-gtk など) または zenity をインストールしてください。
 	The text at the insertion point is marked Do not check spelling or grammar.	挿入ポイントのテキストの設定: スペルチェックと文章校正を行わない
 	The time right now	現在の時刻
 	Theme Colors	テーマの色
@@ -1970,7 +1970,7 @@
 	These merge fields aren't in the recipient list:	次の差し込みフィールドは宛先リストにありません:
 	These settings will be used for new documents.	これらの設定は新しい文書に使用されます。
 	Thick	太線
-	this chart was made in another program: WordCraft shows it but can't edit it	このグラフは別のプログラムで作成されました: WordCraft で表示できますが編集はできません
+	this chart was made in another program: TuraWord shows it but can't edit it	このグラフは別のプログラムで作成されました: TuraWord で表示できますが編集はできません
 	This document	この文書
 	This document only?	この文書のみ?
 	This field has no options.	このフィールドにはオプションがありません。
@@ -1983,7 +1983,7 @@
 	This section	このセクション
 	this session has no Normal template (headless or without preferences)	このセッションには通常テンプレートがありません (ヘッドレスまたは設定なし)
 	this session has no Normal template (headless or without preferences): use "scope": "document"	このセッションには通常テンプレートがありません (ヘッドレスまたは設定なし): 次を使用してください "scope": "document"
-	this SmartArt was made in another program: WordCraft shows it but can't edit it	この SmartArt は別のプログラムで作成されました: WordCraft で表示できますが編集はできません
+	this SmartArt was made in another program: TuraWord shows it but can't edit it	この SmartArt は別のプログラムで作成されました: TuraWord で表示できますが編集はできません
 	this text box is already linked: break the link first	このテキスト ボックスは既にリンクされています: 先にリンクを解除してください
 	Three	3 段
 	Through	内部
@@ -1993,7 +1993,7 @@
 	Title Bar	タイトル バー
 	Title from the document properties	文書のタイトル
 	Title:	タイトル:
-	To open Word documents with WordCraft by default: select one in Finder, choose File › Get Info, pick WordCraft under Open with, then click Change All.	Word 文書を既定で WordCraft で開くには: Finder で文書を選び、ファイル › 情報を見る を選んで、「このアプリケーションで開く」で WordCraft を選び、「すべてを変更」をクリックします。
+	To open Word documents with TuraWord by default: select one in Finder, choose File › Get Info, pick TuraWord under Open with, then click Change All.	Word 文書を既定で TuraWord で開くには: Finder で文書を選び、ファイル › 情報を見る を選んで、「このアプリケーションで開く」で TuraWord を選び、「すべてを変更」をクリックします。
 	To:	終了:
 	Today	今日
 	Toggle Check Box	チェック ボックスの切り替え
@@ -2127,8 +2127,8 @@
 	Word XML Document (*.xml)	Word XML ドキュメント (*.xml)
 	WordArt	ワードアート
 	WordArt Styles	ワードアートのスタイル
-	WordCraft	WordCraft
-	WordCraft is now the default app for Word documents.	WordCraft が Word 文書の既定のアプリになりました。
+	TuraWord	TuraWord
+	TuraWord is now the default app for Word documents.	TuraWord が Word 文書の既定のアプリになりました。
 	Words only	単語のみ
 	Wrap Text	文字列の折り返し
 	Wrap Text Sides	文字を配置する側
@@ -2162,7 +2162,7 @@
 	{language} (no dictionary)	{language}（辞書なし）
 	{language} is now the document's default language.	{language} がこの文書の既定の言語になりました。
 	{language}: no dictionary found	{language}: 辞書が見つかりません
-	{language}: WordCraft doesn't check spelling or grammar in this language yet.	{language}: WordCraft はこの言語のスペルと文法をまだチェックしません。
+	{language}: TuraWord doesn't check spelling or grammar in this language yet.	{language}: TuraWord はこの言語のスペルと文法をまだチェックしません。
 	{language}: {file}	{language}: {file}
 	{names} and {n} more	{names} ほか {n} 件
 	{name}   {height} × {width} in	{name}   {height} × {width} インチ
@@ -2196,7 +2196,7 @@
 	Grammar built in	文法チェック内蔵
 	Install spelling ({size})	スペルチェックをインストール（{size}）
 	Its dictionary couldn't be read: {reason}	辞書を読み込めませんでした: {reason}
-	Downloading is off. Clicking Add a language… or Install turns it on: WordCraft then downloads language packs and fonts from GitHub.	ダウンロードはオフです。「言語を追加…」または「インストール」をクリックするとオンになり、WordCraft は GitHub から言語パックとフォントをダウンロードします。
+	Downloading is off. Clicking Add a language… or Install turns it on: TuraWord then downloads language packs and fonts from GitHub.	ダウンロードはオフです。「言語を追加…」または「インストール」をクリックするとオンになり、TuraWord は GitHub から言語パックとフォントをダウンロードします。
 	Search:	検索:
 	Dutch, Nederlands or nl	オランダ語、Nederlands または nl
 	No languages to show yet.	表示できる言語はまだありません。
@@ -2311,7 +2311,7 @@
 	Decorative Text	装飾文字
 	Decorative Text Styles	装飾文字のスタイル
 	select a diagram first	先に図解を選択してください
-	this diagram was made in another program: WordCraft shows it but can't edit it	この図解は別のプログラムで作成されました。WordCraft では表示できますが編集できません
+	this diagram was made in another program: TuraWord shows it but can't edit it	この図解は別のプログラムで作成されました。TuraWord では表示できますが編集できません
 	this diagram can't be edited	この図解は編集できません
 @msg	a diagram holds at most {MAX_ITEMS} items	図解には最大 {MAX_ITEMS} 個の項目を含められます
 @msg	unknown decorative text style `{id}`	不明な装飾文字のスタイル `{id}`

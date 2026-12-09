@@ -1,4 +1,4 @@
-//! Charts WordCraft makes and edits (Insert › Chart): the chart type, its data (categories and
+//! Charts TuraWord makes and edits (Insert › Chart): the chart type, its data (categories and
 //! series), title, legend and data labels.
 //!
 //! A chart object ([`crate::graphic::Graphic`] with `chart` set) keeps this model next to the
@@ -252,7 +252,7 @@ pub fn clean_fmt(s: &str) -> String {
     chars[..keep].iter().map(|&c| if c.is_control() { ' ' } else { c }).collect()
 }
 
-/// A chart WordCraft can edit.
+/// A chart TuraWord can edit.
 #[derive(Clone, Debug, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ChartSpec {
@@ -346,7 +346,7 @@ impl Default for ChartSpec {
 }
 
 impl ChartSpec {
-    /// A new chart of type `kind` with WordCraft's sample data: four quarters and three series
+    /// A new chart of type `kind` with TuraWord's sample data: four quarters and three series
     /// (one for pie and doughnut charts, x values for scatter charts), legend at the bottom.
     pub fn sample(kind: ChartType) -> ChartSpec {
         let (categories, series): (Vec<&str>, Vec<(&str, [f64; 4])>) = match kind {

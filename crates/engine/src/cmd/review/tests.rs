@@ -645,7 +645,7 @@ fn a_new_change_is_dated_in_utc_in_opendocument() {
 
 /// A tracked change read from a file keeps its `w:date` and `w16du:dateUtc` as read through open
 /// and save in another zone (#6851): one without a UTC time (an older Word, another program), whose
-/// zone WordCraft doesn't guess, and one written in UTC, where the two are the same.
+/// zone TuraWord doesn't guess, and one written in UTC, where the two are the same.
 #[test]
 fn a_file_date_is_written_as_read() {
     use crate::cmd::TEST_ZONE;
@@ -1258,7 +1258,7 @@ fn comment_list_skips_comment_text() {
 #[test]
 fn rtf_tracked_changes_accept_and_reject_after_opening_and_round_trip() {
     // Gap 19: an RTF file's tracked insertions and deletions open as tracked changes, also
-    // after a WordCraft → RTF → WordCraft round trip.
+    // after a TuraWord → RTF → TuraWord round trip.
     let rtf: &[u8] = br"{\rtf1\ansi\deff0{\fonttbl{\f0 Arial;}}{\*\revtbl {Unknown;}{Alice;}{Bob;}}
 \pard Keep {\revised\revauth1\revdttm-1480361314 added }text{\deleted\revauthdel2\revdttmdel-2016341499  gone} end{\revised\revauth1\revdttm-1480361314\deleted\revauthdel2\revdttmdel-2016341499  both}.\par}";
     let opened = wordcraft_formats::rtf::import(rtf).unwrap();

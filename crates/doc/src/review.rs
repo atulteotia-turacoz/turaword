@@ -17,7 +17,7 @@ pub struct Comment {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub durable_id: Option<String>,
     /// The comment's UTC timestamp: from the file (`w16cex:dateUtc`, where `date` is local time),
-    /// or the time WordCraft stamped the comment with.
+    /// or the time TuraWord stamped the comment with.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub date_utc: Option<String>,
 }
@@ -43,7 +43,7 @@ pub struct Revision {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub move_name: Option<String>,
     /// The change's UTC timestamp: from the file (`w16du:dateUtc`, where `date` is the local time
-    /// Word writes in `w:date`), or the time WordCraft stamped the change with. `None` when the
+    /// Word writes in `w:date`), or the time TuraWord stamped the change with. `None` when the
     /// file doesn't give it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub date_utc: Option<String>,

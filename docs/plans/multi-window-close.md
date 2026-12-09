@@ -16,12 +16,12 @@ its own PR.
   events per child, so three-window tests can target one child.
 - Not in scope: the cursor on non-root windows (C5-5, `cursor::image_target`) gets its own issue.
 
-## 3. Repin craft-libs in WordCraft
+## 3. Repin craft-libs in TuraWord
 
 Brings storytold/craft-libs#3290 (one modal stack across windows) and the changes above. Stage 3 of #7671
 does this repin.
 
-## 4. WordCraft PR (Fixes #7822)
+## 4. TuraWord PR (Fixes #7822)
 
 Code is in `crates/ui-egui/src/` unless noted.
 

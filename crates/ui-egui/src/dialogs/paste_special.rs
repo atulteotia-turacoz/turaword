@@ -28,7 +28,7 @@ pub(crate) struct PasteSpecialForm {
 }
 
 impl PasteSpecialForm {
-    /// The form for a clipboard `payload` (`text`, `html`, `rtf`; empty is WordCraft's own copy).
+    /// The form for a clipboard `payload` (`text`, `html`, `rtf`; empty is TuraWord's own copy).
     pub(crate) fn read(app: &WordApp, payload: &Value) -> Self {
         let formats: Vec<String> = wordcraft_engine::cmd::paste::available(&app.session, payload).into_iter().map(str::to_string).collect();
         let mut kept = json!({});
@@ -103,7 +103,7 @@ impl WordForm for PasteSpecialForm {
     }
 }
 
-/// Opens Paste Special over the clipboard payload in `params` (an empty object for WordCraft's own copy).
+/// Opens Paste Special over the clipboard payload in `params` (an empty object for TuraWord's own copy).
 pub(crate) fn open(app: &mut WordApp, _name: &str, params: &Value, parent: Option<DialogId>) -> Option<DialogId> {
     let form = PasteSpecialForm::read(app, params);
     Some(open_form(app, parent, form))

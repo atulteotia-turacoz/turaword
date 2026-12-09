@@ -1,4 +1,4 @@
-# Slovenčina (sk) interface catalog for WordCraft.
+# Slovenčina (sk) interface catalog for TuraWord.
 # Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
 #   context  usually empty. `@plural`, `@id` and `@msg` mean something to the apps; any other
 #            word is a label that tells apart two meanings of the same English.
@@ -60,7 +60,7 @@
 	AaBbCcDd	AaÁáČčĎď
 	AaBbYyZz	AaÁáÔôŽž
 	About	O aplikácii
-	About WordCraft	O aplikácii WordCraft
+	About TuraWord	O aplikácii TuraWord
 	Above Chart	Nad grafom
 	Above the item	Nad položkou
 	Above/below	Nad/pod
@@ -246,7 +246,7 @@ numerals	Arabic	Západné číslice
 	Automatically Update Document Styles	Automaticky aktualizovať štýly dokumentu
 	Automatically update document styles	Automaticky aktualizovať štýly dokumentu
 	AutoSave	Automatické ukladanie
-	AutoSave documents you have saved in WordCraft	Automaticky ukladať dokumenty uložené vo WordCrafte
+	AutoSave documents you have saved in TuraWord	Automaticky ukladať dokumenty uložené vo TuraWorde
 	AutoSave failed: {error}. Save the document to turn AutoSave back on.	Automatické ukladanie zlyhalo: {error}. Uložte dokument, aby sa znova zaplo.
 	AutoSave isn't available in the browser: it can't write to your files. Save downloads a copy.	Automatické ukladanie nie je v prehliadači dostupné: nemôže zapisovať do vašich súborov. Uložením sa stiahne kópia.
 	AutoSave only keeps .docx, .odt and .rtf files; {name} can't keep all formatting. Save as .docx to turn on AutoSave.	Automatické ukladanie podporuje iba súbory .docx, .odt a .rtf; formát {name} nezachová celé formátovanie. Uložte ako .docx, aby sa zaplo automatické ukladanie.
@@ -331,7 +331,7 @@ numerals	Arabic	Západné číslice
 	Brighter +20%	Jas +20 %
 	Brightness, contrast and sharpness	Jas, kontrast a ostrosť
 	Bring Forward	Preniesť dopredu
-	Browse in WordCraft…	Prehľadávať vo WordCrafte…
+	Browse in TuraWord…	Prehľadávať vo TuraWorde…
 	Browse…	Prehľadávať…
 	Building Block Gallery Content Control	Ovládací prvok obsahu galérie preddefinovaných prvkov
 	Built-In	Vstavané
@@ -582,7 +582,7 @@ numerals	Context	Podľa okolitého textu
 	Cosine Function	Funkcia kosínus
 	Cotangent Function	Funkcia kotangens
 	Couldn't download {name}: {error}	Nepodarilo sa stiahnuť {name}: {error}
-	Couldn't make WordCraft the default: {error}	Nepodarilo sa nastaviť WordCraft ako predvolenú aplikáciu: {error}
+	Couldn't make TuraWord the default: {error}	Nepodarilo sa nastaviť TuraWord ako predvolenú aplikáciu: {error}
 	Couldn't open {path}: {error}	Nepodarilo sa otvoriť {path}: {error}
 	Couldn't save {name}, so it is still open and nothing was lost: {error}	Dokument {name} sa nepodarilo uložiť, preto zostal otvorený a nič sa nestratilo: {error}
 	Count by:	Počítať podľa:
@@ -1165,7 +1165,7 @@ numerals	Hindi	Východoarabské číslice
 	Imported 1 source	Importoval sa 1 zdroj
 	Imported {n} sources	Importovaných zdrojov: {n}
 	Import…	Importovať…
-	In Default apps, choose WordCraft for the document types you want it to open.	V časti Predvolené aplikácie vyberte WordCraft pre typy dokumentov, ktoré ním chcete otvárať.
+	In Default apps, choose TuraWord for the document types you want it to open.	V časti Predvolené aplikácie vyberte TuraWord pre typy dokumentov, ktoré ním chcete otvárať.
 	In equations, typing a name after a backslash replaces it with its symbol.	Keď v rovnici napíšete za spätnú lomku názov, nahradí sa príslušným symbolom.
 	In Front of Text	Pred textom
 	In Line with Text	V riadku s textom
@@ -1303,7 +1303,7 @@ numerals	Hindi	Východoarabské číslice
 	Keep Lines Together	Zviazať riadky
 	Keep lines together	Zviazať riadky
 	Keep Text Only	Ponechať len text
-	Keep the password somewhere safe: without it nobody, WordCraft included, can open the document. Leave both boxes empty to remove the password.	Heslo si bezpečne uschovajte: bez neho dokument neotvorí nikto vrátane WordCraftu. Ak chcete heslo odstrániť, nechajte obe polia prázdne.
+	Keep the password somewhere safe: without it nobody, TuraWord included, can open the document. Leave both boxes empty to remove the password.	Heslo si bezpečne uschovajte: bez neho dokument neotvorí nikto vrátane TuraWordu. Ak chcete heslo odstrániť, nechajte obe polia prázdne.
 	Keep with Next	Zviazať s nasledujúcim
 	Keep with next	Zviazať s nasledujúcim
 	Keeps the fonts and formatting of the copied text.	Zachová písma a formátovanie skopírovaného textu.
@@ -1468,7 +1468,7 @@ template	Letter	List
 	Mail Merge	Hromadná korešpondencia
 	Mailings	Korešpondencia
 	Main entry:	Hlavná položka:
-	Make WordCraft the default for Word documents…	Nastaviť WordCraft ako predvolenú aplikáciu pre dokumenty Wordu…
+	Make TuraWord the default for Word documents…	Nastaviť TuraWord ako predvolenú aplikáciu pre dokumenty Wordu…
 	Makes the ribbon, menus and dialogs larger or smaller. Auto follows your system's display scaling; 100% is one screen pixel per point. Document zoom is separate.	Zväčšuje alebo zmenšuje pás s nástrojmi, ponuky a dialógové okná. Automatická veľkosť sa riadi mierkou zobrazenia systému; pri 100 % zodpovedá jeden bod jednému pixelu obrazovky. Priblíženie dokumentu sa nastavuje samostatne.
 	Manage Sources	Spravovať zdroje
 	Manage Styles	Spravovať štýly
@@ -1520,7 +1520,7 @@ template	Letter	List
 	Mirror indents	Zrkadliť odsadenia
 	Mirror margins	Zrkadlové okraje
 	Mirrored	Zrkadlové
-	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.	MIT OR Apache-2.0. Autorské práva (c) 2026 ArtCraft Team a prispievatelia projektu WordCraft.
+	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the TuraWord contributors.	MIT OR Apache-2.0. Autorské práva (c) 2026 ArtCraft Team a prispievatelia projektu TuraWord.
 	MLA	MLA
 	mm	mm
 	Model	Model
@@ -1587,8 +1587,8 @@ template	Letter	List
 	New documents will use this page setup.	Nové dokumenty budú používať toto nastavenie strany.
 	New documents will use this paragraph formatting.	Nové dokumenty budú používať toto formátovanie odseku.
 	New documents will use this style.	Nové dokumenty budú používať tento štýl.
-	New documents will use WordCraft's built-in formatting.	Nové dokumenty budú používať vstavané formátovanie WordCraftu.
-	New documents will use WordCraft's built-in formatting. Your saved defaults can't be recovered. Reset?	Nové dokumenty budú používať vstavané formátovanie WordCraftu. Uložené predvolené nastavenia sa už nebudú dať vrátiť. Obnoviť?
+	New documents will use TuraWord's built-in formatting.	Nové dokumenty budú používať vstavané formátovanie TuraWordu.
+	New documents will use TuraWord's built-in formatting. Your saved defaults can't be recovered. Reset?	Nové dokumenty budú používať vstavané formátovanie TuraWordu. Uložené predvolené nastavenia sa už nebudú dať vrátiť. Obnoviť?
 	New Drawing Canvas	Nové kresliace plátno
 	New Entry	Nová položka
 	New from Template	Nový zo šablóny
@@ -1647,7 +1647,7 @@ template	Letter	List
 	No Soft Edges	Bez mäkkých okrajov
 	No sources yet.	Zatiaľ žiadne zdroje.
 	No Spacing	Bez medzier
-	No spelling dictionary for {language} is installed, so it isn't checked. WordCraft looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	Pre jazyk {language} nie je nainštalovaný pravopisný slovník, preto sa nekontroluje. WordCraft hľadá slovník Hunspell {name} v priečinku WORDCRAFT_DICTIONARIES a v bežných systémových umiestneniach.
+	No spelling dictionary for {language} is installed, so it isn't checked. TuraWord looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	Pre jazyk {language} nie je nainštalovaný pravopisný slovník, preto sa nekontroluje. TuraWord hľadá slovník Hunspell {name} v priečinku WORDCRAFT_DICTIONARIES a v bežných systémových umiestneniach.
 	No templates match your search.	Vášmu hľadaniu nezodpovedajú žiadne šablóny.
 	No Transform	Bez transformácie
 	No words yet. Add to Dictionary on a misspelled word puts it here.	Zatiaľ žiadne slová. Pridáte ich sem voľbou Pridať do slovníka pri nesprávne napísanom slove.
@@ -1725,7 +1725,7 @@ template	Letter	List
 	Omit	Vynechať
 	On	Zapnuté
 	On: the caret glides to its new place when you type or use the arrow keys, and its blink fades. Off: it jumps and blinks on and off.	Zapnuté: kurzor sa pri písaní alebo použití šípok plynulo presúva na nové miesto a jeho blikanie sa postupne stráca. Vypnuté: kurzor skáče a prudko bliká.
-	On: WordCraft opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	Zapnuté: WordCraft sa otvorí v Súbor › Domov s prázdnym dokumentom, šablónami a vašimi nedávnymi dokumentmi. Vypnuté: otvorí sa prázdny dokument.
+	On: TuraWord opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	Zapnuté: TuraWord sa otvorí v Súbor › Domov s prázdnym dokumentom, šablónami a vašimi nedávnymi dokumentmi. Vypnuté: otvorí sa prázdny dokument.
 	One	Jeden
 	One half	Jedna polovica
 	One label per recipient	Jeden štítok na príjemcu
@@ -1743,11 +1743,11 @@ template	Letter	List
 	Only web (http, https) and email (mailto) links can be followed	Otvárať možno len webové odkazy (http, https) a e-mailové odkazy (mailto)
 	Open	Otvoriť
 	Open a document first	Najprv otvorte dokument
-	Open a file with WordCraft's own browser when the system file dialog doesn't appear.	Keď sa nezobrazí systémové okno na výber súboru, otvorte súbor vo vlastnom prehliadači súborov WordCraftu.
+	Open a file with TuraWord's own browser when the system file dialog doesn't appear.	Keď sa nezobrazí systémové okno na výber súboru, otvorte súbor vo vlastnom prehliadači súborov TuraWordu.
 	OpenDocument Text (*.odt)	Text OpenDocument (*.odt)
 	Opening print dialog…	Otvára sa okno tlače…
-	Opens .docx, .doc, .rtf and .odt files and Word templates with WordCraft from now on.	Odteraz sa súbory .docx, .doc, .rtf a .odt a šablóny Wordu budú otvárať vo WordCrafte.
-	Opens Settings › Default apps, where you choose WordCraft for .docx and the other document types.	Otvorí nastavenia › Predvolené aplikácie, kde vyberiete WordCraft pre súbory .docx a ďalšie typy dokumentov.
+	Opens .docx, .doc, .rtf and .odt files and Word templates with TuraWord from now on.	Odteraz sa súbory .docx, .doc, .rtf a .odt a šablóny Wordu budú otvárať vo TuraWorde.
+	Opens Settings › Default apps, where you choose TuraWord for .docx and the other document types.	Otvorí nastavenia › Predvolené aplikácie, kde vyberiete TuraWord pre súbory .docx a ďalšie typy dokumentov.
 	Operator	Operátor
 	Operator Structures	Štruktúry operátorov
 	Operators	Operátory
@@ -2062,7 +2062,7 @@ template	Letter	List
 	Report	Správa
 	Research	Výskum
 	Researcher	Výskumník
-	Researcher needs an online service; WordCraft keeps your documents offline.	Výskumník potrebuje online službu; WordCraft uchováva vaše dokumenty offline.
+	Researcher needs an online service; TuraWord keeps your documents offline.	Výskumník potrebuje online službu; TuraWord uchováva vaše dokumenty offline.
 	Reset	Obnoviť
 	Reset All…	Obnoviť všetko…
 	Reset Character Formatting	Obnoviť formátovanie znakov
@@ -2304,7 +2304,7 @@ template	Letter	List
 	Show the equation on a line of its own	Zobraziť rovnicu na samostatnom riadku
 	Show the mini toolbar when text is selected	Pri výbere textu zobraziť minipanel nástrojov
 	Show the ribbon	Zobraziť pás s nástrojmi
-	Show the Start screen when WordCraft starts	Pri spustení WordCraftu zobraziť úvodnú obrazovku
+	Show the Start screen when TuraWord starts	Pri spustení TuraWordu zobraziť úvodnú obrazovku
 	Show/Hide ¶	Zobraziť alebo skryť ¶
 	Show\nComments	Zobraziť\nkomentáre
 	Showing the first {count} items.	Zobrazené položky od začiatku: {count}.
@@ -2374,7 +2374,7 @@ template	Letter	List
 	Sort by:	Zoradiť podľa:
 	Sort order:	Poradie zoradenia:
 	Sort Recipients	Zoradiť príjemcov
-	Source code: github.com/storytold/wordcraft	Zdrojový kód: github.com/storytold/wordcraft
+	Source code: github.com/atulteotia-turacoz/wordcraft	Zdrojový kód: github.com/atulteotia-turacoz/wordcraft
 	Source Manager	Správca zdrojov
 	Source type:	Typ zdroja:
 	Sources in this document:	Zdroje v tomto dokumente:
@@ -2569,7 +2569,7 @@ numerals	System	Podľa systému
 	The margins don't fit on a page this size; make the margins smaller first.	Okraje sa na stranu tejto veľkosti nezmestia; najprv ich zmenšite.
 	The measurement must be between {min} and {max}.	Rozmer musí byť od {min} do {max}.
 	The new style takes the formatting of the current paragraph.	Nový štýl prevezme formátovanie aktuálneho odseku.
-	The Normal template couldn't be read, so this document uses WordCraft's built-in formatting.	Šablónu Normálne sa nepodarilo prečítať, preto tento dokument používa vstavané formátovanie WordCraftu.
+	The Normal template couldn't be read, so this document uses TuraWord's built-in formatting.	Šablónu Normálne sa nepodarilo prečítať, preto tento dokument používa vstavané formátovanie TuraWordu.
 	The number must be a divisor of {max}.	Číslo musí byť deliteľom čísla {max}.
 	The number must be between 1 and {max}.	Číslo musí byť od 1 do {max}.
 	the paragraph is empty	odsek je prázdny
@@ -2582,7 +2582,7 @@ numerals	System	Podľa systému
 	The spelling and grammar check is complete.	Kontrola pravopisu a gramatiky sa dokončila.
 	The spelling dictionary for {language} couldn't be read, so it isn't checked. File: {file}. Reason: {reason}	Pravopisný slovník pre jazyk {language} sa nepodarilo prečítať, preto sa pravopis tohto jazyka nekontroluje. Súbor: {file}. Dôvod: {reason}
 	the Spike is empty	zásobník výstrižkov je prázdny
-	The system file dialog isn't available, so WordCraft shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	Systémové dialógové okno výberu súboru nie je dostupné, preto WordCraft zobrazuje vlastné. Ak chcete používať systémové okno, nainštalujte portál na výber súborov (napríklad xdg-desktop-portal-gtk) alebo zenity.
+	The system file dialog isn't available, so TuraWord shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	Systémové dialógové okno výberu súboru nie je dostupné, preto TuraWord zobrazuje vlastné. Ak chcete používať systémové okno, nainštalujte portál na výber súborov (napríklad xdg-desktop-portal-gtk) alebo zenity.
 	The time right now	Aktuálny čas
 	Theme Colors	Farby motívu
 	Theme Fonts	Písma motívu
@@ -2602,7 +2602,7 @@ numerals	System	Podľa systému
 	Thickness	Hrúbka
 	Thin	Tenké
 	This cannot be undone. Your original file stays unchanged.	Tento krok sa nedá vrátiť späť. Pôvodný súbor zostane nezmenený.
-	this chart was made in another program: WordCraft shows it but can't edit it	tento graf bol vytvorený v inom programe: WordCraft ho zobrazí, ale nemôže ho upraviť
+	this chart was made in another program: TuraWord shows it but can't edit it	tento graf bol vytvorený v inom programe: TuraWord ho zobrazí, ale nemôže ho upraviť
 	This document	Tento dokument
 	This document has no bookmarks.	Tento dokument nemá žiadne záložky.
 	This document only?	Iba tento dokument?
@@ -2616,7 +2616,7 @@ numerals	System	Podľa systému
 	This section	Tento oddiel
 	this session has no Normal template (headless or without preferences)	táto relácia nemá šablónu Normálne (bez rozhrania alebo bez predvolieb)
 	this session has no Normal template (headless or without preferences): use "scope": "document"	táto relácia nemá šablónu Normálne (bez rozhrania alebo bez predvolieb): použite "scope": "document"
-	this SmartArt was made in another program: WordCraft shows it but can't edit it	tento objekt SmartArt bol vytvorený v inom programe: WordCraft ho zobrazí, ale nemôže ho upraviť
+	this SmartArt was made in another program: TuraWord shows it but can't edit it	tento objekt SmartArt bol vytvorený v inom programe: TuraWord ho zobrazí, ale nemôže ho upraviť
 	this text box is already linked: break the link first	toto textové pole je už prepojené: najprv zrušte prepojenie
 	Three	Tri
 	Through	Cez
@@ -2628,7 +2628,7 @@ preview	Title	Názov
 	Title Bar	Záhlavie okna
 	Title from the document properties	Názov z vlastností dokumentu
 	Title:	Názov:
-	To open Word documents with WordCraft by default: select one in Finder, choose File › Get Info, pick WordCraft under Open with, then click Change All.	Ak chcete otvárať dokumenty Wordu predvolene vo WordCrafte, vo Finderi vyberte dokument, zvoľte Súbor › Informácie, v časti Otvoriť pomocou vyberte WordCraft a potom kliknite na Zmeniť všetky.
+	To open Word documents with TuraWord by default: select one in Finder, choose File › Get Info, pick TuraWord under Open with, then click Change All.	Ak chcete otvárať dokumenty Wordu predvolene vo TuraWorde, vo Finderi vyberte dokument, zvoľte Súbor › Informácie, v časti Otvoriť pomocou vyberte TuraWord a potom kliknite na Zmeniť všetky.
 	To:	Do:
 	TOA Heading	Nadpis zoznamu právnych citácií
 	TOC Heading	Nadpis obsahu
@@ -2831,8 +2831,8 @@ preview	Title	Názov
 	Word XML Document (*.xml)	Dokument Word XML (*.xml)
 	WordArt	WordArt
 	WordArt Styles	Štýly WordArt
-	WordCraft	WordCraft
-	WordCraft is now the default app for Word documents.	WordCraft je teraz predvolenou aplikáciou pre dokumenty Wordu.
+	TuraWord	TuraWord
+	TuraWord is now the default app for Word documents.	TuraWord je teraz predvolenou aplikáciou pre dokumenty Wordu.
 	Words	Slová
 	Words only	Iba slová
 	Wrap Text	Obtekanie textu
@@ -2904,7 +2904,7 @@ preview	Title	Názov
 	Grammar built in	Gramatika je zabudovaná
 	Install spelling ({size})	Nainštalovať pravopis ({size})
 	Its dictionary couldn't be read: {reason}	Jeho slovník sa nepodarilo prečítať: {reason}
-	Downloading is off. Clicking Add a language… or Install turns it on: WordCraft then downloads language packs and fonts from GitHub.	Sťahovanie je vypnuté. Kliknutím na „Pridať jazyk…“ alebo „Nainštalovať“ sa zapne: WordCraft potom sťahuje jazykové balíky a písma z GitHubu.
+	Downloading is off. Clicking Add a language… or Install turns it on: TuraWord then downloads language packs and fonts from GitHub.	Sťahovanie je vypnuté. Kliknutím na „Pridať jazyk…“ alebo „Nainštalovať“ sa zapne: TuraWord potom sťahuje jazykové balíky a písma z GitHubu.
 	Search:	Hľadať:
 	Dutch, Nederlands or nl	Holandčina, Nederlands alebo nl
 	No languages to show yet.	Zatiaľ nie sú k dispozícii žiadne jazyky.

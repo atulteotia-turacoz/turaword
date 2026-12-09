@@ -3,7 +3,7 @@ name = "wordcraft-coauthor"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "WordCraft co-authoring: the sync protocol shared by client and server, WebSocket framing (RFC 6455), and the native client behind the engine's co-authoring link"
+description = "TuraWord co-authoring: the sync protocol shared by client and server, WebSocket framing (RFC 6455), and the native client behind the engine's co-authoring link"
 
 [lints]
 workspace = true

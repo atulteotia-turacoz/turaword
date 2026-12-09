@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Derive the WordCraft Nightly icon set from the committed stable renders.
+"""Derive the TuraWord Nightly icon set from the committed stable renders.
 
 The stable artwork is untouched: only the background contribution changes from the app's blue
 to the deeper Nightly background. Every pixel is decomposed in the stable drawing's three-colour
@@ -262,7 +262,7 @@ def derive():
         nightly_frames[size] = write_png(width, height, recolour(pixels))
     outputs["wordcraft-nightly.ico"] = write_ico(nightly_frames)
 
-    two_fifty_six = read_png((ICONS / "hicolor/256x256/apps/ai.storyteller.wordcraft.png").read_bytes())
+    two_fifty_six = read_png((ICONS / "hicolor/256x256/apps/com.turacoz.turaword.png").read_bytes())
     outputs["wordcraft-nightly.png"] = write_png(two_fifty_six[0], two_fifty_six[1], recolour(two_fifty_six[2]))
 
     master = read_png((ICONS / "wordcraft-macos-512.png").read_bytes())

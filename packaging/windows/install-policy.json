@@ -1,6 +1,6 @@
 {
   "id": "wordcraft",
-  "name": "WordCraft",
+  "name": "TuraWord",
   "upgradeCode": "075497F9-E861-45D0-9C7F-A74F8C34E6BA",
   "sources": [
     "wordcraft.wxs"
@@ -25,24 +25,24 @@
     [
       "-1",
       "Software\\RegisteredApplications",
-      "WordCraft",
-      "Software\\WordCraft\\Capabilities"
+      "TuraWord",
+      "Software\\TuraWord\\Capabilities"
     ],
     [
       "-1",
-      "Software\\WordCraft\\Capabilities",
+      "Software\\TuraWord\\Capabilities",
       "ApplicationName",
-      "WordCraft"
+      "TuraWord"
     ],
     [
       "-1",
-      "Software\\WordCraft\\Capabilities",
+      "Software\\TuraWord\\Capabilities",
       "ApplicationDescription",
       "Write and design documents; open and save Word files."
     ],
     [
       "-1",
-      "Software\\WordCraft\\Capabilities",
+      "Software\\TuraWord\\Capabilities",
       "ApplicationIcon",
       "\"[#WordcraftExe]\",0"
     ],
@@ -50,7 +50,7 @@
       "-1",
       "Software\\Classes\\Applications\\wordcraft.exe",
       "FriendlyAppName",
-      "WordCraft"
+      "TuraWord"
     ],
     [
       "-1",
@@ -60,14 +60,14 @@
     ],
     [
       "-1",
-      "Software\\Classes\\WordCraft.Document\\shell\\open\\command",
+      "Software\\Classes\\TuraWord.Document\\shell\\open\\command",
       "",
       "\"[#WordcraftExe]\" \"%1\""
     ],
     [
       "-1",
       "Software\\Classes\\.docx\\OpenWithProgids",
-      "WordCraft.Document",
+      "TuraWord.Document",
       ""
     ],
     [
@@ -78,20 +78,20 @@
     ],
     [
       "-1",
-      "Software\\WordCraft\\Capabilities\\FileAssociations",
+      "Software\\TuraWord\\Capabilities\\FileAssociations",
       ".docx",
-      "WordCraft.Document"
+      "TuraWord.Document"
     ],
     [
       "-1",
-      "Software\\Classes\\WordCraft.DocumentMacroEnabled\\shell\\open\\command",
+      "Software\\Classes\\TuraWord.DocumentMacroEnabled\\shell\\open\\command",
       "",
       "\"[#WordcraftExe]\" \"%1\""
     ],
     [
       "-1",
       "Software\\Classes\\.docm\\OpenWithProgids",
-      "WordCraft.DocumentMacroEnabled",
+      "TuraWord.DocumentMacroEnabled",
       ""
     ],
     [
@@ -102,20 +102,20 @@
     ],
     [
       "-1",
-      "Software\\WordCraft\\Capabilities\\FileAssociations",
+      "Software\\TuraWord\\Capabilities\\FileAssociations",
       ".docm",
-      "WordCraft.DocumentMacroEnabled"
+      "TuraWord.DocumentMacroEnabled"
     ],
     [
       "-1",
-      "Software\\Classes\\WordCraft.Template\\shell\\open\\command",
+      "Software\\Classes\\TuraWord.Template\\shell\\open\\command",
       "",
       "\"[#WordcraftExe]\" \"%1\""
     ],
     [
       "-1",
       "Software\\Classes\\.dotx\\OpenWithProgids",
-      "WordCraft.Template",
+      "TuraWord.Template",
       ""
     ],
     [
@@ -126,20 +126,20 @@
     ],
     [
       "-1",
-      "Software\\WordCraft\\Capabilities\\FileAssociations",
+      "Software\\TuraWord\\Capabilities\\FileAssociations",
       ".dotx",
-      "WordCraft.Template"
+      "TuraWord.Template"
     ],
     [
       "-1",
-      "Software\\Classes\\WordCraft.TemplateMacroEnabled\\shell\\open\\command",
+      "Software\\Classes\\TuraWord.TemplateMacroEnabled\\shell\\open\\command",
       "",
       "\"[#WordcraftExe]\" \"%1\""
     ],
     [
       "-1",
       "Software\\Classes\\.dotm\\OpenWithProgids",
-      "WordCraft.TemplateMacroEnabled",
+      "TuraWord.TemplateMacroEnabled",
       ""
     ],
     [
@@ -150,20 +150,20 @@
     ],
     [
       "-1",
-      "Software\\WordCraft\\Capabilities\\FileAssociations",
+      "Software\\TuraWord\\Capabilities\\FileAssociations",
       ".dotm",
-      "WordCraft.TemplateMacroEnabled"
+      "TuraWord.TemplateMacroEnabled"
     ],
     [
       "-1",
-      "Software\\Classes\\WordCraft.LegacyDocument\\shell\\open\\command",
+      "Software\\Classes\\TuraWord.LegacyDocument\\shell\\open\\command",
       "",
       "\"[#WordcraftExe]\" \"%1\""
     ],
     [
       "-1",
       "Software\\Classes\\.doc\\OpenWithProgids",
-      "WordCraft.LegacyDocument",
+      "TuraWord.LegacyDocument",
       ""
     ],
     [
@@ -174,20 +174,20 @@
     ],
     [
       "-1",
-      "Software\\WordCraft\\Capabilities\\FileAssociations",
+      "Software\\TuraWord\\Capabilities\\FileAssociations",
       ".doc",
-      "WordCraft.LegacyDocument"
+      "TuraWord.LegacyDocument"
     ],
     [
       "-1",
-      "Software\\Classes\\WordCraft.LegacyTemplate\\shell\\open\\command",
+      "Software\\Classes\\TuraWord.LegacyTemplate\\shell\\open\\command",
       "",
       "\"[#WordcraftExe]\" \"%1\""
     ],
     [
       "-1",
       "Software\\Classes\\.dot\\OpenWithProgids",
-      "WordCraft.LegacyTemplate",
+      "TuraWord.LegacyTemplate",
       ""
     ],
     [
@@ -198,20 +198,20 @@
     ],
     [
       "-1",
-      "Software\\WordCraft\\Capabilities\\FileAssociations",
+      "Software\\TuraWord\\Capabilities\\FileAssociations",
       ".dot",
-      "WordCraft.LegacyTemplate"
+      "TuraWord.LegacyTemplate"
     ],
     [
       "-1",
-      "Software\\Classes\\WordCraft.RichText\\shell\\open\\command",
+      "Software\\Classes\\TuraWord.RichText\\shell\\open\\command",
       "",
       "\"[#WordcraftExe]\" \"%1\""
     ],
     [
       "-1",
       "Software\\Classes\\.rtf\\OpenWithProgids",
-      "WordCraft.RichText",
+      "TuraWord.RichText",
       ""
     ],
     [
@@ -222,20 +222,20 @@
     ],
     [
       "-1",
-      "Software\\WordCraft\\Capabilities\\FileAssociations",
+      "Software\\TuraWord\\Capabilities\\FileAssociations",
       ".rtf",
-      "WordCraft.RichText"
+      "TuraWord.RichText"
     ],
     [
       "-1",
-      "Software\\Classes\\WordCraft.OpenDocumentText\\shell\\open\\command",
+      "Software\\Classes\\TuraWord.OpenDocumentText\\shell\\open\\command",
       "",
       "\"[#WordcraftExe]\" \"%1\""
     ],
     [
       "-1",
       "Software\\Classes\\.odt\\OpenWithProgids",
-      "WordCraft.OpenDocumentText",
+      "TuraWord.OpenDocumentText",
       ""
     ],
     [
@@ -246,20 +246,20 @@
     ],
     [
       "-1",
-      "Software\\WordCraft\\Capabilities\\FileAssociations",
+      "Software\\TuraWord\\Capabilities\\FileAssociations",
       ".odt",
-      "WordCraft.OpenDocumentText"
+      "TuraWord.OpenDocumentText"
     ],
     [
       "-1",
-      "Software\\Classes\\WordCraft.Markdown\\shell\\open\\command",
+      "Software\\Classes\\TuraWord.Markdown\\shell\\open\\command",
       "",
       "\"[#WordcraftExe]\" \"%1\""
     ],
     [
       "-1",
       "Software\\Classes\\.md\\OpenWithProgids",
-      "WordCraft.Markdown",
+      "TuraWord.Markdown",
       ""
     ],
     [
@@ -270,14 +270,14 @@
     ],
     [
       "-1",
-      "Software\\Classes\\WordCraft.PlainText\\shell\\open\\command",
+      "Software\\Classes\\TuraWord.PlainText\\shell\\open\\command",
       "",
       "\"[#WordcraftExe]\" \"%1\""
     ],
     [
       "-1",
       "Software\\Classes\\.txt\\OpenWithProgids",
-      "WordCraft.PlainText",
+      "TuraWord.PlainText",
       ""
     ],
     [

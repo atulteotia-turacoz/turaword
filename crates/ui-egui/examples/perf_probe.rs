@@ -1,4 +1,4 @@
-//! Responsiveness and memory probe: runs the real WordCraft UI headless (like `ui_shot`, without a
+//! Responsiveness and memory probe: runs the real TuraWord UI headless (like `ui_shot`, without a
 //! window or focus), opens a document (or generates a `--synthetic` workload), and times the frames
 //! that handle idle rendering, typing, edit/undo bursts, scrolling, zooming, ribbon tabs, and
 //! window resizes. Prints numbers only (JSON), never document text.

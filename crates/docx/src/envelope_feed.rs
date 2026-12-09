@@ -1,6 +1,6 @@
 //! Envelope Options › Printing Options (how envelopes go into the printer) in a DOCX custom XML part.
 //!
-//! Word keeps the feed with the printer, not in the document, so a `.docx` has no element for it; WordCraft keeps it
+//! Word keeps the feed with the printer, not in the document, so a `.docx` has no element for it; TuraWord keeps it
 //! in its own namespaced store, as it does the Fit One Page budget ([`crate::fit`]), so it can never be mistaken for a
 //! user's data.
 

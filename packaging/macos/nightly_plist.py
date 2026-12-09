@@ -17,7 +17,7 @@ from nightly_paths import OwnedBuildRoot
 
 MAX_TEMPLATE_BYTES = 256 * 1024
 
-IDENTIFIER = "ai.storyteller.wordcraft.nightly"
+IDENTIFIER = "com.turacoz.turaword.nightly"
 ASSOCIATIONS = ("CFBundleDocumentTypes", "CFBundleURLTypes", "UTExportedTypeDeclarations", "UTImportedTypeDeclarations")
 VERSION = re.compile(r"([0-9]+\.[0-9]+\.[0-9]+)-nightly\.([0-9]{8})\.[0-9]+\.[0-9]+\.g([0-9a-f]{12})\Z")
 
@@ -33,15 +33,15 @@ def render(template: bytes, version: str, commit: str) -> bytes:
     for key in ASSOCIATIONS:
         data.pop(key, None)
     data.update(
-        CFBundleDisplayName="WordCraft Nightly",
-        CFBundleName="WordCraft Nightly",
+        CFBundleDisplayName="TuraWord Nightly",
+        CFBundleName="TuraWord Nightly",
         CFBundleIdentifier=IDENTIFIER,
-        CFBundleExecutable="WordCraft",
+        CFBundleExecutable="TuraWord",
         CFBundleIconFile="wordcraft-nightly",
         CFBundleShortVersionString=match[1],
         CFBundleVersion=match[1],
-        WordCraftVersion=version,
-        WordCraftBuildCommit=commit,
+        TuraWordVersion=version,
+        TuraWordBuildCommit=commit,
     )
     return plistlib.dumps(data, fmt=plistlib.FMT_XML, sort_keys=False)
 

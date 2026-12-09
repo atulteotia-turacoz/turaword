@@ -302,7 +302,7 @@ fn resources_read_without_a_uri_is_not_found() {
 }
 
 /// Difference 3 (accepted): the shared core serves `prompts/list` (empty) where the old server
-/// said "method not found"; WordCraft has no prompts, and `prompts/get` stays not found.
+/// said "method not found"; TuraWord has no prompts, and `prompts/get` stays not found.
 #[test]
 fn prompts_list_is_empty_and_prompts_get_is_not_found() {
     let mut new = Server::new(Box::new(Headless::default()));

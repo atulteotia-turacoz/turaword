@@ -1,7 +1,7 @@
 # Co-authoring server: running it, the protocol, and what is MVP
 
-Several people can edit one WordCraft document at the same time through a co-authoring server.
-WordCraft ships a small reference server, `wordcraft-coauthor-server` (`apps/wordcraft-coauthor-server`),
+Several people can edit one TuraWord document at the same time through a co-authoring server.
+TuraWord ships a small reference server, `wordcraft-coauthor-server` (`apps/wordcraft-coauthor-server`),
 and a client in the desktop app and `wordcraft-cli` (`crates/coauthor`). This guide says how to run the
 server, how to put it behind TLS, what goes over the wire, and what this first version does not do.
 
@@ -15,7 +15,7 @@ server, how to put it behind TLS, what goes over the wire, and what this first v
   session keeps beside the body (`crates/engine/src/coauthor/sync.rs`); the document model itself has no
   paragraph ids. Ids are `<client id>.<n>`, so two clients never make the same one.
 * **Operations** are `insert` (a new block after another), `delete` and `replace` (the block's whole
-  content and formatting). After every command WordCraft compares the body with what it last sent and
+  content and formatting). After every command TuraWord compares the body with what it last sent and
   turns the difference into operations (`coauthor/diff.rs`). Enter in the middle of a paragraph keeps
   the paragraph's id on the first half and inserts the second; merging two paragraphs replaces the first
   and deletes the second.
@@ -25,7 +25,7 @@ server, how to put it behind TLS, what goes over the wire, and what this first v
   by the same rules the server applies them with. So once nothing is pending, every copy is the server's.
 * **Conflicts: the later operation wins.** When two people change the same block at once, the one the
   server receives second replaces the first. The server tells the author whose edit was replaced
-  (`overwritten`), and WordCraft shows it in the status bar and announces it to screen readers. A change to
+  (`overwritten`), and TuraWord shows it in the status bar and announces it to screen readers. A change to
   a block someone else deleted is dropped, and its author is told.
 * **Undo stays yours.** Remote changes are not undo steps. They are also applied to the undo steps that still
   hold the blocks they change, so Undo takes back only your own edits and never someone else's.
@@ -46,7 +46,7 @@ head -c 32 /dev/urandom | base64 > secret.txt
 ./target/release/wordcraft-coauthor-server --listen 127.0.0.1:8787 --data-dir ./rooms --secret-file secret.txt
 ```
 
-Then in WordCraft: File › Share › Co-author on a Server…, address `ws://127.0.0.1:8787/`, the secret as the
+Then in TuraWord: File › Share › Co-author on a Server…, address `ws://127.0.0.1:8787/`, the secret as the
 token, and any document id (`team-notes`). Plain `ws://` is accepted only to this computer; anything else
 must be `wss://` (section 4).
 
@@ -90,7 +90,7 @@ the file's, not the one the person typed, so people can't pass as each other; wi
 who has it can pick any name.
 
 **Storage.** One folder per document id under `data_dir`: `snapshot.json` (the document at one revision:
-the non-body parts as WordCraft's native JSON, the blocks by id, and the bookkeeping for placing inserts
+the non-body parts as TuraWord's native JSON, the blocks by id, and the bookkeeping for placing inserts
 and recognising resent operations) and `ops.jsonl` (each operation after the snapshot, one line each,
 synced to disk before it is acknowledged). Every `snapshot_every` operations a new snapshot is written to a
 temporary file, renamed over the old one, and the log is emptied. Back up the folder like any other data
@@ -106,7 +106,7 @@ document content or tokens.
 ```ini
 # /etc/systemd/system/wordcraft-coauthor.service
 [Unit]
-Description=WordCraft co-authoring server
+Description=TuraWord co-authoring server
 After=network-online.target
 Wants=network-online.target
 
@@ -136,7 +136,7 @@ journalctl -u wordcraft-coauthor -f
 
 ## 4. Behind nginx with TLS
 
-The reference server speaks plain WebSocket; the proxy does TLS. WordCraft connects with `wss://`, checking
+The reference server speaks plain WebSocket; the proxy does TLS. TuraWord connects with `wss://`, checking
 the certificate against the usual public roots (Mozilla's list), so use a real certificate
 (Let's Encrypt).
 
@@ -176,7 +176,7 @@ People then connect to `wss://docs.example.com/v1/docs`. The server accepts any 
 
 WebSocket (RFC 6455) text messages, one JSON object each, told apart by `type`. Why WebSocket rather than
 JSON lines over TCP: it goes through ordinary HTTPS proxies (nginx, Caddy, load balancers) with no special
-setup, and a browser can speak it, so the web build can join later. The framing is WordCraft's own small
+setup, and a browser can speak it, so the web build can join later. The framing is TuraWord's own small
 implementation (`crates/coauthor/src/ws.rs`; no WebSocket library), with SHA-1 and Base64 for the handshake.
 It handles text and binary messages, fragmentation, ping, pong and close; it offers no extensions
 (no compression). Every frame's length is checked against the 32 MiB cap before any of it is kept; reserved
@@ -184,7 +184,7 @@ bits, unknown opcodes, long or fragmented control frames, unmasked client frames
 are protocol errors and close the connection.
 
 An operation is `{"kind": "insert", "id", "after": id|null, "block"}`, `{"kind": "delete", "id"}` or
-`{"kind": "replace", "id", "block"}`. `block` is a WordCraft block in its native JSON (a paragraph with
+`{"kind": "replace", "id", "block"}`. `block` is a TuraWord block in its native JSON (a paragraph with
 `text`, `runs`, `props`…, or a table). Ids are 1–64 of `A–Z a–z 0–9 . - _ :`.
 
 ### Client → server
@@ -221,12 +221,12 @@ are queued and sent the same way.
 
 ## 6. Security
 
-* Use `wss://` through a proxy with a real certificate. WordCraft refuses `ws://` except to this computer,
+* Use `wss://` through a proxy with a real certificate. TuraWord refuses `ws://` except to this computer,
   because the token and the document would cross the network in the clear.
 * Prefer a token file over a shared secret: names then come from the server. Tokens and secrets are
-  compared in constant time and never logged. WordCraft keeps the token in memory only while connected.
+  compared in constant time and never logged. TuraWord keeps the token in memory only while connected.
 * Every message is treated as hostile: sizes are capped, ids checked, and every block must read as a
-  WordCraft block before it is stored or sent on. A client too slow to keep up is disconnected rather than
+  TuraWord block before it is stored or sent on. A client too slow to keep up is disconnected rather than
   sent a partial stream.
 * Report security problems through the repository's private security advisory, never in a public issue.
 
@@ -248,7 +248,7 @@ are queued and sent the same way.
 ### The production path
 
 * **Identity: OIDC and JWT.** People sign in with your identity provider (Keycloak, Authentik, Entra ID,
-  Google Workspace, Okta) using the authorization-code flow with PKCE in the system browser; WordCraft sends
+  Google Workspace, Okta) using the authorization-code flow with PKCE in the system browser; TuraWord sends
   the access token (a JWT) as the `join` token. The server checks its signature against the provider's
   published keys (JWKS) and `iss`, `aud`, `exp` and `nbf`, takes `sub` as the user id and `name` as the
   display name, checks an access list for the document, and closes connections whose access is revoked.

@@ -3,7 +3,7 @@
 //! A clipboard holding just a picture (a screenshot, a browser's Copy Image) or a copied picture
 //! file pastes nothing through egui's text-only paste. The picture is read through the installed
 //! clipboard, whose reads are bounded by its limits (the clipboard comes from other programs);
-//! this module keeps WordCraft's own rules for copied files and inserts the result with
+//! this module keeps TuraWord's own rules for copied files and inserts the result with
 //! `insert.picture`, one undoable step like any inserted picture.
 
 use std::path::{Path, PathBuf};

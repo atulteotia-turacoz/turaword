@@ -1,4 +1,4 @@
-# বাংলা (bn) interface catalog for WordCraft.
+# বাংলা (bn) interface catalog for TuraWord.
 # Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
 #   context  usually empty. `@plural`, `@id` and `@msg` mean something to the apps; any other
 #            word is a label that tells apart two meanings of the same English.
@@ -56,7 +56,7 @@
 #	a, b, c, …	
 #	AaBbCcDd	
 #	AaBbYyZz	
-	About WordCraft	ওয়ার্ডক্রাফট সম্পর্কে
+	About TuraWord	ওয়ার্ডক্রাফট সম্পর্কে
 	Above Chart	চার্টের উপরে
 	Above the item	আইটেমের উপরে
 	Above/below	উপরে/নিচে
@@ -118,7 +118,7 @@
 	Advanced Properties…	উন্নত বৈশিষ্ট্য…
 	After:	পরে:
 	Agents	এজেন্ট
-#	Agents connected to WordCraft can show you messages through the Assistant. Muted, they're told you'd rather not.	
+#	Agents connected to TuraWord can show you messages through the Assistant. Muted, they're told you'd rather not.	
 #	Ah, Latin. The language of deadlines.	
 #	Ah, the editing phase. My favourite. Very decisive.	
 	Align Bottom Center	নিচের মাঝে
@@ -221,7 +221,7 @@ numerals	Arabic	আরবি
 #	Automatically Update Document Styles	
 #	Automatically update document styles	
 #	AutoSave	
-#	AutoSave documents you have saved in WordCraft	
+#	AutoSave documents you have saved in TuraWord	
 #	AutoSave failed: {error}. Save the document to turn AutoSave back on.	
 #	AutoSave isn't available in the browser: it can't write to your files. Save downloads a copy.	
 #	AutoSave only keeps .docx, .odt and .rtf files; {name} can't keep all formatting. Save as .docx to turn on AutoSave.	
@@ -296,7 +296,7 @@ numerals	Arabic	আরবি
 #	Breve	
 #	Brighter +20%	
 #	Brightness, contrast and sharpness	
-#	Browse in WordCraft…	
+#	Browse in TuraWord…	
 #	Building Block Gallery Content Control	
 #	Built-In	
 	Built-in style	বিল্ট-ইন শৈলী
@@ -512,7 +512,7 @@ numerals	Arabic	আরবি
 #	Cosine Function	
 #	Cotangent Function	
 #	Couldn't download {name}: {error}	
-#	Couldn't make WordCraft the default: {error}	
+#	Couldn't make TuraWord the default: {error}	
 #	Couldn't open {path}: {error}	
 #	Couldn't save {name}, so it is still open and nothing was lost: {error}	
 #	Count by:	
@@ -1011,7 +1011,7 @@ numerals	Hindi	হিন্দি
 #	Immersive\nReader	
 #	Imported 1 source	
 #	Imported {n} sources	
-#	In Default apps, choose WordCraft for the document types you want it to open.	
+#	In Default apps, choose TuraWord for the document types you want it to open.	
 #	In equations, typing a name after a backslash replaces it with its symbol.	
 #	In Front of Text	
 #	In Line with Text	
@@ -1135,7 +1135,7 @@ numerals	Hindi	হিন্দি
 #	Keep lines together	
 #	Keep me around	
 #	Keep Text Only	
-#	Keep the password somewhere safe: without it nobody, WordCraft included, can open the document. Leave both boxes empty to remove the password.	
+#	Keep the password somewhere safe: without it nobody, TuraWord included, can open the document. Leave both boxes empty to remove the password.	
 	Keep with Next	পরবর্তীতে সাথে রাখুন
 #	Keep with next	
 #	Keeps the fonts and formatting of the copied text.	
@@ -1270,7 +1270,7 @@ template	Letter	চিঠি
 #	Mail Merge	
 #	Mailings	
 #	Main entry:	
-#	Make WordCraft the default for Word documents…	
+#	Make TuraWord the default for Word documents…	
 #	Makes the ribbon, menus and dialogs larger or smaller. Auto follows your system's display scaling; 100% is one screen pixel per point. Document zoom is separate.	
 #	Manage Sources	
 #	Manage Styles	
@@ -1313,7 +1313,7 @@ template	Letter	চিঠি
 #	Mirror indents	
 #	Mirror margins	
 #	Mirrored	
-#	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.	
+#	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the TuraWord contributors.	
 #	MLA	
 #	mm	
 #	Moderate	
@@ -1371,8 +1371,8 @@ template	Letter	চিঠি
 #	New documents will use this page setup.	
 #	New documents will use this paragraph formatting.	
 #	New documents will use this style.	
-#	New documents will use WordCraft's built-in formatting.	
-#	New documents will use WordCraft's built-in formatting. Your saved defaults can't be recovered. Reset?	
+#	New documents will use TuraWord's built-in formatting.	
+#	New documents will use TuraWord's built-in formatting. Your saved defaults can't be recovered. Reset?	
 #	New Drawing Canvas	
 #	New Entry	
 #	New Label	
@@ -1422,7 +1422,7 @@ template	Letter	চিঠি
 #	No Soft Edges	
 #	No sources yet.	
 #	No Spacing	
-#	No spelling dictionary for {language} is installed, so it isn't checked. WordCraft looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	
+#	No spelling dictionary for {language} is installed, so it isn't checked. TuraWord looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	
 #	No templates match your search.	
 #	No Transform	
 #	No words yet. Add to Dictionary on a misspelled word puts it here.	
@@ -1491,7 +1491,7 @@ template	Letter	চিঠি
 #	Offset: Top Right	
 #	Old menu keys: Alt, {keys}. Keep typing, or press Esc to cancel.	
 #	On: the caret glides to its new place when you type or use the arrow keys, and its blink fades. Off: it jumps and blinks on and off.	
-#	On: WordCraft opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	
+#	On: TuraWord opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	
 #	One	
 #	One half	
 #	One label per recipient	
@@ -1509,11 +1509,11 @@ template	Letter	চিঠি
 #	Only web (http, https) and email (mailto) links can be followed	
 #spacing	Open	
 #	Open a document first	
-#	Open a file with WordCraft's own browser when the system file dialog doesn't appear.	
+#	Open a file with TuraWord's own browser when the system file dialog doesn't appear.	
 #	OpenDocument Text (*.odt)	
 #	Opening print dialog…	
-#	Opens .docx, .doc, .rtf and .odt files and Word templates with WordCraft from now on.	
-#	Opens Settings › Default apps, where you choose WordCraft for .docx and the other document types.	
+#	Opens .docx, .doc, .rtf and .odt files and Word templates with TuraWord from now on.	
+#	Opens Settings › Default apps, where you choose TuraWord for .docx and the other document types.	
 #	Operator	
 #	Operator Structures	
 #	Operators	
@@ -1785,7 +1785,7 @@ template	Letter	চিঠি
 #	Replay	
 #	Research	
 #	Researcher	
-#	Researcher needs an online service; WordCraft keeps your documents offline.	
+#	Researcher needs an online service; TuraWord keeps your documents offline.	
 #	Reset All…	
 #	Reset Character Formatting	
 #	Reset Crop	
@@ -2001,7 +2001,7 @@ template	Letter	চিঠি
 #	Show the equation on a line of its own	
 #	Show the mini toolbar when text is selected	
 #	Show the ribbon	
-#	Show the Start screen when WordCraft starts	
+#	Show the Start screen when TuraWord starts	
 #	Show the tips you asked not to see again.	
 #	Show/Hide ¶	
 #	Show/Hide ¶ (Ctrl+Shift+8) shows the spaces, tabs and breaks hiding in your text.	
@@ -2068,7 +2068,7 @@ template	Letter	চিঠি
 #	Sort by:	
 #	Sort order:	
 #	Sort Recipients	
-#	Source code: github.com/storytold/wordcraft	
+#	Source code: github.com/atulteotia-turacoz/wordcraft	
 #	Source Manager	
 #	Source type:	
 #	Sources in this document:	
@@ -2236,7 +2236,7 @@ template	Letter	চিঠি
 #	The margins don't fit on a page this size; make the margins smaller first.	
 #	The measurement must be between {min} and {max}.	
 #	The new style takes the formatting of the current paragraph.	
-#	The Normal template couldn't be read, so this document uses WordCraft's built-in formatting.	
+#	The Normal template couldn't be read, so this document uses TuraWord's built-in formatting.	
 #	The number must be a divisor of {max}.	
 #	The number must be between 1 and {max}.	
 #	the paragraph is empty	
@@ -2248,7 +2248,7 @@ template	Letter	চিঠি
 #	The spelling and grammar check is complete.	
 #	The spelling dictionary for {language} couldn't be read, so it isn't checked. File: {file}. Reason: {reason}	
 #	the Spike is empty	
-#	The system file dialog isn't available, so WordCraft shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	
+#	The system file dialog isn't available, so TuraWord shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	
 #	The text at the insertion point is marked Do not check spelling or grammar.	
 #	The time right now	
 #	Theme Colors	
@@ -2268,7 +2268,7 @@ template	Letter	চিঠি
 #	Thick Frame	
 #	Thin	
 #	This cannot be undone. Your original file stays unchanged.	
-#	this chart was made in another program: WordCraft shows it but can't edit it	
+#	this chart was made in another program: TuraWord shows it but can't edit it	
 #	This document	
 #	This document only?	
 #	This field has no options.	
@@ -2281,7 +2281,7 @@ template	Letter	চিঠি
 #	This section	
 #	this session has no Normal template (headless or without preferences)	
 #	this session has no Normal template (headless or without preferences): use "scope": "document"	
-#	this SmartArt was made in another program: WordCraft shows it but can't edit it	
+#	this SmartArt was made in another program: TuraWord shows it but can't edit it	
 #	this text box is already linked: break the link first	
 #	Three	
 #	Through	
@@ -2293,7 +2293,7 @@ preview	Title	শিরোনাম
 #	Title Bar	
 #	Title from the document properties	
 #	Title:	
-#	To open Word documents with WordCraft by default: select one in Finder, choose File › Get Info, pick WordCraft under Open with, then click Change All.	
+#	To open Word documents with TuraWord by default: select one in Finder, choose File › Get Info, pick TuraWord under Open with, then click Change All.	
 #	To:	
 #	TOA Heading	
 #	TOC Heading	
@@ -2459,8 +2459,8 @@ preview	Title	শিরোনাম
 #	Word XML Document (*.xml)	
 #	WordArt	
 #	WordArt Styles	
-#	WordCraft	
-#	WordCraft is now the default app for Word documents.	
+#	TuraWord	
+#	TuraWord is now the default app for Word documents.	
 #	Words only	
 	Wrap Text	টেক্সট মোড়ানো
 #	Wrap Text Sides	
@@ -2501,7 +2501,7 @@ preview	Title	শিরোনাম
 #	{language} (no dictionary)	
 #	{language} is now the document's default language.	
 #	{language}: no dictionary found	
-#	{language}: WordCraft doesn't check spelling or grammar in this language yet.	
+#	{language}: TuraWord doesn't check spelling or grammar in this language yet.	
 #	{language}: {file}	
 #	{language}: {file} (unreadable: {reason})	
 #	{names} and {n} more	
@@ -2541,7 +2541,7 @@ preview	Title	শিরোনাম
 	Grammar built in	ব্যাকরণ অন্তর্নির্মিত
 	Install spelling ({size})	বানান ইনস্টল করুন ({size})
 	Its dictionary couldn't be read: {reason}	এর অভিধান পড়া যায়নি: {reason}
-	Downloading is off. Clicking Add a language… or Install turns it on: WordCraft then downloads language packs and fonts from GitHub.	ডাউনলোড বন্ধ আছে। একটি ভাষা যোগ করুন… বা ইনস্টল করুন ক্লিক করলে এটি চালু হয়: তখন WordCraft GitHub থেকে ভাষা প্যাক ও ফন্ট ডাউনলোড করে।
+	Downloading is off. Clicking Add a language… or Install turns it on: TuraWord then downloads language packs and fonts from GitHub.	ডাউনলোড বন্ধ আছে। একটি ভাষা যোগ করুন… বা ইনস্টল করুন ক্লিক করলে এটি চালু হয়: তখন TuraWord GitHub থেকে ভাষা প্যাক ও ফন্ট ডাউনলোড করে।
 	Search:	অনুসন্ধান:
 	Dutch, Nederlands or nl	ডাচ, Nederlands বা nl
 	No languages to show yet.	দেখানোর মতো কোনো ভাষা এখনও নেই।

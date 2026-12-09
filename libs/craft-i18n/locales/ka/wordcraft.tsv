@@ -1,4 +1,4 @@
-# ქართული (ka) interface catalog for WordCraft.
+# ქართული (ka) interface catalog for TuraWord.
 # Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
 #   context  usually empty. `@plural`, `@id` and `@msg` mean something to the apps; any other
 #            word is a label that tells apart two meanings of the same English.
@@ -60,7 +60,7 @@
 	AaBbCcDd	AaBbCc აბგდ
 	AaBbYyZz	AaBbYyZz აბგდ
 	About	პროგრამის შესახებ
-	About WordCraft	WordCraft-ის შესახებ
+	About TuraWord	TuraWord-ის შესახებ
 	Above Chart	დიაგრამის ზემოთ
 	Above the item	ელემენტის ზემოთ
 	Above/below	ზემოთ/ქვემოთ
@@ -128,7 +128,7 @@
 	Advanced Properties…	დამატებითი თვისებები…
 	After:	შემდეგ:
 	Agents	აგენტები
-	Agents connected to WordCraft can show you messages through the Assistant. Muted, they're told you'd rather not.	WordCraft-თან დაკავშირებულ აგენტებს ასისტენტის მეშვეობით შეუძლიათ შეტყობინებების ჩვენება. დადუმებისას მათ ეცნობებათ, რომ ეს არ გსურთ.
+	Agents connected to TuraWord can show you messages through the Assistant. Muted, they're told you'd rather not.	TuraWord-თან დაკავშირებულ აგენტებს ასისტენტის მეშვეობით შეუძლიათ შეტყობინებების ჩვენება. დადუმებისას მათ ეცნობებათ, რომ ეს არ გსურთ.
 	Ah, Latin. The language of deadlines.	აჰ, ლათინური. მკვდარი ენა — როგორც ჩაშლილი ვადები.
 	Ah, the editing phase. My favourite. Very decisive.	აჰ, რედაქტირების ეტაპი. ჩემი საყვარელი. ძალიან გადამწყვეტი.
 	Align	სწორება
@@ -257,7 +257,7 @@ numerals	Arabic	არაბული
 	Automatically Update Document Styles	დოკუმენტის სტილების ავტომატური განახლება
 	Automatically update document styles	დოკუმენტის სტილების ავტომატური განახლება
 	AutoSave	ავტოშენახვა
-	AutoSave documents you have saved in WordCraft	WordCraft-ში შენახული დოკუმენტების ავტოშენახვა
+	AutoSave documents you have saved in TuraWord	TuraWord-ში შენახული დოკუმენტების ავტოშენახვა
 	AutoSave failed: {error}. Save the document to turn AutoSave back on.	ავტოშენახვა ვერ მოხერხდა: {error}. ავტოშენახვის ხელახლა ჩასართავად შეინახეთ დოკუმენტი.
 	AutoSave isn't available in the browser: it can't write to your files. Save downloads a copy.	ბრაუზერში ავტოშენახვა მიუწვდომელია: ის თქვენს ფაილებში ვერ წერს. შენახვა ასლს ჩამოტვირთავს.
 	AutoSave only keeps .docx, .odt and .rtf files; {name} can't keep all formatting. Save as .docx to turn on AutoSave.	ავტოშენახვა მხოლოდ .docx, .odt და .rtf ფაილებს ინახავს; {name} მთელ ფორმატირებას ვერ შეინარჩუნებს. ავტოშენახვის ჩასართავად შეინახეთ .docx-ად.
@@ -343,7 +343,7 @@ numerals	Arabic	არაბული
 	Brighter +20%	უფრო ნათელი +20%
 	Brightness, contrast and sharpness	სიკაშკაშე, კონტრასტი და სიმკვეთრე
 	Bring Forward	წინ გადმოტანა
-	Browse in WordCraft…	WordCraft-ში დათვალიერება…
+	Browse in TuraWord…	TuraWord-ში დათვალიერება…
 	Browse…	არჩევა…
 	Building Block Gallery Content Control	სამშენებლო ბლოკების გალერეის შიგთავსის მართვის ელემენტი
 	Built-In	ჩაშენებული
@@ -600,7 +600,7 @@ numerals	Context	კონტექსტური
 	Cosine Function	კოსინუსის ფუნქცია
 	Cotangent Function	კოტანგენსის ფუნქცია
 	Couldn't download {name}: {error}	{name} ვერ ჩამოიტვირთა: {error}
-	Couldn't make WordCraft the default: {error}	WordCraft ნაგულისხმევ პროგრამად ვერ დაყენდა: {error}
+	Couldn't make TuraWord the default: {error}	TuraWord ნაგულისხმევ პროგრამად ვერ დაყენდა: {error}
 	Couldn't open {path}: {error}	{path} ვერ გაიხსნა: {error}
 	Couldn't save {name}, so it is still open and nothing was lost: {error}	{name} ვერ შეინახა, ამიტომ ის ისევ ღიაა და არაფერი დაკარგულა: {error}
 	Count by:	დანომვრის ბიჯი:
@@ -1202,7 +1202,7 @@ numerals	Hindi	ჰინდი
 	Imported 1 source	იმპორტირებული წყარო: 1
 	Imported {n} sources	იმპორტირებული წყარო: {n}
 	Import…	იმპორტი…
-	In Default apps, choose WordCraft for the document types you want it to open.	„ნაგულისხმევ აპებში“ აირჩიეთ WordCraft იმ დოკუმენტის ტიპებისთვის, რომლებიც მისით გინდათ გახსნათ.
+	In Default apps, choose TuraWord for the document types you want it to open.	„ნაგულისხმევ აპებში“ აირჩიეთ TuraWord იმ დოკუმენტის ტიპებისთვის, რომლებიც მისით გინდათ გახსნათ.
 	In equations, typing a name after a backslash replaces it with its symbol.	განტოლებებში უკუდახრილი ხაზის შემდეგ აკრეფილი სახელი მისი სიმბოლოთი იცვლება.
 	In Front of Text	ტექსტის წინ
 	In Line with Text	ტექსტთან ერთ ხაზზე
@@ -1342,7 +1342,7 @@ numerals	Hindi	ჰინდი
 	Keep lines together	სტრიქონების ერთად დატოვება
 	Keep me around	დარჩი
 	Keep Text Only	მხოლოდ ტექსტის დატოვება
-	Keep the password somewhere safe: without it nobody, WordCraft included, can open the document. Leave both boxes empty to remove the password.	პაროლი უსაფრთხო ადგილას შეინახეთ: მის გარეშე დოკუმენტს ვერავინ გახსნის, მათ შორის WordCraft-იც. პაროლის მოსახსნელად ორივე ველი ცარიელი დატოვეთ.
+	Keep the password somewhere safe: without it nobody, TuraWord included, can open the document. Leave both boxes empty to remove the password.	პაროლი უსაფრთხო ადგილას შეინახეთ: მის გარეშე დოკუმენტს ვერავინ გახსნის, მათ შორის TuraWord-იც. პაროლის მოსახსნელად ორივე ველი ცარიელი დატოვეთ.
 	Keep with Next	შემდეგთან ერთად
 	Keep with next	შემდეგთან ერთად
 	Keeps the fonts and formatting of the copied text.	ინარჩუნებს დაკოპირებული ტექსტის შრიფტებსა და ფორმატირებას.
@@ -1508,7 +1508,7 @@ template	Letter	წერილი
 	Mail Merge	წერილების შერწყმა
 	Mailings	დაგზავნა
 	Main entry:	ძირითადი ჩანაწერი:
-	Make WordCraft the default for Word documents…	WordCraft-ის დაყენება Word დოკუმენტების ნაგულისხმევ პროგრამად…
+	Make TuraWord the default for Word documents…	TuraWord-ის დაყენება Word დოკუმენტების ნაგულისხმევ პროგრამად…
 	Makes the ribbon, menus and dialogs larger or smaller. Auto follows your system's display scaling; 100% is one screen pixel per point. Document zoom is separate.	ზრდის ან ამცირებს ლენტს, მენიუებსა და ფანჯრებს. „ავტომატური“ მიჰყვება სისტემის ეკრანის მასშტაბირებას; 100% ნიშნავს ეკრანის ერთ პიქსელს ერთ პუნქტზე. დოკუმენტის მასშტაბი ცალკე იცვლება.
 	Manage Sources	წყაროების მართვა
 	Manage Styles	სტილების მართვა
@@ -1560,7 +1560,7 @@ template	Letter	წერილი
 	Mirror indents	სარკისებური შეწევები
 	Mirror margins	სარკისებური ველები
 	Mirrored	სარკისებური
-	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.	MIT OR Apache-2.0. საავტორო უფლება (c) 2026 ArtCraft Team და WordCraft-ის მონაწილეები.
+	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the TuraWord contributors.	MIT OR Apache-2.0. საავტორო უფლება (c) 2026 ArtCraft Team და TuraWord-ის მონაწილეები.
 	MLA	MLA
 	mm	მმ
 	Model	მოდელი
@@ -1629,8 +1629,8 @@ template	Letter	წერილი
 	New documents will use this page setup.	ახალი დოკუმენტები გვერდის ამ პარამეტრებს გამოიყენებს.
 	New documents will use this paragraph formatting.	ახალი დოკუმენტები აბზაცის ამ ფორმატირებას გამოიყენებს.
 	New documents will use this style.	ახალი დოკუმენტები ამ სტილს გამოიყენებს.
-	New documents will use WordCraft's built-in formatting.	ახალი დოკუმენტები WordCraft-ის ჩაშენებულ ფორმატირებას გამოიყენებს.
-	New documents will use WordCraft's built-in formatting. Your saved defaults can't be recovered. Reset?	ახალი დოკუმენტები WordCraft-ის ჩაშენებულ ფორმატირებას გამოიყენებს. შენახული ნაგულისხმევი პარამეტრების აღდგენა შეუძლებელი იქნება. ჩამოვყაროთ?
+	New documents will use TuraWord's built-in formatting.	ახალი დოკუმენტები TuraWord-ის ჩაშენებულ ფორმატირებას გამოიყენებს.
+	New documents will use TuraWord's built-in formatting. Your saved defaults can't be recovered. Reset?	ახალი დოკუმენტები TuraWord-ის ჩაშენებულ ფორმატირებას გამოიყენებს. შენახული ნაგულისხმევი პარამეტრების აღდგენა შეუძლებელი იქნება. ჩამოვყაროთ?
 	New Drawing Canvas	ახალი სახატავი ტილო
 	New Entry	ახალი ჩანაწერი
 	New from Template	შაბლონიდან შექმნა
@@ -1691,7 +1691,7 @@ template	Letter	წერილი
 	No Soft Edges	რბილი კიდეების გარეშე
 	No sources yet.	წყაროები ჯერ არ არის.
 	No Spacing	მჭიდრო
-	No spelling dictionary for {language} is installed, so it isn't checked. WordCraft looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	მართლწერის ლექსიკონი ({language}) დაყენებული არ არის, ამიტომ ტექსტი არ მოწმდება. WordCraft Hunspell-ის ლექსიკონს {name} ეძებს WORDCRAFT_DICTIONARIES საქაღალდეში და სისტემის ჩვეულებრივ მდებარეობებში.
+	No spelling dictionary for {language} is installed, so it isn't checked. TuraWord looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	მართლწერის ლექსიკონი ({language}) დაყენებული არ არის, ამიტომ ტექსტი არ მოწმდება. TuraWord Hunspell-ის ლექსიკონს {name} ეძებს WORDCRAFT_DICTIONARIES საქაღალდეში და სისტემის ჩვეულებრივ მდებარეობებში.
 	No templates match your search.	ძიების შესაბამისი შაბლონი არ მოიძებნა.
 	No Transform	გარდაქმნის გარეშე
 	No words yet. Add to Dictionary on a misspelled word puts it here.	სიტყვები ჯერ არ არის. შეცდომით დაწერილ სიტყვაზე „ლექსიკონში დამატება“ მას აქ დაამატებს.
@@ -1770,7 +1770,7 @@ template	Letter	წერილი
 	Omit	გამოტოვება
 	On	ჩართული
 	On: the caret glides to its new place when you type or use the arrow keys, and its blink fades. Off: it jumps and blinks on and off.	ჩართული: აკრეფისას ან ისრიანი კლავიშებით მოძრაობისას კურსორი ახალ ადგილას გადასრიალდება, მისი ციმციმი კი რბილად ქრება და ჩნდება. გამორთული: კურსორი გადახტება და ციმციმებს.
-	On: WordCraft opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	ჩართული: WordCraft იხსნება ფაილი › მთავარი გვერდზე, ცარიელი დოკუმენტით, შაბლონებითა და ბოლოს გახსნილი დოკუმენტებით. გამორთული: იხსნება ცარიელი დოკუმენტი.
+	On: TuraWord opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	ჩართული: TuraWord იხსნება ფაილი › მთავარი გვერდზე, ცარიელი დოკუმენტით, შაბლონებითა და ბოლოს გახსნილი დოკუმენტებით. გამორთული: იხსნება ცარიელი დოკუმენტი.
 	One	ერთი
 	One half	ერთი მეორედი
 	One label per recipient	თითო იარლიყი თითო მიმღებზე
@@ -1788,11 +1788,11 @@ template	Letter	წერილი
 	Only web (http, https) and email (mailto) links can be followed	გადასვლა შესაძლებელია მხოლოდ ვებ (http, https) და ელფოსტის (mailto) ბმულებზე
 	Open	გახსნა
 	Open a document first	ჯერ გახსენით დოკუმენტი
-	Open a file with WordCraft's own browser when the system file dialog doesn't appear.	ფაილის გახსნა WordCraft-ის საკუთარი ბრაუზერით, როცა სისტემის ფაილის ფანჯარა არ ჩნდება.
+	Open a file with TuraWord's own browser when the system file dialog doesn't appear.	ფაილის გახსნა TuraWord-ის საკუთარი ბრაუზერით, როცა სისტემის ფაილის ფანჯარა არ ჩნდება.
 	OpenDocument Text (*.odt)	OpenDocument ტექსტი (*.odt)
 	Opening print dialog…	ბეჭდვის ფანჯარა იხსნება…
-	Opens .docx, .doc, .rtf and .odt files and Word templates with WordCraft from now on.	ამიერიდან .docx, .doc, .rtf და .odt ფაილები და Word შაბლონები WordCraft-ით გაიხსნება.
-	Opens Settings › Default apps, where you choose WordCraft for .docx and the other document types.	ხსნის Settings › Default apps-ს, სადაც .docx-ისა და დოკუმენტის სხვა ტიპებისთვის WordCraft-ს აირჩევთ.
+	Opens .docx, .doc, .rtf and .odt files and Word templates with TuraWord from now on.	ამიერიდან .docx, .doc, .rtf და .odt ფაილები და Word შაბლონები TuraWord-ით გაიხსნება.
+	Opens Settings › Default apps, where you choose TuraWord for .docx and the other document types.	ხსნის Settings › Default apps-ს, სადაც .docx-ისა და დოკუმენტის სხვა ტიპებისთვის TuraWord-ს აირჩევთ.
 	Operator	ოპერატორი
 	Operator Structures	ოპერატორების სტრუქტურები
 	Operators	ოპერატორები
@@ -2112,7 +2112,7 @@ template	Letter	წერილი
 	Report	ანგარიში
 	Research	კვლევა
 	Researcher	მკვლევარი
-	Researcher needs an online service; WordCraft keeps your documents offline.	მკვლევარს ონლაინ სერვისი სჭირდება; WordCraft თქვენს დოკუმენტებს ოფლაინ ინახავს.
+	Researcher needs an online service; TuraWord keeps your documents offline.	მკვლევარს ონლაინ სერვისი სჭირდება; TuraWord თქვენს დოკუმენტებს ოფლაინ ინახავს.
 	Reset	ჩამოყრა
 	Reset All…	ყველაფრის ჩამოყრა…
 	Reset Character Formatting	სიმბოლოს ფორმატირების ჩამოყრა
@@ -2365,7 +2365,7 @@ template	Letter	წერილი
 	Show the equation on a line of its own	განტოლების ჩვენება ცალკე სტრიქონზე
 	Show the mini toolbar when text is selected	მინი-პანელის ჩვენება ტექსტის მონიშვნისას
 	Show the ribbon	ლენტის ჩვენება
-	Show the Start screen when WordCraft starts	საწყისი ეკრანის ჩვენება WordCraft-ის გაშვებისას
+	Show the Start screen when TuraWord starts	საწყისი ეკრანის ჩვენება TuraWord-ის გაშვებისას
 	Show the tips you asked not to see again.	კვლავ აჩვენებს რჩევებს, რომლებიც დამალეთ.
 	Show/Hide ¶	¶ ჩვენება/დამალვა
 	Show/Hide ¶ ({key}) shows the spaces, tabs and breaks hiding in your text.	„¶ ჩვენება/დამალვა“ ({key}) აჩვენებს თქვენს ტექსტში დამალულ სივრცეებს, ტაბულაციებს და გამყოფებს.
@@ -2438,7 +2438,7 @@ template	Letter	წერილი
 	Sort by:	სორტირება:
 	Sort order:	სორტირების წესი:
 	Sort Recipients	მიმღებთა სორტირება
-	Source code: github.com/storytold/wordcraft	საწყისი კოდი: github.com/storytold/wordcraft
+	Source code: github.com/atulteotia-turacoz/wordcraft	საწყისი კოდი: github.com/atulteotia-turacoz/wordcraft
 	Source Manager	წყაროების მართვა
 	Source type:	წყაროს ტიპი:
 	Sources in this document:	ამ დოკუმენტის წყაროები:
@@ -2642,7 +2642,7 @@ numerals	System	სისტემა
 	The measurement must be between {min} and {max}.	ზომა უნდა იყოს {min}–{max} შუალედში.
 	The new style takes the formatting of the current paragraph.	ახალი სტილი მიმდინარე აბზაცის ფორმატირებას იღებს.
 	The number must be a divisor of {max}.	რიცხვი უნდა იყოს {max}-ის გამყოფი.
-	The Normal template couldn't be read, so this document uses WordCraft's built-in formatting.	„ძირითადი“ შაბლონის წაკითხვა ვერ მოხერხდა, ამიტომ ეს დოკუმენტი WordCraft-ის ჩაშენებულ ფორმატირებას იყენებს.
+	The Normal template couldn't be read, so this document uses TuraWord's built-in formatting.	„ძირითადი“ შაბლონის წაკითხვა ვერ მოხერხდა, ამიტომ ეს დოკუმენტი TuraWord-ის ჩაშენებულ ფორმატირებას იყენებს.
 	The number must be between 1 and {max}.	რიცხვი უნდა იყოს 1–{max} შუალედში.
 	the paragraph is empty	აბზაცი ცარიელია
 	the paragraph starts with a space	აბზაცი ჰარით იწყება
@@ -2654,7 +2654,7 @@ numerals	System	სისტემა
 	The spelling and grammar check is complete.	მართლწერისა და გრამატიკის შემოწმება დასრულდა.
 	The spelling dictionary for {language} couldn't be read, so it isn't checked. File: {file}. Reason: {reason}	მართლწერის ლექსიკონი ({language}) ვერ იკითხება, ამიტომ ტექსტი არ მოწმდება. ფაილი: {file}. მიზეზი: {reason}
 	the Spike is empty	კრებული ცარიელია
-	The system file dialog isn't available, so WordCraft shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	სისტემის ფაილის ფანჯარა მიუწვდომელია, ამიტომ WordCraft საკუთარს აჩვენებს. სისტემის ფანჯრისთვის დააინსტალირეთ ფაილის არჩევის პორტალი (მაგალითად, xdg-desktop-portal-gtk) ან zenity.
+	The system file dialog isn't available, so TuraWord shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	სისტემის ფაილის ფანჯარა მიუწვდომელია, ამიტომ TuraWord საკუთარს აჩვენებს. სისტემის ფანჯრისთვის დააინსტალირეთ ფაილის არჩევის პორტალი (მაგალითად, xdg-desktop-portal-gtk) ან zenity.
 	The text at the insertion point is marked Do not check spelling or grammar.	კურსორთან მდებარე ტექსტი მონიშნულია, როგორც „მართლწერისა და გრამატიკის შემოწმების გარეშე“.
 	The time right now	მიმდინარე დრო
 	Theme Colors	თემის ფერები
@@ -2675,7 +2675,7 @@ numerals	System	სისტემა
 	Thickness	სისქე
 	Thin	თხელი
 	This cannot be undone. Your original file stays unchanged.	ამის დაბრუნება შეუძლებელია. თქვენი ორიგინალი ფაილი უცვლელი რჩება.
-	this chart was made in another program: WordCraft shows it but can't edit it	ეს დიაგრამა სხვა პროგრამაშია შექმნილი: WordCraft მას აჩვენებს, მაგრამ ვერ არედაქტირებს
+	this chart was made in another program: TuraWord shows it but can't edit it	ეს დიაგრამა სხვა პროგრამაშია შექმნილი: TuraWord მას აჩვენებს, მაგრამ ვერ არედაქტირებს
 	This document	ეს დოკუმენტი
 	This document has no bookmarks.	ამ დოკუმენტს სანიშნეები არ აქვს.
 	This document only?	მხოლოდ ეს დოკუმენტი?
@@ -2689,7 +2689,7 @@ numerals	System	სისტემა
 	This section	ეს სექცია
 	this session has no Normal template (headless or without preferences)	ამ სესიას „ძირითადი“ შაბლონი არ აქვს (ინტერფეისის ან პარამეტრების გარეშე)
 	this session has no Normal template (headless or without preferences): use "scope": "document"	ამ სესიას „ძირითადი“ შაბლონი არ აქვს (ინტერფეისის ან პარამეტრების გარეშე): გამოიყენეთ "scope": "document"
-	this SmartArt was made in another program: WordCraft shows it but can't edit it	ეს SmartArt სხვა პროგრამაშია შექმნილი: WordCraft მას აჩვენებს, მაგრამ ვერ არედაქტირებს
+	this SmartArt was made in another program: TuraWord shows it but can't edit it	ეს SmartArt სხვა პროგრამაშია შექმნილი: TuraWord მას აჩვენებს, მაგრამ ვერ არედაქტირებს
 	this text box is already linked: break the link first	ეს ტექსტური ბლოკი უკვე დაკავშირებულია: ჯერ გაწყვიტეთ ბმული
 	Three	სამი
 	Through	გამჭოლი
@@ -2702,7 +2702,7 @@ preview	Title	სათაური
 	Title Bar	სათაურის ზოლი
 	Title from the document properties	სათაური დოკუმენტის თვისებებიდან
 	Title:	სათაური:
-	To open Word documents with WordCraft by default: select one in Finder, choose File › Get Info, pick WordCraft under Open with, then click Change All.	Word დოკუმენტების WordCraft-ით ნაგულისხმევად გასახსნელად: Finder-ში მონიშნეთ ერთ-ერთი, აირჩიეთ File › Get Info, „Open with“-ში აირჩიეთ WordCraft და დაწკაპეთ Change All.
+	To open Word documents with TuraWord by default: select one in Finder, choose File › Get Info, pick TuraWord under Open with, then click Change All.	Word დოკუმენტების TuraWord-ით ნაგულისხმევად გასახსნელად: Finder-ში მონიშნეთ ერთ-ერთი, აირჩიეთ File › Get Info, „Open with“-ში აირჩიეთ TuraWord და დაწკაპეთ Change All.
 	To:	სადამდე:
 	TOA Heading	სამართლებრივი წყაროების სიის სათაური
 	TOC Heading	სარჩევის სათაური
@@ -2908,8 +2908,8 @@ preview	Title	სათაური
 	Word XML Document (*.xml)	Word XML დოკუმენტი (*.xml)
 	WordArt	WordArt
 	WordArt Styles	WordArt სტილები
-	WordCraft	WordCraft
-	WordCraft is now the default app for Word documents.	WordCraft ახლა Word დოკუმენტების ნაგულისხმევი პროგრამაა.
+	TuraWord	TuraWord
+	TuraWord is now the default app for Word documents.	TuraWord ახლა Word დოკუმენტების ნაგულისხმევი პროგრამაა.
 	Words	სიტყვები
 	Words only	მხოლოდ სიტყვები
 	Wrap Text	ტექსტით გარშემოვლება
@@ -2949,7 +2949,7 @@ preview	Title	სათაური
 	{language} (no dictionary)	{language} (ლექსიკონის გარეშე)
 	{language} is now the document's default language.	{language} ახლა დოკუმენტის ნაგულისხმევი ენაა.
 	{language}: no dictionary found	{language}: ლექსიკონი ვერ მოიძებნა
-	{language}: WordCraft doesn't check spelling or grammar in this language yet.	{language}: WordCraft ამ ენაზე მართლწერასა და გრამატიკას ჯერ არ ამოწმებს.
+	{language}: TuraWord doesn't check spelling or grammar in this language yet.	{language}: TuraWord ამ ენაზე მართლწერასა და გრამატიკას ჯერ არ ამოწმებს.
 	{language}: {file}	{language}: {file}
 	{language}: {file} (unreadable: {reason})	{language}: {file} (ვერ იკითხება: {reason})
 	{names} and {n} more	{names} და კიდევ {n}
@@ -2989,7 +2989,7 @@ preview	Title	სათაური
 	Grammar built in	გრამატიკა ჩაშენებულია
 	Install spelling ({size})	მართლწერის დაინსტალირება ({size})
 	Its dictionary couldn't be read: {reason}	მისი ლექსიკონის წაკითხვა ვერ მოხერხდა: {reason}
-	Downloading is off. Clicking Add a language… or Install turns it on: WordCraft then downloads language packs and fonts from GitHub.	ჩამოტვირთვა გამორთულია. „ენის დამატება…“ ან „დაინსტალირება“ დაწკაპუნებით ის ირთვება: მაშინ WordCraft GitHub-იდან ჩამოტვირთავს ენის პაკეტებსა და შრიფტებს.
+	Downloading is off. Clicking Add a language… or Install turns it on: TuraWord then downloads language packs and fonts from GitHub.	ჩამოტვირთვა გამორთულია. „ენის დამატება…“ ან „დაინსტალირება“ დაწკაპუნებით ის ირთვება: მაშინ TuraWord GitHub-იდან ჩამოტვირთავს ენის პაკეტებსა და შრიფტებს.
 	Search:	ძიება:
 	Dutch, Nederlands or nl	ნიდერლანდური, Nederlands ან nl
 	No languages to show yet.	ჩვენებისთვის ენები ჯერ არ არის.
@@ -3159,7 +3159,7 @@ spacing	Open	ფართო
 	Get the list of languages again	ენების სიის ხელახლა მიღება
 	Installed	დაინსტალირებულია
 	Install	დაინსტალირება
-	The spelling and hyphenation data WordCraft uses, and their licences.	მართლწერისა და დამარცვლის მონაცემები, რომლებსაც WordCraft იყენებს, და მათი ლიცენზიები.
+	The spelling and hyphenation data TuraWord uses, and their licences.	მართლწერისა და დამარცვლის მონაცემები, რომლებსაც TuraWord იყენებს, და მათი ლიცენზიები.
 	Spelling dictionaries and hyphenation for more languages. English is built in.	მართლწერის ლექსიკონები და დამარცვლა სხვა ენებისთვის. ინგლისური ჩაშენებულია.
 	The document or selection changed. Check again to continue.	დოკუმენტი ან მონიშნული შეიცვალა. გასაგრძელებლად ხელახლა შეამოწმეთ.
 	Not in Dictionary	ლექსიკონში არ არის

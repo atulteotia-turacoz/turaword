@@ -1,4 +1,4 @@
-# WordCraft: where to find the new features
+# TuraWord: where to find the new features
 
 This guide covers the features added in December 2026. For each one it says where it is in the ribbon, what to set up first, and what it doesn't do yet. Menu paths are written as Tab › Group › Button.
 
@@ -6,15 +6,15 @@ This guide covers the features added in December 2026. For each one it says wher
 
 | What | Where | When you need it |
 |---|---|---|
-| Screen recording permission (macOS) | System Settings › Privacy & Security › Screen & System Audio Recording: turn on WordCraft, then restart WordCraft | Before the first Screenshot |
+| Screen recording permission (macOS) | System Settings › Privacy & Security › Screen & System Audio Recording: turn on TuraWord, then restart TuraWord | Before the first Screenshot |
 | Add-in store address | Insert › Add-ins › Get Add-ins: type the address of your store, then pick Use This Store | Before installing add-ins from your server |
-| Installed add-ins folder | macOS: ~/Library/Application Support/WordCraft/add-ins/. Windows: %APPDATA%\WordCraft\add-ins\. Linux: ~/.config/wordcraft/add-ins/ | To see or copy add-ins by hand |
+| Installed add-ins folder | macOS: ~/Library/Application Support/TuraWord/add-ins/. Windows: %APPDATA%\TuraWord\add-ins\. Linux: ~/.config/wordcraft/add-ins/ | To see or copy add-ins by hand |
 | Your user name (used by Block Authors) | File › Options › General › User name | Before blocking paragraphs |
 | Interface unit (inches or centimetres) | File › Options › Advanced › Measurement units | Envelope and label sizes use it |
 
 ## 2. Add-ins: Translate, grammar checkers, pictures, handwriting
 
-WordCraft can hand work to add-ins: small programs, or web services on your own server. There is no WordCraft store. The store is a folder on your own web server.
+TuraWord can hand work to add-ins: small programs, or web services on your own server. There is no TuraWord store. The store is a folder on your own web server.
 
 | Feature | Where | Needs |
 |---|---|---|
@@ -29,8 +29,8 @@ WordCraft can hand work to add-ins: small programs, or web services on your own 
 How to set up your own store:
 
 1. Put index.json and the add-in zip files in one folder on any web server that serves HTTPS (nginx, Apache, Caddy, a storage bucket).
-2. In WordCraft open Insert › Add-ins › Get Add-ins, type the folder's address and pick Use This Store.
-3. Pick an add-in and Install. WordCraft shows the publisher and warns that the add-in runs code on this computer.
+2. In TuraWord open Insert › Add-ins › Get Add-ins, type the folder's address and pick Use This Store.
+3. Pick an add-in and Install. TuraWord shows the publisher and warns that the add-in runs code on this computer.
 
 The file formats and a small example add-in are in docs/addins.md. Plain http works only to this computer (127.0.0.1), for testing.
 
@@ -52,7 +52,7 @@ Not yet: no sandbox and no signature check on downloads. Ignore lasts until the 
 
 | Feature | Where | How it works | Not yet |
 |---|---|---|---|
-| Dictate | Home › Voice › Dictate | Pick Transcribe an Audio File… and choose a WAV recording (16-bit PCM, mono or stereo, at most 32 MB). A speech add-in turns it into text, which goes in at the caret; Undo takes it out | Live dictation from the microphone: WordCraft has no microphone support yet. Needs a speech add-in |
+| Dictate | Home › Voice › Dictate | Pick Transcribe an Audio File… and choose a WAV recording (16-bit PCM, mono or stereo, at most 32 MB). A speech add-in turns it into text, which goes in at the caret; Undo takes it out | Live dictation from the microphone: TuraWord has no microphone support yet. Needs a speech add-in |
 | Asian Layout | Home › Paragraph › Asian Layout | Combine Characters, Two Lines in One, Fit Text (select text, Fit Text…, type the width in points; Remove takes it off), Character Scaling | Fit Text shows no current text width |
 | Set Default Paste | Home › Clipboard › Paste menu › Set Default Paste | Choose what Ctrl+V keeps, from this document and from other programs | Picture placement, style conflicts |
 | Selection Pane | Home › Editing › Select › Selection Pane, or Layout › Arrange › Selection Pane | Select, hide or show objects, listed topmost first. Double-click or F2 to rename; names are saved in .docx. Bring Forward and Send Backward change the stacking order, in the body and inside table cells, headers, footers and text boxes | The pane lists body objects only. An object in a table cell stacks with the other objects of its cell, not with the body's objects around the table |
@@ -107,7 +107,7 @@ The order is saved in .docx.
 
 ## 11. Co-authoring on a server
 
-Several people can edit one document at the same time through a co-authoring server that you run. WordCraft comes with a small reference server, `wordcraft-coauthor-server`; docs/coauthoring-server.md says how to build it, run it and put it behind nginx with TLS.
+Several people can edit one document at the same time through a co-authoring server that you run. TuraWord comes with a small reference server, `wordcraft-coauthor-server`; docs/coauthoring-server.md says how to build it, run it and put it behind nginx with TLS.
 
 | Feature | Where | How it works | Not yet |
 |---|---|---|---|

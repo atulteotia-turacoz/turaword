@@ -5,13 +5,13 @@
 #   nightly-verify.sh --input /abs/wordcraft-<version>-macos-aarch64-nightly.zip --expect signed [--team ID]
 #   nightly-verify.sh --input /abs/wordcraft-<version>-macos-aarch64-nightly.zip --expect unsigned
 #
-# Both: the archive holds only the GUI-only Nightly bundle with the exact WordCraftVersion, unpacked
+# Both: the archive holds only the GUI-only Nightly bundle with the exact TuraWordVersion, unpacked
 # without extended attributes. `signed` (the feed artifact): Developer ID of the team (--team, else
 # NIGHTLY_APPLE_TEAM_ID), hardened runtime, secure timestamp, stapled ticket, Gatekeeper accepts it as
 # notarized. `unsigned` (nightly.sh's compile output, e.g. pull-request CI) checks no signature.
 # Last, the bundle's GUI answers its version query with an empty environment, both plainly and in the
 # Launcher's form `--launch-profile nightly-v1 --profile-root <fresh dir> --version` (the shared producer
-# smoke): each must exit 0 within 15 seconds, print exactly `WordCraft <version> (nightly-v1)` and
+# smoke): each must exit 0 within 15 seconds, print exactly `TuraWord <version> (nightly-v1)` and
 # write nothing to standard error.
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -63,12 +63,12 @@ fi
 query() {
   local out
   out="$(env -i HOME="$WORK/home" TMPDIR="$WORK/tmp/" PATH=/usr/bin:/bin \
-    /usr/bin/perl -e 'alarm 15; exec @ARGV or die' "$APP/Contents/MacOS/WordCraft" "$@" 2>"$WORK/stderr")" \
+    /usr/bin/perl -e 'alarm 15; exec @ARGV or die' "$APP/Contents/MacOS/TuraWord" "$@" 2>"$WORK/stderr")" \
     || mac_nightly_die "the version query ($*) failed or did not finish within 15 s"
   [[ ! -s "$WORK/stderr" ]] || mac_nightly_die "the version query ($*) wrote to standard error: $(head -c 2000 "$WORK/stderr")"
-  [[ "$out" == "WordCraft $VERSION (nightly-v1)" ]] || mac_nightly_die "the version query ($*) reports '$out', not WordCraft $VERSION (nightly-v1)"
+  [[ "$out" == "TuraWord $VERSION (nightly-v1)" ]] || mac_nightly_die "the version query ($*) reports '$out', not TuraWord $VERSION (nightly-v1)"
 }
 mkdir -m 700 "$WORK/home" "$WORK/tmp" "$WORK/profile"
 query --version
 query --launch-profile nightly-v1 --profile-root "$WORK/profile" --version
-echo "==> verified ($EXPECT): WordCraft $VERSION (nightly-v1), plain and in the Launcher's profile form"
+echo "==> verified ($EXPECT): TuraWord $VERSION (nightly-v1), plain and in the Launcher's profile form"

@@ -1,4 +1,4 @@
-# العربية (ar) interface catalog for WordCraft.
+# العربية (ar) interface catalog for TuraWord.
 # Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
 #   context  usually empty. `@plural`, `@id` and `@msg` mean something to the apps; any other
 #            word is a label that tells apart two meanings of the same English.
@@ -58,7 +58,7 @@
 	a, b, c, …	a، b، c، …
 	AaBbCcDd	AaBbCcDd
 	AaBbYyZz	AaBbYyZz
-	About WordCraft	حول WordCraft
+	About TuraWord	حول TuraWord
 	Above Chart	فوق المخطط
 	Above the item	فوق العنصر
 	Above/below	أعلى/أسفل
@@ -123,7 +123,7 @@
 	Advanced Properties…	خصائص متقدمة…
 	After:	بعد:
 	Agents	الوكلاء
-	Agents connected to WordCraft can show you messages through the Assistant. Muted, they're told you'd rather not.	يمكن للوكلاء المتصلين بـ WordCraft أن يعرضوا لك رسائل عبر المساعد. وإذا كتمتها، يُبلَّغون بأنك لا ترغب فيها.
+	Agents connected to TuraWord can show you messages through the Assistant. Muted, they're told you'd rather not.	يمكن للوكلاء المتصلين بـ TuraWord أن يعرضوا لك رسائل عبر المساعد. وإذا كتمتها، يُبلَّغون بأنك لا ترغب فيها.
 	Ah, Latin. The language of deadlines.	آه، اللاتينية. لغة المواعيد النهائية.
 	Ah, the editing phase. My favourite. Very decisive.	آه، مرحلة التحرير. مرحلتي المفضلة. حاسمة جدًا.
 	Align Bottom Center	محاذاة للأسفل في الوسط
@@ -236,7 +236,7 @@
 	Automatically Update Document Styles	تحديث أنماط المستند تلقائيًا
 	Automatically update document styles	تحديث أنماط المستند تلقائيًا
 	AutoSave	الحفظ التلقائي
-	AutoSave documents you have saved in WordCraft	الحفظ التلقائي للمستندات التي حفظتها في WordCraft
+	AutoSave documents you have saved in TuraWord	الحفظ التلقائي للمستندات التي حفظتها في TuraWord
 	AutoSave failed: {error}. Save the document to turn AutoSave back on.	فشل الحفظ التلقائي: {error}. احفظ المستند لإعادة تشغيل الحفظ التلقائي.
 	AutoSave isn't available in the browser: it can't write to your files. Save downloads a copy.	الحفظ التلقائي غير متاح في المتصفح لأنه لا يستطيع الكتابة إلى ملفاتك. الحفظ يُنزّل نسخة.
 	AutoSave only keeps .docx, .odt and .rtf files; {name} can't keep all formatting. Save as .docx to turn on AutoSave.	الحفظ التلقائي يدعم ملفات .docx و.odt و.rtf فقط؛ لا يحتفظ {name} بكل التنسيق. احفظ بصيغة .docx لتشغيل الحفظ التلقائي.
@@ -317,7 +317,7 @@
 	Brighter +20%	أكثر سطوعًا +20%
 	Brightness, contrast and sharpness	السطوع والتباين والحدة
 	Bring Forward	إحضار للأمام
-	Browse in WordCraft…	الاستعراض في WordCraft…
+	Browse in TuraWord…	الاستعراض في TuraWord…
 	Building Block Gallery Content Control	عنصر تحكم في المحتوى (معرض الكتل الإنشائية)
 	Built-In	مضمّن
 	Built-in Heading styles	أنماط العناوين المضمّنة
@@ -554,7 +554,7 @@ numerals	Context	حسب السياق
 	Cosine Function	دالة جيب التمام
 	Cotangent Function	دالة ظل التمام
 	Couldn't download {name}: {error}	تعذّر تنزيل {name}: {error}
-	Couldn't make WordCraft the default: {error}	تعذّر جعل WordCraft التطبيق الافتراضي: {error}
+	Couldn't make TuraWord the default: {error}	تعذّر جعل TuraWord التطبيق الافتراضي: {error}
 	Couldn't open {path}: {error}	تعذّر فتح {path}: {error}
 	Couldn't save {name}, so it is still open and nothing was lost: {error}	تعذّر حفظ {name}، لذا بقي مفتوحًا ولم يُفقد شيء: {error}
 	Count by:	العدّ بمقدار:
@@ -1094,7 +1094,7 @@ numerals	Context	حسب السياق
 	Imported 1 source	تم استيراد مصدر واحد
 	Imported {n} sources	تم استيراد {n} من المصادر
 	Import…	استيراد…
-	In Default apps, choose WordCraft for the document types you want it to open.	في «التطبيقات الافتراضية»، اختر WordCraft لأنواع المستندات التي تريد أن يفتحها.
+	In Default apps, choose TuraWord for the document types you want it to open.	في «التطبيقات الافتراضية»، اختر TuraWord لأنواع المستندات التي تريد أن يفتحها.
 	In equations, typing a name after a backslash replaces it with its symbol.	في المعادلات، كتابة اسم بعد شرطة مائلة عكسية تستبدله برمزه.
 	In Front of Text	أمام النص
 	In Line with Text	على سطر واحد مع النص
@@ -1228,7 +1228,7 @@ numerals	Context	حسب السياق
 	Keep lines together	إبقاء الأسطر معًا
 	Keep me around	ابقَ معي
 	Keep Text Only	الاحتفاظ بالنص فقط
-	Keep the password somewhere safe: without it nobody, WordCraft included, can open the document. Leave both boxes empty to remove the password.	احفظ كلمة المرور في مكان آمن: لا يستطيع أحد فتح المستند بدونها، ولا WordCraft نفسه. اترك المربعين فارغين لإزالة كلمة المرور.
+	Keep the password somewhere safe: without it nobody, TuraWord included, can open the document. Leave both boxes empty to remove the password.	احفظ كلمة المرور في مكان آمن: لا يستطيع أحد فتح المستند بدونها، ولا TuraWord نفسه. اترك المربعين فارغين لإزالة كلمة المرور.
 	Keep with Next	الربط مع التالي
 	Keep with next	الربط مع التالي
 	Keeps the fonts and formatting of the copied text.	يحتفظ بخطوط النص المنسوخ وتنسيقه.
@@ -1377,7 +1377,7 @@ template	Letter	رسالة
 	Mail Merge	دمج المراسلات
 	Mailings	المراسلات
 	Main entry:	الإدخال الرئيسي:
-	Make WordCraft the default for Word documents…	جعل WordCraft التطبيق الافتراضي لمستندات Word…
+	Make TuraWord the default for Word documents…	جعل TuraWord التطبيق الافتراضي لمستندات Word…
 	Makes the ribbon, menus and dialogs larger or smaller. Auto follows your system's display scaling; 100% is one screen pixel per point. Document zoom is separate.	يكبّر الشريط والقوائم ونوافذ الحوار أو يصغّرها. الوضع التلقائي يتبع تحجيم شاشة نظامك؛ و100% تعني بكسل شاشة واحدًا لكل نقطة. تكبير المستند منفصل.
 	Manage Sources	إدارة المصادر
 	Manage Styles	إدارة الأنماط
@@ -1423,7 +1423,7 @@ template	Letter	رسالة
 	Mirror indents	عكس المسافات البادئة
 	Mirror margins	هوامش معكوسة
 	Mirrored	معكوس
-	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.	MIT OR Apache-2.0. حقوق النشر (c) 2026 فريق ArtCraft والمساهمون في WordCraft.
+	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the TuraWord contributors.	MIT OR Apache-2.0. حقوق النشر (c) 2026 فريق ArtCraft والمساهمون في TuraWord.
 	MLA	MLA
 	mm	مم
 	Moderate	متوسط
@@ -1486,8 +1486,8 @@ template	Letter	رسالة
 	New documents will use this page setup.	ستستخدم المستندات الجديدة إعداد الصفحة هذا.
 	New documents will use this paragraph formatting.	ستستخدم المستندات الجديدة تنسيق الفقرة هذا.
 	New documents will use this style.	ستستخدم المستندات الجديدة هذا النمط.
-	New documents will use WordCraft's built-in formatting.	ستستخدم المستندات الجديدة التنسيق المضمّن في WordCraft.
-	New documents will use WordCraft's built-in formatting. Your saved defaults can't be recovered. Reset?	ستستخدم المستندات الجديدة التنسيق المضمّن في WordCraft. لا يمكن استرداد الإعدادات الافتراضية المحفوظة. هل تريد إعادة التعيين؟
+	New documents will use TuraWord's built-in formatting.	ستستخدم المستندات الجديدة التنسيق المضمّن في TuraWord.
+	New documents will use TuraWord's built-in formatting. Your saved defaults can't be recovered. Reset?	ستستخدم المستندات الجديدة التنسيق المضمّن في TuraWord. لا يمكن استرداد الإعدادات الافتراضية المحفوظة. هل تريد إعادة التعيين؟
 	New Drawing Canvas	لوحة رسم جديدة
 	New Entry	إدخال جديد
 	New from Template	جديد من قالب
@@ -1545,7 +1545,7 @@ template	Letter	رسالة
 	No Soft Edges	بلا حواف ناعمة
 	No sources yet.	لا توجد مصادر بعد.
 	No Spacing	بلا تباعد
-	No spelling dictionary for {language} is installed, so it isn't checked. WordCraft looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	لا يوجد قاموس إملائي مثبت للغة {language}، لذا لا تُدقَّق. يبحث WordCraft عن قاموس Hunspell {name} في مجلد WORDCRAFT_DICTIONARIES وفي مواقع النظام المعتادة.
+	No spelling dictionary for {language} is installed, so it isn't checked. TuraWord looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	لا يوجد قاموس إملائي مثبت للغة {language}، لذا لا تُدقَّق. يبحث TuraWord عن قاموس Hunspell {name} في مجلد WORDCRAFT_DICTIONARIES وفي مواقع النظام المعتادة.
 	No templates match your search.	لا توجد قوالب تطابق بحثك.
 	No Transform	بلا تحويل
 	No words yet. Add to Dictionary on a misspelled word puts it here.	لا توجد كلمات بعد. أمر «إضافة إلى القاموس» على كلمة خاطئة الإملاء يضعها هنا.
@@ -1617,7 +1617,7 @@ template	Letter	رسالة
 	Old menu keys: Alt, {keys}. Keep typing, or press Esc to cancel.	مفاتيح القوائم القديمة: Alt، {keys}. تابع الكتابة، أو اضغط Esc للإلغاء.
 	Omit	حذف
 	On: the caret glides to its new place when you type or use the arrow keys, and its blink fades. Off: it jumps and blinks on and off.	تشغيل: ينزلق مؤشر الكتابة إلى موضعه الجديد عند الكتابة أو استخدام مفاتيح الأسهم، ويتلاشى وميضه. إيقاف: يقفز ويومض.
-	On: WordCraft opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	تشغيل: يفتح WordCraft على ملف › الرئيسية، مع مستند فارغ والقوالب ومستنداتك الأخيرة. إيقاف: يفتح مستندًا فارغًا.
+	On: TuraWord opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	تشغيل: يفتح TuraWord على ملف › الرئيسية، مع مستند فارغ والقوالب ومستنداتك الأخيرة. إيقاف: يفتح مستندًا فارغًا.
 	One	واحد
 	One half	نصف
 	One label per recipient	ملصق واحد لكل مستلم
@@ -1636,11 +1636,11 @@ template	Letter	رسالة
 	Only web (http, https) and email (mailto) links can be followed	يمكن فتح ارتباطات الويب (http، https) والبريد (mailto) فقط
 spacing	Open	متباعد
 	Open a document first	افتح مستندًا أولًا
-	Open a file with WordCraft's own browser when the system file dialog doesn't appear.	فتح ملف بمستعرض WordCraft الخاص عندما لا يظهر مربع حوار الملفات في النظام.
+	Open a file with TuraWord's own browser when the system file dialog doesn't appear.	فتح ملف بمستعرض TuraWord الخاص عندما لا يظهر مربع حوار الملفات في النظام.
 	OpenDocument Text (*.odt)	نص OpenDocument (*.odt)
 	Opening print dialog…	جارٍ فتح مربع حوار الطباعة…
-	Opens .docx, .doc, .rtf and .odt files and Word templates with WordCraft from now on.	يفتح ملفات .docx و.doc و.rtf و.odt وقوالب Word بـ WordCraft من الآن.
-	Opens Settings › Default apps, where you choose WordCraft for .docx and the other document types.	يفتح الإعدادات › التطبيقات الافتراضية، حيث تختار WordCraft لـ .docx وأنواع المستندات الأخرى.
+	Opens .docx, .doc, .rtf and .odt files and Word templates with TuraWord from now on.	يفتح ملفات .docx و.doc و.rtf و.odt وقوالب Word بـ TuraWord من الآن.
+	Opens Settings › Default apps, where you choose TuraWord for .docx and the other document types.	يفتح الإعدادات › التطبيقات الافتراضية، حيث تختار TuraWord لـ .docx وأنواع المستندات الأخرى.
 	Operator	عامل
 	Operator Structures	بنى العوامل
 	Operators	العوامل
@@ -1940,7 +1940,7 @@ spacing	Open	متباعد
 	Replay	إعادة التشغيل
 	Research	البحث العلمي
 	Researcher	الباحث
-	Researcher needs an online service; WordCraft keeps your documents offline.	«الباحث» يحتاج إلى خدمة عبر الإنترنت؛ ويحتفظ WordCraft بمستنداتك دون اتصال.
+	Researcher needs an online service; TuraWord keeps your documents offline.	«الباحث» يحتاج إلى خدمة عبر الإنترنت؛ ويحتفظ TuraWord بمستنداتك دون اتصال.
 	Reset	إعادة تعيين
 	Reset All…	إعادة تعيين الكل…
 	Reset Character Formatting	إعادة تعيين تنسيق الأحرف
@@ -2175,7 +2175,7 @@ spacing	Open	متباعد
 	Show the equation on a line of its own	إظهار المعادلة في سطر مستقل
 	Show the mini toolbar when text is selected	إظهار شريط الأدوات المصغّر عند تحديد نص
 	Show the ribbon	إظهار الشريط
-	Show the Start screen when WordCraft starts	إظهار شاشة البدء عند تشغيل WordCraft
+	Show the Start screen when TuraWord starts	إظهار شاشة البدء عند تشغيل TuraWord
 	Show the tips you asked not to see again.	يُظهر التلميحات التي طلبت عدم إظهارها مرة أخرى.
 	Show/Hide ¶	إظهار/إخفاء ¶
 	Show/Hide ¶ ({key}) shows the spaces, tabs and breaks hiding in your text.	يُظهر إظهار/إخفاء ¶ ({key}) المسافات وعلامات الجدولة والفواصل المختبئة في نصك.
@@ -2245,7 +2245,7 @@ spacing	Open	متباعد
 	Sort by:	الفرز حسب:
 	Sort order:	ترتيب الفرز:
 	Sort Recipients	فرز المستلمين
-	Source code: github.com/storytold/wordcraft	الشيفرة المصدرية: github.com/storytold/wordcraft
+	Source code: github.com/atulteotia-turacoz/wordcraft	الشيفرة المصدرية: github.com/atulteotia-turacoz/wordcraft
 	Source Manager	مدير المصادر
 	Source type:	نوع المصدر:
 	Sources in this document:	المصادر في هذا المستند:
@@ -2436,7 +2436,7 @@ numerals	System	حسب النظام
 	The margins don't fit on a page this size; make the margins smaller first.	الهوامش لا تتسع في صفحة بهذا الحجم؛ صغّر الهوامش أولًا.
 	The measurement must be between {min} and {max}.	يجب أن يكون القياس بين {min} و{max}.
 	The new style takes the formatting of the current paragraph.	يأخذ النمط الجديد تنسيق الفقرة الحالية.
-	The Normal template couldn't be read, so this document uses WordCraft's built-in formatting.	تعذّرت قراءة القالب «عادي»، لذا يستخدم هذا المستند التنسيق المضمّن في WordCraft.
+	The Normal template couldn't be read, so this document uses TuraWord's built-in formatting.	تعذّرت قراءة القالب «عادي»، لذا يستخدم هذا المستند التنسيق المضمّن في TuraWord.
 	The number must be a divisor of {max}.	يجب أن يكون العدد من قواسم {max}.
 	The number must be between 1 and {max}.	يجب أن يكون الرقم بين 1 و{max}.
 	the paragraph is empty	الفقرة فارغة
@@ -2448,7 +2448,7 @@ numerals	System	حسب النظام
 	The spelling and grammar check is complete.	اكتمل تدقيق الإملاء والقواعد.
 	The spelling dictionary for {language} couldn't be read, so it isn't checked. File: {file}. Reason: {reason}	تعذّرت قراءة القاموس الإملائي للغة {language}، لذا لا يُدقَّق. الملف: {file}. السبب: {reason}
 	the Spike is empty	حافظة التجميع فارغة
-	The system file dialog isn't available, so WordCraft shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	مربع حوار الملفات في النظام غير متاح، لذا يعرض WordCraft مربع حواره الخاص. للحصول على مربع حوار النظام، ثبّت بوابة اختيار ملفات (مثل xdg-desktop-portal-gtk) أو zenity.
+	The system file dialog isn't available, so TuraWord shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	مربع حوار الملفات في النظام غير متاح، لذا يعرض TuraWord مربع حواره الخاص. للحصول على مربع حوار النظام، ثبّت بوابة اختيار ملفات (مثل xdg-desktop-portal-gtk) أو zenity.
 	The text at the insertion point is marked Do not check spelling or grammar.	النص عند نقطة الإدراج معلَّم بـ «عدم تدقيق الإملاء أو القواعد».
 	The time right now	الوقت الآن
 	Theme Colors	ألوان السمة
@@ -2469,7 +2469,7 @@ numerals	System	حسب النظام
 	Thick Frame	إطار سميك
 	Thin	رفيع
 	This cannot be undone. Your original file stays unchanged.	لا يمكن التراجع عن هذا. يبقى ملفك الأصلي دون تغيير.
-	this chart was made in another program: WordCraft shows it but can't edit it	أُنشئ هذا المخطط في برنامج آخر: يعرضه WordCraft لكنه لا يستطيع تحريره
+	this chart was made in another program: TuraWord shows it but can't edit it	أُنشئ هذا المخطط في برنامج آخر: يعرضه TuraWord لكنه لا يستطيع تحريره
 	This document	هذا المستند
 	This document has no custom properties.	لا يحتوي هذا المستند على خصائص مخصصة.
 	This document only?	هذا المستند فقط؟
@@ -2483,7 +2483,7 @@ numerals	System	حسب النظام
 	This section	هذا القسم
 	this session has no Normal template (headless or without preferences)	لا يوجد في هذه الجلسة قالب «عادي» (بدون واجهة أو بدون تفضيلات)
 	this session has no Normal template (headless or without preferences): use "scope": "document"	لا يوجد في هذه الجلسة قالب «عادي» (بدون واجهة أو بدون تفضيلات): استخدم "scope": "document"
-	this SmartArt was made in another program: WordCraft shows it but can't edit it	أُنشئ رسم SmartArt هذا في برنامج آخر: يعرضه WordCraft لكنه لا يستطيع تحريره
+	this SmartArt was made in another program: TuraWord shows it but can't edit it	أُنشئ رسم SmartArt هذا في برنامج آخر: يعرضه TuraWord لكنه لا يستطيع تحريره
 	this text box is already linked: break the link first	مربع النص هذا مرتبط بالفعل: اقطع الارتباط أولًا
 	Three	ثلاثة
 	Through	خلال
@@ -2495,7 +2495,7 @@ preview	Title	العنوان
 	Title Bar	شريط العنوان
 	Title from the document properties	العنوان من خصائص المستند
 	Title:	العنوان:
-	To open Word documents with WordCraft by default: select one in Finder, choose File › Get Info, pick WordCraft under Open with, then click Change All.	لفتح مستندات Word بـ WordCraft افتراضيًا: حدد مستندًا في Finder، واختر ملف › الحصول على المعلومات، واختر WordCraft تحت «الفتح بواسطة»، ثم انقر «تغيير الكل».
+	To open Word documents with TuraWord by default: select one in Finder, choose File › Get Info, pick TuraWord under Open with, then click Change All.	لفتح مستندات Word بـ TuraWord افتراضيًا: حدد مستندًا في Finder، واختر ملف › الحصول على المعلومات، واختر TuraWord تحت «الفتح بواسطة»، ثم انقر «تغيير الكل».
 	To:	إلى:
 	TOA Heading	عنوان جدول المصادر القانونية
 	TOC Heading	عنوان جدول المحتويات
@@ -2675,8 +2675,8 @@ preview	Title	العنوان
 	Word XML Document (*.xml)	مستند Word XML (*.xml)
 	WordArt	WordArt
 	WordArt Styles	أنماط WordArt
-	WordCraft	WordCraft
-	WordCraft is now the default app for Word documents.	أصبح WordCraft التطبيق الافتراضي لمستندات Word.
+	TuraWord	TuraWord
+	TuraWord is now the default app for Word documents.	أصبح TuraWord التطبيق الافتراضي لمستندات Word.
 	Words only	الكلمات فقط
 	Wrap Text	التفاف النص
 	Wrap Text Sides	جوانب التفاف النص
@@ -2718,7 +2718,7 @@ preview	Title	العنوان
 	{language} (no dictionary)	{language} (بلا قاموس)
 	{language} is now the document's default language.	أصبحت {language} اللغة الافتراضية للمستند.
 	{language}: no dictionary found	{language}: لم يُعثر على قاموس
-	{language}: WordCraft doesn't check spelling or grammar in this language yet.	{language}: لا يدقق WordCraft الإملاء أو القواعد في هذه اللغة بعد.
+	{language}: TuraWord doesn't check spelling or grammar in this language yet.	{language}: لا يدقق TuraWord الإملاء أو القواعد في هذه اللغة بعد.
 	{language}: {file}	{language}: {file}
 	{language}: {file} (unreadable: {reason})	{language}: {file} (غير قابل للقراءة: {reason})
 	{names} and {n} more	{names} و{n} غيرها
@@ -2757,7 +2757,7 @@ preview	Title	العنوان
 	Grammar built in	التدقيق النحوي مدمج
 	Install spelling ({size})	تثبيت الإملاء ({size})
 	Its dictionary couldn't be read: {reason}	تعذّرت قراءة قاموسها: {reason}
-	Downloading is off. Clicking Add a language… or Install turns it on: WordCraft then downloads language packs and fonts from GitHub.	التنزيل متوقف. النقر على إضافة لغة… أو تثبيت يشغّله: عندئذٍ ينزّل WordCraft حزم اللغة والخطوط من GitHub.
+	Downloading is off. Clicking Add a language… or Install turns it on: TuraWord then downloads language packs and fonts from GitHub.	التنزيل متوقف. النقر على إضافة لغة… أو تثبيت يشغّله: عندئذٍ ينزّل TuraWord حزم اللغة والخطوط من GitHub.
 	Search:	بحث:
 	Dutch, Nederlands or nl	الهولندية أو Nederlands أو nl
 	No languages to show yet.	لا توجد لغات لعرضها بعد.
@@ -2870,7 +2870,7 @@ preview	Title	العنوان
 	Decorative Text	نص مزخرف
 	Decorative Text Styles	أنماط النص المزخرف
 	select a diagram first	حدد رسمًا تخطيطيًا أولًا
-	this diagram was made in another program: WordCraft shows it but can't edit it	أُنشئ هذا الرسم التخطيطي في برنامج آخر: يعرضه WordCraft لكنه لا يستطيع تحريره
+	this diagram was made in another program: TuraWord shows it but can't edit it	أُنشئ هذا الرسم التخطيطي في برنامج آخر: يعرضه TuraWord لكنه لا يستطيع تحريره
 	this diagram can't be edited	لا يمكن تحرير هذا الرسم التخطيطي
 @msg	a diagram holds at most {MAX_ITEMS} items	يحتوي الرسم التخطيطي على {MAX_ITEMS} عنصرًا كحد أقصى
 @msg	unknown decorative text style `{id}`	نمط النص المزخرف `{id}` غير معروف

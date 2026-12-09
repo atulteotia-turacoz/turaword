@@ -1053,7 +1053,7 @@ fn nul_in_the_document_title_never_reaches_an_os_window_title() {
 }
 
 /// Issue #117: a viewport command schedules a repaint, so resending an unchanged window title every
-/// frame would keep the app redrawing at the monitor's refresh rate while idle. WordCraft supplies
+/// frame would keep the app redrawing at the monitor's refresh rate while idle. TuraWord supplies
 /// a stable `window_title()` to `AppShell` every frame so `craft-libs` (`ui-contract` windows
 /// `native.rs`) deduplicates `SetTitle` per viewport and idle frames emit no
 /// `ViewportCommand::Title`.
@@ -1083,7 +1083,7 @@ fn window_title_is_sent_only_when_it_changes() {
     assert!(titles(&mut rig, &mut a).is_empty(), "steady state after edit sends no title");
 }
 
-/// When the root window closes and WordCraft promotes another open window into the root viewport,
+/// When the root window closes and TuraWord promotes another open window into the root viewport,
 /// `WordApp::paint_window` supplies the promoted window's `window_title()` every frame so
 /// `ViewportId::ROOT` receives the new title once and emits no further `ViewportCommand::Title`
 /// while idle (per-viewport deduplication lives in `craft-libs` `ui-contract` windows `native.rs`).

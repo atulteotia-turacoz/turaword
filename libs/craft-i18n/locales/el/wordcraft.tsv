@@ -1,4 +1,4 @@
-# Ελληνικά (el) interface catalog for WordCraft.
+# Ελληνικά (el) interface catalog for TuraWord.
 # Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
 #   context  usually empty. `@plural`, `@id` and `@msg` mean something to the apps; any other
 #            word is a label that tells apart two meanings of the same English.
@@ -56,7 +56,7 @@
 	a, b, c, …	a, b, c, …
 	AaBbCcDd	AaBbCcDd
 	AaBbYyZz	AaBbYyZz
-	About WordCraft	Σχετικά με το WordCraft
+	About TuraWord	Σχετικά με το TuraWord
 	Above Chart	Πάνω από το γράφημα
 	Above the item	Πάνω από το στοιχείο
 	Absolute value cases	Περιπτώσεις απόλυτης τιμής
@@ -116,7 +116,7 @@
 	Advanced Find…	Σύνθετη εύρεση…
 	After:	Μετά:
 	Agents	Πράκτορες
-	Agents connected to WordCraft can show you messages through the Assistant. Muted, they're told you'd rather not.	Οι πράκτορες που είναι συνδεδεμένοι στο WordCraft μπορούν να σας εμφανίζουν μηνύματα μέσω του Βοηθού. Όταν είναι σε σίγαση, ενημερώνονται ότι προτιμάτε να μη λαμβάνετε.
+	Agents connected to TuraWord can show you messages through the Assistant. Muted, they're told you'd rather not.	Οι πράκτορες που είναι συνδεδεμένοι στο TuraWord μπορούν να σας εμφανίζουν μηνύματα μέσω του Βοηθού. Όταν είναι σε σίγαση, ενημερώνονται ότι προτιμάτε να μη λαμβάνετε.
 	Ah, Latin. The language of deadlines.	Α, τα Λατινικά. Η γλώσσα των προθεσμιών.
 	Ah, the editing phase. My favourite. Very decisive.	Α, η φάση της επεξεργασίας. Η αγαπημένη μου. Πολύ αποφασιστική.
 	Align Bottom Center	Στοίχιση κάτω στο κέντρο
@@ -214,7 +214,7 @@
 	Automatically Update Document Styles	Αυτόματη ενημέρωση στυλ εγγράφου
 	Automatically update document styles	Αυτόματη ενημέρωση στυλ εγγράφου
 	AutoSave	Αυτόματη αποθήκευση
-	AutoSave documents you have saved in WordCraft	Αυτόματη αποθήκευση εγγράφων που έχετε αποθηκεύσει στο WordCraft
+	AutoSave documents you have saved in TuraWord	Αυτόματη αποθήκευση εγγράφων που έχετε αποθηκεύσει στο TuraWord
 	AutoSave failed: {error}. Save the document to turn AutoSave back on.	Η αυτόματη αποθήκευση απέτυχε: {error}. Αποθηκεύστε το έγγραφο για να ενεργοποιήσετε ξανά την αυτόματη αποθήκευση.
 	AutoSave isn't available in the browser: it can't write to your files. Save downloads a copy.	Η αυτόματη αποθήκευση δεν είναι διαθέσιμη στο πρόγραμμα περιήγησης: δεν μπορεί να γράψει στα αρχεία σας. Η Αποθήκευση κατεβάζει ένα αντίγραφο.
 	AutoSave only keeps .docx, .odt and .rtf files; {name} can't keep all formatting. Save as .docx to turn on AutoSave.	Η αυτόματη αποθήκευση διατηρεί μόνο αρχεία .docx, .odt και .rtf· το {name} δεν μπορεί να διατηρήσει όλη τη μορφοποίηση. Αποθηκεύστε ως .docx για να ενεργοποιήσετε την αυτόματη αποθήκευση.
@@ -285,7 +285,7 @@
 	Brackets with Separators	Αγκύλες με διαχωριστικά
 	Breaks	Αλλαγές
 	Breve	Βραχεία
-	Browse in WordCraft…	Περιήγηση στο WordCraft…
+	Browse in TuraWord…	Περιήγηση στο TuraWord…
 	Building Block Gallery Content Control	Στοιχείο ελέγχου περιεχομένου συλλογής δομικών στοιχείων
 	Built-In	Ενσωματωμένο
 	Built-in style	Ενσωματωμένο στυλ
@@ -497,7 +497,7 @@
 	Cosine Function	Συνάρτηση συνημιτόνου
 	Cotangent Function	Συνάρτηση συνεφαπτομένης
 	Couldn't download {name}: {error}	Δεν ήταν δυνατή η λήψη του {name}: {error}
-	Couldn't make WordCraft the default: {error}	Δεν ήταν δυνατός ο ορισμός του WordCraft ως προεπιλογή: {error}
+	Couldn't make TuraWord the default: {error}	Δεν ήταν δυνατός ο ορισμός του TuraWord ως προεπιλογή: {error}
 	Couldn't open {path}: {error}	Δεν ήταν δυνατό το άνοιγμα του {path}: {error}
 	Count by:	Μέτρηση ανά:
 	Count words in text boxes and notes	Μέτρηση λέξεων σε πλαίσια κειμένου και σημειώσεις
@@ -980,7 +980,7 @@
 	Immersive	Immersive
 	Immersive Reader	Αναγνώστης Immersive
 	Immersive\nReader	Αναγνώστης\nImmersive
-	In Default apps, choose WordCraft for the document types you want it to open.	Στις Προεπιλεγμένες εφαρμογές, επιλέξτε WordCraft για τους τύπους εγγράφων που θέλετε να ανοίγει.
+	In Default apps, choose TuraWord for the document types you want it to open.	Στις Προεπιλεγμένες εφαρμογές, επιλέξτε TuraWord για τους τύπους εγγράφων που θέλετε να ανοίγει.
 	In equations, typing a name after a backslash replaces it with its symbol.	Στις εξισώσεις, πληκτρολογώντας ένα όνομα μετά από ανάστροφη κάθετο, αντικαθίσταται από το σύμβολό του.
 	In Front of Text	Μπροστά από το κείμενο
 	In Line with Text	Σε σειρά με το κείμενο
@@ -1104,7 +1104,7 @@
 	Keep lines together	Διατήρηση γραμμών μαζί
 	Keep me around	Κρατήστε με
 	Keep Text Only	Διατήρηση μόνο κειμένου
-	Keep the password somewhere safe: without it nobody, WordCraft included, can open the document. Leave both boxes empty to remove the password.	Φυλάξτε τον κωδικό πρόσβασης σε ασφαλές μέρος: χωρίς αυτόν, κανείς, ούτε το WordCraft, δεν μπορεί να ανοίξει το έγγραφο. Αφήστε και τα δύο πλαίσια κενά για να καταργήσετε τον κωδικό.
+	Keep the password somewhere safe: without it nobody, TuraWord included, can open the document. Leave both boxes empty to remove the password.	Φυλάξτε τον κωδικό πρόσβασης σε ασφαλές μέρος: χωρίς αυτόν, κανείς, ούτε το TuraWord, δεν μπορεί να ανοίξει το έγγραφο. Αφήστε και τα δύο πλαίσια κενά για να καταργήσετε τον κωδικό.
 	Keep with Next	Διατήρηση με το επόμενο
 	Keep with next	Διατήρηση με το επόμενο
 	Keeps the fonts and formatting of the copied text.	Διατηρεί τις γραμματοσειρές και τη μορφοποίηση του αντιγραμμένου κειμένου.
@@ -1237,7 +1237,7 @@ template	Letter	Επιστολή
 	Mail Merge	Συγχώνευση αλληλογραφίας
 	Mailings	Αλληλογραφία
 	Main entry:	Κύρια καταχώρηση:
-	Make WordCraft the default for Word documents…	Ορισμός του WordCraft ως προεπιλογής για έγγραφα Word…
+	Make TuraWord the default for Word documents…	Ορισμός του TuraWord ως προεπιλογής για έγγραφα Word…
 	Makes the ribbon, menus and dialogs larger or smaller. Auto follows your system's display scaling; 100% is one screen pixel per point. Document zoom is separate.	Κάνει την κορδέλα, τα μενού και τα παράθυρα διαλόγου μεγαλύτερα ή μικρότερα. Το Αυτόματο ακολουθεί την κλιμάκωση οθόνης του συστήματός σας· 100% είναι ένα pixel οθόνης ανά σημείο. Το ζουμ εγγράφου είναι ξεχωριστό.
 	Manage Sources	Διαχείριση πηγών
 	Manage Styles	Διαχείριση στυλ
@@ -1280,7 +1280,7 @@ template	Letter	Επιστολή
 	Mirror indents	Κατοπτρικές εσοχές
 	Mirror margins	Κατοπτρικά περιθώρια
 	Mirrored	Κατοπτρικά
-	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team και οι συνεισφέροντες του WordCraft.
+	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the TuraWord contributors.	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team και οι συνεισφέροντες του TuraWord.
 	MLA	MLA
 	mm	mm
 	Moderate	Μέτριο
@@ -1375,7 +1375,7 @@ template	Letter	Επιστολή
 	No Soft Edges	Χωρίς μαλακά άκρα
 	No sources yet.	Δεν υπάρχουν ακόμη πηγές.
 	No Spacing	Χωρίς διάστημα
-	No spelling dictionary for {language} is installed, so it isn't checked. WordCraft looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	Δεν είναι εγκατεστημένο ορθογραφικό λεξικό για {language}, επομένως δεν γίνεται έλεγχος. Το WordCraft αναζητά το λεξικό Hunspell {name} στον φάκελο WORDCRAFT_DICTIONARIES και στις συνήθεις θέσεις συστήματος.
+	No spelling dictionary for {language} is installed, so it isn't checked. TuraWord looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	Δεν είναι εγκατεστημένο ορθογραφικό λεξικό για {language}, επομένως δεν γίνεται έλεγχος. Το TuraWord αναζητά το λεξικό Hunspell {name} στον φάκελο WORDCRAFT_DICTIONARIES και στις συνήθεις θέσεις συστήματος.
 	No templates match your search.	Κανένα πρότυπο δεν ταιριάζει με την αναζήτησή σας.
 	No Transform	Χωρίς μετασχηματισμό
 	No words yet. Add to Dictionary on a misspelled word puts it here.	Δεν υπάρχουν λέξεις ακόμη. Η Προσθήκη στο λεξικό σε μια λανθασμένη λέξη την τοποθετεί εδώ.
@@ -1443,7 +1443,7 @@ template	Letter	Επιστολή
 	Offset: Top Right	Μετατόπιση: Πάνω δεξιά
 	Old menu keys: Alt, {keys}. Keep typing, or press Esc to cancel.	Παλιά πλήκτρα μενού: Alt, {keys}. Συνεχίστε να πληκτρολογείτε ή πατήστε Esc για ακύρωση.
 	On: the caret glides to its new place when you type or use the arrow keys, and its blink fades. Off: it jumps and blinks on and off.	Ενεργό: ο δρομέας ολισθαίνει στη νέα θέση όταν πληκτρολογείτε ή χρησιμοποιείτε τα βελάκια και το αναβόσβημά του ξεθωριάζει. Ανενεργό: πηδά και αναβοσβήνει.
-	On: WordCraft opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	Ενεργό: το WordCraft ανοίγει στο Αρχείο › Κεντρική, με κενό έγγραφο, τα πρότυπα και τα πρόσφατα έγγραφά σας. Ανενεργό: ανοίγει κενό έγγραφο.
+	On: TuraWord opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	Ενεργό: το TuraWord ανοίγει στο Αρχείο › Κεντρική, με κενό έγγραφο, τα πρότυπα και τα πρόσφατα έγγραφά σας. Ανενεργό: ανοίγει κενό έγγραφο.
 	One	Ένα
 	One half	Ένα δεύτερο
 	One label per recipient	Μία ετικέτα ανά παραλήπτη
@@ -1458,11 +1458,11 @@ template	Letter	Επιστολή
 	Only the allowed styles can be applied.	Μπορούν να εφαρμοστούν μόνο τα επιτρεπόμενα στυλ.
 	Only web (http, https) and email (mailto) links can be followed	Μπορούν να ακολουθηθούν μόνο σύνδεσμοι ιστού (http, https) και email (mailto)
 	Open a document first	Ανοίξτε πρώτα ένα έγγραφο
-	Open a file with WordCraft's own browser when the system file dialog doesn't appear.	Ανοίξτε ένα αρχείο με το πρόγραμμα περιήγησης του WordCraft όταν δεν εμφανίζεται το παράθυρο διαλόγου αρχείου του συστήματος.
+	Open a file with TuraWord's own browser when the system file dialog doesn't appear.	Ανοίξτε ένα αρχείο με το πρόγραμμα περιήγησης του TuraWord όταν δεν εμφανίζεται το παράθυρο διαλόγου αρχείου του συστήματος.
 	OpenDocument Text (*.odt)	Κείμενο OpenDocument (*.odt)
 	Opening print dialog…	Άνοιγμα παραθύρου διαλόγου εκτύπωσης…
-	Opens .docx, .doc, .rtf and .odt files and Word templates with WordCraft from now on.	Από εδώ και πέρα, τα αρχεία .docx, .doc, .rtf και .odt και τα πρότυπα Word ανοίγουν με το WordCraft.
-	Opens Settings › Default apps, where you choose WordCraft for .docx and the other document types.	Ανοίγει τις Ρυθμίσεις › Προεπιλεγμένες εφαρμογές, όπου επιλέγετε το WordCraft για .docx και τους άλλους τύπους εγγράφων.
+	Opens .docx, .doc, .rtf and .odt files and Word templates with TuraWord from now on.	Από εδώ και πέρα, τα αρχεία .docx, .doc, .rtf και .odt και τα πρότυπα Word ανοίγουν με το TuraWord.
+	Opens Settings › Default apps, where you choose TuraWord for .docx and the other document types.	Ανοίγει τις Ρυθμίσεις › Προεπιλεγμένες εφαρμογές, όπου επιλέγετε το TuraWord για .docx και τους άλλους τύπους εγγράφων.
 	Operator	Τελεστής
 	Operator Structures	Δομές τελεστών
 	Operators	Τελεστές
@@ -1718,7 +1718,7 @@ template	Letter	Επιστολή
 	Replay	Αναπαραγωγή
 	Research	Έρευνα
 	Researcher	Ερευνητής
-	Researcher needs an online service; WordCraft keeps your documents offline.	Ο Ερευνητής απαιτεί διαδικτυακή υπηρεσία· το WordCraft κρατά τα έγγραφά σας εκτός σύνδεσης.
+	Researcher needs an online service; TuraWord keeps your documents offline.	Ο Ερευνητής απαιτεί διαδικτυακή υπηρεσία· το TuraWord κρατά τα έγγραφά σας εκτός σύνδεσης.
 	Reset All…	Επαναφορά όλων…
 	Reset Character Formatting	Επαναφορά μορφοποίησης χαρακτήρα
 	Reset Crop	Επαναφορά περικοπής
@@ -1923,7 +1923,7 @@ template	Letter	Επιστολή
 	Show the equation on a line of its own	Εμφάνιση της εξίσωσης σε δική της γραμμή
 	Show the mini toolbar when text is selected	Εμφάνιση της μίνι γραμμής εργαλείων όταν επιλέγεται κείμενο
 	Show the ribbon	Εμφάνιση της κορδέλας
-	Show the Start screen when WordCraft starts	Εμφάνιση της κεντρικής οθόνης κατά την εκκίνηση του WordCraft
+	Show the Start screen when TuraWord starts	Εμφάνιση της κεντρικής οθόνης κατά την εκκίνηση του TuraWord
 	Show the tips you asked not to see again.	Εμφάνιση των συμβουλών που ζητήσατε να μην ξαναδείτε.
 	Show/Hide ¶	Εμφάνιση/απόκρυψη ¶
 	Show/Hide ¶ ({key}) shows the spaces, tabs and breaks hiding in your text.	Η Εμφάνιση/απόκρυψη ¶ ({key}) δείχνει τα κενά, τους στηλοθέτες και τις αλλαγές που κρύβονται στο κείμενό σας.
@@ -1987,7 +1987,7 @@ template	Letter	Επιστολή
 	Sort by:	Ταξινόμηση κατά:
 	Sort order:	Σειρά ταξινόμησης:
 	Sort Recipients	Ταξινόμηση παραληπτών
-	Source code: github.com/storytold/wordcraft	Πηγαίος κώδικας: github.com/storytold/wordcraft
+	Source code: github.com/atulteotia-turacoz/wordcraft	Πηγαίος κώδικας: github.com/atulteotia-turacoz/wordcraft
 	Source Manager	Διαχείριση πηγών
 	Source type:	Τύπος πηγής:
 	Sources in this document:	Πηγές σε αυτό το έγγραφο:
@@ -2158,7 +2158,7 @@ template	Letter	Επιστολή
 	The recipient-list field that fills each part of an address block and greeting line.	Το πεδίο λίστας παραληπτών που συμπληρώνει κάθε μέρος ενός μπλοκ διευθύνσεων και γραμμής χαιρετισμού.
 	The spelling and grammar check is complete.	Ο ορθογραφικός και γραμματικός έλεγχος ολοκληρώθηκε.
 	the Spike is empty	η συλλογή είναι κενή
-	The system file dialog isn't available, so WordCraft shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	Το παράθυρο διαλόγου αρχείου του συστήματος δεν είναι διαθέσιμο, οπότε το WordCraft εμφανίζει το δικό του. Για το παράθυρο του συστήματος, εγκαταστήστε μια πύλη επιλογής αρχείων (όπως xdg-desktop-portal-gtk) ή zenity.
+	The system file dialog isn't available, so TuraWord shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	Το παράθυρο διαλόγου αρχείου του συστήματος δεν είναι διαθέσιμο, οπότε το TuraWord εμφανίζει το δικό του. Για το παράθυρο του συστήματος, εγκαταστήστε μια πύλη επιλογής αρχείων (όπως xdg-desktop-portal-gtk) ή zenity.
 	The text at the insertion point is marked Do not check spelling or grammar.	Το κείμενο στο σημείο εισαγωγής είναι επισημασμένο ως Να μην γίνεται ορθογραφικός ή γραμματικός έλεγχος.
 	The time right now	Η τρέχουσα ώρα
 	Theme Colors	Χρώματα θέματος
@@ -2175,7 +2175,7 @@ template	Letter	Επιστολή
 	These merge fields aren't in the recipient list:	Αυτά τα πεδία συγχώνευσης δεν βρίσκονται στη λίστα παραληπτών:
 	These settings will be used for new documents.	Αυτές οι ρυθμίσεις θα χρησιμοποιηθούν για νέα έγγραφα.
 	Thick	Παχύ
-	this chart was made in another program: WordCraft shows it but can't edit it	αυτό το γράφημα δημιουργήθηκε σε άλλο πρόγραμμα: το WordCraft το εμφανίζει αλλά δεν μπορεί να το επεξεργαστεί
+	this chart was made in another program: TuraWord shows it but can't edit it	αυτό το γράφημα δημιουργήθηκε σε άλλο πρόγραμμα: το TuraWord το εμφανίζει αλλά δεν μπορεί να το επεξεργαστεί
 	This document	Αυτό το έγγραφο
 	This field has no options.	Αυτό το πεδίο δεν έχει επιλογές.
 	This folder can't be read: {error}	Δεν είναι δυνατή η ανάγνωση αυτού του φακέλου: {error}
@@ -2185,7 +2185,7 @@ template	Letter	Επιστολή
 	This password type isn't supported.	Αυτός ο τύπος κωδικού πρόσβασης δεν υποστηρίζεται.
 	This point forward	Από αυτό το σημείο και μετά
 	This section	Αυτή η ενότητα
-	this SmartArt was made in another program: WordCraft shows it but can't edit it	αυτό το SmartArt δημιουργήθηκε σε άλλο πρόγραμμα: το WordCraft το εμφανίζει αλλά δεν μπορεί να το επεξεργαστεί
+	this SmartArt was made in another program: TuraWord shows it but can't edit it	αυτό το SmartArt δημιουργήθηκε σε άλλο πρόγραμμα: το TuraWord το εμφανίζει αλλά δεν μπορεί να το επεξεργαστεί
 	this text box is already linked: break the link first	αυτό το πλαίσιο κειμένου είναι ήδη συνδεδεμένο: σπάστε πρώτα τη σύνδεση
 	Three	Τρία
 	Through	Διαμπερές
@@ -2197,7 +2197,7 @@ preview	Title	Παράδειγμα
 	Title Bar	Γραμμή τίτλου
 	Title from the document properties	Τίτλος από τις ιδιότητες εγγράφου
 	Title:	Τίτλος:
-	To open Word documents with WordCraft by default: select one in Finder, choose File › Get Info, pick WordCraft under Open with, then click Change All.	Για να ανοίγετε έγγραφα Word με το WordCraft από προεπιλογή: επιλέξτε ένα στο Finder, επιλέξτε Αρχείο › Πληροφορίες, επιλέξτε WordCraft στο «Άνοιγμα με» και μετά κάντε κλικ στο «Αλλαγή όλων».
+	To open Word documents with TuraWord by default: select one in Finder, choose File › Get Info, pick TuraWord under Open with, then click Change All.	Για να ανοίγετε έγγραφα Word με το TuraWord από προεπιλογή: επιλέξτε ένα στο Finder, επιλέξτε Αρχείο › Πληροφορίες, επιλέξτε TuraWord στο «Άνοιγμα με» και μετά κάντε κλικ στο «Αλλαγή όλων».
 	To:	Προς:
 	TOA Heading	Επικεφαλίδα πίνακα αρχών
 	TOC Heading	Επικεφαλίδα πίνακα περιεχομένων
@@ -2357,8 +2357,8 @@ preview	Title	Παράδειγμα
 	Word XML Document (*.xml)	Έγγραφο Word XML (*.xml)
 	WordArt	WordArt
 	WordArt Styles	Στυλ WordArt
-	WordCraft	WordCraft
-	WordCraft is now the default app for Word documents.	Το WordCraft είναι πλέον η προεπιλεγμένη εφαρμογή για έγγραφα Word.
+	TuraWord	TuraWord
+	TuraWord is now the default app for Word documents.	Το TuraWord είναι πλέον η προεπιλεγμένη εφαρμογή για έγγραφα Word.
 	Words only	Μόνο λέξεις
 	Wrap Text	Αναδίπλωση κειμένου
 	Wrap Text Sides	Πλευρές αναδίπλωσης κειμένου
@@ -2391,7 +2391,7 @@ preview	Title	Παράδειγμα
 	{language} (no dictionary)	{language} (χωρίς λεξικό)
 	{language} is now the document's default language.	Τα {language} είναι πλέον η προεπιλεγμένη γλώσσα του εγγράφου.
 	{language}: no dictionary found	{language}: δεν βρέθηκε λεξικό
-	{language}: WordCraft doesn't check spelling or grammar in this language yet.	{language}: Το WordCraft δεν ελέγχει ακόμη ορθογραφία ή γραμματική σε αυτή τη γλώσσα.
+	{language}: TuraWord doesn't check spelling or grammar in this language yet.	{language}: Το TuraWord δεν ελέγχει ακόμη ορθογραφία ή γραμματική σε αυτή τη γλώσσα.
 	{language}: {file}	{language}: {file}
 	{names} and {n} more	{names} και {n} ακόμη
 	{name}   {height} × {width} in	{name}   {height} × {width} ίντσες

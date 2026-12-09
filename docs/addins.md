@@ -1,7 +1,7 @@
 # Add-ins
 
-An add-in is a tool someone else makes that WordCraft hands work to. It might be a translator, a grammar checker,
-a picture library, a handwriting reader, or a set of extra commands. WordCraft does none of that work itself. It
+An add-in is a tool someone else makes that TuraWord hands work to. It might be a translator, a grammar checker,
+a picture library, a handwriting reader, or a set of extra commands. TuraWord does none of that work itself. It
 sends the add-in some text or a request and puts the answer in the document.
 
 Add-ins run only in the desktop app and `wordcraft-cli`. In the browser, every add-in command says add-ins aren't
@@ -9,7 +9,7 @@ available.
 
 - **Get Add-ins** (Insert › Add-ins) opens the Add-ins dialog. It lists the add-ins on your own store and installs
   them. A store is a folder of files on your own web server (see [Hosting a store](#hosting-a-store)). There is no
-  WordCraft store.
+  TuraWord store.
 - **My Add-ins** shows what is installed and removes add-ins. It can also install an add-in from a folder, an
   `addin.json`, a `.zip` or an `https://` address.
 - **Translate** (Review › Language) translates the selection with the first installed `translate` add-in.
@@ -19,7 +19,7 @@ available.
   `wordcraft_engine::addins::call_capability`.
 - A `speech` add-in transcribes recordings for **Dictate** (Home › Voice).
 
-Before WordCraft installs an add-in, it shows the add-in's name, version and publisher. It also warns that **an
+Before TuraWord installs an add-in, it shows the add-in's name, version and publisher. It also warns that **an
 add-in runs code on this computer with your permissions**. Install add-ins only from publishers you trust.
 
 ## Where add-ins live
@@ -28,8 +28,8 @@ Each add-in is a folder named after its id, inside the `add-ins/` folder of the 
 
 | System  | Folder                                               |
 |---------|------------------------------------------------------|
-| macOS   | `~/Library/Application Support/WordCraft/add-ins/`   |
-| Windows | `%APPDATA%\WordCraft\add-ins\`                       |
+| macOS   | `~/Library/Application Support/TuraWord/add-ins/`   |
+| Windows | `%APPDATA%\TuraWord\add-ins\`                       |
 | Linux   | `$XDG_CONFIG_HOME/wordcraft/add-ins/` (or `~/.config/wordcraft/add-ins/`) |
 
 `WORDCRAFT_PROFILE_DIR` moves the whole settings folder, so it moves this folder too.
@@ -55,7 +55,7 @@ Each add-in is a folder named after its id, inside the `add-ins/` folder of the 
 | `name` | yes | At most 100 characters. |
 | `version`, `publisher` | no | At most 32 and 100 characters. The confirmation shows both. |
 | `description` | no | At most 2000 characters. |
-| `capabilities` | yes | One or more of `translate`, `proofing`, `pictures`, `handwriting`, `commands`, `speech`. WordCraft leaves out names it doesn't know. A manifest with no known capability is refused. |
+| `capabilities` | yes | One or more of `translate`, `proofing`, `pictures`, `handwriting`, `commands`, `speech`. TuraWord leaves out names it doesn't know. A manifest with no known capability is refused. |
 | `run` | one of `run` and `endpoint` | `program`: a path inside the add-in's folder (`bin/checker`), or a program name found on `PATH` (`python3`). `args`: at most 32 arguments. The program starts in the add-in's folder, so arguments can name its files. Absolute paths and `..` are refused. |
 | `endpoint` | one of `run` and `endpoint` | An `https://` address. `http://` is allowed only to this computer (`localhost`, `127.0.0.1`, `[::1]`), for testing. |
 | `commands` | with `commands` | At most 50 items, each `{"id": "...", "label": "..."}`. |
@@ -80,9 +80,9 @@ The add-in answers with the same `id` and either a `result` or an `error`:
 {"id": 7, "error": "this language isn't supported"}
 ```
 
-WordCraft shows the `error` text to the person, so make it a sentence they can act on.
+TuraWord shows the `error` text to the person, so make it a sentence they can act on.
 
-**A program** reads requests from stdin, one per line, and writes answers to stdout, one per line. WordCraft
+**A program** reads requests from stdin, one per line, and writes answers to stdout, one per line. TuraWord
 starts it on first use and keeps it running. Requests to one add-in are sent one at a time. Lines on stdout that
 aren't the answer are skipped, such as log output or answers with other ids. A program that doesn't answer in time
 is stopped. So is one that writes more than 64 MB in one line or exits. The next request starts it again. stderr is
@@ -110,9 +110,9 @@ Tags are BCP 47 (`fr`, `pt-BR`, `zh-Hans`). The text is at most 1 MB, and so is 
 | result | `{"issues": [{"paragraph": n, "start": n, "end": n, "message": string, "suggestions"?: [string], "kind"?: string}]}` |
 
 `paragraph` is an index into `paragraphs`. `start` and `end` count **characters** (Unicode scalar values) in that
-paragraph, end exclusive. WordCraft drops issues that fall outside their paragraph. It keeps at most 1000 issues and 8
+paragraph, end exclusive. TuraWord drops issues that fall outside their paragraph. It keeps at most 1000 issues and 8
 suggestions for each. `kind` is shown as given: `grammar`, `spelling`, `style`, and so on. When the person picks
-Change, WordCraft first checks that the text is still what was checked.
+Change, TuraWord first checks that the text is still what was checked.
 
 ### `pictures`
 
@@ -123,7 +123,7 @@ Change, WordCraft first checks that the text is still what was checked.
 | result | `{"results": [{"title": string, "thumbnail"?: url, "thumbnailData"?: base64, "url"?: url, "data"?: base64, "width"?: n, "height"?: n, "credit"?: string}]}` |
 
 Each result needs the full picture as `url` or `data`. A result without either is dropped. The thumbnail comes from
-`thumbnailData`, then `thumbnail`, then the full picture. Pictures are at most 40 MB, and WordCraft keeps at most 60
+`thumbnailData`, then `thumbnail`, then the full picture. Pictures are at most 40 MB, and TuraWord keeps at most 60
 results. The picture goes in with `title` as its alt text. `credit` is shown beside it in the list.
 
 ### `handwriting`
@@ -146,13 +146,13 @@ Ink Equation puts `text` in as an equation, written in the linear format that eq
 | result | `{"text": what was said}` |
 
 `audio` is a whole WAV file: a plain 44-byte header, then 16-bit PCM samples, one channel, at `sampleRate` (8000 to
-96000). WordCraft checks the recording and mixes stereo down to one channel before it sends it. A recording is at most
-32 MB. `language` is the editing language (`en-US` when there is none), or what a script gave. WordCraft trims the
+96000). TuraWord checks the recording and mixes stereo down to one channel before it sends it. A recording is at most
+32 MB. `language` is the editing language (`en-US` when there is none), or what a script gave. TuraWord trims the
 text and types it at the caret, so one Undo takes it out. It puts a space before it when the caret follows a word.
 An empty answer says the add-in heard no speech. The text is at most 1 MB. A long recording can take a while: set
 `timeout` (at most 120 seconds).
 
-Dictate works on a recording. WordCraft can't record from the microphone yet, so it doesn't send live audio.
+Dictate works on a recording. TuraWord can't record from the microphone yet, so it doesn't send live audio.
 
 ### `commands`
 
@@ -225,8 +225,8 @@ https://addins.example.org/store/
 or in its one top folder. A bare manifest suits an `endpoint` add-in, or a program already installed on everyone's
 computer.
 
-In WordCraft, open Insert › Get Add-ins and type the store's address (`https://addins.example.org/store`). Then pick
-Use This Store. The address is saved as a preference. WordCraft fetches `<address>/index.json`.
+In TuraWord, open Insert › Get Add-ins and type the store's address (`https://addins.example.org/store`). Then pick
+Use This Store. The address is saved as a preference. TuraWord fetches `<address>/index.json`.
 
 The store must be served over HTTPS. Plain `http://` works only to this computer, for testing. To try a store
 locally:
@@ -302,13 +302,13 @@ with `"endpoint": "http://127.0.0.1:8001/"` in its manifest. A real service must
 ## What isn't there yet
 
 - There is no sandbox. An add-in's program runs with your permissions, as any program you start does.
-- WordCraft doesn't check signatures on downloads. Trust comes from the store's HTTPS address and the publisher
+- TuraWord doesn't check signatures on downloads. Trust comes from the store's HTTPS address and the publisher
   you were shown.
 - Proofing add-ins' issues are in their own list (Review › Proofing › Check with Add-ins). They aren't underlined
   as you type, and they aren't in the Editor pane.
 - Only the body is checked: not headers, footers, notes, comments or text boxes.
 - `commands` add-ins run through `addins.run`. Their commands don't get ribbon buttons yet.
-- Dictate can't listen to the microphone: WordCraft has no audio capture yet, so it transcribes recordings only.
+- Dictate can't listen to the microphone: TuraWord has no audio capture yet, so it transcribes recordings only.
   The operating system's own speech service (on macOS, SFSpeechRecognizer) isn't used either.
 - When several add-ins share a capability, Translate and Online Pictures use the first one by name. Scripts can
   choose one with `addin`.

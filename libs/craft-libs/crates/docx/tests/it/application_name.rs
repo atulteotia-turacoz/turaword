@@ -16,7 +16,7 @@ fn the_embedding_app_names_itself_in_app_xml() {
         assert!(output.status.success() && stdout.contains("application name verified"), "{stdout}\n{stderr}");
         return;
     }
-    assert_eq!(craft_docx::application_name(), "WordCraft", "the default");
+    assert_eq!(craft_docx::application_name(), "TuraWord", "the default");
     craft_docx::set_application_name("Example Writer");
     craft_docx::set_application_name("Other");
     assert_eq!(craft_docx::application_name(), "Example Writer", "only the first call counts");

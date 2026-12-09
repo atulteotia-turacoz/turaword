@@ -4,7 +4,7 @@ function Assert([bool] $Value, [string] $Message) { if (-not $Value) { throw $Me
 $spec = Get-NightlyArchiveSpec '0.23.1-nightly.20261120.17.1.gabcdef012345' 'x64'
 Assert ($spec.Archive -eq 'wordcraft-0.23.1-nightly.20261120.17.1.gabcdef012345-windows-x86_64-nightly.zip') 'wrong nightly artifact name'
 Assert ($spec.Executables.Count -eq 1 -and $spec.Executables[0] -eq 'wordcraft.exe') 'nightly must not ship the unqualified CLI'
-Assert ($spec.AppId -eq 'ai.storyteller.wordcraft.nightly-v1') 'nightly identity is not distinct'
+Assert ($spec.AppId -eq 'com.turacoz.turaword.nightly-v1') 'nightly identity is not distinct'
 foreach ($arch in @('x86', 'arm64')) {
   $refused = $false
   try { Get-NightlyArchiveSpec '0.23.1' $arch | Out-Null } catch { $refused = $true }
@@ -15,8 +15,8 @@ foreach ($bad in @('', '0.23.1', '../other', '0.23.1/elsewhere')) {
   try { Get-NightlyArchiveSpec $bad 'x64' | Out-Null } catch { $refused = $true }
   Assert $refused 'unsafe artifact version was accepted'
 }
-Assert-NightlyFlavor 'WordCraft Nightly' 'WordCraft 0.23.1-nightly.20261120.17.1.gabcdef012345 (nightly-v1)' '0.23.1-nightly.20261120.17.1.gabcdef012345'
-foreach ($pair in @(@('WordCraft', 'WordCraft 0.23.1 (nightly-v1)'), @('WordCraft Nightly', 'WordCraft 0.23.1'))) {
+Assert-NightlyFlavor 'TuraWord Nightly' 'TuraWord 0.23.1-nightly.20261120.17.1.gabcdef012345 (nightly-v1)' '0.23.1-nightly.20261120.17.1.gabcdef012345'
+foreach ($pair in @(@('TuraWord', 'TuraWord 0.23.1 (nightly-v1)'), @('TuraWord Nightly', 'TuraWord 0.23.1'))) {
   $refused = $false
   try { Assert-NightlyFlavor $pair[0] $pair[1] '0.23.1-nightly.20261120.17.1.gabcdef012345' } catch { $refused = $true }
   Assert $refused 'stable or mismatched build flavor was accepted'

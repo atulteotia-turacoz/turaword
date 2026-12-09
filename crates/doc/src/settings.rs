@@ -95,7 +95,7 @@ pub struct Settings {
     pub page_picture: Option<PagePicture>,
     pub watermark: Option<Watermark>,
     /// Envelope Options › Printing Options: how the envelopes this document holds go into the printer; `None` until
-    /// it is set. Kept with the document (WordCraft's own part in a `.docx`); printing does not apply it yet.
+    /// it is set. Kept with the document (TuraWord's own part in a `.docx`); printing does not apply it yet.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub envelope_feed: Option<EnvelopeFeed>,
     /// Theme fonts (major = headings, minor = body).
@@ -242,7 +242,7 @@ pub enum ZoomFit {
 /// Word's compatibility mode for documents that don't state one.
 pub const LEGACY_COMPAT_MODE: u32 = 12;
 
-/// The compatibility mode of documents created by Word 2013 and later, and by WordCraft.
+/// The compatibility mode of documents created by Word 2013 and later, and by TuraWord.
 pub const COMPAT_MODE_CURRENT: u32 = 15;
 
 /// Word's hyphenation zone when a document doesn't set one (0.25"), points.

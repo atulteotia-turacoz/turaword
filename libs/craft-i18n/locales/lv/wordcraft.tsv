@@ -1,4 +1,4 @@
-# Latviešu (lv) interface catalog for WordCraft.
+# Latviešu (lv) interface catalog for TuraWord.
 # Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
 #   context  usually empty. `@plural`, `@id` and `@msg` mean something to the apps; any other
 #            word is a label that tells apart two meanings of the same English.
@@ -57,7 +57,7 @@
 	a, b, c, …	a, b, c, …
 	AaBbCcDd	AaBbCcDd
 	AaBbYyZz	AaBbYyZz
-	About WordCraft	Par WordCraft
+	About TuraWord	Par TuraWord
 	Above Chart	Virs diagrammas
 	Above the item	Virs vienuma
 	Above/below	Virs/zem
@@ -124,7 +124,7 @@
 	Afrikaans	Afrikandu
 	After:	Pēc:
 	Agents	Aģenti
-	Agents connected to WordCraft can show you messages through the Assistant. Muted, they're told you'd rather not.	Ar WordCraft savienoti aģenti var rādīt jums ziņojumus ar palīga starpniecību. Ja tie ir izslēgti, viņiem tiek pateikts, ka jūs to nevēlaties.
+	Agents connected to TuraWord can show you messages through the Assistant. Muted, they're told you'd rather not.	Ar TuraWord savienoti aģenti var rādīt jums ziņojumus ar palīga starpniecību. Ja tie ir izslēgti, viņiem tiek pateikts, ka jūs to nevēlaties.
 	Ah, Latin. The language of deadlines.	Ā, latīņu valoda. Termiņu valoda.
 	Ah, the editing phase. My favourite. Very decisive.	Ā, rediģēšanas posms. Mans mīļākais. Ļoti izlēmīgs.
 	Albanian	Albāņu
@@ -234,7 +234,7 @@ numerals	Arabic	Arābu
 	Automatically hyphenate document	Automātiski pārnest vārdus dokumentā
 	Automatically Update Document Styles	Automātiski atjaunināt dokumenta stilus
 	Automatically update document styles	Automātiski atjaunināt dokumenta stilus
-	AutoSave documents you have saved in WordCraft	Automātiski saglabāt dokumentus, kas saglabāti programmā WordCraft
+	AutoSave documents you have saved in TuraWord	Automātiski saglabāt dokumentus, kas saglabāti programmā TuraWord
 	AutoSave failed: {error}. Save the document to turn AutoSave back on.	Automātiskā saglabāšana neizdevās: {error}. Saglabājiet dokumentu, lai to atkal ieslēgtu.
 	AutoSave isn't available in the browser: it can't write to your files. Save downloads a copy.	Automātiskā saglabāšana pārlūkā nav pieejama: tā nevar rakstīt jūsu failos. Saglabāt lejupielādē kopiju.
 	AutoSave only keeps .docx, .odt and .rtf files; {name} can't keep all formatting. Save as .docx to turn on AutoSave.	Automātiskā saglabāšana saglabā tikai .docx, .odt un .rtf failus; {name} nevar saglabāt visu formatējumu. Saglabājiet kā .docx, lai ieslēgtu automātisko saglabāšanu.
@@ -317,7 +317,7 @@ numerals	Arabic	Arābu
 	Bright Green	Spilgti zaļš
 	Brighter +20%	Gaišāks +20%
 	Brightness, contrast and sharpness	Spilgtums, kontrasts un asums
-	Browse in WordCraft…	Pārlūkot programmā WordCraft…
+	Browse in TuraWord…	Pārlūkot programmā TuraWord…
 	Building Block Gallery Content Control	Būvbloku galerijas satura vadīkla
 	Built in	Iebūvēts
 	Built-In	Iebūvēts
@@ -548,7 +548,7 @@ numerals	Context	Kontekstuāli
 	Cotangent Function	Kotangensa funkcija
 	Could not check for updates:\n{error}	Neizdevās pārbaudīt atjauninājumus:\n{error}
 	Couldn't download {name}: {error}	Neizdevās lejupielādēt {name}: {error}
-	Couldn't make WordCraft the default: {error}	Neizdevās iestatīt WordCraft kā noklusējumu: {error}
+	Couldn't make TuraWord the default: {error}	Neizdevās iestatīt TuraWord kā noklusējumu: {error}
 	Couldn't open {path}: {error}	Neizdevās atvērt {path}: {error}
 	Couldn't save {name}, so it is still open and nothing was lost: {error}	Neizdevās saglabāt {name}, tāpēc tas joprojām ir atvērts un nekas nav zaudēts: {error}
 	Count by:	Skaitīt pa:
@@ -732,8 +732,8 @@ numerals	Context	Kontekstuāli
 	Double Underline	Dubults pasvītrojums
 	Double Vertical Bars	Dubultas vertikālas līnijas
 	Doughnut	Virtulis
-	Download fetches the dictionary from LibreOffice's dictionary collection into the dictionaries folder. Each keeps its own licence (GPL, LGPL or MPL) and stays a separate file that WordCraft only reads.	Lejupielāde iegūst vārdnīcu no LibreOffice vārdnīcu kolekcijas vārdnīcu mapē. Katrai ir sava licence (GPL, LGPL vai MPL), un tā paliek atsevišķs fails, ko WordCraft tikai lasa.
-	Downloading is off. Clicking Add a language… or Install turns it on: WordCraft then downloads language packs and fonts from GitHub.	Lejupielāde ir izslēgta. Noklikšķinot uz Pievienot valodu… vai Instalēt, tā tiek ieslēgta: WordCraft tad lejupielādē valodu pakotnes un fontus no GitHub.
+	Download fetches the dictionary from LibreOffice's dictionary collection into the dictionaries folder. Each keeps its own licence (GPL, LGPL or MPL) and stays a separate file that TuraWord only reads.	Lejupielāde iegūst vārdnīcu no LibreOffice vārdnīcu kolekcijas vārdnīcu mapē. Katrai ir sava licence (GPL, LGPL vai MPL), un tā paliek atsevišķs fails, ko TuraWord tikai lasa.
+	Downloading is off. Clicking Add a language… or Install turns it on: TuraWord then downloads language packs and fonts from GitHub.	Lejupielāde ir izslēgta. Noklikšķinot uz Pievienot valodu… vai Instalēt, tā tiek ieslēgta: TuraWord tad lejupielādē valodu pakotnes un fontus no GitHub.
 	Downloading the {language} dictionary…	Lejupielādē vārdnīcu: {language}…
 	Downloading…	Lejupielādē…
 	DRAFT	MELNRAKSTS
@@ -1083,7 +1083,7 @@ numerals	Hindi	Hindi
 	Immersive\nReader	Iegremdējošais\nlasītājs
 	Imported 1 source	Importēts 1 avots
 	Imported {n} sources	Importēti {n} avoti
-	In Default apps, choose WordCraft for the document types you want it to open.	Noklusējuma lietotnēs izvēlieties WordCraft tiem dokumentu veidiem, kuros vēlaties to atvērt.
+	In Default apps, choose TuraWord for the document types you want it to open.	Noklusējuma lietotnēs izvēlieties TuraWord tiem dokumentu veidiem, kuros vēlaties to atvērt.
 	In equations, typing a name after a backslash replaces it with its symbol.	Vienādojumos nosaukums pēc atpakaļvērstās slīpsvītras tiek aizstāts ar tā simbolu.
 	In Front of Text	Teksta priekšā
 	In Line with Text	Rindā ar tekstu
@@ -1217,7 +1217,7 @@ numerals	Hindi	Hindi
 	Keep lines together	Paturēt rindas kopā
 	Keep me around	Paturēt mani
 	Keep Text Only	Saglabāt tikai tekstu
-	Keep the password somewhere safe: without it nobody, WordCraft included, can open the document. Leave both boxes empty to remove the password.	Glabājiet paroli drošā vietā: bez tās neviens, arī WordCraft, nevar atvērt dokumentu. Atstājiet abus lodziņus tukšus, lai noņemtu paroli.
+	Keep the password somewhere safe: without it nobody, TuraWord included, can open the document. Leave both boxes empty to remove the password.	Glabājiet paroli drošā vietā: bez tās neviens, arī TuraWord, nevar atvērt dokumentu. Atstājiet abus lodziņus tukšus, lai noņemtu paroli.
 	Keep with Next	Paturēt ar nākamo
 	Keep with next	Paturēt ar nākamo
 	Keeps the fonts and formatting of the copied text.	Saglabā kopētā teksta fontus un formatējumu.
@@ -1361,7 +1361,7 @@ template	Letter	Vēstule
 	Mail Merge	Pasta sapludināšana
 	Mailings	Sūtījumi
 	Main entry:	Galvenais ieraksts:
-	Make WordCraft the default for Word documents…	Iestatīt WordCraft kā noklusējumu Word dokumentiem…
+	Make TuraWord the default for Word documents…	Iestatīt TuraWord kā noklusējumu Word dokumentiem…
 	Makes the ribbon, menus and dialogs larger or smaller. Auto follows your system's display scaling; 100% is one screen pixel per point. Document zoom is separate.	Palielina vai samazina lenti, izvēlnes un dialoglodziņus. Automātiskais režīms seko sistēmas displeja mērogam; 100% ir viens ekrāna pikselis punktā. Dokumenta tālummaiņa ir atsevišķa.
 	Malaysia	Malaizija
 	Manage Sources	Pārvaldīt avotus
@@ -1406,7 +1406,7 @@ template	Letter	Vēstule
 	Mirror indents	Spoguļot atkāpes
 	Mirror margins	Spoguļot piemales
 	Mirrored	Spoguļots
-	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.	MIT OR Apache-2.0. Autortiesības (c) 2026 ArtCraft Team un WordCraft līdzdalībnieki.
+	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the TuraWord contributors.	MIT OR Apache-2.0. Autortiesības (c) 2026 ArtCraft Team un TuraWord līdzdalībnieki.
 	MLA	MLA
 	mm	mm
 	Moderate	Mērens
@@ -1471,8 +1471,8 @@ template	Letter	Vēstule
 	New documents will use this page setup.	Jauni dokumenti izmantos šo lapas iestatījumu.
 	New documents will use this paragraph formatting.	Jauni dokumenti izmantos šo rindkopas formatējumu.
 	New documents will use this style.	Jauni dokumenti izmantos šo stilu.
-	New documents will use WordCraft's built-in formatting.	Jauni dokumenti izmantos WordCraft iebūvēto formatējumu.
-	New documents will use WordCraft's built-in formatting. Your saved defaults can't be recovered. Reset?	Jauni dokumenti izmantos WordCraft iebūvēto formatējumu. Jūsu saglabātos noklusējumus nevar atgūt. Vai atiestatīt?
+	New documents will use TuraWord's built-in formatting.	Jauni dokumenti izmantos TuraWord iebūvēto formatējumu.
+	New documents will use TuraWord's built-in formatting. Your saved defaults can't be recovered. Reset?	Jauni dokumenti izmantos TuraWord iebūvēto formatējumu. Jūsu saglabātos noklusējumus nevar atgūt. Vai atiestatīt?
 	New Drawing Canvas	Jauns zīmēšanas audekls
 	New Entry	Jauns ieraksts
 	New Label	Jauna etiķete
@@ -1526,7 +1526,7 @@ template	Letter	Vēstule
 	No Soft Edges	Bez mīkstām malām
 	No sources yet.	Vēl nav avotu.
 	No Spacing	Bez atstarpes
-	No spelling dictionary for {language} is installed, so it isn't checked. WordCraft looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	Valodai {language} nav instalēta pareizrakstības vārdnīca, tāpēc tā netiek pārbaudīta. WordCraft meklē Hunspell vārdnīcu {name} mapē WORDCRAFT_DICTIONARIES un parastajās sistēmas vietās.
+	No spelling dictionary for {language} is installed, so it isn't checked. TuraWord looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	Valodai {language} nav instalēta pareizrakstības vārdnīca, tāpēc tā netiek pārbaudīta. TuraWord meklē Hunspell vārdnīcu {name} mapē WORDCRAFT_DICTIONARIES un parastajās sistēmas vietās.
 	No templates match your search.	Meklējumam neatbilst neviena veidne.
 	No Transform	Bez transformācijas
 	No words yet. Add to Dictionary on a misspelled word puts it here.	Vēl nav vārdu. Pievienot vārdnīcai uz kļūdaina vārda ievieto to šeit.
@@ -1598,7 +1598,7 @@ template	Letter	Vēstule
 	Offset: Top Right	Nobīde: augšā pa labi
 	Old menu keys: Alt, {keys}. Keep typing, or press Esc to cancel.	Vecie izvēlnes taustiņi: Alt, {keys}. Turpiniet rakstīt vai nospiediet Esc, lai atceltu.
 	On: the caret glides to its new place when you type or use the arrow keys, and its blink fades. Off: it jumps and blinks on and off.	Ieslēgts: kursors slīd uz jauno vietu, rakstot vai izmantojot bulttaustiņus, un tā mirgošana izgaist. Izslēgts: tas lec un mirgo.
-	On: WordCraft opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	Ieslēgts: WordCraft atveras sadaļā Fails › Sākums ar tukšu dokumentu, veidnēm un nesenajiem dokumentiem. Izslēgts: atveras tukšs dokuments.
+	On: TuraWord opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	Ieslēgts: TuraWord atveras sadaļā Fails › Sākums ar tukšu dokumentu, veidnēm un nesenajiem dokumentiem. Izslēgts: atveras tukšs dokuments.
 	One	Viens
 	One half	Viena puse
 	One label per recipient	Viena etiķete katram adresātam
@@ -1617,11 +1617,11 @@ template	Letter	Vēstule
 	Only web (http, https) and email (mailto) links can be followed	Var sekot tikai tīmekļa (http, https) un e-pasta (mailto) saitēm
 spacing	Open	Atvērts
 	Open a document first	Vispirms atveriet dokumentu
-	Open a file with WordCraft's own browser when the system file dialog doesn't appear.	Atvērt failu ar WordCraft pārlūku, ja sistēmas failu dialoglodziņš neparādās.
+	Open a file with TuraWord's own browser when the system file dialog doesn't appear.	Atvērt failu ar TuraWord pārlūku, ja sistēmas failu dialoglodziņš neparādās.
 	OpenDocument Text (*.odt)	OpenDocument teksts (*.odt)
 	Opening print dialog…	Atver drukas dialoglodziņu…
-	Opens .docx, .doc, .rtf and .odt files and Word templates with WordCraft from now on.	Turpmāk atver .docx, .doc, .rtf un .odt failus un Word veidnes ar WordCraft.
-	Opens Settings › Default apps, where you choose WordCraft for .docx and the other document types.	Atver Iestatījumi › Noklusējuma lietotnes, kur izvēlaties WordCraft .docx un citiem dokumentu veidiem.
+	Opens .docx, .doc, .rtf and .odt files and Word templates with TuraWord from now on.	Turpmāk atver .docx, .doc, .rtf un .odt failus un Word veidnes ar TuraWord.
+	Opens Settings › Default apps, where you choose TuraWord for .docx and the other document types.	Atver Iestatījumi › Noklusējuma lietotnes, kur izvēlaties TuraWord .docx un citiem dokumentu veidiem.
 	Operator	Operators
 	Operator Structures	Operatoru struktūras
 	Operators	Operatori
@@ -1897,7 +1897,7 @@ spacing	Open	Atvērts
 	Replay	Atskaņot vēlreiz
 	Research	Izpēte
 	Researcher	Pētnieks
-	Researcher needs an online service; WordCraft keeps your documents offline.	Pētniekam nepieciešams tiešsaistes pakalpojums; WordCraft saglabā jūsu dokumentus bezsaistē.
+	Researcher needs an online service; TuraWord keeps your documents offline.	Pētniekam nepieciešams tiešsaistes pakalpojums; TuraWord saglabā jūsu dokumentus bezsaistē.
 	Reset All…	Atiestatīt visu…
 	Reset Character Formatting	Atiestatīt rakstzīmju formatējumu
 	Reset Crop	Atiestatīt apgriezumu
@@ -2120,7 +2120,7 @@ spacing	Open	Atvērts
 	Show the equation on a line of its own	Rādīt vienādojumu atsevišķā rindā
 	Show the mini toolbar when text is selected	Rādīt mini rīkjoslu, kad teksts ir atlasīts
 	Show the ribbon	Rādīt lenti
-	Show the Start screen when WordCraft starts	Rādīt sākuma ekrānu, kad WordCraft tiek palaists
+	Show the Start screen when TuraWord starts	Rādīt sākuma ekrānu, kad TuraWord tiek palaists
 	Show the tips you asked not to see again.	Rādīt padomus, kurus lūdzāt vairs nerādīt.
 	Show/Hide ¶	Rādīt/paslēpt ¶
 	Show/Hide ¶ (Ctrl+Shift+8) shows the spaces, tabs and breaks hiding in your text.	Rādīt/paslēpt ¶ (Ctrl+Shift+8) parāda tekstā paslēptās atstarpes, tabulatorus un pārtraukumus.
@@ -2190,7 +2190,7 @@ spacing	Open	Atvērts
 	Sort by:	Kārtot pēc:
 	Sort order:	Kārtošanas secība:
 	Sort Recipients	Kārtot adresātus
-	Source code: github.com/storytold/wordcraft	Pirmkods: github.com/storytold/wordcraft
+	Source code: github.com/atulteotia-turacoz/wordcraft	Pirmkods: github.com/atulteotia-turacoz/wordcraft
 	Source Manager	Avotu pārvaldnieks
 	Source type:	Avota veids:
 	Sources in this document:	Avoti šajā dokumentā:
@@ -2373,7 +2373,7 @@ numerals	System	Sistēma
 	The margins don't fit on a page this size; make the margins smaller first.	Piemales neietilpst šāda izmēra lapā; vispirms samaziniet piemales.
 	The measurement must be between {min} and {max}.	Mēram jābūt no {min} līdz {max}.
 	The new style takes the formatting of the current paragraph.	Jaunais stils pārņem pašreizējās rindkopas formatējumu.
-	The Normal template couldn't be read, so this document uses WordCraft's built-in formatting.	Veidni Normal neizdevās nolasīt, tāpēc šis dokuments izmanto WordCraft iebūvēto formatējumu.
+	The Normal template couldn't be read, so this document uses TuraWord's built-in formatting.	Veidni Normal neizdevās nolasīt, tāpēc šis dokuments izmanto TuraWord iebūvēto formatējumu.
 	The number must be a divisor of {max}.	Skaitlim jābūt {max} dalītājam.
 	The number must be between 1 and {max}.	Skaitlim jābūt no 1 līdz {max}.
 	the paragraph is empty	rindkopa ir tukša
@@ -2385,7 +2385,7 @@ numerals	System	Sistēma
 	The spelling and grammar check is complete.	Pareizrakstības un gramatikas pārbaude ir pabeigta.
 	The spelling dictionary for {language} couldn't be read, so it isn't checked. File: {file}. Reason: {reason}	Valodas {language} pareizrakstības vārdnīcu neizdevās nolasīt, tāpēc tā netiek pārbaudīta. Fails: {file}. Iemesls: {reason}
 	the Spike is empty	krājums ir tukšs
-	The system file dialog isn't available, so WordCraft shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	Sistēmas failu dialoglodziņš nav pieejams, tāpēc WordCraft rāda savu. Lai iegūtu sistēmas dialoglodziņu, instalējiet failu atlasītāja portālu (piemēram, xdg-desktop-portal-gtk) vai zenity.
+	The system file dialog isn't available, so TuraWord shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	Sistēmas failu dialoglodziņš nav pieejams, tāpēc TuraWord rāda savu. Lai iegūtu sistēmas dialoglodziņu, instalējiet failu atlasītāja portālu (piemēram, xdg-desktop-portal-gtk) vai zenity.
 	The text at the insertion point is marked Do not check spelling or grammar.	Teksts ievietošanas vietā ir atzīmēts ar Nepārbaudīt pareizrakstību vai gramatiku.
 	The time right now	Pašreizējais laiks
 	The {language} dictionary couldn't be downloaded: {error}	Valodas {language} vārdnīcu neizdevās lejupielādēt: {error}
@@ -2408,7 +2408,7 @@ numerals	System	Sistēma
 	Thick Frame	Biezs rāmis
 	Thin	Tievs
 	This cannot be undone. Your original file stays unchanged.	To nevar atsaukt. Oriģinālais fails paliek nemainīts.
-	this chart was made in another program: WordCraft shows it but can't edit it	šī diagramma izveidota citā programmā: WordCraft to rāda, bet nevar rediģēt
+	this chart was made in another program: TuraWord shows it but can't edit it	šī diagramma izveidota citā programmā: TuraWord to rāda, bet nevar rediģēt
 	This document	Šis dokuments
 	This document has no custom properties.	Šim dokumentam nav pielāgotu rekvizītu.
 	This document only?	Tikai šo dokumentu?
@@ -2422,7 +2422,7 @@ numerals	System	Sistēma
 	This section	Šī sadaļa
 	this session has no Normal template (headless or without preferences)	šai sesijai nav veidnes Normal (bez saskarnes vai bez iestatījumiem)
 	this session has no Normal template (headless or without preferences): use "scope": "document"	šai sesijai nav veidnes Normal (bez saskarnes vai bez iestatījumiem): izmantojiet "scope": "document"
-	this SmartArt was made in another program: WordCraft shows it but can't edit it	šis SmartArt izveidots citā programmā: WordCraft to rāda, bet nevar rediģēt
+	this SmartArt was made in another program: TuraWord shows it but can't edit it	šis SmartArt izveidots citā programmā: TuraWord to rāda, bet nevar rediģēt
 	this text box is already linked: break the link first	šis teksta lodziņš jau ir saistīts: vispirms pārtrauciet saiti
 	Three	Trīs
 	Through	Cauri
@@ -2434,7 +2434,7 @@ preview	Title	Virsraksts
 	Title Bar	Virsraksta josla
 	Title from the document properties	Nosaukums no dokumenta rekvizītiem
 	Title:	Nosaukums:
-	To open Word documents with WordCraft by default: select one in Finder, choose File › Get Info, pick WordCraft under Open with, then click Change All.	Lai pēc noklusējuma atvērtu Word dokumentus ar WordCraft: atlasiet vienu programmā Finder, izvēlieties File › Get Info, sadaļā Open with izvēlieties WordCraft un pēc tam noklikšķiniet uz Change All.
+	To open Word documents with TuraWord by default: select one in Finder, choose File › Get Info, pick TuraWord under Open with, then click Change All.	Lai pēc noklusējuma atvērtu Word dokumentus ar TuraWord: atlasiet vienu programmā Finder, izvēlieties File › Get Info, sadaļā Open with izvēlieties TuraWord un pēc tam noklikšķiniet uz Change All.
 	To:	Līdz:
 	TOA Heading	Autoritāšu virsraksts
 	TOC Heading	Satura rādītāja virsraksts
@@ -2612,9 +2612,9 @@ preview	Title	Virsraksts
 	Word XML Document (*.xml)	Word XML dokuments (*.xml)
 	WordArt	WordArt
 	WordArt Styles	WordArt stili
-	WordCraft	WordCraft
-	WordCraft is now the default app for Word documents.	WordCraft tagad ir noklusējuma lietotne Word dokumentiem.
-	WordCraft {version} is currently the newest version available.	WordCraft {version} pašlaik ir jaunākā pieejamā versija.
+	TuraWord	TuraWord
+	TuraWord is now the default app for Word documents.	TuraWord tagad ir noklusējuma lietotne Word dokumentiem.
+	TuraWord {version} is currently the newest version available.	TuraWord {version} pašlaik ir jaunākā pieejamā versija.
 	Words only	Tikai vārdi
 	Wrap Text	Aplauzt tekstu
 	Wrap Text Sides	Aplaušanas puses
@@ -2660,7 +2660,7 @@ preview	Title	Virsraksts
 	{language} ({region})	{language} ({region})
 	{language} is now the document's default language.	{language} tagad ir dokumenta noklusējuma valoda.
 	{language}: no dictionary found	{language}: vārdnīca nav atrasta
-	{language}: WordCraft doesn't check spelling or grammar in this language yet.	{language}: WordCraft šajā valodā vēl nepārbauda pareizrakstību vai gramatiku.
+	{language}: TuraWord doesn't check spelling or grammar in this language yet.	{language}: TuraWord šajā valodā vēl nepārbauda pareizrakstību vai gramatiku.
 	{language}: {file}	{language}: {file}
 	{language}: {file} (unreadable: {reason})	{language}: {file} (nav nolasāms: {reason})
 	{names} and {n} more	{names} un vēl {n}

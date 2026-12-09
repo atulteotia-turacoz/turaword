@@ -160,7 +160,7 @@ pub(super) fn insert(row: &mut RibbonRow<'_>, app: &mut WordApp) {
             .icon(crate::icons::spec("addins"))
             .show(ui);
     });
-    // Online Video asks for the address or embed code; the video plays in the browser (WordCraft has no web view).
+    // Online Video asks for the address or embed code; the video plays in the browser (TuraWord has no web view).
     row.group(RibbonGroup::new("Media", crate::tl!("Media"), crate::icons::spec("onlineVideo")), |ui| {
         Button::command(CommandRef::with_params("insert.video", json!({})))
             .label(crate::tl!("Online Video"))

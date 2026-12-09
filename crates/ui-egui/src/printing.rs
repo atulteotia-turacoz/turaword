@@ -251,7 +251,7 @@ fn job_of(settings: &Settings, collate: bool, options: Vec<(String, String)>) ->
         grayscale: settings.grayscale,
         grey_pages: false,
         scaling: craft::print::Scaling::ShrinkToFit,
-        title: "WordCraft document".into(),
+        title: "TuraWord document".into(),
         options,
         driver_settings: None,
     }
@@ -262,7 +262,7 @@ pub fn submit(app: &mut crate::WordApp, params: &Value) -> Result<Value, String>
     let Some(spool) = app.services.print.clone() else {
         return Err("printing to the system print dialog isn't available here; export a PDF instead".into());
     };
-    // Save as PDF is WordCraft's own route, not the spooler's.
+    // Save as PDF is TuraWord's own route, not the spooler's.
     if app.printing.settings.destination == Destination::File {
         app.print_pdf_dialog();
         return Ok(json!({"saveAsPdf": true}));

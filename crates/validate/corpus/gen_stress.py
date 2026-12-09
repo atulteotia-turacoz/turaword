@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Seeded stress-file generator for wordcraft-validate (storytold/wordcraft #5848).
+"""Seeded stress-file generator for wordcraft-validate (atulteotia-turacoz/wordcraft #5848).
 
 Builds .docx files that are VALID BY CONSTRUCTION but maximal: every Word
 feature family at scale, in combination. Two consumers:
@@ -1177,7 +1177,7 @@ def render_docprops(ctx):
             '</cp:coreProperties>')
     app = (XML_DECL + '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties">'
            '<Application>gen_stress</Application><DocSecurity>0</DocSecurity>'
-           '<ScaleCrop>false</ScaleCrop><Company>WordCraft</Company>'
+           '<ScaleCrop>false</ScaleCrop><Company>TuraWord</Company>'
            '<AppVersion>1.0000</AppVersion></Properties>')
     return core, app
 

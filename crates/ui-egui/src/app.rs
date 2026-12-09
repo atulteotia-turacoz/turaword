@@ -28,9 +28,9 @@ mod prefs;
 #[cfg(test)]
 pub(crate) use commands::works_without_document;
 
-/// WordCraft's own sizes over the size set. The display role is the File pages' titles (Info, Open, Print,
+/// TuraWord's own sizes over the size set. The display role is the File pages' titles (Info, Open, Print,
 /// Options…), production's 26 pt semibold over its 15 pt section headings; the suite's display size (38 pt) is a
-/// start screen's brand title, which WordCraft does not show.
+/// start screen's brand title, which TuraWord does not show.
 static APP_SIZES: std::sync::LazyLock<std::sync::Arc<craft::theme::AppSizes>> = std::sync::LazyLock::new(|| {
     use craft::theme::SizeValue;
     let all = [("typography.display.size", 26.0), ("typography.display.line_height", 32.0)]
@@ -199,7 +199,7 @@ impl WordApp {
     }
 
     /// This frame's root values: the wheel speed, the Alt-code pages, the interface mode,
-    /// motion, scale, direction and the component set (WordCraft takes the productivity set). Built from the saved settings every frame, so a change
+    /// motion, scale, direction and the component set (TuraWord takes the productivity set). Built from the saved settings every frame, so a change
     /// applies at once.
     pub fn root_env(&self) -> RootEnv {
         let lang = i18n::Lang::from_pref(&self.ui.language);
@@ -345,7 +345,7 @@ impl WordApp {
         // interface's language, as Word prints them in its own.
         wordcraft_engine::set_bookmark_error(i18n::tr(lang, "Error! Bookmark not defined."));
         wordcraft_engine::set_reference_error(i18n::tr(lang, "Error! Reference source not found."));
-        // New documents are written in the interface's language when WordCraft can proof it
+        // New documents are written in the interface's language when TuraWord can proof it
         // (a Polish interface: Polish spelling, grammar and hyphenation from the first word).
         // An English interface writes the region's English (English (UK) on a British system,
         // #1045), a Spanish one the region's Spanish (Spanish (Uruguay) on a Uruguayan system,

@@ -1,4 +1,4 @@
-# Magyar (hu) interface catalog for WordCraft.
+# Magyar (hu) interface catalog for TuraWord.
 # Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
 #   context  usually empty. `@plural`, `@id` and `@msg` mean something to the apps; any other
 #            word is a label that tells apart two meanings of the same English.
@@ -56,7 +56,7 @@
 	a, b, c, …	a, b, c, …
 	AaBbCcDd	AaÁáBbCc
 	AaBbYyZz	AaBbYyZz ŐőŰű
-	About WordCraft	A WordCraft névjegye
+	About TuraWord	A TuraWord névjegye
 	Above Chart	Diagram fölött
 	Above the item	Az elem fölött
 	Absolute value cases	Abszolút érték esetszétválasztással
@@ -115,7 +115,7 @@
 	Advanced Find…	Részletes keresés…
 	After:	Utána:
 	Agents	Ágensek
-	Agents connected to WordCraft can show you messages through the Assistant. Muted, they're told you'd rather not.	A WordCrafthoz kapcsolódó ügynökök az asszisztensen keresztül üzeneteket mutathatnak. Némítás esetén jelezzük nekik, hogy ezt nem kéri.
+	Agents connected to TuraWord can show you messages through the Assistant. Muted, they're told you'd rather not.	A TuraWordhoz kapcsolódó ügynökök az asszisztensen keresztül üzeneteket mutathatnak. Némítás esetén jelezzük nekik, hogy ezt nem kéri.
 	Ah, Latin. The language of deadlines.	Á, latin. Holt nyelv, akárcsak a tegnapi határidő.
 	Ah, the editing phase. My favourite. Very decisive.	Á, a szerkesztési fázis. A kedvencem. Nagyon határozott.
 	Align Bottom Center	Igazítás középre le
@@ -216,7 +216,7 @@
 	Automatically Update Document Styles	Dokumentumstílusok automatikus frissítése
 	Automatically update document styles	Dokumentumstílusok automatikus frissítése
 	AutoSave	Automatikus mentés
-	AutoSave documents you have saved in WordCraft	A WordCraftban mentett dokumentumok automatikus mentése
+	AutoSave documents you have saved in TuraWord	A TuraWordban mentett dokumentumok automatikus mentése
 	AutoSave failed: {error}. Save the document to turn AutoSave back on.	Az automatikus mentés sikertelen: {error}. Az újbóli bekapcsolásához mentsd a dokumentumot.
 	AutoSave isn't available in the browser: it can't write to your files. Save downloads a copy.	A böngészőben nincs automatikus mentés, mert nem tud írni a fájljaidba. A Mentés egy másolatot tölt le.
 	AutoSave only keeps .docx, .odt and .rtf files; {name} can't keep all formatting. Save as .docx to turn on AutoSave.	Az automatikus mentés csak .docx, .odt és .rtf fájlt tart naprakészen; ez a formátum ({name}) nem őriz meg minden formázást. Az automatikus mentéshez mentsd .docx formátumban.
@@ -287,7 +287,7 @@
 	Break Link	Csatolás megszüntetése
 	Breaks	Törések
 	Breve	Breve
-	Browse in WordCraft…	Tallózás a WordCraftban…
+	Browse in TuraWord…	Tallózás a TuraWordban…
 	Building Block Gallery Content Control	Építőelemgaléria-tartalomvezérlő
 	Built-In	Beépített
 	Built-in style	Beépített stílus
@@ -504,7 +504,7 @@
 	Cosine Function	Koszinuszfüggvény
 	Cotangent Function	Kotangensfüggvény
 	Couldn't download {name}: {error}	Nem sikerült letölteni: {name} ({error})
-	Couldn't make WordCraft the default: {error}	Nem sikerült a WordCraftot alapértelmezetté tenni: {error}
+	Couldn't make TuraWord the default: {error}	Nem sikerült a TuraWordot alapértelmezetté tenni: {error}
 	Couldn't open {path}: {error}	Nem sikerült megnyitni: {path} ({error})
 	Count by:	Lépésköz:
 	Count words in text boxes and notes	A szövegdobozok és a jegyzetek szavainak beszámítása
@@ -993,7 +993,7 @@
 	Immersive	Elmélyült
 	Immersive Reader	Elmélyült olvasás
 	Immersive\nReader	Elmélyült\nolvasás
-	In Default apps, choose WordCraft for the document types you want it to open.	Az Alapértelmezett alkalmazások között válassza a WordCraftot azokhoz a dokumentumtípusokhoz, amelyeket meg kell nyitnia.
+	In Default apps, choose TuraWord for the document types you want it to open.	Az Alapértelmezett alkalmazások között válassza a TuraWordot azokhoz a dokumentumtípusokhoz, amelyeket meg kell nyitnia.
 	In equations, typing a name after a backslash replaces it with its symbol.	Egyenletben a fordított perjel után beírt név helyére a hozzá tartozó szimbólum kerül.
 	In Front of Text	Szöveg előtt
 	In Line with Text	Szöveggel egy sorban
@@ -1117,7 +1117,7 @@
 	Keep lines together	Sorok együtt tartása
 	Keep me around	Maradj csak
 	Keep Text Only	Csak a szöveg megtartása
-	Keep the password somewhere safe: without it nobody, WordCraft included, can open the document. Leave both boxes empty to remove the password.	Tartsd biztonságos helyen a jelszót: nélküle senki, még a WordCraft sem tudja megnyitni a dokumentumot. A jelszó eltávolításához hagyd üresen mindkét mezőt.
+	Keep the password somewhere safe: without it nobody, TuraWord included, can open the document. Leave both boxes empty to remove the password.	Tartsd biztonságos helyen a jelszót: nélküle senki, még a TuraWord sem tudja megnyitni a dokumentumot. A jelszó eltávolításához hagyd üresen mindkét mezőt.
 	Keep with Next	Együtt a következővel
 	Keep with next	Együtt a következővel
 	Keeps the fonts and formatting of the copied text.	Megtartja a másolt szöveg betűtípusát és formázását.
@@ -1249,7 +1249,7 @@
 	Mail Merge	Körlevél
 	Mailings	Levelezés
 	Main entry:	Főbejegyzés:
-	Make WordCraft the default for Word documents…	A WordCraft legyen az alapértelmezett a Word-dokumentumokhoz…
+	Make TuraWord the default for Word documents…	A TuraWord legyen az alapértelmezett a Word-dokumentumokhoz…
 	Makes the ribbon, menus and dialogs larger or smaller. Auto follows your system's display scaling; 100% is one screen pixel per point. Document zoom is separate.	A menüszalag, a menük és a párbeszédablakok nagyítása vagy kicsinyítése. Az Automatikus a rendszer kijelzőméretezését követi; 100% pontonként egy képernyőpixel. A dokumentum nagyítása ettől független.
 	Manage Sources	Források kezelése
 	Manage Styles	Stílusok kezelése
@@ -1296,7 +1296,7 @@
 	Mirror indents	Tükrözött behúzások
 	Mirror margins	Tükrözött margók
 	Mirrored	Tükrözött
-	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.	MIT vagy Apache-2.0. Copyright (c) 2026 ArtCraft Team és a WordCraft közreműködői.
+	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the TuraWord contributors.	MIT vagy Apache-2.0. Copyright (c) 2026 ArtCraft Team és a TuraWord közreműködői.
 	MLA	MLA
 	mm	mm
 	Moderate	Mérsékelt
@@ -1353,8 +1353,8 @@
 	New documents will use this page setup.	Az új dokumentumok ezt az oldalbeállítást használják.
 	New documents will use this paragraph formatting.	Az új dokumentumok ezt a bekezdésformázást használják.
 	New documents will use this style.	Az új dokumentumok ezt a stílust használják.
-	New documents will use WordCraft's built-in formatting.	Az új dokumentumok a WordCraft beépített formázását használják.
-	New documents will use WordCraft's built-in formatting. Your saved defaults can't be recovered. Reset?	Az új dokumentumok a WordCraft beépített formázását használják. A mentett alapértelmezések nem állíthatók helyre. Visszaállítod?
+	New documents will use TuraWord's built-in formatting.	Az új dokumentumok a TuraWord beépített formázását használják.
+	New documents will use TuraWord's built-in formatting. Your saved defaults can't be recovered. Reset?	Az új dokumentumok a TuraWord beépített formázását használják. A mentett alapértelmezések nem állíthatók helyre. Visszaállítod?
 	New Drawing Canvas	Új rajzvászon
 	New Entry	Új bejegyzés
 	New Label	Új címke
@@ -1393,7 +1393,7 @@
 	No items to show.	Nincs megjeleníthető elem.
 	No Markup	Nincs jelölés
 	No model credits were built into this copy.	Ebbe a példányba nem kerültek modell-közreműködői adatok.
-	No other WordCraft windows are open.	Nincs másik megnyitott WordCraft-ablak.
+	No other TuraWord windows are open.	Nincs másik megnyitott TuraWord-ablak.
 	No Outline	Nincs körvonal
 	No Paragraph Space	Nincs bekezdéstérköz
 	No printers found. Configure a system printer or export a PDF.	Nem található nyomtató. Állítson be egy rendszernyomtatót, vagy exportáljon PDF-et.
@@ -1402,7 +1402,7 @@
 	No Soft Edges	Nincsenek lágy szélek
 	No sources yet.	Még nincs forrás.
 	No Spacing	Nincs térköz
-	No spelling dictionary for {language} is installed, so it isn't checked. WordCraft looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	A(z) {language} nyelvhez nincs telepítve helyesírási szótár, ezért nem ellenőrzi. A WordCraft a(z) {name} Hunspell-szótárat a WORDCRAFT_DICTIONARIES mappában és a szokásos rendszerhelyeken keresi.
+	No spelling dictionary for {language} is installed, so it isn't checked. TuraWord looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	A(z) {language} nyelvhez nincs telepítve helyesírási szótár, ezért nem ellenőrzi. A TuraWord a(z) {name} Hunspell-szótárat a WORDCRAFT_DICTIONARIES mappában és a szokásos rendszerhelyeken keresi.
 	No templates match your search.	Egy sablon sem felel meg a keresésnek.
 	No Transform	Nincs átalakítás
 	No words yet. Add to Dictionary on a misspelled word puts it here.	Még nincs szó. Ha egy hibás szón a Felvétel a szótárba parancsot választod, ide kerül.
@@ -1471,7 +1471,7 @@
 	Old menu keys: Alt, {keys}. Keep typing, or press Esc to cancel.	Régi menübillentyűk: Alt, {keys}. Gépeljen tovább, vagy a megszakításhoz nyomja meg az Esc billentyűt.
 	Omit	Elhagyás
 	On: the caret glides to its new place when you type or use the arrow keys, and its blink fades. Off: it jumps and blinks on and off.	Be: gépeléskor és a nyílbillentyűk használatakor a kurzor csúszva mozog az új helyére, és halványulva villog. Ki: a kurzor ugrik, és egyszerűen ki-be villog.
-	On: WordCraft opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	Be: a WordCraft a Fájl › Kezdőlap oldalon nyílik meg, üres dokumentummal, a sablonokkal és a legutóbbi dokumentumokkal. Ki: üres dokumentumot nyit meg.
+	On: TuraWord opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	Be: a TuraWord a Fájl › Kezdőlap oldalon nyílik meg, üres dokumentummal, a sablonokkal és a legutóbbi dokumentumokkal. Ki: üres dokumentumot nyit meg.
 	One	Egy
 	One half	Egy ketted
 	One label per recipient	Címzettenként egy címke
@@ -1488,11 +1488,11 @@
 	only the desktop app has several windows	csak az asztali alkalmazásban van több ablak
 	Only web (http, https) and email (mailto) links can be followed	Csak webes (http, https) és e-mail (mailto) link nyitható meg
 	Open a document first	Először nyisson meg egy dokumentumot
-	Open a file with WordCraft's own browser when the system file dialog doesn't appear.	Fájl megnyitása a WordCraft saját tallózójával, ha a rendszer fájlpárbeszédablaka nem jelenik meg.
+	Open a file with TuraWord's own browser when the system file dialog doesn't appear.	Fájl megnyitása a TuraWord saját tallózójával, ha a rendszer fájlpárbeszédablaka nem jelenik meg.
 	OpenDocument Text (*.odt)	OpenDocument szöveg (*.odt)
 	Opening print dialog…	Nyomtatási párbeszédablak megnyitása…
-	Opens .docx, .doc, .rtf and .odt files and Word templates with WordCraft from now on.	Mostantól a .docx, .doc, .rtf és .odt fájlok, valamint a Word-sablonok a WordCrafttal nyílnak meg.
-	Opens Settings › Default apps, where you choose WordCraft for .docx and the other document types.	Megnyitja a Beállítások › Alapértelmezett alkalmazások lapot, ahol a WordCraftot választhatja a .docx és a többi dokumentumtípus számára.
+	Opens .docx, .doc, .rtf and .odt files and Word templates with TuraWord from now on.	Mostantól a .docx, .doc, .rtf és .odt fájlok, valamint a Word-sablonok a TuraWordtal nyílnak meg.
+	Opens Settings › Default apps, where you choose TuraWord for .docx and the other document types.	Megnyitja a Beállítások › Alapértelmezett alkalmazások lapot, ahol a TuraWordot választhatja a .docx és a többi dokumentumtípus számára.
 	Operator	Operátor
 	Operator Structures	Operátorszerkezetek
 	Operators	Operátorok
@@ -1756,7 +1756,7 @@
 	Replay	Visszajátszás
 	Research	Kutatás
 	Researcher	Kutatássegéd
-	Researcher needs an online service; WordCraft keeps your documents offline.	A Kutatássegédhez online szolgáltatás kell; a WordCraft a dokumentumait offline tartja.
+	Researcher needs an online service; TuraWord keeps your documents offline.	A Kutatássegédhez online szolgáltatás kell; a TuraWord a dokumentumait offline tartja.
 	Reset	Visszaállítás
 	Reset All…	Összes visszaállítása…
 	Reset Character Formatting	Karakterformázás visszaállítása
@@ -1965,7 +1965,7 @@
 	Show the equation on a line of its own	Az egyenlet megjelenítése külön sorban
 	Show the mini toolbar when text is selected	Mini eszköztár megjelenítése szövegkijelöléskor
 	Show the ribbon	Menüszalag megjelenítése
-	Show the Start screen when WordCraft starts	Kezdőképernyő megjelenítése a WordCraft indításakor
+	Show the Start screen when TuraWord starts	Kezdőképernyő megjelenítése a TuraWord indításakor
 	Show the tips you asked not to see again.	Újra megjeleníti az elrejtett tippeket.
 	Show/Hide ¶	Megjelenítés/elrejtés ¶
 	Show/Hide ¶ ({key}) shows the spaces, tabs and breaks hiding in your text.	A Megjelenítés/elrejtés ¶ ({key}) megmutatja a szövegedben rejtőző szóközöket, tabulátorokat és töréseket.
@@ -2029,7 +2029,7 @@
 	Sort by:	Rendezés:
 	Sort order:	Rendezés:
 	Sort Recipients	Címzettek rendezése
-	Source code: github.com/storytold/wordcraft	Forráskód: github.com/storytold/wordcraft
+	Source code: github.com/atulteotia-turacoz/wordcraft	Forráskód: github.com/atulteotia-turacoz/wordcraft
 	Source Manager	Forráskezelő
 	Source type:	Forrás típusa:
 	Sources in this document:	A dokumentum forrásai:
@@ -2193,7 +2193,7 @@
 	The margins don't fit on a page this size; make the margins smaller first.	A margók nem férnek el ekkora oldalon; először csökkentse a margókat.
 	The measurement must be between {min} and {max}.	A méretnek {min} és {max} között kell lennie.
 	The new style takes the formatting of the current paragraph.	Az új stílus az aktuális bekezdés formázását veszi át.
-	The Normal template couldn't be read, so this document uses WordCraft's built-in formatting.	A Normál sablon nem olvasható, ezért ez a dokumentum a WordCraft beépített formázását használja.
+	The Normal template couldn't be read, so this document uses TuraWord's built-in formatting.	A Normál sablon nem olvasható, ezért ez a dokumentum a TuraWord beépített formázását használja.
 	The number must be between 1 and {max}.	A számnak 1 és {max} között kell lennie.
 	the paragraph is empty	a bekezdés üres
 	the paragraph starts with a space	a bekezdés szóközzel kezdődik
@@ -2203,7 +2203,7 @@
 	The recipient-list field that fills each part of an address block and greeting line.	A címzettlista mezője, amely a címblokk és a megszólítás egyes részeit kitölti.
 	The spelling and grammar check is complete.	A helyesírás- és nyelvhelyesség-ellenőrzés befejeződött.
 	the Spike is empty	a gyűjtő üres
-	The system file dialog isn't available, so WordCraft shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	A rendszer fájlpárbeszédablaka nem érhető el, ezért a WordCraft a sajátját mutatja. A rendszer párbeszédablakához telepíts egy fájlválasztó portált (például xdg-desktop-portal-gtk) vagy a zenity programot.
+	The system file dialog isn't available, so TuraWord shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	A rendszer fájlpárbeszédablaka nem érhető el, ezért a TuraWord a sajátját mutatja. A rendszer párbeszédablakához telepíts egy fájlválasztó portált (például xdg-desktop-portal-gtk) vagy a zenity programot.
 	The text at the insertion point is marked Do not check spelling or grammar.	A beszúrási pontnál lévő szöveg jelölése: Nincs helyesírás- és nyelvhelyesség-ellenőrzés.
 	The time right now	A jelenlegi időpont
 	Theme Colors	Témaszínek
@@ -2220,7 +2220,7 @@
 	These merge fields aren't in the recipient list:	Ezek az egyesítési mezők hiányoznak a címzettlistából:
 	These settings will be used for new documents.	Ezek a beállítások az új dokumentumokra lesznek érvényesek.
 	Thick	Vastag
-	this chart was made in another program: WordCraft shows it but can't edit it	ez a diagram egy másik programban készült: a WordCraft megjeleníti, de nem tudja szerkeszteni
+	this chart was made in another program: TuraWord shows it but can't edit it	ez a diagram egy másik programban készült: a TuraWord megjeleníti, de nem tudja szerkeszteni
 	This document	Ez a dokumentum
 	This document only?	Csak ebben a dokumentumban?
 	This field has no options.	Ennek a mezőnek nincsenek beállításai.
@@ -2233,7 +2233,7 @@
 	This section	Ez a szakasz
 	this session has no Normal template (headless or without preferences)	ebben a munkamenetben nincs Normál sablon (felület vagy beállítások nélkül)
 	this session has no Normal template (headless or without preferences): use "scope": "document"	ebben a munkamenetben nincs Normál sablon (felület vagy beállítások nélkül): használd ezt "scope": "document"
-	this SmartArt was made in another program: WordCraft shows it but can't edit it	ez a SmartArt egy másik programban készült: a WordCraft megjeleníti, de nem tudja szerkeszteni
+	this SmartArt was made in another program: TuraWord shows it but can't edit it	ez a SmartArt egy másik programban készült: a TuraWord megjeleníti, de nem tudja szerkeszteni
 	this text box is already linked: break the link first	ez a szövegdoboz már csatolva van: előbb bontsa a csatolást
 	Three	Három
 	Through	Átfutó
@@ -2244,7 +2244,7 @@
 	Title Bar	Címsáv
 	Title from the document properties	A dokumentum tulajdonságaiban megadott cím
 	Title:	Cím:
-	To open Word documents with WordCraft by default: select one in Finder, choose File › Get Info, pick WordCraft under Open with, then click Change All.	Ha a Word-dokumentumokat alapértelmezés szerint a WordCrafttal szeretné megnyitni: jelöljön ki egyet a Finderben, válassza a Fájl › Információ parancsot, a „Megnyitás ezzel” alatt válassza a WordCraftot, majd kattintson az „Összes módosítása” gombra.
+	To open Word documents with TuraWord by default: select one in Finder, choose File › Get Info, pick TuraWord under Open with, then click Change All.	Ha a Word-dokumentumokat alapértelmezés szerint a TuraWordtal szeretné megnyitni: jelöljön ki egyet a Finderben, válassza a Fájl › Információ parancsot, a „Megnyitás ezzel” alatt válassza a TuraWordot, majd kattintson az „Összes módosítása” gombra.
 	To:	Eddig:
 	TOA Heading	Jogforrásjegyzék címsora
 	TOC Heading	Tartalomjegyzék címsora
@@ -2406,8 +2406,8 @@
 	Word XML Document (*.xml)	Word XML-dokumentum (*.xml)
 	WordArt	WordArt
 	WordArt Styles	WordArt-stílusok
-	WordCraft	WordCraft
-	WordCraft is now the default app for Word documents.	Mostantól a WordCraft az alapértelmezett alkalmazás a Word-dokumentumokhoz.
+	TuraWord	TuraWord
+	TuraWord is now the default app for Word documents.	Mostantól a TuraWord az alapértelmezett alkalmazás a Word-dokumentumokhoz.
 	Words only	Csak szavak
 	Wrap Text	Szöveg körbefuttatása
 	Wrap Text Sides	Körbefuttatás oldalai
@@ -2443,7 +2443,7 @@
 	{language} (no dictionary)	{language} (nincs szótár)
 	{language} is now the document's default language.	A dokumentum alapértelmezett nyelve mostantól: {language}
 	{language}: no dictionary found	{language}: nem található szótár
-	{language}: WordCraft doesn't check spelling or grammar in this language yet.	{language}: a WordCraft ezen a nyelven még nem ellenőrzi a helyesírást és a nyelvhelyességet.
+	{language}: TuraWord doesn't check spelling or grammar in this language yet.	{language}: a TuraWord ezen a nyelven még nem ellenőrzi a helyesírást és a nyelvhelyességet.
 	{language}: {file}	{language}: {file}
 	{names} and {n} more	{names} és még {n}
 	{name}   {height} × {width} in	{name}   {height} × {width} hüvelyk
@@ -2481,7 +2481,7 @@
 	Grammar built in	Beépített nyelvtan
 	Install spelling ({size})	Helyesírás telepítése ({size})
 	Its dictionary couldn't be read: {reason}	A szótárát nem sikerült beolvasni: {reason}
-	Downloading is off. Clicking Add a language… or Install turns it on: WordCraft then downloads language packs and fonts from GitHub.	A letöltés ki van kapcsolva. A(z) „Nyelv hozzáadása…” vagy a(z) „Telepítés” gombra kattintva bekapcsolódik: ekkor a WordCraft nyelvi csomagokat és betűtípusokat tölt le a GitHubról.
+	Downloading is off. Clicking Add a language… or Install turns it on: TuraWord then downloads language packs and fonts from GitHub.	A letöltés ki van kapcsolva. A(z) „Nyelv hozzáadása…” vagy a(z) „Telepítés” gombra kattintva bekapcsolódik: ekkor a TuraWord nyelvi csomagokat és betűtípusokat tölt le a GitHubról.
 	Search:	Keresés:
 	Dutch, Nederlands or nl	Holland, Nederlands vagy nl
 	No languages to show yet.	Még nincs megjeleníthető nyelv.
@@ -2594,7 +2594,7 @@
 	Decorative Text	Díszítő szöveg
 	Decorative Text Styles	Díszítő szöveg stílusai
 	select a diagram first	először jelöljön ki egy diagramot
-	this diagram was made in another program: WordCraft shows it but can't edit it	ez a diagram másik programban készült: a WordCraft megjeleníti, de nem tudja szerkeszteni
+	this diagram was made in another program: TuraWord shows it but can't edit it	ez a diagram másik programban készült: a TuraWord megjeleníti, de nem tudja szerkeszteni
 	this diagram can't be edited	ez a diagram nem szerkeszthető
 @msg	a diagram holds at most {MAX_ITEMS} items	egy diagram legfeljebb {MAX_ITEMS} elemet tartalmazhat
 @msg	unknown decorative text style `{id}`	ismeretlen díszítő szövegstílus: `{id}`

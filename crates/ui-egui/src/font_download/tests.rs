@@ -111,7 +111,7 @@ fn the_box_comes_up_only_where_the_host_asked_for_it() {
 #[test]
 fn a_new_document_is_not_told_about() {
     let h = harness(app(false));
-    assert_eq!(shown(&h), None, "its fonts are WordCraft's choice");
+    assert_eq!(shown(&h), None, "its fonts are TuraWord's choice");
 }
 
 #[test]

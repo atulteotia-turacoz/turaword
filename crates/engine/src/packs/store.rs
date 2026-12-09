@@ -11,7 +11,7 @@ use super::{Cancel, Pack};
 
 /// The pack index this build trusts: craft-i18n's second Language pack release,
 /// language-packs-2 (75 packs, built from craft-i18n `20467b63`), pinned by the sha256 of its `index.json`.
-/// `CRAFT_LANGUAGE_PACK_INDEX` (read by the font store itself) points WordCraft at a local or test
+/// `CRAFT_LANGUAGE_PACK_INDEX` (read by the font store itself) points TuraWord at a local or test
 /// index instead, for trying packs before they are released.
 pub const PACK_INDEX: PackIndexPin = PackIndexPin {
     url: "https://github.com/storytold/craft-i18n/releases/download/language-packs-2/index.json",

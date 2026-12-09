@@ -33,7 +33,7 @@ pub(crate) fn open(app: &mut WordApp, name: &str, _params: &Value, parent: Optio
         _ => return None,
     };
     let format = read(app)?;
-    // Only pixel units read the resolution, and WordCraft never shows pixels.
+    // Only pixel units read the resolution, and TuraWord never shows pixels.
     let unit = DocUnit::new(unit_kind(app.session.units()), 96.0);
     let dialog = ParagraphDialog::new(format).word(true).tab(tab).unit(unit).held_ok();
     Some(open_with(app, parent, Keyed::new(key, dialog), DialogHooks { prepare: None, settle }))

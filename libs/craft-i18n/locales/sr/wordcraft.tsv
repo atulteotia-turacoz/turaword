@@ -1,4 +1,4 @@
-# Српски (sr) interface catalog for WordCraft.
+# Српски (sr) interface catalog for TuraWord.
 # Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
 #   context  usually empty. `@plural`, `@id` and `@msg` mean something to the apps; any other
 #            word is a label that tells apart two meanings of the same English.
@@ -38,7 +38,7 @@
 	A, B, C, …	A, B, C, …
 	a, b, c, …	a, b, c, …
 	AaBbYyZz	AaBbYyZz ЂђЋћ
-	About WordCraft	О WordCraft-у
+	About TuraWord	О TuraWord-у
 	Above Chart	Изнад графикона
 	Above the item	Изнад ставке
 	Accent	Знак акцента
@@ -93,7 +93,7 @@
 	Advanced Find…	Напредна претрага…
 	After:	После:
 	Agents	Агенти
-	Agents connected to WordCraft can show you messages through the Assistant. Muted, they're told you'd rather not.	Агенти повезани са WordCraft-ом могу да вам приказују поруке преко асистента. Када су утишани, обавештавају се да то не желите.
+	Agents connected to TuraWord can show you messages through the Assistant. Muted, they're told you'd rather not.	Агенти повезани са TuraWord-ом могу да вам приказују поруке преко асистента. Када су утишани, обавештавају се да то не желите.
 	Ah, Latin. The language of deadlines.	А, латински. Мртав језик — матерњи језик крајњих рокова.
 	Ah, the editing phase. My favourite. Very decisive.	А, фаза уређивања. Моја омиљена. Веома одлучно.
 	Align Bottom Center	Поравнај доле по средини
@@ -184,7 +184,7 @@
 	Automatically Update Document Styles	Аутоматски ажурирај стилове документа
 	Automatically update document styles	Аутоматски ажурирај стилове документа
 	AutoSave	Аутоматско чување
-	AutoSave documents you have saved in WordCraft	Аутоматски чувај документе које сте већ сачували у WordCraft-у
+	AutoSave documents you have saved in TuraWord	Аутоматски чувај документе које сте већ сачували у TuraWord-у
 	AutoSave failed: {error}. Save the document to turn AutoSave back on.	Аутоматско чување неуспело: {error}. Сачувајте документ да бисте га поново укључили.
 	AutoSave isn't available in the browser: it can't write to your files. Save downloads a copy.	Аутоматско чување није доступно у прегледачу: не може да уписује у ваше фајлове. Чување преузима копију.
 	AutoSave only keeps .docx, .odt and .rtf files; {name} can't keep all formatting. Save as .docx to turn on AutoSave.	Аутоматско чување чува само .docx, .odt и .rtf фајлове; {name} не може да задржи сво форматирање. Сачувајте као .docx да бисте укључили аутоматско чување.
@@ -236,7 +236,7 @@
 	Box	Оквир
 	Bracket	Заграда
 	Breaks	Прекиди
-	Browse in WordCraft…	Потражи у WordCraft-у…
+	Browse in TuraWord…	Потражи у TuraWord-у…
 	Building Block Gallery Content Control	Контрола садржаја за галерију градивних блокова
 	Built-In	Уграђено
 	Built-in style	Уграђени стил
@@ -400,7 +400,7 @@
 	Correct TWo INitial CApitals	Исправи ДВа ПОчетна велика слова
 	Corrections	Исправке
 	Couldn't download {name}: {error}	Преузимање {name} није успело: {error}
-	Couldn't make WordCraft the default: {error}	WordCraft није могао да постане подразумевана апликација: {error}
+	Couldn't make TuraWord the default: {error}	TuraWord није могао да постане подразумевана апликација: {error}
 	Couldn't open {path}: {error}	Није могуће отворити {path}: {error}
 	Count by:	Корак:
 	Count words in text boxes and notes	Броји речи у оквирима за текст и фуснотама
@@ -810,7 +810,7 @@
 	Immersive Reader	Имерзивни читач
 	Immersive\nReader	Имерзивни\nчитач
 	Import…	Увези…
-	In Default apps, choose WordCraft for the document types you want it to open.	У подразумеваним апликацијама изаберите WordCraft за врсте докумената које желите да отвара.
+	In Default apps, choose TuraWord for the document types you want it to open.	У подразумеваним апликацијама изаберите TuraWord за врсте докумената које желите да отвара.
 	In equations, typing a name after a backslash replaces it with its symbol.	У једначинама се назив откуцан после обрнуте косе црте замењује симболом.
 	In Front of Text	Испред текста
 	In Line with Text	У равни са текстом
@@ -903,7 +903,7 @@
 	Keep lines together	Задржи редове заједно
 	Keep me around	Остани
 	Keep Text Only	Задржи само текст
-	Keep the password somewhere safe: without it nobody, WordCraft included, can open the document. Leave both boxes empty to remove the password.	Чувајте лозинку на сигурном месту: без ње нико, па ни WordCraft, не може да отвори документ. Оставите оба поља празна да бисте уклонили лозинку.
+	Keep the password somewhere safe: without it nobody, TuraWord included, can open the document. Leave both boxes empty to remove the password.	Чувајте лозинку на сигурном месту: без ње нико, па ни TuraWord, не може да отвори документ. Оставите оба поља празна да бисте уклонили лозинку.
 	Keep with Next	Задржи са следећим
 	Keep with next	Задржи са следећим
 	Keeps the fonts and formatting of the copied text.	Задржава фонтове и форматирање копираног текста.
@@ -1001,7 +1001,7 @@
 	Mail Merge	Спајање поште
 	Mailings	Писма
 	Main entry:	Главна ставка:
-	Make WordCraft the default for Word documents…	Постави WordCraft као подразумевану апликацију за Word документе…
+	Make TuraWord the default for Word documents…	Постави TuraWord као подразумевану апликацију за Word документе…
 	Makes the ribbon, menus and dialogs larger or smaller. Auto follows your system's display scaling; 100% is one screen pixel per point. Document zoom is separate.	Повећава или смањује траку, меније и дијалоге. Аутоматски прати скалирање екрана у систему; 100% је један пиксел екрана по тачки. Зумирање документа је засебно.
 	Manage Sources	Управљај изворима
 	Manage Styles	Управљање стиловима
@@ -1039,7 +1039,7 @@
 	Mirror indents	Пресликај увлачења
 	Mirror margins	Пресликане маргине
 	Mirrored	Зрцаљено
-	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.	MIT OR Apache-2.0. Ауторска права (c) 2026 ArtCraft Team и сарадници на WordCraft-у.
+	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the TuraWord contributors.	MIT OR Apache-2.0. Ауторска права (c) 2026 ArtCraft Team и сарадници на TuraWord-у.
 	mm	мм
 	Moderate	Умерено
 	Modify Style	Измени стил
@@ -1091,8 +1091,8 @@
 	New documents will use this page setup.	Нови документи ће користити ово подешавање стране.
 	New documents will use this paragraph formatting.	Нови документи ће користити ово обликовање пасуса.
 	New documents will use this style.	Нови документи ће користити овај стил.
-	New documents will use WordCraft's built-in formatting.	Нови документи ће користити уграђено обликовање програма WordCraft.
-	New documents will use WordCraft's built-in formatting. Your saved defaults can't be recovered. Reset?	Нови документи ће користити уграђено обликовање програма WordCraft. Сачувана подразумевана подешавања не могу да се поврате. Вратити?
+	New documents will use TuraWord's built-in formatting.	Нови документи ће користити уграђено обликовање програма TuraWord.
+	New documents will use TuraWord's built-in formatting. Your saved defaults can't be recovered. Reset?	Нови документи ће користити уграђено обликовање програма TuraWord. Сачувана подразумевана подешавања не могу да се поврате. Вратити?
 	New Drawing Canvas	Ново платно за цртање
 	New Entry	Нова ставка
 	New Label	Нова ознака
@@ -1130,7 +1130,7 @@
 	No icons match your search.	Ниједна иконица не одговара претрази.
 	No Markup	Без измена
 	No model credits were built into this copy.	Ова верзија не садржи заслуге за AI моделе.
-	No other WordCraft windows are open.	Нема других отворених WordCraft прозора.
+	No other TuraWord windows are open.	Нема других отворених TuraWord прозора.
 	No Outline	Без контуре
 	No Paragraph Space	Без размака пасуса
 	No printers found. Configure a system printer or export a PDF.	Нису пронађени штампачи. Подесите системски штампач или извезите PDF.
@@ -1138,7 +1138,7 @@
 	No Shadow	Без сенке
 	No Soft Edges	Без меких ивица
 	No sources yet.	Још нема извора.
-	No spelling dictionary for {language} is installed, so it isn't checked. WordCraft looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	Правописни речник за {language} није инсталиран, па се текст не проверава. WordCraft тражи Hunspell речник {name} у фасцикли WORDCRAFT_DICTIONARIES и на уобичајеним системским локацијама.
+	No spelling dictionary for {language} is installed, so it isn't checked. TuraWord looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	Правописни речник за {language} није инсталиран, па се текст не проверава. TuraWord тражи Hunspell речник {name} у фасцикли WORDCRAFT_DICTIONARIES и на уобичајеним системским локацијама.
 	No templates match your search.	Ниједан шаблон не одговара претрази.
 	No Transform	Без трансформације
 	No words yet. Add to Dictionary on a misspelled word puts it here.	Још нема речи. Додај у речник на погрешно написаној речи ставља је овде.
@@ -1200,7 +1200,7 @@
 	Offset: Top Right	Помак: горе десно
 	Old menu keys: Alt, {keys}. Keep typing, or press Esc to cancel.	Стари тастери менија: Alt, {keys}. Наставите да куцате или притисните Esc да откажете.
 	On: the caret glides to its new place when you type or use the arrow keys, and its blink fades. Off: it jumps and blinks on and off.	Укључено: курсор клизи на ново место док куцате или користите стрелице, а његово трептање се постепено гаси. Искључено: скаче и трепће нагло.
-	On: WordCraft opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	Укључено: WordCraft се отвара на Фајл › Почетак, са празним документом, шаблонима и недавним документима. Искључено: отвара празан документ.
+	On: TuraWord opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	Укључено: TuraWord се отвара на Фајл › Почетак, са празним документом, шаблонима и недавним документима. Искључено: отвара празан документ.
 	One	Једна
 	One label per recipient	Једна налепница по примаоцу
 	One line per item. Enter adds an item.	Један ред по ставци. Enter додаје ставку.
@@ -1215,11 +1215,11 @@
 	Only the allowed styles can be applied.	Могу се применити само дозвољени стилови.
 	Only web (http, https) and email (mailto) links can be followed	Могу се отворити само веб (http, https) и везе за е-пошту (mailto)
 	Open a document first	Прво отворите документ
-	Open a file with WordCraft's own browser when the system file dialog doesn't appear.	Отворите датотеку помоћу WordCraft-овог прегледача када се системски дијалог за датотеке не појави.
+	Open a file with TuraWord's own browser when the system file dialog doesn't appear.	Отворите датотеку помоћу TuraWord-овог прегледача када се системски дијалог за датотеке не појави.
 	OpenDocument Text (*.odt)	OpenDocument текст (*.odt)
 	Opening print dialog…	Отвара се дијалог за штампу…
-	Opens .docx, .doc, .rtf and .odt files and Word templates with WordCraft from now on.	Од сада ће се .docx, .doc, .rtf и .odt датотеке и Word шаблони отварати у WordCraft-у.
-	Opens Settings › Default apps, where you choose WordCraft for .docx and the other document types.	Отвара Подешавања › Подразумеване апликације, где бирате WordCraft за .docx и друге врсте докумената.
+	Opens .docx, .doc, .rtf and .odt files and Word templates with TuraWord from now on.	Од сада ће се .docx, .doc, .rtf и .odt датотеке и Word шаблони отварати у TuraWord-у.
+	Opens Settings › Default apps, where you choose TuraWord for .docx and the other document types.	Отвара Подешавања › Подразумеване апликације, где бирате TuraWord за .docx и друге врсте докумената.
 	Operator	Оператор
 	Optional Hyphen	Опционална цртица
 	Or	Или
@@ -1456,7 +1456,7 @@
 	Replay	Реприза
 	Research	Истраживање
 	Researcher	Истраживач
-	Researcher needs an online service; WordCraft keeps your documents offline.	Истраживачу је потребна услуга на мрежи, а WordCraft ваше документе чува ван мреже.
+	Researcher needs an online service; TuraWord keeps your documents offline.	Истраживачу је потребна услуга на мрежи, а TuraWord ваше документе чува ван мреже.
 	Reset All…	Ресетуј све…
 	Reset Character Formatting	Поништи форматирање знакова
 	Reset Crop	Поништи исецање
@@ -1653,7 +1653,7 @@
 	Show the community button in the title bar	Прикажи дугме заједнице у траци наслова
 	Show the mini toolbar when text is selected	Прикажи мини траку са алаткама при избору текста
 	Show the ribbon	Прикажи траку
-	Show the Start screen when WordCraft starts	Прикажи почетни екран при покретању програма WordCraft
+	Show the Start screen when TuraWord starts	Прикажи почетни екран при покретању програма TuraWord
 	Show the tips you asked not to see again.	Поново приказује савете које сте сакрили.
 	Show/Hide ¶	Прикажи/сакриј ¶
 	Show/Hide ¶ ({key}) shows the spaces, tabs and breaks hiding in your text.	Прикажи/сакриј ¶ ({key}) приказује размаке, табулаторе и преломе који се крију у вашем тексту.
@@ -1702,7 +1702,7 @@
 	Sort by:	Сортирај по:
 	Sort order:	Редослед сортирања:
 	Sort Recipients	Сортирај примаоце
-	Source code: github.com/storytold/wordcraft	Изворни код: github.com/storytold/wordcraft
+	Source code: github.com/atulteotia-turacoz/wordcraft	Изворни код: github.com/atulteotia-turacoz/wordcraft
 	Source Manager	Управљач изворима
 	Source type:	Врста извора:
 	Sources in this document:	Извори у овом документу:
@@ -1831,7 +1831,7 @@
 	The margins don't fit on a page this size; make the margins smaller first.	Маргине не стају на страну ове величине; прво смањите маргине.
 	The measurement must be between {min} and {max}.	Мера мора бити између {min} и {max}.
 	The new style takes the formatting of the current paragraph.	Нови стил преузима форматирање тренутног пасуса.
-	The Normal template couldn't be read, so this document uses WordCraft's built-in formatting.	Шаблон „Нормално“ није могао да се прочита, па овај документ користи уграђено обликовање програма WordCraft.
+	The Normal template couldn't be read, so this document uses TuraWord's built-in formatting.	Шаблон „Нормално“ није могао да се прочита, па овај документ користи уграђено обликовање програма TuraWord.
 	The number must be between 1 and {max}.	Број мора бити између 1 и {max}.
 	the paragraph is empty	пасус је празан
 	the paragraph starts with a space	пасус почиње размаком
@@ -1840,7 +1840,7 @@
 	The printer, two-sided printing and pages per sheet are chosen in that dialog.	Штампач, обострана штампа и број страница по листу бирају се у том дијалогу.
 	The recipient-list field that fills each part of an address block and greeting line.	Поље листе прималаца које попуњава сваки део блока адресе и реда поздрава.
 	the Spike is empty	сакупљач је празан
-	The system file dialog isn't available, so WordCraft shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	Системски дијалог за датотеке није доступан, па WordCraft приказује свој. Да бисте добили системски дијалог, инсталирајте портал за избор датотека (на пример xdg-desktop-portal-gtk) или zenity.
+	The system file dialog isn't available, so TuraWord shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	Системски дијалог за датотеке није доступан, па TuraWord приказује свој. Да бисте добили системски дијалог, инсталирајте портал за избор датотека (на пример xdg-desktop-portal-gtk) или zenity.
 	The text at the insertion point is marked Do not check spelling or grammar.	Текст на месту уметања је означен: Не проверавај правопис ни граматику.
 	The time right now	Тренутно време
 	Theme Colors	Боје теме
@@ -1857,7 +1857,7 @@
 	These merge fields aren't in the recipient list:	Ова поља за спајање нису у листи прималаца:
 	These settings will be used for new documents.	Ова подешавања ће се користити за нове документе.
 	Thick	Дебело
-	this chart was made in another program: WordCraft shows it but can't edit it	овај графикон је направљен у другом програму: WordCraft га приказује, али не може да га уређује
+	this chart was made in another program: TuraWord shows it but can't edit it	овај графикон је направљен у другом програму: TuraWord га приказује, али не може да га уређује
 	This document	Овај документ
 	This document only?	Само овај документ?
 	This field has no options.	Ово поље нема опција.
@@ -1870,7 +1870,7 @@
 	This section	Овај одељак
 	this session has no Normal template (headless or without preferences)	ова сесија нема шаблон „Нормално“ (без интерфејса или без подешавања)
 	this session has no Normal template (headless or without preferences): use "scope": "document"	ова сесија нема шаблон „Нормално“ (без интерфејса или без подешавања): користите "scope": "document"
-	this SmartArt was made in another program: WordCraft shows it but can't edit it	овај SmartArt је направљен у другом програму: WordCraft га приказује, али не може да га уређује
+	this SmartArt was made in another program: TuraWord shows it but can't edit it	овај SmartArt је направљен у другом програму: TuraWord га приказује, али не може да га уређује
 	this text box is already linked: break the link first	овај оквир за текст је већ повезан: прво прекините везу
 	Three	Три
 	Through	Кроз
@@ -1880,7 +1880,7 @@
 	Title Bar	Насловна трака
 	Title from the document properties	Наслов документа
 	Title:	Наслов:
-	To open Word documents with WordCraft by default: select one in Finder, choose File › Get Info, pick WordCraft under Open with, then click Change All.	Да би се Word документи подразумевано отварали у WordCraft-у: изаберите један у Finder-у, изаберите Датотека › Прикажи информације, под „Отвори помоћу” изаберите WordCraft, па кликните „Промени све”.
+	To open Word documents with TuraWord by default: select one in Finder, choose File › Get Info, pick TuraWord under Open with, then click Change All.	Да би се Word документи подразумевано отварали у TuraWord-у: изаберите један у Finder-у, изаберите Датотека › Прикажи информације, под „Отвори помоћу” изаберите TuraWord, па кликните „Промени све”.
 	To:	До:
 	Today	Данас
 	Toggle Check Box	Промени поље за потврду
@@ -2005,8 +2005,8 @@
 	Word XML Document (*.xml)	Word XML документ (*.xml)
 	WordArt	WordArt
 	WordArt Styles	WordArt стилови
-	WordCraft	WordCraft
-	WordCraft is now the default app for Word documents.	WordCraft је сада подразумевана апликација за Word документе.
+	TuraWord	TuraWord
+	TuraWord is now the default app for Word documents.	TuraWord је сада подразумевана апликација за Word документе.
 	Words only	Само речи
 	Wrap Text	Преломи текст
 	Wrap Text Sides	Стране прелома текста
@@ -2037,7 +2037,7 @@
 	{language} (no dictionary)	{language} (нема речника)
 	{language} is now the document's default language.	{language} је сада подразумевани језик документа.
 	{language}: no dictionary found	{language}: речник није пронађен
-	{language}: WordCraft doesn't check spelling or grammar in this language yet.	{language}: WordCraft још не проверава правопис ни граматику на овом језику.
+	{language}: TuraWord doesn't check spelling or grammar in this language yet.	{language}: TuraWord још не проверава правопис ни граматику на овом језику.
 	{language}: {file}	{language}: {file}
 	{names} and {n} more	{names} и још {n}
 	{name}   {height} × {width} in	{name}   {height} × {width} инча
@@ -2071,7 +2071,7 @@
 	Grammar built in	Граматика је уграђена
 	Install spelling ({size})	Инсталирај правопис ({size})
 	Its dictionary couldn't be read: {reason}	Његов речник није могао да се прочита: {reason}
-	Downloading is off. Clicking Add a language… or Install turns it on: WordCraft then downloads language packs and fonts from GitHub.	Преузимање је искључено. Клик на „Додај језик…“ или „Инсталирај“ укључује га: тада WordCraft преузима језичке пакете и фонтове са GitHub-а.
+	Downloading is off. Clicking Add a language… or Install turns it on: TuraWord then downloads language packs and fonts from GitHub.	Преузимање је искључено. Клик на „Додај језик…“ или „Инсталирај“ укључује га: тада TuraWord преузима језичке пакете и фонтове са GitHub-а.
 	Search:	Тражи:
 	Dutch, Nederlands or nl	Холандски, Nederlands или nl
 	No languages to show yet.	Још нема језика за приказ.
@@ -2185,7 +2185,7 @@
 	Decorative Text	Украсни текст
 	Decorative Text Styles	Стилови украсног текста
 	select a diagram first	прво изаберите дијаграм
-	this diagram was made in another program: WordCraft shows it but can't edit it	овај дијаграм је направљен у другом програму: WordCraft га приказује, али не може да га уређује
+	this diagram was made in another program: TuraWord shows it but can't edit it	овај дијаграм је направљен у другом програму: TuraWord га приказује, али не може да га уређује
 	this diagram can't be edited	овај дијаграм не може да се уређује
 @msg	a diagram holds at most {MAX_ITEMS} items	дијаграм може да садржи највише {MAX_ITEMS} ставки
 @msg	unknown decorative text style `{id}`	непознат стил украсног текста `{id}`

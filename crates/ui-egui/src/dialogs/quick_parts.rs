@@ -76,7 +76,7 @@ pub(crate) fn open(app: &mut WordApp, parent: Option<DialogId>) -> DialogId {
     let delete = ListManagerAction::new("delete", Label::from(tl!("Delete")), ActionEnabled::on_entry()).keeps_open();
     let dialog = HostedListManager::new(KEY, Label::from(tl!("Organize Quick Parts")), Label::from(tl!("Name:")), vec![insert, delete])
         .empty(Label::from(tl!("No Quick Parts or AutoText entries are saved yet. Select some text and use Save Selection as a Quick Part.")))
-        .note(Label::from(tl!("Parts kept for this session are gone when WordCraft closes.")))
+        .note(Label::from(tl!("Parts kept for this session are gone when TuraWord closes.")))
         .entries(entries(app));
     open_with(app, parent, dialog, DialogHooks { prepare: Some(prepare), settle })
 }

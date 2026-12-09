@@ -3,7 +3,7 @@ name = "wordcraft-validate"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "Structural integrity validation for WordCraft OOXML (.docx) packages"
+description = "Structural integrity validation for TuraWord OOXML (.docx) packages"
 
 [lints]
 workspace = true

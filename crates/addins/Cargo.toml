@@ -3,7 +3,7 @@ name = "wordcraft-addins"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "WordCraft add-ins: the add-ins folder, manifests, installing from a folder, a zip or the person's own store, and calling add-ins over JSON lines or HTTPS"
+description = "TuraWord add-ins: the add-ins folder, manifests, installing from a folder, a zip or the person's own store, and calling add-ins over JSON lines or HTTPS"
 
 [lints]
 workspace = true

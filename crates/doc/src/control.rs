@@ -262,7 +262,7 @@ pub struct ContentControl {
     /// an ODF control hanging from the baseline is lowered by its height), kept for saving back.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub form_raise: Option<f32>,
-    /// A form control WordCraft has no kind for (an ODF button, image button, label…): its form
+    /// A form control TuraWord has no kind for (an ODF button, image button, label…): its form
     /// XML, kept verbatim and saved back as it was. It shows its label, locked.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub form_xml: String,

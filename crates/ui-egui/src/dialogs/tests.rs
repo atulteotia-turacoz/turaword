@@ -178,7 +178,7 @@ fn char_props_at_start(app: &WordApp) -> wordcraft_doc::props::CharProps {
 
 /// Paste Special lists and pastes the same formats the engine chose: the clipboard ownership
 /// result must survive into the dialog's payload, or another program's copy could be replaced
-/// by WordCraft's own fragment.
+/// by TuraWord's own fragment.
 #[test]
 fn paste_special_dialog_keeps_the_clipboard_ownership_result() {
     let a = WordApp::new(Session::new(wordcraft_doc::Document::from_text("")), crate::Services::default());
@@ -1565,8 +1565,7 @@ fn the_custom_properties_dialog_leaves_imported_non_text_properties_alone() {
 fn modal_dialogs_block_the_window_behind_them() {
     // Every pick the app asks for is recorded, none answered.
     let files = std::sync::Arc::new(craft::host::ScriptedFiles::held());
-    let host =
-        craft::host::Host::builder(craft::host::AppInfo { id: "wordcraft-test", name: "WordCraft", version: "0" }).files(files.clone()).build();
+    let host = craft::host::Host::builder(craft::host::AppInfo { id: "wordcraft-test", name: "TuraWord", version: "0" }).files(files.clone()).build();
     let a = WordApp::new(Session::new(wordcraft_doc::Document::new()), crate::Services::default()).with_host(std::sync::Arc::new(host));
     let mut h = app_harness(a);
     h.run_steps(6);
@@ -2751,7 +2750,7 @@ fn save_selection_as_a_quick_part_keeps_it_where_the_user_chose() {
 
     open_named(&mut h, "saveQuickPart", json!({}));
     set_text_field(&mut h, "Name", "Scratch");
-    h.get_by_label("This session only (gone when WordCraft closes)").click();
+    h.get_by_label("This session only (gone when TuraWord closes)").click();
     h.run_steps(2);
     press(&mut h, "Save");
     assert!(h.state().session.building_blocks.contains_key("Scratch"), "kept for this session");

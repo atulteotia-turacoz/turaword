@@ -1,7 +1,7 @@
-//! WordCraft DOCX reader and writer (ECMA-376 / ISO/IEC 29500 WordprocessingML).
+//! TuraWord DOCX reader and writer (ECMA-376 / ISO/IEC 29500 WordprocessingML).
 //!
 //! Delegates file-format parsing and serialization to `craft-docx`, adapting
-//! between the shared `craft-wordmodel` and WordCraft's application document model.
+//! between the shared `craft-wordmodel` and TuraWord's application document model.
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 
 mod drawing_grid;
@@ -43,7 +43,7 @@ pub struct ReadOptions<'a> {
     pub chunks: Option<ChunkImporter<'a>>,
 }
 
-/// Read a package into WordCraft's document model.
+/// Read a package into TuraWord's document model.
 pub fn read(bytes: &[u8]) -> Result<wordcraft_doc::Document, DocxError> {
     read_with(bytes, &Default::default())
 }

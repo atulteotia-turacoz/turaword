@@ -327,7 +327,7 @@ impl<'a> Exempt<'a> {
             || plain.starts_with('@') // contributor handles
             || plain.starts_with("Style") || plain.starts_with("Table Style ") // a new style's default name
             || plain.contains('┬') || plain.contains('\u{2061}') // equation input (UnicodeMath), drawn as math
-            || matches!(plain, "WordCraft" | "WordCraft User" | "Discord" | "https://" | "auto" | "I. II. III." | "i. ii. iii." | "I, II, III, …" | "i, ii, iii, …")
+            || matches!(plain, "TuraWord" | "TuraWord User" | "Discord" | "https://" | "auto" | "I. II. III." | "i. ii. iii." | "I, II, III, …" | "i, ii, iii, …")
             || plain == "CONFIDENTIAL" // the watermark dialog's text: document content, kept as typed
             || plain == "Figure 1" // the caption dialog's sample: the label goes into the document as is
             || clock_text(plain) // the Date and Time preview: formatted from the clock
@@ -390,7 +390,7 @@ fn runtime_data_is_exempt_and_wording_is_not() {
         let drawn = wordcraft_engine::cmd::insert::format_date_at_in(picture, None, now, offset);
         assert!(exempt.allows(&app, &drawn), "{drawn:?} is the clock");
     }
-    assert!(exempt.allows(&app, "https://github.com/storytold/wordcraft/releases"));
+    assert!(exempt.allows(&app, "https://github.com/atulteotia-turacoz/wordcraft/releases"));
     assert!(!exempt.allows(&app, "Download the newest release"), "an unwrapped sentence is reported");
     assert!(exempt.allows(&app, "egui PERF WARNING: request_discard has been called 3 frames in a row"));
     assert!(!exempt.allows(&app, "Performance warnings should be translated"));

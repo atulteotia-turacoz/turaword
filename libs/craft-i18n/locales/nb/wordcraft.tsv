@@ -1,4 +1,4 @@
-# Norsk bokmål (nb) interface catalog for WordCraft.
+# Norsk bokmål (nb) interface catalog for TuraWord.
 # Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
 #   context  usually empty. `@plural`, `@id` and `@msg` mean something to the apps; any other
 #            word is a label that tells apart two meanings of the same English.
@@ -56,7 +56,7 @@
 	a, b, c, …	a, b, c, …
 	AaBbCcDd	AaBbCcDd
 	AaBbYyZz	AaBbYyZz
-	About WordCraft	Om WordCraft
+	About TuraWord	Om TuraWord
 	Above Chart	Over diagrammet
 	Above the item	Over elementet
 	Above/below	Over/under
@@ -118,7 +118,7 @@
 	Advanced Properties…	Avanserte egenskaper…
 	After:	Etter:
 	Agents	Agenter
-	Agents connected to WordCraft can show you messages through the Assistant. Muted, they're told you'd rather not.	Agenter som er koblet til WordCraft, kan vise deg meldinger gjennom assistenten. Er de dempet, får de beskjed om at du helst slipper.
+	Agents connected to TuraWord can show you messages through the Assistant. Muted, they're told you'd rather not.	Agenter som er koblet til TuraWord, kan vise deg meldinger gjennom assistenten. Er de dempet, får de beskjed om at du helst slipper.
 	Ah, Latin. The language of deadlines.	Ah, latin. Fristenes eget språk.
 	Ah, the editing phase. My favourite. Very decisive.	Ah, redigeringsfasen. Favoritten min. Veldig besluttsomt.
 	Align Bottom Center	Juster midtstilt nederst
@@ -219,7 +219,7 @@ numerals	Arabic	Arabiske
 	Automatically Update Document Styles	Oppdater dokumentstiler automatisk
 	Automatically update document styles	Oppdater dokumentstiler automatisk
 	AutoSave	Autolagring
-	AutoSave documents you have saved in WordCraft	Autolagre dokumenter du har lagret i WordCraft
+	AutoSave documents you have saved in TuraWord	Autolagre dokumenter du har lagret i TuraWord
 	AutoSave failed: {error}. Save the document to turn AutoSave back on.	Autolagring mislyktes: {error}. Lagre dokumentet for å slå på autolagring igjen.
 	AutoSave isn't available in the browser: it can't write to your files. Save downloads a copy.	Autolagring er ikke tilgjengelig i nettleseren: den kan ikke skrive til filene dine. «Lagre» laster ned en kopi.
 	AutoSave only keeps .docx, .odt and .rtf files; {name} can't keep all formatting. Save as .docx to turn on AutoSave.	Autolagring fungerer bare med .docx-, .odt- og .rtf-filer; {name} kan ikke beholde all formatering. Lagre som .docx for å slå på autolagring.
@@ -292,7 +292,7 @@ numerals	Arabic	Arabiske
 	Breve	Brevis
 	Brighter +20%	Lysere +20 %
 	Brightness, contrast and sharpness	Lysstyrke, kontrast og skarphet
-	Browse in WordCraft…	Bla gjennom i WordCraft…
+	Browse in TuraWord…	Bla gjennom i TuraWord…
 	Building Block Gallery Content Control	Innholdskontroll for byggeblokkgalleri
 	Built-In	Innebygd
 	Built-in style	Innebygd stil
@@ -506,7 +506,7 @@ numerals	Context	Etter kontekst
 	Cosine Function	Cosinusfunksjon
 	Cotangent Function	Cotangensfunksjon
 	Couldn't download {name}: {error}	Kunne ikke laste ned {name}: {error}
-	Couldn't make WordCraft the default: {error}	Kunne ikke gjøre WordCraft til standard: {error}
+	Couldn't make TuraWord the default: {error}	Kunne ikke gjøre TuraWord til standard: {error}
 	Couldn't open {path}: {error}	Kunne ikke åpne {path}: {error}
 	Couldn't save {name}, so it is still open and nothing was lost: {error}	Kunne ikke lagre {name}, så det er fortsatt åpent, og ingenting gikk tapt: {error}
 	Count by:	Intervall:
@@ -998,7 +998,7 @@ numerals	Hindi	Hindi
 	Immersive\nReader	Fordypnings-\nleser
 	Imported 1 source	Importerte 1 kilde
 	Imported {n} sources	Importerte {n} kilder
-	In Default apps, choose WordCraft for the document types you want it to open.	Under Standardapper velger du WordCraft for dokumenttypene du vil at den skal åpne.
+	In Default apps, choose TuraWord for the document types you want it to open.	Under Standardapper velger du TuraWord for dokumenttypene du vil at den skal åpne.
 	In equations, typing a name after a backslash replaces it with its symbol.	I formler blir et navn du skriver etter en omvendt skråstrek, erstattet med symbolet sitt.
 	In Front of Text	Foran teksten
 	In Line with Text	På linje med teksten
@@ -1122,7 +1122,7 @@ numerals	Hindi	Hindi
 	Keep lines together	Hold linjene samlet
 	Keep me around	Bli gjerne
 	Keep Text Only	Behold bare tekst
-	Keep the password somewhere safe: without it nobody, WordCraft included, can open the document. Leave both boxes empty to remove the password.	Oppbevar passordet et trygt sted: uten det kan ingen, heller ikke WordCraft, åpne dokumentet. La begge feltene stå tomme for å fjerne passordet.
+	Keep the password somewhere safe: without it nobody, TuraWord included, can open the document. Leave both boxes empty to remove the password.	Oppbevar passordet et trygt sted: uten det kan ingen, heller ikke TuraWord, åpne dokumentet. La begge feltene stå tomme for å fjerne passordet.
 	Keep with Next	Hold sammen med neste
 	Keep with next	Hold sammen med neste
 	Keeps the fonts and formatting of the copied text.	Beholder skriftene og formateringen i den kopierte teksten.
@@ -1255,7 +1255,7 @@ template	Letter	Brev
 	Mail Merge	Brevfletting
 	Mailings	Utsendelser
 	Main entry:	Hovedoppføring:
-	Make WordCraft the default for Word documents…	Gjør WordCraft til standard for Word-dokumenter…
+	Make TuraWord the default for Word documents…	Gjør TuraWord til standard for Word-dokumenter…
 	Makes the ribbon, menus and dialogs larger or smaller. Auto follows your system's display scaling; 100% is one screen pixel per point. Document zoom is separate.	Gjør båndet, menyene og dialogene større eller mindre. «Auto» følger systemets skjermskalering; 100 % er én skjermpiksel per punkt. Dokumentzoom stilles inn for seg.
 	Manage Sources	Behandle kilder
 	Manage Styles	Behandle stiler
@@ -1298,7 +1298,7 @@ template	Letter	Brev
 	Mirror indents	Speilvendte innrykk
 	Mirror margins	Speilvendte marger
 	Mirrored	Speilvendt
-	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team og bidragsyterne til WordCraft.
+	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the TuraWord contributors.	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team og bidragsyterne til TuraWord.
 	MLA	MLA
 	mm	mm
 	Moderate	Moderat
@@ -1399,7 +1399,7 @@ template	Letter	Brev
 	No Soft Edges	Ingen myke kanter
 	No sources yet.	Ingen kilder ennå.
 	No Spacing	Ingen avstand
-	No spelling dictionary for {language} is installed, so it isn't checked. WordCraft looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	Ingen staveordbok for {language} er installert, så språket blir ikke kontrollert. WordCraft ser etter Hunspell-ordboken {name} i mappen WORDCRAFT_DICTIONARIES og på de vanlige stedene i systemet.
+	No spelling dictionary for {language} is installed, so it isn't checked. TuraWord looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	Ingen staveordbok for {language} er installert, så språket blir ikke kontrollert. TuraWord ser etter Hunspell-ordboken {name} i mappen WORDCRAFT_DICTIONARIES og på de vanlige stedene i systemet.
 	No templates match your search.	Ingen maler samsvarer med søket.
 	No Transform	Ingen transformering
 	No words yet. Add to Dictionary on a misspelled word puts it here.	Ingen ord ennå. «Legg til i ordboken» på et feilstavet ord legger det her.
@@ -1469,7 +1469,7 @@ template	Letter	Brev
 	Offset: Top Right	Forskyvning: oppe til høyre
 	Old menu keys: Alt, {keys}. Keep typing, or press Esc to cancel.	Gamle menytaster: Alt, {keys}. Fortsett å skrive, eller trykk Esc for å avbryte.
 	On: the caret glides to its new place when you type or use the arrow keys, and its blink fades. Off: it jumps and blinks on and off.	På: markøren glir til den nye plasseringen når du skriver eller bruker piltastene, og blinkingen tones inn og ut. Av: den hopper og blinker av og på.
-	On: WordCraft opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	På: WordCraft åpnes på Fil › Hjem, med et tomt dokument, malene og de nylige dokumentene dine. Av: WordCraft åpner et tomt dokument.
+	On: TuraWord opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	På: TuraWord åpnes på Fil › Hjem, med et tomt dokument, malene og de nylige dokumentene dine. Av: TuraWord åpner et tomt dokument.
 	One	Én
 	One half	En halv
 	One label per recipient	Én etikett per mottaker
@@ -1486,11 +1486,11 @@ template	Letter	Brev
 	Only web (http, https) and email (mailto) links can be followed	Bare nettlenker (http, https) og e-postlenker (mailto) kan følges
 spacing	Open	Åpen
 	Open a document first	Åpne et dokument først
-	Open a file with WordCraft's own browser when the system file dialog doesn't appear.	Åpne en fil med WordCrafts egen filutforsker når systemets fildialog ikke vises.
+	Open a file with TuraWord's own browser when the system file dialog doesn't appear.	Åpne en fil med TuraWords egen filutforsker når systemets fildialog ikke vises.
 	OpenDocument Text (*.odt)	OpenDocument-tekst (*.odt)
 	Opening print dialog…	Åpner utskriftsdialogen…
-	Opens .docx, .doc, .rtf and .odt files and Word templates with WordCraft from now on.	Åpner .docx-, .doc-, .rtf- og .odt-filer og Word-maler med WordCraft fra nå av.
-	Opens Settings › Default apps, where you choose WordCraft for .docx and the other document types.	Åpner Innstillinger › Standardapper, der du velger WordCraft for .docx og de andre dokumenttypene.
+	Opens .docx, .doc, .rtf and .odt files and Word templates with TuraWord from now on.	Åpner .docx-, .doc-, .rtf- og .odt-filer og Word-maler med TuraWord fra nå av.
+	Opens Settings › Default apps, where you choose TuraWord for .docx and the other document types.	Åpner Innstillinger › Standardapper, der du velger TuraWord for .docx og de andre dokumenttypene.
 	Operator	Operator
 	Operator Structures	Operatorstrukturer
 	Operators	Operatorer
@@ -1761,7 +1761,7 @@ spacing	Open	Åpen
 	Replay	Spill av på nytt
 	Research	Kildesøk
 	Researcher	Kildesøk
-	Researcher needs an online service; WordCraft keeps your documents offline.	Kildesøk krever en nett-tjeneste; WordCraft holder dokumentene dine frakoblet.
+	Researcher needs an online service; TuraWord keeps your documents offline.	Kildesøk krever en nett-tjeneste; TuraWord holder dokumentene dine frakoblet.
 	Reset All…	Tilbakestill alle…
 	Reset Character Formatting	Tilbakestill tegnformatering
 	Reset Crop	Tilbakestill beskjæring
@@ -1972,7 +1972,7 @@ spacing	Open	Åpen
 	Show the equation on a line of its own	Vis formelen på en egen linje
 	Show the mini toolbar when text is selected	Vis miniverktøylinjen når tekst er merket
 	Show the ribbon	Vis båndet
-	Show the Start screen when WordCraft starts	Vis startskjermen når WordCraft starter
+	Show the Start screen when TuraWord starts	Vis startskjermen når TuraWord starter
 	Show the tips you asked not to see again.	Vis tipsene du ba om å ikke se igjen.
 	Show/Hide ¶	Vis/skjul ¶
 	Show/Hide ¶ (Ctrl+Shift+8) shows the spaces, tabs and breaks hiding in your text.	Vis/skjul ¶ (Ctrl+Shift+8) viser mellomrommene, tabulatorene og skiftene som skjuler seg i teksten.
@@ -2038,7 +2038,7 @@ spacing	Open	Åpen
 	Sort by:	Sorter etter:
 	Sort order:	Sorteringsrekkefølge:
 	Sort Recipients	Sorter mottakere
-	Source code: github.com/storytold/wordcraft	Kildekode: github.com/storytold/wordcraft
+	Source code: github.com/atulteotia-turacoz/wordcraft	Kildekode: github.com/atulteotia-turacoz/wordcraft
 	Source Manager	Kildebehandling
 	Source type:	Kildetype:
 	Sources in this document:	Kilder i dette dokumentet:
@@ -2216,7 +2216,7 @@ numerals	System	Systemets
 	The spelling and grammar check is complete.	Stave- og grammatikk-kontrollen er fullført.
 	The spelling dictionary for {language} couldn't be read, so it isn't checked. File: {file}. Reason: {reason}	Staveordboken for {language} kunne ikke leses, så språket blir ikke kontrollert. Fil: {file}. Årsak: {reason}
 	the Spike is empty	samlebunken er tom
-	The system file dialog isn't available, so WordCraft shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	Systemets fildialog er ikke tilgjengelig, så WordCraft viser sin egen. For å få systemdialogen installerer du en filvelgerportal (som xdg-desktop-portal-gtk) eller zenity.
+	The system file dialog isn't available, so TuraWord shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	Systemets fildialog er ikke tilgjengelig, så TuraWord viser sin egen. For å få systemdialogen installerer du en filvelgerportal (som xdg-desktop-portal-gtk) eller zenity.
 	The text at the insertion point is marked Do not check spelling or grammar.	Teksten ved innsettingspunktet er merket med «Ikke kontroller staving eller grammatikk».
 	The time right now	Klokkeslettet akkurat nå
 	Theme Colors	Temafarger
@@ -2236,7 +2236,7 @@ numerals	System	Systemets
 	Thick Frame	Tykk ramme
 	Thin	Tynn
 	This cannot be undone. Your original file stays unchanged.	Dette kan ikke angres. Originalfilen forblir uendret.
-	this chart was made in another program: WordCraft shows it but can't edit it	dette diagrammet ble laget i et annet program: WordCraft viser det, men kan ikke redigere det
+	this chart was made in another program: TuraWord shows it but can't edit it	dette diagrammet ble laget i et annet program: TuraWord viser det, men kan ikke redigere det
 	This document	Dette dokumentet
 	This field has no options.	Dette feltet har ingen alternativer.
 	This folder can't be read: {error}	Denne mappen kan ikke leses: {error}
@@ -2246,7 +2246,7 @@ numerals	System	Systemets
 	This password type isn't supported.	Denne passordtypen støttes ikke.
 	This point forward	Herfra og videre
 	This section	Denne seksjonen
-	this SmartArt was made in another program: WordCraft shows it but can't edit it	denne SmartArt-grafikken ble laget i et annet program: WordCraft viser den, men kan ikke redigere den
+	this SmartArt was made in another program: TuraWord shows it but can't edit it	denne SmartArt-grafikken ble laget i et annet program: TuraWord viser den, men kan ikke redigere den
 	this text box is already linked: break the link first	denne tekstboksen er allerede koblet: bryt koblingen først
 	Three	Tre
 	Through	Gjennom
@@ -2258,7 +2258,7 @@ preview	Title	Tittel
 	Title Bar	Tittellinje
 	Title from the document properties	Tittel fra dokumentegenskapene
 	Title:	Tittel:
-	To open Word documents with WordCraft by default: select one in Finder, choose File › Get Info, pick WordCraft under Open with, then click Change All.	Slik åpner du Word-dokumenter med WordCraft som standard: merk et dokument i Finder, velg Arkiv › Vis info, velg WordCraft under Åpne med, og klikk deretter på Endre alle.
+	To open Word documents with TuraWord by default: select one in Finder, choose File › Get Info, pick TuraWord under Open with, then click Change All.	Slik åpner du Word-dokumenter med TuraWord som standard: merk et dokument i Finder, velg Arkiv › Vis info, velg TuraWord under Åpne med, og klikk deretter på Endre alle.
 	To:	Til:
 	TOA Heading	Overskrift for rettskildeliste
 	TOC Heading	Overskrift for innholdsfortegnelse
@@ -2422,8 +2422,8 @@ preview	Title	Tittel
 	Word XML Document (*.xml)	Word XML-dokument (*.xml)
 	WordArt	WordArt
 	WordArt Styles	WordArt-stiler
-	WordCraft	WordCraft
-	WordCraft is now the default app for Word documents.	WordCraft er nå standardappen for Word-dokumenter.
+	TuraWord	TuraWord
+	TuraWord is now the default app for Word documents.	TuraWord er nå standardappen for Word-dokumenter.
 	Words only	Bare ord
 	Wrap Text	Tekstbryting
 	Wrap Text Sides	Sider for tekstbryting
@@ -2457,7 +2457,7 @@ preview	Title	Tittel
 	{language} (no dictionary)	{language} (ingen ordbok)
 	{language} is now the document's default language.	{language} er nå standardspråket for dokumentet.
 	{language}: no dictionary found	{language}: fant ingen ordbok
-	{language}: WordCraft doesn't check spelling or grammar in this language yet.	{language}: WordCraft kontrollerer ikke staving eller grammatikk på dette språket ennå.
+	{language}: TuraWord doesn't check spelling or grammar in this language yet.	{language}: TuraWord kontrollerer ikke staving eller grammatikk på dette språket ennå.
 	{language}: {file}	{language}: {file}
 	{language}: {file} (unreadable: {reason})	{language}: {file} (kan ikke leses: {reason})
 	{names} and {n} more	{names} og {n} til
@@ -2497,7 +2497,7 @@ preview	Title	Tittel
 	Grammar built in	Grammatikk er innebygd
 	Install spelling ({size})	Installer rettskriving ({size})
 	Its dictionary couldn't be read: {reason}	Ordboken kunne ikke leses: {reason}
-	Downloading is off. Clicking Add a language… or Install turns it on: WordCraft then downloads language packs and fonts from GitHub.	Nedlasting er slått av. Et klikk på «Legg til et språk…» eller «Installer» slår den på: WordCraft laster da ned språkpakker og skrifttyper fra GitHub.
+	Downloading is off. Clicking Add a language… or Install turns it on: TuraWord then downloads language packs and fonts from GitHub.	Nedlasting er slått av. Et klikk på «Legg til et språk…» eller «Installer» slår den på: TuraWord laster da ned språkpakker og skrifttyper fra GitHub.
 	Search:	Søk:
 	Dutch, Nederlands or nl	Nederlandsk, Nederlands eller nl
 	No languages to show yet.	Ingen språk å vise ennå.

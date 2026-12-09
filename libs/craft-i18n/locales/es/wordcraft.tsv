@@ -1,4 +1,4 @@
-# Español (es) interface catalog for WordCraft.
+# Español (es) interface catalog for TuraWord.
 # Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
 #   context  usually empty. `@plural`, `@id` and `@msg` mean something to the apps; any other
 #            word is a label that tells apart two meanings of the same English.
@@ -56,7 +56,7 @@
 	a, b, c, …	a, b, c, …
 	AaBbCcDd	AaBbCcDd
 	AaBbYyZz	AaBbYyZz ÑñÁá
-	About WordCraft	Acerca de WordCraft
+	About TuraWord	Acerca de TuraWord
 	Above Chart	Encima del gráfico
 	Above the item	Encima del elemento
 	Absolute value cases	Casos del valor absoluto
@@ -114,7 +114,7 @@
 	Advanced Find…	Búsqueda avanzada…
 	After:	Después:
 	Agents	Agentes
-	Agents connected to WordCraft can show you messages through the Assistant. Muted, they're told you'd rather not.	Los agentes conectados a WordCraft pueden mostrarte mensajes a través del asistente. Si los silencias, se les avisa de que prefieres que no.
+	Agents connected to TuraWord can show you messages through the Assistant. Muted, they're told you'd rather not.	Los agentes conectados a TuraWord pueden mostrarte mensajes a través del asistente. Si los silencias, se les avisa de que prefieres que no.
 	Ah, Latin. The language of deadlines.	Ah, el latín. La lengua oficial de las fechas de entrega.
 	Ah, the editing phase. My favourite. Very decisive.	Ah, la fase de edición. Mi favorita. Muy decidida.
 	Align Bottom Center	Alinear abajo al centro
@@ -214,7 +214,7 @@
 	Automatically Update Document Styles	Actualizar automáticamente los estilos del documento
 	Automatically update document styles	Actualizar automáticamente los estilos del documento
 	AutoSave	Autoguardado
-	AutoSave documents you have saved in WordCraft	Autoguardar los documentos que hayas guardado en WordCraft
+	AutoSave documents you have saved in TuraWord	Autoguardar los documentos que hayas guardado en TuraWord
 	AutoSave failed: {error}. Save the document to turn AutoSave back on.	Error de autoguardado: {error}. Guarda el documento para volver a activar el autoguardado.
 	AutoSave isn't available in the browser: it can't write to your files. Save downloads a copy.	El autoguardado no está disponible en el navegador: no puede escribir en tus archivos. Guardar descarga una copia.
 	AutoSave only keeps .docx, .odt and .rtf files; {name} can't keep all formatting. Save as .docx to turn on AutoSave.	El autoguardado solo admite archivos .docx, .odt y .rtf; {name} no puede conservar todo el formato. Guarda como .docx para activar el autoguardado.
@@ -284,7 +284,7 @@
 	Breaks	Saltos
 	Breve	Breve
 	Bring Forward	Traer hacia delante
-	Browse in WordCraft…	Examinar en WordCraft…
+	Browse in TuraWord…	Examinar en TuraWord…
 	Building Block Gallery Content Control	Control de contenido de galería de bloques de creación
 	Built-In	Integradas
 	Built-in style	Estilo integrado
@@ -487,7 +487,7 @@
 	Cosine Function	Función coseno
 	Cotangent Function	Función cotangente
 	Couldn't download {name}: {error}	No se pudo descargar {name}: {error}
-	Couldn't make WordCraft the default: {error}	No se pudo hacer de WordCraft la aplicación predeterminada: {error}
+	Couldn't make TuraWord the default: {error}	No se pudo hacer de TuraWord la aplicación predeterminada: {error}
 	Couldn't open {path}: {error}	No se pudo abrir {path}: {error}
 	Count by:	Intervalo:
 	Count words in text boxes and notes	Contar las palabras de los cuadros de texto y las notas
@@ -961,7 +961,7 @@
 	Immersive	Inmersivo
 	Immersive Reader	Lector inmersivo
 	Immersive\nReader	Lector\ninmersivo
-	In Default apps, choose WordCraft for the document types you want it to open.	En Aplicaciones predeterminadas, elige WordCraft para los tipos de documento que quieras que abra.
+	In Default apps, choose TuraWord for the document types you want it to open.	En Aplicaciones predeterminadas, elige TuraWord para los tipos de documento que quieras que abra.
 	In equations, typing a name after a backslash replaces it with its symbol.	En las ecuaciones, escribir un nombre después de una barra invertida lo sustituye por su símbolo.
 	In Front of Text	Delante del texto
 	In Line with Text	En línea con el texto
@@ -1081,7 +1081,7 @@
 	Keep lines together	Mantener líneas juntas
 	Keep me around	Quédate por aquí
 	Keep Text Only	Mantener solo el texto
-	Keep the password somewhere safe: without it nobody, WordCraft included, can open the document. Leave both boxes empty to remove the password.	Guarda la contraseña en un lugar seguro: sin ella nadie, ni siquiera WordCraft, puede abrir el documento. Deja ambos cuadros vacíos para quitar la contraseña.
+	Keep the password somewhere safe: without it nobody, TuraWord included, can open the document. Leave both boxes empty to remove the password.	Guarda la contraseña en un lugar seguro: sin ella nadie, ni siquiera TuraWord, puede abrir el documento. Deja ambos cuadros vacíos para quitar la contraseña.
 	Keep with Next	Mantener con el siguiente
 	Keep with next	Mantener con el siguiente
 	Keeps the fonts and formatting of the copied text.	Conserva las fuentes y el formato del texto copiado.
@@ -1205,7 +1205,7 @@
 	Mail Merge	Combinar correspondencia
 	Mailings	Correspondencia
 	Main entry:	Entrada principal:
-	Make WordCraft the default for Word documents…	Hacer de WordCraft la aplicación predeterminada para documentos de Word…
+	Make TuraWord the default for Word documents…	Hacer de TuraWord la aplicación predeterminada para documentos de Word…
 	Makes the ribbon, menus and dialogs larger or smaller. Auto follows your system's display scaling; 100% is one screen pixel per point. Document zoom is separate.	Agranda o reduce la cinta, los menús y los cuadros de diálogo. Auto sigue el escalado de pantalla del sistema; 100% es un píxel de pantalla por punto. El zoom del documento es aparte.
 	Manage Sources	Administrar fuentes
 	Manage Styles	Administrar estilos
@@ -1249,7 +1249,7 @@
 	Mirror indents	Sangrías simétricas
 	Mirror margins	Márgenes simétricos
 	Mirrored	Reflejado
-	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.	MIT o Apache-2.0. Copyright (c) 2026 ArtCraft Team y los colaboradores de WordCraft.
+	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the TuraWord contributors.	MIT o Apache-2.0. Copyright (c) 2026 ArtCraft Team y los colaboradores de TuraWord.
 	mm	mm
 	Moderate	Moderado
 	Modify Style	Modificar estilo
@@ -1303,8 +1303,8 @@
 	New documents will use this page setup.	Los documentos nuevos usarán esta configuración de página.
 	New documents will use this paragraph formatting.	Los documentos nuevos usarán este formato de párrafo.
 	New documents will use this style.	Los documentos nuevos usarán este estilo.
-	New documents will use WordCraft's built-in formatting.	Los documentos nuevos usarán el formato integrado de WordCraft.
-	New documents will use WordCraft's built-in formatting. Your saved defaults can't be recovered. Reset?	Los documentos nuevos usarán el formato integrado de WordCraft. Tus valores predeterminados guardados no se podrán recuperar. ¿Restablecer?
+	New documents will use TuraWord's built-in formatting.	Los documentos nuevos usarán el formato integrado de TuraWord.
+	New documents will use TuraWord's built-in formatting. Your saved defaults can't be recovered. Reset?	Los documentos nuevos usarán el formato integrado de TuraWord. Tus valores predeterminados guardados no se podrán recuperar. ¿Restablecer?
 	New Drawing Canvas	Nuevo lienzo de dibujo
 	New Entry	Nueva entrada
 	New from Template	Nuevo desde plantilla
@@ -1344,7 +1344,7 @@
 	No icons match your search.	Ningún icono coincide con la búsqueda.
 	No Markup	Sin marcas
 	No model credits were built into this copy.	Esta copia no incluye créditos de modelos.
-	No other WordCraft windows are open.	No hay otras ventanas de WordCraft abiertas.
+	No other TuraWord windows are open.	No hay otras ventanas de TuraWord abiertas.
 	No Outline	Sin contorno
 	No Paragraph Space	Sin espacio entre párrafos
 	No printers found. Configure a system printer or export a PDF.	No se encontraron impresoras. Configura una impresora en el sistema o exporta un PDF.
@@ -1353,7 +1353,7 @@
 	No Soft Edges	Sin bordes suaves
 	No sources yet.	Aún no hay fuentes.
 	No Spacing	Sin espaciado
-	No spelling dictionary for {language} is installed, so it isn't checked. WordCraft looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	No hay un diccionario ortográfico instalado para {language}, así que no se revisa. WordCraft busca el diccionario Hunspell {name} en la carpeta WORDCRAFT_DICTIONARIES y en las ubicaciones habituales del sistema.
+	No spelling dictionary for {language} is installed, so it isn't checked. TuraWord looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	No hay un diccionario ortográfico instalado para {language}, así que no se revisa. TuraWord busca el diccionario Hunspell {name} en la carpeta WORDCRAFT_DICTIONARIES y en las ubicaciones habituales del sistema.
 	No templates match your search.	Ninguna plantilla coincide con la búsqueda.
 	No Transform	Sin transformación
 	No words yet. Add to Dictionary on a misspelled word puts it here.	Aún no hay palabras. Añadir al diccionario sobre una palabra mal escrita la pone aquí.
@@ -1421,7 +1421,7 @@
 	Offset: Top Right	Desplazamiento: arriba a la derecha
 	Old menu keys: Alt, {keys}. Keep typing, or press Esc to cancel.	Teclas de menú antiguas: Alt, {keys}. Siga escribiendo o pulse Esc para cancelar.
 	On: the caret glides to its new place when you type or use the arrow keys, and its blink fades. Off: it jumps and blinks on and off.	Activado: el cursor se desliza hasta su nueva posición al escribir o usar las flechas, y su parpadeo se desvanece. Desactivado: salta y parpadea de golpe.
-	On: WordCraft opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	Activado: WordCraft se abre en Archivo › Inicio, con un documento en blanco, las plantillas y tus documentos recientes. Desactivado: abre un documento en blanco.
+	On: TuraWord opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	Activado: TuraWord se abre en Archivo › Inicio, con un documento en blanco, las plantillas y tus documentos recientes. Desactivado: abre un documento en blanco.
 	One	Una
 	One half	Un medio
 	One label per recipient	Una etiqueta por destinatario
@@ -1437,11 +1437,11 @@
 	Only the allowed styles can be applied.	Solo se pueden aplicar los estilos permitidos.
 	Only web (http, https) and email (mailto) links can be followed	Solo se pueden seguir vínculos web (http, https) y de correo electrónico (mailto)
 	Open a document first	Abra primero un documento
-	Open a file with WordCraft's own browser when the system file dialog doesn't appear.	Abre un archivo con el explorador propio de WordCraft cuando no aparece el cuadro de diálogo de archivos del sistema.
+	Open a file with TuraWord's own browser when the system file dialog doesn't appear.	Abre un archivo con el explorador propio de TuraWord cuando no aparece el cuadro de diálogo de archivos del sistema.
 	OpenDocument Text (*.odt)	Texto de OpenDocument (*.odt)
 	Opening print dialog…	Abriendo el cuadro de diálogo de impresión…
-	Opens .docx, .doc, .rtf and .odt files and Word templates with WordCraft from now on.	A partir de ahora, los archivos .docx, .doc, .rtf y .odt y las plantillas de Word se abren con WordCraft.
-	Opens Settings › Default apps, where you choose WordCraft for .docx and the other document types.	Abre Configuración › Aplicaciones predeterminadas, donde eliges WordCraft para .docx y los demás tipos de documento.
+	Opens .docx, .doc, .rtf and .odt files and Word templates with TuraWord from now on.	A partir de ahora, los archivos .docx, .doc, .rtf y .odt y las plantillas de Word se abren con TuraWord.
+	Opens Settings › Default apps, where you choose TuraWord for .docx and the other document types.	Abre Configuración › Aplicaciones predeterminadas, donde eliges TuraWord para .docx y los demás tipos de documento.
 	Operator	Operador
 	Operator Structures	Estructuras de operadores
 	Operators	Operadores
@@ -1702,7 +1702,7 @@
 	Replay	Reproducir
 	Research	Investigación
 	Researcher	Investigador
-	Researcher needs an online service; WordCraft keeps your documents offline.	Investigador necesita un servicio en línea; WordCraft mantiene tus documentos sin conexión.
+	Researcher needs an online service; TuraWord keeps your documents offline.	Investigador necesita un servicio en línea; TuraWord mantiene tus documentos sin conexión.
 	Reset All…	Restablecer todo…
 	Reset Character Formatting	Restablecer formato de caracteres
 	Reset Crop	Restablecer recorte
@@ -1911,7 +1911,7 @@
 	Show the equation on a line of its own	Mostrar la ecuación en una línea propia
 	Show the mini toolbar when text is selected	Mostrar la minibarra de herramientas al seleccionar texto
 	Show the ribbon	Mostrar la cinta
-	Show the Start screen when WordCraft starts	Mostrar la pantalla de inicio al abrir WordCraft
+	Show the Start screen when TuraWord starts	Mostrar la pantalla de inicio al abrir TuraWord
 	Show the tips you asked not to see again.	Vuelve a mostrar los consejos que pediste no ver.
 	Show/Hide ¶	Mostrar u ocultar ¶
 	Show/Hide ¶ ({key}) shows the spaces, tabs and breaks hiding in your text.	Mostrar u ocultar ¶ ({key}) muestra los espacios, tabulaciones y saltos que se esconden en tu texto.
@@ -1974,7 +1974,7 @@
 	Sort by:	Ordenar por:
 	Sort order:	Orden:
 	Sort Recipients	Ordenar destinatarios
-	Source code: github.com/storytold/wordcraft	Código fuente: github.com/storytold/wordcraft
+	Source code: github.com/atulteotia-turacoz/wordcraft	Código fuente: github.com/atulteotia-turacoz/wordcraft
 	Source Manager	Administrador de fuentes
 	Source type:	Tipo de fuente:
 	Sources in this document:	Fuentes de este documento:
@@ -2137,7 +2137,7 @@
 	The margins don't fit on a page this size; make the margins smaller first.	Los márgenes no caben en una página de este tamaño; reduzca primero los márgenes.
 	The measurement must be between {min} and {max}.	La medida debe estar entre {min} y {max}.
 	The new style takes the formatting of the current paragraph.	El nuevo estilo toma el formato del párrafo actual.
-	The Normal template couldn't be read, so this document uses WordCraft's built-in formatting.	No se pudo leer la plantilla Normal, así que este documento usa el formato integrado de WordCraft.
+	The Normal template couldn't be read, so this document uses TuraWord's built-in formatting.	No se pudo leer la plantilla Normal, así que este documento usa el formato integrado de TuraWord.
 	The number must be between 1 and {max}.	El número debe estar entre 1 y {max}.
 	the paragraph is empty	el párrafo está vacío
 	the paragraph starts with a space	el párrafo empieza con un espacio
@@ -2146,7 +2146,7 @@
 	The printer, two-sided printing and pages per sheet are chosen in that dialog.	La impresora, la impresión a doble cara y las páginas por hoja se eligen en ese cuadro de diálogo.
 	The recipient-list field that fills each part of an address block and greeting line.	El campo de la lista de destinatarios que rellena cada parte del bloque de dirección y la línea de saludo.
 	the Spike is empty	el acumulador está vacío
-	The system file dialog isn't available, so WordCraft shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	El cuadro de diálogo de archivos del sistema no está disponible, así que WordCraft muestra el suyo. Para usar el del sistema, instala un portal selector de archivos (como xdg-desktop-portal-gtk) o zenity.
+	The system file dialog isn't available, so TuraWord shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	El cuadro de diálogo de archivos del sistema no está disponible, así que TuraWord muestra el suyo. Para usar el del sistema, instala un portal selector de archivos (como xdg-desktop-portal-gtk) o zenity.
 	The text at the insertion point is marked Do not check spelling or grammar.	El texto en el punto de inserción está marcado como: No revisar la ortografía ni la gramática.
 	The time right now	La hora actual
 	Theme Colors	Colores del tema
@@ -2163,7 +2163,7 @@
 	These merge fields aren't in the recipient list:	Estos campos de combinación no están en la lista de destinatarios:
 	These settings will be used for new documents.	Esta configuración se usará para los documentos nuevos.
 	Thick	Gruesa
-	this chart was made in another program: WordCraft shows it but can't edit it	este gráfico se creó en otro programa: WordCraft lo muestra pero no puede editarlo
+	this chart was made in another program: TuraWord shows it but can't edit it	este gráfico se creó en otro programa: TuraWord lo muestra pero no puede editarlo
 	This document	Este documento
 	This document only?	¿Solo este documento?
 	This field has no options.	Este campo no tiene opciones.
@@ -2176,7 +2176,7 @@
 	This section	Esta sección
 	this session has no Normal template (headless or without preferences)	esta sesión no tiene plantilla Normal (sin interfaz o sin preferencias)
 	this session has no Normal template (headless or without preferences): use "scope": "document"	esta sesión no tiene plantilla Normal (sin interfaz o sin preferencias): usa "scope": "document"
-	this SmartArt was made in another program: WordCraft shows it but can't edit it	este SmartArt se creó en otro programa: WordCraft lo muestra pero no puede editarlo
+	this SmartArt was made in another program: TuraWord shows it but can't edit it	este SmartArt se creó en otro programa: TuraWord lo muestra pero no puede editarlo
 	this text box is already linked: break the link first	este cuadro de texto ya está vinculado: quite primero el vínculo
 	Three	Tres
 	Through	Transparente
@@ -2188,7 +2188,7 @@ preview	Title	Título
 	Title Bar	Barra de título
 	Title from the document properties	El título del documento
 	Title:	Título:
-	To open Word documents with WordCraft by default: select one in Finder, choose File › Get Info, pick WordCraft under Open with, then click Change All.	Para abrir los documentos de Word con WordCraft de forma predeterminada: selecciona uno en el Finder, elige Archivo › Obtener información, selecciona WordCraft en «Abrir con» y haz clic en «Cambiar todo».
+	To open Word documents with TuraWord by default: select one in Finder, choose File › Get Info, pick TuraWord under Open with, then click Change All.	Para abrir los documentos de Word con TuraWord de forma predeterminada: selecciona uno en el Finder, elige Archivo › Obtener información, selecciona TuraWord en «Abrir con» y haz clic en «Cambiar todo».
 	To:	Hasta:
 	TOA Heading	Título de tabla de autoridades
 	TOC Heading	Título de tabla de contenido
@@ -2346,8 +2346,8 @@ preview	Title	Título
 	Word XML Document (*.xml)	Documento XML de Word (*.xml)
 	WordArt	WordArt
 	WordArt Styles	Estilos de WordArt
-	WordCraft	WordCraft
-	WordCraft is now the default app for Word documents.	WordCraft es ahora la aplicación predeterminada para los documentos de Word.
+	TuraWord	TuraWord
+	TuraWord is now the default app for Word documents.	TuraWord es ahora la aplicación predeterminada para los documentos de Word.
 	Words only	Solo palabras
 	Wrap Text	Ajustar texto
 	Wrap Text Sides	Lados del ajuste
@@ -2381,7 +2381,7 @@ preview	Title	Título
 	{language} (no dictionary)	{language} (sin diccionario)
 	{language} is now the document's default language.	{language} es ahora el idioma predeterminado del documento.
 	{language}: no dictionary found	{language}: no se encontró ningún diccionario
-	{language}: WordCraft doesn't check spelling or grammar in this language yet.	{language}: WordCraft todavía no revisa la ortografía ni la gramática en este idioma.
+	{language}: TuraWord doesn't check spelling or grammar in this language yet.	{language}: TuraWord todavía no revisa la ortografía ni la gramática en este idioma.
 	{language}: {file}	{language}: {file}
 	{names} and {n} more	{names} y {n} más
 	{name}   {height} × {width} in	{name}   {height} × {width} pulg.
@@ -2416,7 +2416,7 @@ preview	Title	Título
 	Grammar built in	Gramática integrada
 	Install spelling ({size})	Instalar ortografía ({size})
 	Its dictionary couldn't be read: {reason}	No se pudo leer su diccionario: {reason}
-	Downloading is off. Clicking Add a language… or Install turns it on: WordCraft then downloads language packs and fonts from GitHub.	La descarga está desactivada. Al hacer clic en «Añadir un idioma…» o «Instalar» se activa: WordCraft descargará entonces paquetes de idioma y fuentes desde GitHub.
+	Downloading is off. Clicking Add a language… or Install turns it on: TuraWord then downloads language packs and fonts from GitHub.	La descarga está desactivada. Al hacer clic en «Añadir un idioma…» o «Instalar» se activa: TuraWord descargará entonces paquetes de idioma y fuentes desde GitHub.
 	Search:	Buscar:
 	Dutch, Nederlands or nl	Neerlandés, Nederlands o nl
 	No languages to show yet.	Aún no hay idiomas que mostrar.
@@ -2530,7 +2530,7 @@ preview	Title	Título
 	Decorative Text	Texto decorativo
 	Decorative Text Styles	Estilos de texto decorativo
 	select a diagram first	selecciona primero un diagrama
-	this diagram was made in another program: WordCraft shows it but can't edit it	este diagrama se creó en otro programa: WordCraft lo muestra, pero no puede editarlo
+	this diagram was made in another program: TuraWord shows it but can't edit it	este diagrama se creó en otro programa: TuraWord lo muestra, pero no puede editarlo
 	this diagram can't be edited	este diagrama no se puede editar
 @msg	a diagram holds at most {MAX_ITEMS} items	un diagrama admite como máximo {MAX_ITEMS} elementos
 @msg	unknown decorative text style `{id}`	estilo de texto decorativo desconocido `{id}`

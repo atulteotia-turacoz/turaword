@@ -114,7 +114,7 @@ struct File {
 }
 
 pub const USAGE: &str = "\
-wordcraft-coauthor-server: WordCraft's reference co-authoring server (plain ws://; put TLS in front of it)
+wordcraft-coauthor-server: TuraWord's reference co-authoring server (plain ws://; put TLS in front of it)
 
   --config FILE          a TOML file with the settings below (flags win over it)
   --listen ADDR          where to listen (default 127.0.0.1:8787)

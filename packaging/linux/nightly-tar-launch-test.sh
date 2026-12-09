@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The launcher inside the plain Nightly tar (packaging/linux/nightly-tar-launch.sh): craft-common-actions'
-# template rendered for WordCraft. Every argument follows the profile tokens, the profile root is the
+# template rendered for TuraWord. Every argument follows the profile tokens, the profile root is the
 # package identity under the XDG data home (or HOME), and a version query is asked in the Launcher's
 # own form so the GUI answers before any profile is read.
 set -euo pipefail
@@ -26,7 +26,7 @@ sha256sum "$HERE/nightly-tar-launch.sh" | cut -d' ' -f1 | grep -qx \
 
 home="$work/home with space"
 mkdir -p "$home"
-identity="ai.storyteller.wordcraft.nightly"
+identity="com.turacoz.turaword.nightly"
 
 expect() {
   local root="$1" actual

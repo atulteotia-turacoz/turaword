@@ -30,7 +30,7 @@ fn insert_screenshot(s: &mut Session, v: &Value) -> CmdResult {
         None => bytes,
         Some(c) => {
             let img =
-                wordcraft_geom::picture::decode_memory(&bytes).map_err(|_| CmdError::Failed("the capture isn't a picture WordCraft reads".into()))?;
+                wordcraft_geom::picture::decode_memory(&bytes).map_err(|_| CmdError::Failed("the capture isn't a picture TuraWord reads".into()))?;
             let n = |k: &str| p::u64(c, k).map(|x| x.min(u64::from(u32::MAX)) as u32).ok_or_else(|| CmdError::Params(format!("`crop.{k}`: pixels")));
             let (x, y, w, h) = (n("x")?, n("y")?, n("width")?, n("height")?);
             if w == 0 || h == 0 || x.saturating_add(w) > img.width() || y.saturating_add(h) > img.height() {

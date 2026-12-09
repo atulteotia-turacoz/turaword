@@ -1,6 +1,6 @@
 //! A value chosen in a content control in place of its placeholder (a list entry, a date, a check
 //! box's mark) takes the control's own run properties (`w:sdtPr/w:rPr`, ECMA-376 Part 1
-//! §17.5.2.27), as typed text does (#3116). Packages are hand-written: the controls WordCraft
+//! §17.5.2.27), as typed text does (#3116). Packages are hand-written: the controls TuraWord
 //! inserts carry no run properties.
 
 use serde_json::json;

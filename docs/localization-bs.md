@@ -1,6 +1,6 @@
 # Bosnian interface
 
-> **Last reviewed:** 2026-10-29 · **Last updated:** 2026-10-29 · **Change:** major (first version) · **Target:** WordCraft 0.7.0
+> **Last reviewed:** 2026-10-29 · **Last updated:** 2026-10-29 · **Change:** major (first version) · **Target:** TuraWord 0.7.0
 
 Choose **File › Options › Interface language › Bosanski**, or follow a Bosnian system display
 language (`bs-BA`, `bs_BA.UTF-8`, `bs-Latn-BA`). The catalog code is `bs`; `ui.language` with

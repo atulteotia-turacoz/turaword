@@ -1,4 +1,4 @@
-# 繁體中文 (zh-hant) interface catalog for WordCraft.
+# 繁體中文 (zh-hant) interface catalog for TuraWord.
 # Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
 #   context  usually empty. `@plural`, `@id` and `@msg` mean something to the apps; any other
 #            word is a label that tells apart two meanings of the same English.
@@ -39,7 +39,7 @@
 	A, B, C, …	A, B, C, …
 	a, b, c, …	a, b, c, …
 	AaBbYyZz	AaBbYyZz 中文
-	About WordCraft	關於 WordCraft
+	About TuraWord	關於 TuraWord
 	Above Chart	圖表上方
 	Above the item	項目上方
 	Accent	重音符號
@@ -96,7 +96,7 @@
 	Advanced Find…	進階尋找…
 	After:	段落後：
 	Agents	代理程式
-	Agents connected to WordCraft can show you messages through the Assistant. Muted, they're told you'd rather not.	連線到 WordCraft 的代理程式可以透過助理向你顯示訊息。靜音後，代理程式會得知你不想接收。
+	Agents connected to TuraWord can show you messages through the Assistant. Muted, they're told you'd rather not.	連線到 TuraWord 的代理程式可以透過助理向你顯示訊息。靜音後，代理程式會得知你不想接收。
 	Ah, Latin. The language of deadlines.	啊，拉丁文。交稿前最流行的語言。
 	Ah, the editing phase. My favourite. Very decisive.	啊，修改階段。我的最愛。真果斷。
 	Align Bottom Center	靠下置中對齊
@@ -191,7 +191,7 @@
 	Automatically Update Document Styles	自動更新文件樣式
 	Automatically update document styles	自動更新文件樣式
 	AutoSave	自動儲存
-	AutoSave documents you have saved in WordCraft	自動儲存在 WordCraft 中儲存過的文件
+	AutoSave documents you have saved in TuraWord	自動儲存在 TuraWord 中儲存過的文件
 	AutoSave failed: {error}. Save the document to turn AutoSave back on.	自動儲存失敗：{error}。重新儲存文件後將恢復自動儲存。
 	AutoSave isn't available in the browser: it can't write to your files. Save downloads a copy.	瀏覽器中無法使用自動儲存：它不能寫入您的檔案。儲存會下載一份複本。
 	AutoSave only keeps .docx, .odt and .rtf files; {name} can't keep all formatting. Save as .docx to turn on AutoSave.	自動儲存僅適用於 .docx、.odt 和 .rtf 檔案；{name} 無法保留所有格式。另存為 .docx 即可開啟自動儲存。
@@ -247,7 +247,7 @@
 	Bracket	括號
 	Breaks	分隔設定
 	Bring Forward	上移一層
-	Browse in WordCraft…	在 WordCraft 中瀏覽…
+	Browse in TuraWord…	在 TuraWord 中瀏覽…
 	Building Block Gallery Content Control	建置組塊庫內容控制項
 	Built-In	內建
 	Built-in style	內建樣式
@@ -418,7 +418,7 @@
 	Correct TWo INitial CApitals	更正前兩個字母連續大寫
 	Corrections	校正
 	Couldn't download {name}: {error}	無法下載 {name}：{error}
-	Couldn't make WordCraft the default: {error}	無法將 WordCraft 設為預設應用程式：{error}
+	Couldn't make TuraWord the default: {error}	無法將 TuraWord 設為預設應用程式：{error}
 	Couldn't open {path}: {error}	無法開啟 {path}：{error}
 	Count by:	行號間距：
 	Count words in text boxes and notes	統計文字方塊、註腳和章節附註中的字數
@@ -843,7 +843,7 @@
 	Immersive	沉浸式
 	Immersive Reader	沉浸式閱讀程式
 	Immersive\nReader	沉浸式閱讀程式
-	In Default apps, choose WordCraft for the document types you want it to open.	請在「預設應用程式」中，為要以 WordCraft 開啟的文件類型選擇 WordCraft。
+	In Default apps, choose TuraWord for the document types you want it to open.	請在「預設應用程式」中，為要以 TuraWord 開啟的文件類型選擇 TuraWord。
 	In equations, typing a name after a backslash replaces it with its symbol.	在方程式中，於反斜線後輸入名稱會取代為對應符號。
 	In Front of Text	文字之前
 	In Line with Text	與文字同行
@@ -941,7 +941,7 @@
 	Keep lines together	段落中不分頁
 	Keep me around	留下來吧
 	Keep Text Only	只保留文字
-	Keep the password somewhere safe: without it nobody, WordCraft included, can open the document. Leave both boxes empty to remove the password.	請妥善保管密碼：沒有密碼，任何人（包括 WordCraft）都無法開啟文件。兩個方塊都留空可移除密碼。
+	Keep the password somewhere safe: without it nobody, TuraWord included, can open the document. Leave both boxes empty to remove the password.	請妥善保管密碼：沒有密碼，任何人（包括 TuraWord）都無法開啟文件。兩個方塊都留空可移除密碼。
 	Keep with Next	與下段同頁
 	Keep with next	與下段同頁
 	Keeps the fonts and formatting of the copied text.	保留所複製文字的字型和格式。
@@ -1044,7 +1044,7 @@
 	Mail Merge	合併列印
 	Mailings	郵件
 	Main entry:	主索引項：
-	Make WordCraft the default for Word documents…	將 WordCraft 設為 Word 文件的預設應用程式…
+	Make TuraWord the default for Word documents…	將 TuraWord 設為 Word 文件的預設應用程式…
 	Makes the ribbon, menus and dialogs larger or smaller. Auto follows your system's display scaling; 100% is one screen pixel per point. Document zoom is separate.	放大或縮小功能區、功能表與對話方塊。「自動」依循系統的顯示縮放；100% 為每點一個螢幕像素。文件縮放另行設定。
 	Manage Sources	管理來源
 	Manage Styles	管理樣式
@@ -1083,7 +1083,7 @@
 	Mirror indents	對稱縮排
 	Mirror margins	左右對稱邊界
 	Mirrored	左右對稱
-	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.	MIT OR Apache-2.0。著作權所有 (c) 2026 ArtCraft 團隊及 WordCraft 貢獻者。
+	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the TuraWord contributors.	MIT OR Apache-2.0。著作權所有 (c) 2026 ArtCraft 團隊及 TuraWord 貢獻者。
 	mm	公釐
 	Moderate	中等
 	Modify Style	修改樣式
@@ -1136,8 +1136,8 @@
 	New documents will use this page setup.	新文件將使用此版面設定。
 	New documents will use this paragraph formatting.	新文件將使用此段落格式設定。
 	New documents will use this style.	新文件將使用此樣式。
-	New documents will use WordCraft's built-in formatting.	新文件將使用 WordCraft 的內建格式設定。
-	New documents will use WordCraft's built-in formatting. Your saved defaults can't be recovered. Reset?	新文件將使用 WordCraft 的內建格式設定。已儲存的預設值將無法復原。要重設嗎？
+	New documents will use TuraWord's built-in formatting.	新文件將使用 TuraWord 的內建格式設定。
+	New documents will use TuraWord's built-in formatting. Your saved defaults can't be recovered. Reset?	新文件將使用 TuraWord 的內建格式設定。已儲存的預設值將無法復原。要重設嗎？
 	New Drawing Canvas	新增繪圖畫布
 	New Entry	新增項目
 	New Label	新增標籤
@@ -1178,7 +1178,7 @@
 	No limit	不限
 	No Markup	無標記
 	No model credits were built into this copy.	此版本未內建模型致謝資訊。
-	No other WordCraft windows are open.	沒有其他開啟的 WordCraft 視窗。
+	No other TuraWord windows are open.	沒有其他開啟的 TuraWord 視窗。
 	No Outline	無外框
 	No Paragraph Space	無段落間距
 	No printers found. Configure a system printer or export a PDF.	找不到印表機。請在系統中設定印表機或匯出 PDF。
@@ -1186,7 +1186,7 @@
 	No Shadow	無陰影
 	No Soft Edges	無柔化邊緣
 	No sources yet.	尚無來源。
-	No spelling dictionary for {language} is installed, so it isn't checked. WordCraft looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	未安裝{language}的拼字字典，因此不會檢查該語言。WordCraft 會在 WORDCRAFT_DICTIONARIES 資料夾和常見的系統位置尋找 Hunspell 字典 {name}。
+	No spelling dictionary for {language} is installed, so it isn't checked. TuraWord looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	未安裝{language}的拼字字典，因此不會檢查該語言。TuraWord 會在 WORDCRAFT_DICTIONARIES 資料夾和常見的系統位置尋找 Hunspell 字典 {name}。
 	No templates match your search.	沒有符合搜尋的範本。
 	No Transform	無轉換
 	No words yet. Add to Dictionary on a misspelled word puts it here.	還沒有單字。對拼字錯誤的單字選擇「新增至字典」會將它放在這裡。
@@ -1251,7 +1251,7 @@
 	Old menu keys: Alt, {keys}. Keep typing, or press Esc to cancel.	舊功能表鍵: Alt, {keys}。繼續輸入，或按 Esc 取消。
 	Omit	省略
 	On: the caret glides to its new place when you type or use the arrow keys, and its blink fades. Off: it jumps and blinks on and off.	開啟：輸入或使用方向鍵時，游標會平滑移動到新位置，閃爍時淡入淡出。關閉：游標直接跳到新位置，閃爍時直接顯示和隱藏。
-	On: WordCraft opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	開：WordCraft 開啟時顯示「檔案 › 常用」，其中有空白文件、範本和最近使用的文件。關：直接開啟空白文件。
+	On: TuraWord opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	開：TuraWord 開啟時顯示「檔案 › 常用」，其中有空白文件、範本和最近使用的文件。關：直接開啟空白文件。
 	One	一欄
 	One label per recipient	每位收件人一個標籤
 	One line per item. Enter adds an item.	每個項目一行。按 Enter 新增項目。
@@ -1266,11 +1266,11 @@
 	Only the allowed styles can be applied.	只能套用允許的樣式。
 	Only web (http, https) and email (mailto) links can be followed	只能開啟網頁（http、https）和電子郵件（mailto）連結
 	Open a document first	請先開啟文件
-	Open a file with WordCraft's own browser when the system file dialog doesn't appear.	當系統檔案對話方塊沒有出現時，使用 WordCraft 內建的瀏覽器開啟檔案。
+	Open a file with TuraWord's own browser when the system file dialog doesn't appear.	當系統檔案對話方塊沒有出現時，使用 TuraWord 內建的瀏覽器開啟檔案。
 	OpenDocument Text (*.odt)	OpenDocument 文字 (*.odt)
 	Opening print dialog…	正在開啟列印對話方塊…
-	Opens .docx, .doc, .rtf and .odt files and Word templates with WordCraft from now on.	今後以 WordCraft 開啟 .docx、.doc、.rtf、.odt 檔案和 Word 範本。
-	Opens Settings › Default apps, where you choose WordCraft for .docx and the other document types.	開啟「設定 › 預設應用程式」，在其中為 .docx 及其他文件類型選擇 WordCraft。
+	Opens .docx, .doc, .rtf and .odt files and Word templates with TuraWord from now on.	今後以 TuraWord 開啟 .docx、.doc、.rtf、.odt 檔案和 Word 範本。
+	Opens Settings › Default apps, where you choose TuraWord for .docx and the other document types.	開啟「設定 › 預設應用程式」，在其中為 .docx 及其他文件類型選擇 TuraWord。
 	Operator	運算子
 	Optional Hyphen	選擇性連字號
 	Or	或
@@ -1513,7 +1513,7 @@
 	Replay	重播
 	Research	研究
 	Researcher	研究工具
-	Researcher needs an online service; WordCraft keeps your documents offline.	研究工具需要連線；WordCraft 會將您的文件保留在本機。
+	Researcher needs an online service; TuraWord keeps your documents offline.	研究工具需要連線；TuraWord 會將您的文件保留在本機。
 	Reset All…	全部重設…
 	Reset Character Formatting	重設字元格式
 	Reset Crop	重設裁剪
@@ -1721,7 +1721,7 @@
 	Show the community button in the title bar	在標題列中顯示社群按鈕
 	Show the mini toolbar when text is selected	選取文字時顯示迷你工具列
 	Show the ribbon	顯示功能區
-	Show the Start screen when WordCraft starts	啟動 WordCraft 時顯示開始畫面
+	Show the Start screen when TuraWord starts	啟動 TuraWord 時顯示開始畫面
 	Show the tips you asked not to see again.	重新顯示你要求不再顯示的提示。
 	Show/Hide ¶	顯示/隱藏 ¶
 	Show/Hide ¶ ({key}) shows the spaces, tabs and breaks hiding in your text.	顯示/隱藏 ¶ ({key}) 會顯示藏在文字中的空格、定位字元和分隔符號。
@@ -1773,7 +1773,7 @@
 	Sort by:	排序依據：
 	Sort order:	排序方式：
 	Sort Recipients	排序收件者
-	Source code: github.com/storytold/wordcraft	原始碼：github.com/storytold/wordcraft
+	Source code: github.com/atulteotia-turacoz/wordcraft	原始碼：github.com/atulteotia-turacoz/wordcraft
 	Source Manager	來源管理員
 	Source type:	來源類型：
 	Sources in this document:	此文件中的來源：
@@ -1905,7 +1905,7 @@
 	The margins don't fit on a page this size; make the margins smaller first.	邊界放不進此大小的頁面；請先縮小邊界。
 	The measurement must be between {min} and {max}.	度量值必須介於 {min} 和 {max} 之間。
 	The new style takes the formatting of the current paragraph.	新樣式會採用目前段落的格式。
-	The Normal template couldn't be read, so this document uses WordCraft's built-in formatting.	無法讀取「正常」範本，因此此文件使用 WordCraft 的內建格式設定。
+	The Normal template couldn't be read, so this document uses TuraWord's built-in formatting.	無法讀取「正常」範本，因此此文件使用 TuraWord 的內建格式設定。
 	The number must be between 1 and {max}.	數字必須介於 1 和 {max} 之間。
 	the paragraph is empty	段落是空的
 	the paragraph starts with a space	段落以空格開頭
@@ -1914,7 +1914,7 @@
 	The printer, two-sided printing and pages per sheet are chosen in that dialog.	印表機、雙面列印和每張頁數在該對話方塊中選擇。
 	The recipient-list field that fills each part of an address block and greeting line.	地址區塊和問候語的每個部分所使用的收件者清單欄位。
 	the Spike is empty	收集區是空的
-	The system file dialog isn't available, so WordCraft shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	系統檔案對話方塊無法使用，因此 WordCraft 顯示自己的對話方塊。若要使用系統對話方塊，請安裝檔案選擇器入口（例如 xdg-desktop-portal-gtk）或 zenity。
+	The system file dialog isn't available, so TuraWord shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	系統檔案對話方塊無法使用，因此 TuraWord 顯示自己的對話方塊。若要使用系統對話方塊，請安裝檔案選擇器入口（例如 xdg-desktop-portal-gtk）或 zenity。
 	The text at the insertion point is marked Do not check spelling or grammar.	插入點處的文字已標示為：不要檢查拼字或文法
 	The time right now	目前的時間
 	Theme Colors	佈景主題色彩
@@ -1931,7 +1931,7 @@
 	These merge fields aren't in the recipient list:	以下合併欄位不在收件者清單中：
 	These settings will be used for new documents.	這些設定將用於新文件。
 	Thick	粗線
-	this chart was made in another program: WordCraft shows it but can't edit it	此圖表由其他程式建立: WordCraft 可以顯示但無法編輯
+	this chart was made in another program: TuraWord shows it but can't edit it	此圖表由其他程式建立: TuraWord 可以顯示但無法編輯
 	This document	此文件
 	This document only?	僅此文件？
 	This field has no options.	此功能變數沒有選項。
@@ -1944,7 +1944,7 @@
 	This section	本節
 	this session has no Normal template (headless or without preferences)	此工作階段沒有「正常」範本（無介面或無喜好設定）
 	this session has no Normal template (headless or without preferences): use "scope": "document"	此工作階段沒有「正常」範本（無介面或無喜好設定）：請使用 "scope": "document"
-	this SmartArt was made in another program: WordCraft shows it but can't edit it	此 SmartArt 由其他程式建立: WordCraft 可以顯示但無法編輯
+	this SmartArt was made in another program: TuraWord shows it but can't edit it	此 SmartArt 由其他程式建立: TuraWord 可以顯示但無法編輯
 	this text box is already linked: break the link first	此文字方塊已連結: 請先中斷連結
 	Three	三欄
 	Through	穿透
@@ -1954,7 +1954,7 @@
 	Title Bar	標題列
 	Title from the document properties	文件的標題
 	Title:	標題：
-	To open Word documents with WordCraft by default: select one in Finder, choose File › Get Info, pick WordCraft under Open with, then click Change All.	若要預設以 WordCraft 開啟 Word 文件：在 Finder 中選取一份文件，選擇「檔案 › 取得資訊」，在「打開檔案的應用程式」中選擇 WordCraft，然後按一下「全部更改」。
+	To open Word documents with TuraWord by default: select one in Finder, choose File › Get Info, pick TuraWord under Open with, then click Change All.	若要預設以 TuraWord 開啟 Word 文件：在 Finder 中選取一份文件，選擇「檔案 › 取得資訊」，在「打開檔案的應用程式」中選擇 TuraWord，然後按一下「全部更改」。
 	To:	到：
 	Today	今天
 	Toggle Check Box	切換核取方塊
@@ -2085,8 +2085,8 @@
 	Word XML Document (*.xml)	Word XML 文件 (*.xml)
 	WordArt	文字藝術師
 	WordArt Styles	文字藝術師樣式
-	WordCraft	WordCraft
-	WordCraft is now the default app for Word documents.	WordCraft 現在是 Word 文件的預設應用程式。
+	TuraWord	TuraWord
+	TuraWord is now the default app for Word documents.	TuraWord 現在是 Word 文件的預設應用程式。
 	Words	字數
 	Words only	僅文字
 	Wrap Text	文繞圖
@@ -2121,7 +2121,7 @@
 	{language} (no dictionary)	{language}（無字典）
 	{language} is now the document's default language.	{language} 現在是此文件的預設語言。
 	{language}: no dictionary found	{language}：找不到字典
-	{language}: WordCraft doesn't check spelling or grammar in this language yet.	{language}：WordCraft 暫不檢查此語言的拼字和文法
+	{language}: TuraWord doesn't check spelling or grammar in this language yet.	{language}：TuraWord 暫不檢查此語言的拼字和文法
 	{language}: {file}	{language}：{file}
 	{names} and {n} more	{names} 等另外 {n} 個
 	{name}   {height} × {width} in	{name}   {height} × {width} 英寸
@@ -2155,7 +2155,7 @@
 	Grammar built in	已內建文法檢查
 	Install spelling ({size})	安裝拼字檢查（{size}）
 	Its dictionary couldn't be read: {reason}	無法讀取其字典：{reason}
-	Downloading is off. Clicking Add a language… or Install turns it on: WordCraft then downloads language packs and fonts from GitHub.	下載功能已關閉。按一下「新增語言…」或「安裝」會將其開啟，之後 WordCraft 會從 GitHub 下載語言套件與字型。
+	Downloading is off. Clicking Add a language… or Install turns it on: TuraWord then downloads language packs and fonts from GitHub.	下載功能已關閉。按一下「新增語言…」或「安裝」會將其開啟，之後 TuraWord 會從 GitHub 下載語言套件與字型。
 	Search:	搜尋：
 	Dutch, Nederlands or nl	荷蘭文、Nederlands 或 nl
 	No languages to show yet.	尚無可顯示的語言。
@@ -2270,7 +2270,7 @@
 	Decorative Text	裝飾文字
 	Decorative Text Styles	裝飾文字樣式
 	select a diagram first	請先選取一個圖示
-	this diagram was made in another program: WordCraft shows it but can't edit it	此圖示由其他程式建立：WordCraft 可以顯示，但無法編輯
+	this diagram was made in another program: TuraWord shows it but can't edit it	此圖示由其他程式建立：TuraWord 可以顯示，但無法編輯
 	this diagram can't be edited	無法編輯此圖示
 @msg	a diagram holds at most {MAX_ITEMS} items	一個圖示最多包含 {MAX_ITEMS} 個項目
 @msg	unknown decorative text style `{id}`	未知的裝飾文字樣式 `{id}`

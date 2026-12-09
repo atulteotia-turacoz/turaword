@@ -111,7 +111,7 @@ pub fn parse(bytes: &[u8]) -> Result<Manifest, String> {
     let capabilities: Vec<String> =
         CAPABILITIES.iter().filter(|known| raw.capabilities.iter().any(|c| c.as_str() == Some(**known))).map(|c| c.to_string()).collect();
     if capabilities.is_empty() {
-        return Err(format!("the add-in declares none of the capabilities WordCraft knows ({})", CAPABILITIES.join(", ")));
+        return Err(format!("the add-in declares none of the capabilities TuraWord knows ({})", CAPABILITIES.join(", ")));
     }
     let transport = match (raw.run, raw.endpoint) {
         (Some(run), None) => {

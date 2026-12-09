@@ -1,4 +1,4 @@
-//! Where WordCraft keeps its settings and the files beside them: the settings store (with the
+//! Where TuraWord keeps its settings and the files beside them: the settings store (with the
 //! one-time import of the old `ui.json`), the custom dictionary and the user's fonts.
 //!
 //! Every path comes from [`wordcraft_control_key::settings_dir`], the one settings-folder rule,
@@ -132,7 +132,7 @@ pub fn load_user_fonts() {
 mod tests {
     use super::*;
 
-    /// A store over `dir`, as another WordCraft process opens it.
+    /// A store over `dir`, as another TuraWord process opens it.
     fn process(dir: &Path) -> SharedSettings<Prefs> {
         open_in(Some(dir.to_path_buf()), &mut Store::in_memory()).0
     }

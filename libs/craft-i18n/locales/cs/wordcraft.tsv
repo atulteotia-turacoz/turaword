@@ -1,4 +1,4 @@
-# Čeština (cs) interface catalog for WordCraft.
+# Čeština (cs) interface catalog for TuraWord.
 # Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
 #   context  usually empty. `@plural`, `@id` and `@msg` mean something to the apps; any other
 #            word is a label that tells apart two meanings of the same English.
@@ -56,7 +56,7 @@
 	a, b, c, …	a, b, c, …
 	AaBbCcDd	AaÁáBbCc
 	AaBbYyZz	AaBbYyZz ČčŘřŽž
-	About WordCraft	O aplikaci WordCraft
+	About TuraWord	O aplikaci TuraWord
 	Above Chart	Nad grafem
 	Above the item	Nad položkou
 	Above/below	Výše/níže
@@ -115,7 +115,7 @@
 	Advanced Find…	Rozšířené hledání…
 	After:	Za:
 	Agents	Agenti
-	Agents connected to WordCraft can show you messages through the Assistant. Muted, they're told you'd rather not.	Agenti připojení k WordCraftu vám mohou přes asistenta zobrazovat zprávy. Když je ztlumíte, dozvědí se, že o ně nestojíte.
+	Agents connected to TuraWord can show you messages through the Assistant. Muted, they're told you'd rather not.	Agenti připojení k TuraWordu vám mohou přes asistenta zobrazovat zprávy. Když je ztlumíte, dozvědí se, že o ně nestojíte.
 	Ah, Latin. The language of deadlines.	Á, latina. Jazyk mrtvý jako včerejší uzávěrka.
 	Ah, the editing phase. My favourite. Very decisive.	Á, fáze úprav. Moje oblíbená. Velmi rázná.
 	Align Bottom Center	Zarovnat dolů na střed
@@ -220,7 +220,7 @@
 	Automatically Update Document Styles	Automaticky aktualizovat styly dokumentu
 	Automatically update document styles	Automaticky aktualizovat styly dokumentu
 	AutoSave	Automatické ukládání
-	AutoSave documents you have saved in WordCraft	Automaticky ukládat dokumenty uložené ve WordCraftu
+	AutoSave documents you have saved in TuraWord	Automaticky ukládat dokumenty uložené ve TuraWordu
 	AutoSave failed: {error}. Save the document to turn AutoSave back on.	Automatické ukládání selhalo: {error}. Uložením dokumentu automatické ukládání znovu zapnete.
 	AutoSave isn't available in the browser: it can't write to your files. Save downloads a copy.	Automatické ukládání není v prohlížeči dostupné, protože nemůže zapisovat do vašich souborů. Příkaz Uložit stáhne kopii.
 	AutoSave only keeps .docx, .odt and .rtf files; {name} can't keep all formatting. Save as .docx to turn on AutoSave.	Automatické ukládání podporuje pouze soubory .docx, .odt a .rtf; formát {name} nedokáže zachovat veškeré formátování. Pro zapnutí automatického ukládání uložte dokument jako .docx.
@@ -295,7 +295,7 @@
 	Breve	Oblouček
 	Brighter +20%	Světlejší +20 %
 	Brightness, contrast and sharpness	Jas, kontrast a ostrost
-	Browse in WordCraft…	Procházet ve WordCraftu…
+	Browse in TuraWord…	Procházet ve TuraWordu…
 	Building Block Gallery Content Control	Ovládací prvek obsahu galerie stavebních bloků
 	Built-In	Vestavěné
 	Built-in style	Vestavěný styl
@@ -509,7 +509,7 @@
 	Cosine Function	Kosinus
 	Cotangent Function	Kotangens
 	Couldn't download {name}: {error}	Nepodařilo se stáhnout {name}: {error}
-	Couldn't make WordCraft the default: {error}	WordCraft se nepodařilo nastavit jako výchozí: {error}
+	Couldn't make TuraWord the default: {error}	TuraWord se nepodařilo nastavit jako výchozí: {error}
 	Couldn't open {path}: {error}	Nepodařilo se otevřít {path}: {error}
 	Couldn't save {name}, so it is still open and nothing was lost: {error}	Dokument {name} se nepodařilo uložit, proto zůstává otevřený a nic se neztratilo: {error}
 	Count by:	Číslovat po:
@@ -1006,7 +1006,7 @@
 	Immersive\nReader	Asistivní\nčtečka
 	Imported 1 source	Importován 1 pramen
 	Imported {n} sources	Importované prameny: {n}
-	In Default apps, choose WordCraft for the document types you want it to open.	Ve Výchozích aplikacích vyberte WordCraft pro typy dokumentů, které má otevírat.
+	In Default apps, choose TuraWord for the document types you want it to open.	Ve Výchozích aplikacích vyberte TuraWord pro typy dokumentů, které má otevírat.
 	In equations, typing a name after a backslash replaces it with its symbol.	V rovnicích se název napsaný za zpětným lomítkem nahradí příslušným symbolem.
 	In Front of Text	Před textem
 	In Line with Text	V řádku s textem
@@ -1133,7 +1133,7 @@
 	Keep lines together	Svázat řádky
 	Keep me around	Zůstaň tu
 	Keep Text Only	Zachovat pouze text
-	Keep the password somewhere safe: without it nobody, WordCraft included, can open the document. Leave both boxes empty to remove the password.	Heslo si bezpečně uložte: bez něj dokument nikdo (včetně aplikace WordCraft) neotevře. Chcete-li heslo odebrat, ponechte obě pole prázdná.
+	Keep the password somewhere safe: without it nobody, TuraWord included, can open the document. Leave both boxes empty to remove the password.	Heslo si bezpečně uložte: bez něj dokument nikdo (včetně aplikace TuraWord) neotevře. Chcete-li heslo odebrat, ponechte obě pole prázdná.
 	Keep with Next	Svázat s následujícím
 	Keep with next	Svázat s následujícím
 	Keeps the fonts and formatting of the copied text.	Zachová písma a formátování zkopírovaného textu.
@@ -1267,7 +1267,7 @@
 	Mail Merge	Hromadná korespondence
 	Mailings	Korespondence
 	Main entry:	Hlavní položka:
-	Make WordCraft the default for Word documents…	Nastavit WordCraft jako výchozí pro dokumenty Word…
+	Make TuraWord the default for Word documents…	Nastavit TuraWord jako výchozí pro dokumenty Word…
 	Makes the ribbon, menus and dialogs larger or smaller. Auto follows your system's display scaling; 100% is one screen pixel per point. Document zoom is separate.	Zvětší nebo zmenší pás karet, nabídky a dialogová okna. Automaticky sleduje škálování displeje v systému; 100% je jeden pixel obrazovky na bod. Lupa dokumentu se nastavuje zvlášť.
 	Manage Sources	Spravovat prameny
 	Manage Styles	Spravovat styly
@@ -1312,7 +1312,7 @@
 	Mirror indents	Zrcadlové odsazení
 	Mirror margins	Zrcadlové okraje
 	Mirrored	Zrcadlové
-	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team a přispěvatelé projektu WordCraft.
+	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the TuraWord contributors.	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team a přispěvatelé projektu TuraWord.
 	MLA	MLA
 	mm	mm
 	Moderate	Střední
@@ -1371,8 +1371,8 @@
 	New documents will use this page setup.	Nové dokumenty budou používat toto nastavení vzhledu stránky.
 	New documents will use this paragraph formatting.	Nové dokumenty budou používat toto formátování odstavce.
 	New documents will use this style.	Nové dokumenty budou používat tento styl.
-	New documents will use WordCraft's built-in formatting.	Nové dokumenty budou používat vestavěné formátování WordCraftu.
-	New documents will use WordCraft's built-in formatting. Your saved defaults can't be recovered. Reset?	Nové dokumenty budou používat vestavěné formátování WordCraftu. Uložená výchozí nastavení už nepůjde vrátit zpět. Obnovit?
+	New documents will use TuraWord's built-in formatting.	Nové dokumenty budou používat vestavěné formátování TuraWordu.
+	New documents will use TuraWord's built-in formatting. Your saved defaults can't be recovered. Reset?	Nové dokumenty budou používat vestavěné formátování TuraWordu. Uložená výchozí nastavení už nepůjde vrátit zpět. Obnovit?
 	New Drawing Canvas	Nové kreslicí plátno
 	New Entry	Nová položka
 	New Label	Nový popisek
@@ -1413,7 +1413,7 @@
 	No Markup	Bez revizí
 	No model credits were built into this copy.	Tato kopie neobsahuje uvedení modelů.
 	No new sources in that file	V tom souboru nejsou žádné nové prameny
-	No other WordCraft windows are open.	Nejsou otevřena žádná další okna WordCraft.
+	No other TuraWord windows are open.	Nejsou otevřena žádná další okna TuraWord.
 	No Outline	Bez obrysu
 	No Paragraph Space	Bez mezer mezi odstavci
 	No printers found. Configure a system printer or export a PDF.	Nebyly nalezeny žádné tiskárny. Nastavte systémovou tiskárnu nebo exportujte PDF.
@@ -1423,7 +1423,7 @@
 	No Soft Edges	Bez měkkých okrajů
 	No sources yet.	Zatím žádné prameny.
 	No Spacing	Bez mezer
-	No spelling dictionary for {language} is installed, so it isn't checked. WordCraft looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	Pro jazyk {language} není nainstalován žádný pravopisný slovník, proto se nekontroluje. WordCraft hledá slovník Hunspell {name} ve složce WORDCRAFT_DICTIONARIES a na obvyklých místech v systému.
+	No spelling dictionary for {language} is installed, so it isn't checked. TuraWord looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	Pro jazyk {language} není nainstalován žádný pravopisný slovník, proto se nekontroluje. TuraWord hledá slovník Hunspell {name} ve složce WORDCRAFT_DICTIONARIES a na obvyklých místech v systému.
 	No templates match your search.	Hledání neodpovídají žádné šablony.
 	No Transform	Bez transformace
 	No words yet. Add to Dictionary on a misspelled word puts it here.	Zatím žádná slova. Sem se ukládají slova přidaná příkazem Přidat do slovníku u chybně napsaného slova.
@@ -1492,7 +1492,7 @@
 	Offset: Top Right	Posun: vpravo nahoru
 	Old menu keys: Alt, {keys}. Keep typing, or press Esc to cancel.	Staré klávesy nabídek: Alt, {keys}. Pokračujte v psaní, nebo zrušte klávesou Esc.
 	On: the caret glides to its new place when you type or use the arrow keys, and its blink fades. Off: it jumps and blinks on and off.	Zapnuto: kurzor se při psaní nebo použití kláves se šipkami plynule přesune na nové místo a jeho blikání se prolíná. Vypnuto: kurzor přeskakuje a blikání se ostře zapíná a vypíná.
-	On: WordCraft opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	Zapnuto: WordCraft se otevře na kartě Soubor › Domů s prázdným dokumentem, šablonami a nedávnými dokumenty. Vypnuto: otevře prázdný dokument.
+	On: TuraWord opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	Zapnuto: TuraWord se otevře na kartě Soubor › Domů s prázdným dokumentem, šablonami a nedávnými dokumenty. Vypnuto: otevře prázdný dokument.
 	One	Jeden
 	One half	Jedna polovina
 	One label per recipient	Jeden štítek na příjemce
@@ -1510,11 +1510,11 @@
 	only the desktop app has several windows	více oken má jen desktopová aplikace
 	Only web (http, https) and email (mailto) links can be followed	Otevřít lze pouze webové (http, https) a e-mailové (mailto) odkazy
 	Open a document first	Nejprve otevřete dokument
-	Open a file with WordCraft's own browser when the system file dialog doesn't appear.	Otevřít soubor pomocí vlastního prohlížeče souborů WordCraftu, když se systémový dialog pro práci se soubory nezobrazí.
+	Open a file with TuraWord's own browser when the system file dialog doesn't appear.	Otevřít soubor pomocí vlastního prohlížeče souborů TuraWordu, když se systémový dialog pro práci se soubory nezobrazí.
 	OpenDocument Text (*.odt)	Text OpenDocument (*.odt)
 	Opening print dialog…	Otevírání dialogu tisku…
-	Opens .docx, .doc, .rtf and .odt files and Word templates with WordCraft from now on.	Soubory .docx, .doc, .rtf a .odt a šablony Wordu se od teď otevírají ve WordCraftu.
-	Opens Settings › Default apps, where you choose WordCraft for .docx and the other document types.	Otevře Nastavení › Výchozí aplikace, kde zvolíte WordCraft pro .docx a další typy dokumentů.
+	Opens .docx, .doc, .rtf and .odt files and Word templates with TuraWord from now on.	Soubory .docx, .doc, .rtf a .odt a šablony Wordu se od teď otevírají ve TuraWordu.
+	Opens Settings › Default apps, where you choose TuraWord for .docx and the other document types.	Otevře Nastavení › Výchozí aplikace, kde zvolíte TuraWord pro .docx a další typy dokumentů.
 	Operator	Operátor
 	Operator Structures	Struktury operátorů
 	Operators	Operátory
@@ -1785,7 +1785,7 @@
 	Replay	Přehrát
 	Research	Rešerše
 	Researcher	Výzkumník
-	Researcher needs an online service; WordCraft keeps your documents offline.	Výzkumník potřebuje online službu; WordCraft vaše dokumenty uchovává offline.
+	Researcher needs an online service; TuraWord keeps your documents offline.	Výzkumník potřebuje online službu; TuraWord vaše dokumenty uchovává offline.
 	Reset All…	Obnovit vše…
 	Reset Character Formatting	Obnovit formátování znaků
 	Reset Crop	Zrušit oříznutí
@@ -2002,7 +2002,7 @@
 	Show the equation on a line of its own	Zobrazit rovnici na samostatném řádku
 	Show the mini toolbar when text is selected	Při výběru textu zobrazit miniaturní panel nástrojů
 	Show the ribbon	Zobrazit pás karet
-	Show the Start screen when WordCraft starts	Při spuštění WordCraftu zobrazit úvodní obrazovku
+	Show the Start screen when TuraWord starts	Při spuštění TuraWordu zobrazit úvodní obrazovku
 	Show the tips you asked not to see again.	Znovu zobrazí tipy, které jste skryli.
 	Show/Hide ¶	Zobrazit/skrýt ¶
 	Show/Hide ¶ ({key}) shows the spaces, tabs and breaks hiding in your text.	Zobrazit/skrýt ¶ ({key}) ukáže mezery, tabulátory a konce schované ve vašem textu.
@@ -2069,7 +2069,7 @@
 	Sort by:	Seřadit podle:
 	Sort order:	Pořadí řazení:
 	Sort Recipients	Seřadit příjemce
-	Source code: github.com/storytold/wordcraft	Zdrojový kód: github.com/storytold/wordcraft
+	Source code: github.com/atulteotia-turacoz/wordcraft	Zdrojový kód: github.com/atulteotia-turacoz/wordcraft
 	Source Manager	Správce pramenů
 	Source type:	Typ pramene:
 	Sources in this document:	Prameny v tomto dokumentu:
@@ -2233,7 +2233,7 @@
 	The margins don't fit on a page this size; make the margins smaller first.	Okraje se na stránku této velikosti nevejdou; nejprve okraje zmenšete.
 	The measurement must be between {min} and {max}.	Míra musí být mezi {min} a {max}.
 	The new style takes the formatting of the current paragraph.	Nový styl převezme formátování aktuálního odstavce.
-	The Normal template couldn't be read, so this document uses WordCraft's built-in formatting.	Šablonu Normální se nepodařilo přečíst, proto tento dokument používá vestavěné formátování WordCraftu.
+	The Normal template couldn't be read, so this document uses TuraWord's built-in formatting.	Šablonu Normální se nepodařilo přečíst, proto tento dokument používá vestavěné formátování TuraWordu.
 	The number must be a divisor of {max}.	Číslo musí být dělitelem čísla {max}.
 	The number must be between 1 and {max}.	Číslo musí být mezi 1 a {max}.
 	the paragraph is empty	odstavec je prázdný
@@ -2245,7 +2245,7 @@
 	The spelling and grammar check is complete.	Kontrola pravopisu a mluvnice je dokončena.
 	The spelling dictionary for {language} couldn't be read, so it isn't checked. File: {file}. Reason: {reason}	Pravopisný slovník pro jazyk {language} nelze přečíst, proto se nekontroluje. Soubor: {file}. Důvod: {reason}
 	the Spike is empty	sběrač je prázdný
-	The system file dialog isn't available, so WordCraft shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	Systémový dialog pro práci se soubory není k dispozici, proto WordCraft zobrazuje vlastní. Chcete-li používat systémový dialog, nainstalujte portál pro výběr souborů (například xdg-desktop-portal-gtk) nebo zenity.
+	The system file dialog isn't available, so TuraWord shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	Systémový dialog pro práci se soubory není k dispozici, proto TuraWord zobrazuje vlastní. Chcete-li používat systémový dialog, nainstalujte portál pro výběr souborů (například xdg-desktop-portal-gtk) nebo zenity.
 	The text at the insertion point is marked Do not check spelling or grammar.	Text v místě vkládání je označen: Nekontrolovat pravopis ani mluvnici.
 	The time right now	Aktuální čas
 	Theme Colors	Barvy motivu
@@ -2265,7 +2265,7 @@
 	Thick Frame	Silný rám
 	Thin	Tenké
 	This cannot be undone. Your original file stays unchanged.	Tuto akci nelze vrátit zpět. Původní soubor zůstane beze změny.
-	this chart was made in another program: WordCraft shows it but can't edit it	tento graf byl vytvořen v jiném programu: WordCraft ho zobrazí, ale nemůže ho upravit
+	this chart was made in another program: TuraWord shows it but can't edit it	tento graf byl vytvořen v jiném programu: TuraWord ho zobrazí, ale nemůže ho upravit
 	This document	Tento dokument
 	This document only?	Pouze tento dokument?
 	This field has no options.	Toto pole nemá žádné možnosti.
@@ -2278,7 +2278,7 @@
 	This section	Tento oddíl
 	this session has no Normal template (headless or without preferences)	tato relace nemá šablonu Normální (bez rozhraní nebo bez předvoleb)
 	this session has no Normal template (headless or without preferences): use "scope": "document"	tato relace nemá šablonu Normální (bez rozhraní nebo bez předvoleb): použijte "scope": "document"
-	this SmartArt was made in another program: WordCraft shows it but can't edit it	tento SmartArt byl vytvořen v jiném programu: WordCraft ho zobrazí, ale nemůže ho upravit
+	this SmartArt was made in another program: TuraWord shows it but can't edit it	tento SmartArt byl vytvořen v jiném programu: TuraWord ho zobrazí, ale nemůže ho upravit
 	this text box is already linked: break the link first	toto textové pole už je propojené: nejprve zrušte propojení
 	Three	Tři
 	Through	Průchozí
@@ -2290,7 +2290,7 @@ preview	Title	Ukázka
 	Title Bar	Záhlaví okna
 	Title from the document properties	Název z vlastností dokumentu
 	Title:	Název:
-	To open Word documents with WordCraft by default: select one in Finder, choose File › Get Info, pick WordCraft under Open with, then click Change All.	Chcete-li dokumenty Word otevírat ve WordCraftu jako výchozí: vyberte jeden ve Finderu, zvolte Soubor › Informace, v části „Otevřít v aplikaci“ vyberte WordCraft a klikněte na „Změnit vše“.
+	To open Word documents with TuraWord by default: select one in Finder, choose File › Get Info, pick TuraWord under Open with, then click Change All.	Chcete-li dokumenty Word otevírat ve TuraWordu jako výchozí: vyberte jeden ve Finderu, zvolte Soubor › Informace, v části „Otevřít v aplikaci“ vyberte TuraWord a klikněte na „Změnit vše“.
 	To:	Do:
 	TOA Heading	Nadpis seznamu citovaných předpisů
 	TOC Heading	Nadpis obsahu
@@ -2459,8 +2459,8 @@ preview	Title	Ukázka
 	Word XML Document (*.xml)	Dokument Word XML (*.xml)
 	WordArt	WordArt
 	WordArt Styles	Styly WordArt
-	WordCraft	WordCraft
-	WordCraft is now the default app for Word documents.	WordCraft je nyní výchozí aplikací pro dokumenty Word.
+	TuraWord	TuraWord
+	TuraWord is now the default app for Word documents.	TuraWord je nyní výchozí aplikací pro dokumenty Word.
 	Words only	Pouze slova
 	Wrap Text	Obtékání textu
 	Wrap Text Sides	Strany obtékání textu
@@ -2494,7 +2494,7 @@ preview	Title	Ukázka
 	{language} (no dictionary)	{language} (bez slovníku)
 	{language} is now the document's default language.	Výchozím jazykem dokumentu je nyní {language}.
 	{language}: no dictionary found	{language}: slovník nebyl nalezen
-	{language}: WordCraft doesn't check spelling or grammar in this language yet.	{language}: WordCraft v tomto jazyce zatím nekontroluje pravopis ani mluvnici.
+	{language}: TuraWord doesn't check spelling or grammar in this language yet.	{language}: TuraWord v tomto jazyce zatím nekontroluje pravopis ani mluvnici.
 	{language}: {file}	{language}: {file}
 	{language}: {file} (unreadable: {reason})	{language}: {file} (nelze přečíst: {reason})
 	{names} and {n} more	{names} a dalších {n}
@@ -2534,7 +2534,7 @@ preview	Title	Ukázka
 	Grammar built in	Gramatika je vestavěná
 	Install spelling ({size})	Nainstalovat pravopis ({size})
 	Its dictionary couldn't be read: {reason}	Jeho slovník se nepodařilo přečíst: {reason}
-	Downloading is off. Clicking Add a language… or Install turns it on: WordCraft then downloads language packs and fonts from GitHub.	Stahování je vypnuté. Kliknutím na „Přidat jazyk…“ nebo „Nainstalovat“ se zapne: WordCraft pak stahuje jazykové balíčky a písma z GitHubu.
+	Downloading is off. Clicking Add a language… or Install turns it on: TuraWord then downloads language packs and fonts from GitHub.	Stahování je vypnuté. Kliknutím na „Přidat jazyk…“ nebo „Nainstalovat“ se zapne: TuraWord pak stahuje jazykové balíčky a písma z GitHubu.
 	Search:	Hledat:
 	Dutch, Nederlands or nl	Nizozemština, Nederlands nebo nl
 	No languages to show yet.	Zatím nejsou k zobrazení žádné jazyky.
@@ -2647,7 +2647,7 @@ preview	Title	Ukázka
 	Decorative Text	Ozdobný text
 	Decorative Text Styles	Styly ozdobného textu
 	select a diagram first	nejprve vyberte diagram
-	this diagram was made in another program: WordCraft shows it but can't edit it	tento diagram byl vytvořen v jiném programu: WordCraft jej zobrazí, ale nemůže jej upravovat
+	this diagram was made in another program: TuraWord shows it but can't edit it	tento diagram byl vytvořen v jiném programu: TuraWord jej zobrazí, ale nemůže jej upravovat
 	this diagram can't be edited	tento diagram nelze upravovat
 @msg	a diagram holds at most {MAX_ITEMS} items	diagram obsahuje nejvýše {MAX_ITEMS} položek
 @msg	unknown decorative text style `{id}`	neznámý styl ozdobného textu `{id}`

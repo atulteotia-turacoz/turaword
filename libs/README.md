@@ -1,12 +1,12 @@
-# libs: the libraries WordCraft builds from
+# libs: the libraries TuraWord builds from
 
-WordCraft no longer fetches anything from another organisation's Git repositories. Every library it used
+TuraWord no longer fetches anything from another organisation's Git repositories. Every library it used
 to take from GitHub is kept here and built by path. Crates from crates.io are still fetched by Cargo as usual.
 
 ## craft-libs/
 
 Our own copy of the Craft libraries (formats, UI framework, PDF, proofing, printing and more). It is its own
-Cargo workspace: build or test it from `libs/craft-libs`. WordCraft names its crates by path in the root
+Cargo workspace: build or test it from `libs/craft-libs`. TuraWord names its crates by path in the root
 `Cargo.toml`.
 
 - Taken from craft-libs commit `5299d8d97dc04648dff735d1bd6f60bd18f10b35`, plus three of our own changes on

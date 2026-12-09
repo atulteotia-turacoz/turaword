@@ -907,7 +907,7 @@ fn xml_doctype_classificationlabels_external_public_warns_while_system_errors() 
         doc.add_with_override(
             part,
             content_type,
-            format!(r#"<!DOCTYPE clbl:labelList PUBLIC "-//WordCraft//DTD Test//EN" "wordcraft-test.dtd">{xml}"#),
+            format!(r#"<!DOCTYPE clbl:labelList PUBLIC "-//TuraWord//DTD Test//EN" "wordcraft-test.dtd">{xml}"#),
         );
         let report = validate(&doc);
         assert_eq!(report.verdict, Verdict::Pass, "{part} PUBLIC: {report:?}");
@@ -938,7 +938,7 @@ fn xml_doctype_webextension_external_public_warns_while_system_errors() {
         doc.add_with_override(
             part,
             content_type,
-            format!(r#"<!DOCTYPE we:webextension PUBLIC "-//WordCraft//DTD Test//EN" "wordcraft-test.dtd">{xml}"#),
+            format!(r#"<!DOCTYPE we:webextension PUBLIC "-//TuraWord//DTD Test//EN" "wordcraft-test.dtd">{xml}"#),
         );
         let report = validate(&doc);
         assert_eq!(report.verdict, Verdict::Pass, "{part} PUBLIC: {report:?}");
@@ -960,7 +960,7 @@ fn xml_doctype_webextension_external_public_warns_while_system_errors() {
 #[test]
 fn xml_doctype_other_promoted_external_public_cells_grade_error_observed() {
     const REL_NS: &str = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
-    let rels_public = r#"<!DOCTYPE Relationships PUBLIC "-//WordCraft//DTD Test//EN" "wordcraft-test.dtd">"#;
+    let rels_public = r#"<!DOCTYPE Relationships PUBLIC "-//TuraWord//DTD Test//EN" "wordcraft-test.dtd">"#;
 
     // Other promoted part roles retain Error/Observed under PUBLIC syntax (batch 3).
     for (part, content_type, root, xml) in [
@@ -974,7 +974,7 @@ fn xml_doctype_other_promoted_external_public_cells_grade_error_observed() {
         ),
     ] {
         let mut doc = Doc::minimal();
-        doc.add_with_override(part, content_type, format!(r#"<!DOCTYPE {root} PUBLIC "-//WordCraft//DTD Test//EN" "wordcraft-test.dtd">{xml}"#));
+        doc.add_with_override(part, content_type, format!(r#"<!DOCTYPE {root} PUBLIC "-//TuraWord//DTD Test//EN" "wordcraft-test.dtd">{xml}"#));
         let report = validate(&doc);
         assert_eq!(report.verdict, Verdict::Fail, "{part} PUBLIC: {report:?}");
         let finding = assert_finding(&report, "XML-DOCTYPE", Some(part));

@@ -5,7 +5,7 @@ edition.workspace = true
 license.workspace = true
 publish = false
 default-run = "wordcraft"
-description = "WordCraft desktop app"
+description = "TuraWord desktop app"
 
 [lints]
 workspace = true
@@ -60,7 +60,7 @@ craft = { workspace = true, features = ["ui-testing"] }
 winresource = "0.1"
 
 [target.'cfg(target_os = "macos")'.dependencies]
-# Finder double-click, Open With, Dock drops and `open -a WordCraft letter.docx` arrive as a
+# Finder double-click, Open With, Dock drops and `open -a TuraWord letter.docx` arrive as a
 # kAEOpenDocuments Apple event, which winit doesn't handle (#27).
 craft = { workspace = true, features = ["platform-apple-events", "menu"] }
 

@@ -16,7 +16,7 @@ use crate::i18n::Lang;
 // PLAN(chrome-w12): build.rs embeds the craft faces into `craft_fonts.rs`
 pub static CRAFT_FONTS: &[EmbeddedFace] = include!(concat!(env!("OUT_DIR"), "/craft_fonts.rs"));
 
-/// The interface fonts for `lang`: WordCraft's own Inter and the embedded craft faces, ordered by the language's
+/// The interface fonts for `lang`: TuraWord's own Inter and the embedded craft faces, ordered by the language's
 /// scripts, and installed system fonts loaded on demand where the platform has them.
 pub fn ui_fonts(lang: Lang) -> UiFonts<'static> {
     ui_fonts_with_optional_faces(lang, CRAFT_FONTS)
@@ -37,7 +37,7 @@ pub(crate) fn ui_fonts_with_optional_faces(lang: Lang, faces: &[EmbeddedFace]) -
     fonts
 }
 
-/// WordCraft's own Inter Regular and SemiBold, from the bytes the document fonts embed. The suite's interface face is
+/// TuraWord's own Inter Regular and SemiBold, from the bytes the document fonts embed. The suite's interface face is
 /// the same Inter release cut to Latin, Greek and Cyrillic; tagged with those scripts, these come right after the
 /// suite's faces and draw the rest of Inter (○ ✓ ★, the macOS key symbols) in the same design and row height, as the
 /// interface did before it moved onto the shared font stack (#7101).

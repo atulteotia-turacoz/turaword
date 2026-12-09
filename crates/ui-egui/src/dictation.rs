@@ -1,6 +1,6 @@
 //! Home › Voice › Dictate in the window: a WAV recording picked in the Dictate box is transcribed by a speech add-in
 //! on a thread of its own, so the window keeps working, and the words go in at the caret through `tools.dictate`
-//! (one Undo step). WordCraft can't listen to the microphone yet; the box says so.
+//! (one Undo step). TuraWord can't listen to the microphone yet; the box says so.
 
 use serde_json::{Value, json};
 use wordcraft_engine::addins::{self, SPEECH};

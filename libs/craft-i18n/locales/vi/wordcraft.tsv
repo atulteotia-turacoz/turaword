@@ -1,4 +1,4 @@
-# Tiếng Việt (vi) interface catalog for WordCraft.
+# Tiếng Việt (vi) interface catalog for TuraWord.
 # Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
 #   context  usually empty. `@plural`, `@id` and `@msg` mean something to the apps; any other
 #            word is a label that tells apart two meanings of the same English.
@@ -56,7 +56,7 @@
 	a, b, c, …	a, b, c, …
 	AaBbCcDd	AaBbCcDd
 	AaBbYyZz	AaBbYyZz
-	About WordCraft	Giới thiệu về WordCraft
+	About TuraWord	Giới thiệu về TuraWord
 	Above Chart	Phía trên biểu đồ
 	Above the item	Phía trên mục
 	Absolute value cases	Trường hợp giá trị tuyệt đối
@@ -116,7 +116,7 @@
 	Advanced Find…	Tìm nâng cao…
 	After:	Sau:
 	Agents	Tác tử
-	Agents connected to WordCraft can show you messages through the Assistant. Muted, they're told you'd rather not.	Các tác tử kết nối với WordCraft có thể hiển thị tin nhắn cho bạn qua trợ lý. Khi bị tắt tiếng, chúng sẽ được báo rằng bạn không muốn nhận.
+	Agents connected to TuraWord can show you messages through the Assistant. Muted, they're told you'd rather not.	Các tác tử kết nối với TuraWord có thể hiển thị tin nhắn cho bạn qua trợ lý. Khi bị tắt tiếng, chúng sẽ được báo rằng bạn không muốn nhận.
 	Ah, Latin. The language of deadlines.	À, tiếng Latin. Một ngôn ngữ chết, giống hệt hạn chót hôm qua.
 	Ah, the editing phase. My favourite. Very decisive.	À, giai đoạn biên tập. Giai đoạn tôi thích nhất. Rất quyết đoán.
 	Align Bottom Center	Căn dưới giữa
@@ -218,7 +218,7 @@
 	Automatically Update Document Styles	Tự động cập nhật kiểu tài liệu
 	Automatically update document styles	Tự động cập nhật kiểu tài liệu
 	AutoSave	Tự động lưu
-	AutoSave documents you have saved in WordCraft	Tự động lưu các tài liệu bạn đã lưu trong WordCraft
+	AutoSave documents you have saved in TuraWord	Tự động lưu các tài liệu bạn đã lưu trong TuraWord
 	AutoSave failed: {error}. Save the document to turn AutoSave back on.	Không thể tự động lưu: {error}. Hãy lưu tài liệu để bật lại tính năng này.
 	AutoSave isn't available in the browser: it can't write to your files. Save downloads a copy.	Tự động lưu không khả dụng trong trình duyệt: không thể ghi vào tệp của bạn. Lưu sẽ tải xuống một bản sao.
 	AutoSave only keeps .docx, .odt and .rtf files; {name} can't keep all formatting. Save as .docx to turn on AutoSave.	Tự động lưu chỉ hỗ trợ tệp .docx, .odt và .rtf; {name} không giữ được toàn bộ định dạng. Lưu dưới dạng .docx để bật Tự động lưu.
@@ -294,7 +294,7 @@
 	Breaks	Ngắt
 	Breve	Dấu trăng
 	Bring Forward	Chuyển lên trước
-	Browse in WordCraft…	Duyệt trong WordCraft…
+	Browse in TuraWord…	Duyệt trong TuraWord…
 	Building Block Gallery Content Control	Điều khiển nội dung thư viện khối
 	Built-In	Có sẵn
 	Built-in style	Kiểu có sẵn
@@ -513,7 +513,7 @@
 	Cosine Function	Hàm côsin
 	Cotangent Function	Hàm côtang
 	Couldn't download {name}: {error}	Không tải được {name}: {error}
-	Couldn't make WordCraft the default: {error}	Không thể đặt WordCraft làm ứng dụng mặc định: {error}
+	Couldn't make TuraWord the default: {error}	Không thể đặt TuraWord làm ứng dụng mặc định: {error}
 	Couldn't open {path}: {error}	Không mở được {path}: {error}
 	Count by:	Đếm theo:
 	Count words in text boxes and notes	Đếm từ trong cả hộp văn bản và ghi chú
@@ -1022,7 +1022,7 @@
 	Immersive	Tập trung
 	Immersive Reader	Bộ đọc tập trung
 	Immersive\nReader	Bộ đọc\ntập trung
-	In Default apps, choose WordCraft for the document types you want it to open.	Trong Ứng dụng mặc định, chọn WordCraft cho các loại tài liệu bạn muốn mở bằng ứng dụng này.
+	In Default apps, choose TuraWord for the document types you want it to open.	Trong Ứng dụng mặc định, chọn TuraWord cho các loại tài liệu bạn muốn mở bằng ứng dụng này.
 	In equations, typing a name after a backslash replaces it with its symbol.	Trong phương trình, khi nhập tên sau dấu gạch chéo ngược, tên sẽ được thay bằng ký hiệu tương ứng.
 	In Front of Text	Trước văn bản
 	In Line with Text	Nằm cùng dòng với văn bản
@@ -1149,7 +1149,7 @@
 	Keep lines together	Giữ các dòng cùng nhau
 	Keep me around	Ở lại đi
 	Keep Text Only	Chỉ giữ văn bản
-	Keep the password somewhere safe: without it nobody, WordCraft included, can open the document. Leave both boxes empty to remove the password.	Hãy giữ mật khẩu ở nơi an toàn: nếu mất thì không ai, kể cả WordCraft, có thể mở được tài liệu. Để trống cả hai ô nếu muốn gỡ mật khẩu.
+	Keep the password somewhere safe: without it nobody, TuraWord included, can open the document. Leave both boxes empty to remove the password.	Hãy giữ mật khẩu ở nơi an toàn: nếu mất thì không ai, kể cả TuraWord, có thể mở được tài liệu. Để trống cả hai ô nếu muốn gỡ mật khẩu.
 	Keep with Next	Giữ cùng đoạn kế tiếp
 	Keep with next	Giữ cùng đoạn kế tiếp
 	Keeps the fonts and formatting of the copied text.	Giữ nguyên phông chữ và định dạng của văn bản đã sao chép.
@@ -1293,7 +1293,7 @@ template	Letter	Thư
 	Mail Merge	Trộn thư
 	Mailings	Gửi thư
 	Main entry:	Mục chính:
-	Make WordCraft the default for Word documents…	Đặt WordCraft làm ứng dụng mặc định cho tài liệu Word…
+	Make TuraWord the default for Word documents…	Đặt TuraWord làm ứng dụng mặc định cho tài liệu Word…
 	Makes the ribbon, menus and dialogs larger or smaller. Auto follows your system's display scaling; 100% is one screen pixel per point. Document zoom is separate.	Làm ribbon, menu và hộp thoại lớn hơn hoặc nhỏ hơn. Tự động theo tỉ lệ hiển thị của hệ thống; 100% là một điểm ảnh màn hình cho mỗi point. Thu phóng tài liệu là mục riêng.
 	Manage Sources	Quản lý nguồn
 	Manage Styles	Quản lý kiểu
@@ -1339,7 +1339,7 @@ template	Letter	Thư
 	Mirror indents	Thụt lề đối xứng
 	Mirror margins	Lề đối xứng
 	Mirrored	Phản chiếu
-	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.	MIT OR Apache-2.0. Bản quyền (c) 2026 ArtCraft Team và các cộng tác viên WordCraft.
+	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the TuraWord contributors.	MIT OR Apache-2.0. Bản quyền (c) 2026 ArtCraft Team và các cộng tác viên TuraWord.
 	MLA	MLA
 	mm	mm
 	Moderate	Vừa phải
@@ -1395,8 +1395,8 @@ template	Letter	Thư
 	New documents will use this page setup.	Tài liệu mới sẽ dùng thiết lập trang này.
 	New documents will use this paragraph formatting.	Tài liệu mới sẽ dùng định dạng đoạn này.
 	New documents will use this style.	Tài liệu mới sẽ dùng kiểu này.
-	New documents will use WordCraft's built-in formatting.	Tài liệu mới sẽ dùng định dạng tích hợp sẵn của WordCraft.
-	New documents will use WordCraft's built-in formatting. Your saved defaults can't be recovered. Reset?	Tài liệu mới sẽ dùng định dạng tích hợp sẵn của WordCraft. Không thể khôi phục các mặc định bạn đã lưu. Đặt lại?
+	New documents will use TuraWord's built-in formatting.	Tài liệu mới sẽ dùng định dạng tích hợp sẵn của TuraWord.
+	New documents will use TuraWord's built-in formatting. Your saved defaults can't be recovered. Reset?	Tài liệu mới sẽ dùng định dạng tích hợp sẵn của TuraWord. Không thể khôi phục các mặc định bạn đã lưu. Đặt lại?
 	New Drawing Canvas	Khung vẽ mới
 	New Entry	Mục mới
 	New from Template	Tạo mới từ mẫu
@@ -1437,7 +1437,7 @@ template	Letter	Thư
 	No items to show.	Không có mục nào để hiển thị.
 	No Markup	Không có đánh dấu
 	No model credits were built into this copy.	Bản sao này không tích hợp sẵn thông tin ghi công mô hình.
-	No other WordCraft windows are open.	Không có cửa sổ WordCraft nào khác đang mở.
+	No other TuraWord windows are open.	Không có cửa sổ TuraWord nào khác đang mở.
 	No Outline	Không viền
 	No Paragraph Space	Không giãn cách đoạn
 	No printers found. Configure a system printer or export a PDF.	Không tìm thấy máy in. Hãy thiết lập máy in hệ thống hoặc xuất PDF.
@@ -1446,7 +1446,7 @@ template	Letter	Thư
 	No Soft Edges	Không cạnh mềm
 	No sources yet.	Chưa có nguồn nào.
 	No Spacing	Không giãn cách
-	No spelling dictionary for {language} is installed, so it isn't checked. WordCraft looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	Chưa cài từ điển chính tả cho {language}, nên ngôn ngữ này không được kiểm tra. WordCraft tìm từ điển Hunspell {name} trong thư mục WORDCRAFT_DICTIONARIES và ở các vị trí thông thường của hệ thống.
+	No spelling dictionary for {language} is installed, so it isn't checked. TuraWord looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	Chưa cài từ điển chính tả cho {language}, nên ngôn ngữ này không được kiểm tra. TuraWord tìm từ điển Hunspell {name} trong thư mục WORDCRAFT_DICTIONARIES và ở các vị trí thông thường của hệ thống.
 	No templates match your search.	Không có mẫu nào khớp với tìm kiếm của bạn.
 	No Transform	Không biến đổi
 	No words yet. Add to Dictionary on a misspelled word puts it here.	Chưa có từ nào. “Thêm vào từ điển” trên từ sai chính tả sẽ đưa từ đó vào đây.
@@ -1517,7 +1517,7 @@ template	Letter	Thư
 	Offset: Top Right	Độ lệch: trên bên phải
 	Old menu keys: Alt, {keys}. Keep typing, or press Esc to cancel.	Phím menu cũ: Alt, {keys}. Tiếp tục gõ hoặc nhấn Esc để hủy.
 	On: the caret glides to its new place when you type or use the arrow keys, and its blink fades. Off: it jumps and blinks on and off.	Bật: con trỏ văn bản lướt đến vị trí mới khi bạn gõ hoặc dùng phím mũi tên, và nhịp nhấp nháy mờ dần. Tắt: con trỏ nhảy đến vị trí mới và nhấp nháy bật tắt.
-	On: WordCraft opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	Bật: WordCraft mở ở Tệp › Trang chủ, với tài liệu trống, các mẫu và tài liệu gần đây của bạn. Tắt: WordCraft mở một tài liệu trống.
+	On: TuraWord opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	Bật: TuraWord mở ở Tệp › Trang chủ, với tài liệu trống, các mẫu và tài liệu gần đây của bạn. Tắt: TuraWord mở một tài liệu trống.
 	One	Một
 	One half	Một phần hai
 	One label per recipient	Một nhãn cho mỗi người nhận
@@ -1534,11 +1534,11 @@ template	Letter	Thư
 	only the desktop app has several windows	chỉ ứng dụng máy tính mới có nhiều cửa sổ
 	Only web (http, https) and email (mailto) links can be followed	Chỉ mở được liên kết web (http, https) và email (mailto)
 	Open a document first	Hãy mở một tài liệu trước
-	Open a file with WordCraft's own browser when the system file dialog doesn't appear.	Mở tệp bằng trình duyệt tệp của WordCraft khi hộp thoại tệp của hệ thống không xuất hiện.
+	Open a file with TuraWord's own browser when the system file dialog doesn't appear.	Mở tệp bằng trình duyệt tệp của TuraWord khi hộp thoại tệp của hệ thống không xuất hiện.
 	OpenDocument Text (*.odt)	Tệp văn bản OpenDocument (*.odt)
 	Opening print dialog…	Đang mở hộp thoại in…
-	Opens .docx, .doc, .rtf and .odt files and Word templates with WordCraft from now on.	Từ nay, mở tệp .docx, .doc, .rtf, .odt và mẫu Word bằng WordCraft.
-	Opens Settings › Default apps, where you choose WordCraft for .docx and the other document types.	Mở Cài đặt › Ứng dụng mặc định để chọn WordCraft cho .docx và các loại tài liệu khác.
+	Opens .docx, .doc, .rtf and .odt files and Word templates with TuraWord from now on.	Từ nay, mở tệp .docx, .doc, .rtf, .odt và mẫu Word bằng TuraWord.
+	Opens Settings › Default apps, where you choose TuraWord for .docx and the other document types.	Mở Cài đặt › Ứng dụng mặc định để chọn TuraWord cho .docx và các loại tài liệu khác.
 	Operator	Toán tử
 	Operator Structures	Cấu trúc toán tử
 	Operators	Toán tử
@@ -1808,7 +1808,7 @@ template	Letter	Thư
 	Replay	Phát lại
 	Research	Tra cứu
 	Researcher	Công cụ tra cứu
-	Researcher needs an online service; WordCraft keeps your documents offline.	Trình nghiên cứu cần một dịch vụ trực tuyến; WordCraft giữ tài liệu của bạn ngoại tuyến.
+	Researcher needs an online service; TuraWord keeps your documents offline.	Trình nghiên cứu cần một dịch vụ trực tuyến; TuraWord giữ tài liệu của bạn ngoại tuyến.
 	Reset All…	Đặt lại tất cả…
 	Reset Character Formatting	Đặt lại định dạng ký tự
 	Reset Crop	Đặt lại cắt xén
@@ -2025,7 +2025,7 @@ template	Letter	Thư
 	Show the equation on a line of its own	Hiện phương trình trên dòng riêng
 	Show the mini toolbar when text is selected	Hiện thanh công cụ mini khi chọn chữ
 	Show the ribbon	Hiện dải lệnh
-	Show the Start screen when WordCraft starts	Hiện màn hình Bắt đầu khi khởi chạy WordCraft
+	Show the Start screen when TuraWord starts	Hiện màn hình Bắt đầu khi khởi chạy TuraWord
 	Show the tips you asked not to see again.	Hiện lại các mẹo bạn đã yêu cầu ẩn.
 	Show/Hide ¶	Hiện/Ẩn ¶
 	Show/Hide ¶ ({key}) shows the spaces, tabs and breaks hiding in your text.	Hiện/Ẩn ¶ ({key}) hiển thị các dấu cách, tab và dấu ngắt đang ẩn trong văn bản của bạn.
@@ -2091,7 +2091,7 @@ template	Letter	Thư
 	Sort by:	Sắp xếp theo:
 	Sort order:	Thứ tự sắp xếp:
 	Sort Recipients	Sắp xếp người nhận
-	Source code: github.com/storytold/wordcraft	Mã nguồn: github.com/storytold/wordcraft
+	Source code: github.com/atulteotia-turacoz/wordcraft	Mã nguồn: github.com/atulteotia-turacoz/wordcraft
 	Source Manager	Quản lý nguồn
 	Source type:	Loại nguồn:
 	Sources in this document:	Nguồn trong tài liệu này:
@@ -2262,7 +2262,7 @@ template	Letter	Thư
 	The margins don't fit on a page this size; make the margins smaller first.	Lề không vừa với trang có kích thước này; hãy thu nhỏ lề trước.
 	The measurement must be between {min} and {max}.	Số đo phải nằm trong khoảng từ {min} đến {max}.
 	The new style takes the formatting of the current paragraph.	Kiểu mới sẽ lấy định dạng của đoạn hiện tại.
-	The Normal template couldn't be read, so this document uses WordCraft's built-in formatting.	Không đọc được mẫu Thường, nên tài liệu này dùng định dạng tích hợp sẵn của WordCraft.
+	The Normal template couldn't be read, so this document uses TuraWord's built-in formatting.	Không đọc được mẫu Thường, nên tài liệu này dùng định dạng tích hợp sẵn của TuraWord.
 	The number must be between 1 and {max}.	Số phải nằm trong khoảng từ 1 đến {max}.
 	the paragraph is empty	đoạn văn trống
 	the paragraph starts with a space	đoạn văn bắt đầu bằng dấu cách
@@ -2273,7 +2273,7 @@ template	Letter	Thư
 	The recipient-list field that fills each part of an address block and greeting line.	Trường danh sách người nhận điền vào từng phần của khối địa chỉ và dòng chào hỏi.
 	The spelling and grammar check is complete.	Đã soát xong chính tả và ngữ pháp.
 	the Spike is empty	bộ gom đang trống
-	The system file dialog isn't available, so WordCraft shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	Hộp thoại tệp của hệ thống không khả dụng, nên WordCraft hiển thị hộp thoại riêng. Để dùng hộp thoại của hệ thống, hãy cài đặt cổng chọn tệp (như xdg-desktop-portal-gtk) hoặc zenity.
+	The system file dialog isn't available, so TuraWord shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	Hộp thoại tệp của hệ thống không khả dụng, nên TuraWord hiển thị hộp thoại riêng. Để dùng hộp thoại của hệ thống, hãy cài đặt cổng chọn tệp (như xdg-desktop-portal-gtk) hoặc zenity.
 	The text at the insertion point is marked Do not check spelling or grammar.	Văn bản tại điểm chèn được đánh dấu: Không kiểm tra chính tả hoặc ngữ pháp.
 	The time right now	Giờ hiện tại
 	Theme Colors	Màu chủ đề
@@ -2290,7 +2290,7 @@ template	Letter	Thư
 	These merge fields aren't in the recipient list:	Các trường trộn này không nằm trong danh sách người nhận:
 	These settings will be used for new documents.	Các thiết đặt này sẽ được dùng cho tài liệu mới.
 	Thick	Dày
-	this chart was made in another program: WordCraft shows it but can't edit it	biểu đồ này được tạo trong chương trình khác: WordCraft hiển thị được nhưng không sửa được
+	this chart was made in another program: TuraWord shows it but can't edit it	biểu đồ này được tạo trong chương trình khác: TuraWord hiển thị được nhưng không sửa được
 	This document	Tài liệu này
 	This document only?	Chỉ tài liệu này?
 	This field has no options.	Trường này không có tùy chọn nào.
@@ -2303,7 +2303,7 @@ template	Letter	Thư
 	This section	Phần này
 	this session has no Normal template (headless or without preferences)	phiên này không có mẫu Thường (không giao diện hoặc không có tùy chọn)
 	this session has no Normal template (headless or without preferences): use "scope": "document"	phiên này không có mẫu Thường (không giao diện hoặc không có tùy chọn): hãy dùng "scope": "document"
-	this SmartArt was made in another program: WordCraft shows it but can't edit it	SmartArt này được tạo trong chương trình khác: WordCraft hiển thị được nhưng không sửa được
+	this SmartArt was made in another program: TuraWord shows it but can't edit it	SmartArt này được tạo trong chương trình khác: TuraWord hiển thị được nhưng không sửa được
 	this text box is already linked: break the link first	hộp văn bản này đã được liên kết: hãy ngắt liên kết trước
 	Three	Ba
 	Through	Xuyên qua
@@ -2314,7 +2314,7 @@ template	Letter	Thư
 	Title Bar	Thanh tiêu đề
 	Title from the document properties	Tiêu đề trong thuộc tính tài liệu
 	Title:	Tiêu đề:
-	To open Word documents with WordCraft by default: select one in Finder, choose File › Get Info, pick WordCraft under Open with, then click Change All.	Để mở tài liệu Word bằng WordCraft theo mặc định: chọn một tài liệu trong Finder, chọn Tệp › Lấy thông tin, chọn WordCraft ở mục Mở bằng, rồi nhấp Thay đổi tất cả.
+	To open Word documents with TuraWord by default: select one in Finder, choose File › Get Info, pick TuraWord under Open with, then click Change All.	Để mở tài liệu Word bằng TuraWord theo mặc định: chọn một tài liệu trong Finder, chọn Tệp › Lấy thông tin, chọn TuraWord ở mục Mở bằng, rồi nhấp Thay đổi tất cả.
 	To:	Đến:
 	TOA Heading	Tiêu đề bảng thẩm quyền
 	TOC Heading	Tiêu đề mục lục
@@ -2485,8 +2485,8 @@ template	Letter	Thư
 	Word XML Document (*.xml)	Tài liệu Word XML (*.xml)
 	WordArt	WordArt
 	WordArt Styles	Kiểu WordArt
-	WordCraft	WordCraft
-	WordCraft is now the default app for Word documents.	WordCraft hiện là ứng dụng mặc định cho tài liệu Word.
+	TuraWord	TuraWord
+	TuraWord is now the default app for Word documents.	TuraWord hiện là ứng dụng mặc định cho tài liệu Word.
 	Words only	Chỉ gạch chân từ
 	Wrap Text	Văn bản quanh đối tượng
 	Wrap Text Sides	Hai bên
@@ -2519,7 +2519,7 @@ template	Letter	Thư
 	{language} (no dictionary)	{language} (không có từ điển)
 	{language} is now the document's default language.	{language} hiện là ngôn ngữ mặc định của tài liệu.
 	{language}: no dictionary found	{language}: không tìm thấy từ điển
-	{language}: WordCraft doesn't check spelling or grammar in this language yet.	{language}: WordCraft chưa soát chính tả và ngữ pháp cho ngôn ngữ này.
+	{language}: TuraWord doesn't check spelling or grammar in this language yet.	{language}: TuraWord chưa soát chính tả và ngữ pháp cho ngôn ngữ này.
 	{language}: {file}	{language}: {file}
 	{names} and {n} more	{names} và {n} tệp nữa
 	{name}   {height} × {width} in	{name}   {height} × {width} in
@@ -2557,7 +2557,7 @@ template	Letter	Thư
 	Grammar built in	Ngữ pháp tích hợp sẵn
 	Install spelling ({size})	Cài đặt chính tả ({size})
 	Its dictionary couldn't be read: {reason}	Không đọc được từ điển của ngôn ngữ này: {reason}
-	Downloading is off. Clicking Add a language… or Install turns it on: WordCraft then downloads language packs and fonts from GitHub.	Tính năng tải xuống đang tắt. Nhấp vào “Thêm ngôn ngữ…” hoặc “Cài đặt” sẽ bật lại: khi đó WordCraft tải các gói ngôn ngữ và phông chữ từ GitHub.
+	Downloading is off. Clicking Add a language… or Install turns it on: TuraWord then downloads language packs and fonts from GitHub.	Tính năng tải xuống đang tắt. Nhấp vào “Thêm ngôn ngữ…” hoặc “Cài đặt” sẽ bật lại: khi đó TuraWord tải các gói ngôn ngữ và phông chữ từ GitHub.
 	Search:	Tìm kiếm:
 	Dutch, Nederlands or nl	Tiếng Hà Lan, Nederlands hoặc nl
 	No languages to show yet.	Chưa có ngôn ngữ nào để hiển thị.
@@ -2670,7 +2670,7 @@ template	Letter	Thư
 	Decorative Text	Chữ trang trí
 	Decorative Text Styles	Kiểu chữ trang trí
 	select a diagram first	hãy chọn một sơ đồ trước
-	this diagram was made in another program: WordCraft shows it but can't edit it	sơ đồ này được tạo trong chương trình khác: WordCraft hiển thị được nhưng không thể chỉnh sửa
+	this diagram was made in another program: TuraWord shows it but can't edit it	sơ đồ này được tạo trong chương trình khác: TuraWord hiển thị được nhưng không thể chỉnh sửa
 	this diagram can't be edited	không thể chỉnh sửa sơ đồ này
 @msg	a diagram holds at most {MAX_ITEMS} items	một sơ đồ chứa tối đa {MAX_ITEMS} mục
 @msg	unknown decorative text style `{id}`	kiểu chữ trang trí không xác định `{id}`

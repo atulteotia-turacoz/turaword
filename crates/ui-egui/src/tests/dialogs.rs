@@ -13,7 +13,7 @@ fn pump(a: &mut WordApp, ctx: &egui::Context) {
 
 /// An app on `document` whose file service is `files` (app.H1).
 fn app_over(files: &Arc<ScriptedFiles>, document: wordcraft_doc::Document) -> WordApp {
-    let host = Host::builder(AppInfo { id: "wordcraft-test", name: "WordCraft", version: "0" }).files(files.clone()).build();
+    let host = Host::builder(AppInfo { id: "wordcraft-test", name: "TuraWord", version: "0" }).files(files.clone()).build();
     WordApp::new(Session::new(document), Services::default()).with_host(Arc::new(host))
 }
 

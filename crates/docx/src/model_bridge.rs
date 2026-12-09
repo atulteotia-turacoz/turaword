@@ -1,4 +1,4 @@
-//! Bounded conversion between craft-wordmodel and WordCraft's document model.
+//! Bounded conversion between craft-wordmodel and TuraWord's document model.
 
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -27,7 +27,7 @@ where
 }
 
 // ---------------------------------------------------------------------------
-// From Shared Model -> WordCraft Document
+// From Shared Model -> TuraWord Document
 // ---------------------------------------------------------------------------
 
 type GraphicCache = HashMap<usize, Arc<wordcraft_doc::graphic::Graphic>>;
@@ -107,11 +107,11 @@ fn object_value_from_shared(
     }
 }
 
-/// A group's members. The shared reader keeps a hyperlinked nested group whole; WordCraft's
+/// A group's members. The shared reader keeps a hyperlinked nested group whole; TuraWord's
 /// text box, layout and edit code looks one level deep, so lift its members into this group
 /// (their offsets composed, scaled from the nested group's child space), as the reader does for
 /// an unlinked one. The nested group's own link is dropped.
-// lean: nested groups are flattened until WordCraft supports them (follow-up issue).
+// lean: nested groups are flattened until TuraWord supports them (follow-up issue).
 fn group_children_from_shared(
     children: Vec<craft_wordmodel::para::GroupChild>,
     graphics: &mut GraphicCache,
@@ -276,7 +276,7 @@ pub fn from_shared_model(mut source: craft_wordmodel::Document) -> Result<wordcr
 }
 
 // ---------------------------------------------------------------------------
-// To Shared Model (from WordCraft Document)
+// To Shared Model (from TuraWord Document)
 // ---------------------------------------------------------------------------
 
 fn blocks_to_shared(source: &wordcraft_doc::Blocks) -> Result<craft_wordmodel::Blocks, DocxError> {
@@ -426,7 +426,7 @@ fn missing_pictures_to_shared(source: &wordcraft_doc::MissingPictures) -> Result
     Ok(target)
 }
 
-/// Converts a WordCraft document to the shared model for serialization.
+/// Converts a TuraWord document to the shared model for serialization.
 pub fn to_shared_model(source: &wordcraft_doc::Document) -> Result<craft_wordmodel::Document, DocxError> {
     let mut document = craft_wordmodel::Document::new();
     document.body = blocks_to_shared(&source.body)?;
@@ -448,7 +448,7 @@ pub fn to_shared_model(source: &wordcraft_doc::Document) -> Result<craft_wordmod
     document.glossary = source.glossary.iter().map(glossary_value_to_shared).collect::<Result<_, _>>()?;
     document.missing_pictures = missing_pictures_to_shared(&source.missing_pictures)?;
 
-    // WordCraft's own stores travel as custom XML parts.
+    // TuraWord's own stores travel as custom XML parts.
     if let Some(fit) = &source.fit_state {
         add_custom_part(&mut document.passthrough, crate::fit::PART, crate::fit::write(fit)?);
     }

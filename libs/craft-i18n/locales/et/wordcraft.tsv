@@ -1,4 +1,4 @@
-# Eesti (et) interface catalog for WordCraft.
+# Eesti (et) interface catalog for TuraWord.
 # Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
 #   context  usually empty. `@plural`, `@id` and `@msg` mean something to the apps; any other
 #            word is a label that tells apart two meanings of the same English.
@@ -38,7 +38,7 @@
 	A, B, C, …	A, B, C, …
 	a, b, c, …	a, b, c, …
 	AaBbYyZz	AaBbYyZz ÕõÄäÖöÜü
-	About WordCraft	WordCrafti teave
+	About TuraWord	TuraWordi teave
 	Above Chart	Diagrammi kohal
 	Above the item	Objekti kohal
 	Accent	Rõhumärk
@@ -93,7 +93,7 @@
 	Advanced Find…	Täpsem otsing…
 	After:	Pärast:
 	Agents	Agendid
-	Agents connected to WordCraft can show you messages through the Assistant. Muted, they're told you'd rather not.	WordCraftiga ühendatud agendid saavad assistendi kaudu sulle sõnumeid näidata. Kui need on vaigistatud, antakse agentidele teada, et sa seda ei soovi.
+	Agents connected to TuraWord can show you messages through the Assistant. Muted, they're told you'd rather not.	TuraWordiga ühendatud agendid saavad assistendi kaudu sulle sõnumeid näidata. Kui need on vaigistatud, antakse agentidele teada, et sa seda ei soovi.
 	Ah, Latin. The language of deadlines.	Ah, ladina keel. Sama surnud kui eilne tähtaeg.
 	Ah, the editing phase. My favourite. Very decisive.	Ah, toimetamise faas. Minu lemmik. Väga otsustav.
 	Align Bottom Center	Joonda alla keskele
@@ -184,7 +184,7 @@
 	Automatically Update Document Styles	Uuenda dokumendi stiile automaatselt
 	Automatically update document styles	Uuenda dokumendi stiile automaatselt
 	AutoSave	Automaatsalvestus
-	AutoSave documents you have saved in WordCraft	Salvesta WordCraftis salvestatud dokumendid automaatselt
+	AutoSave documents you have saved in TuraWord	Salvesta TuraWordis salvestatud dokumendid automaatselt
 	AutoSave failed: {error}. Save the document to turn AutoSave back on.	Automaatsalvestus ebaõnnestus: {error}. Selle uuesti sisse lülitamiseks salvesta dokument.
 	AutoSave isn't available in the browser: it can't write to your files. Save downloads a copy.	Automaatsalvestus pole brauseris saadaval: see ei saa sinu faile kirjutada. Salvestamine laadib alla koopia.
 	AutoSave only keeps .docx, .odt and .rtf files; {name} can't keep all formatting. Save as .docx to turn on AutoSave.	Automaatsalvestus hoiab ainult .docx-, .odt- ja .rtf-faile; {name} ei säilita kogu vormingut. Automaatsalvestuse sisselülitamiseks salvesta .docx-failina.
@@ -237,7 +237,7 @@
 	Box	Kast
 	Bracket	Sulg
 	Breaks	Piirid
-	Browse in WordCraft…	Sirvi WordCraftis…
+	Browse in TuraWord…	Sirvi TuraWordis…
 	Building Block Gallery Content Control	Ehitusplokkide galerii sisujuhtelement
 	Built-In	Sisseehitatud
 	Built-in style	Sisseehitatud stiil
@@ -401,7 +401,7 @@
 	Correct TWo INitial CApitals	Paranda KAks SUurt algustähte
 	Corrections	Parandused
 	Couldn't download {name}: {error}	Faili {name} allalaadimine ebaõnnestus: {error}
-	Couldn't make WordCraft the default: {error}	WordCrafti ei õnnestunud vaikerakenduseks määrata: {error}
+	Couldn't make TuraWord the default: {error}	TuraWordi ei õnnestunud vaikerakenduseks määrata: {error}
 	Couldn't open {path}: {error}	Faili {path} avamine ebaõnnestus: {error}
 	Count by:	Samm:
 	Count words in text boxes and notes	Loenda sõnad ka tekstiväljadel ja märkustes
@@ -817,7 +817,7 @@
 	Immersive Reader	Süvaluger
 	Immersive\nReader	Süva-\nluger
 	Import…	Impordi…
-	In Default apps, choose WordCraft for the document types you want it to open.	Vali jaotises „Vaikerakendused“ WordCraft nende dokumenditüüpide jaoks, mida see peaks avama.
+	In Default apps, choose TuraWord for the document types you want it to open.	Vali jaotises „Vaikerakendused“ TuraWord nende dokumenditüüpide jaoks, mida see peaks avama.
 	In equations, typing a name after a backslash replaces it with its symbol.	Võrrandites asendatakse kaldkriipsu järel tipitud nimi selle sümboliga.
 	In Front of Text	Teksti ees
 	In Line with Text	Tekstiga reas
@@ -913,7 +913,7 @@
 	Keep lines together	Hoia read koos
 	Keep me around	Jää alles
 	Keep Text Only	Säilita ainult tekst
-	Keep the password somewhere safe: without it nobody, WordCraft included, can open the document. Leave both boxes empty to remove the password.	Hoia parooli kindlas kohas: ilma selleta ei saa keegi, ka WordCraft, dokumenti avada. Parooli eemaldamiseks jäta mõlemad väljad tühjaks.
+	Keep the password somewhere safe: without it nobody, TuraWord included, can open the document. Leave both boxes empty to remove the password.	Hoia parooli kindlas kohas: ilma selleta ei saa keegi, ka TuraWord, dokumenti avada. Parooli eemaldamiseks jäta mõlemad väljad tühjaks.
 	Keep with Next	Hoia järgmisega koos
 	Keep with next	Hoia järgmisega koos
 	Keeps the fonts and formatting of the copied text.	Säilitab kopeeritud teksti fondid ja vorminduse.
@@ -1012,7 +1012,7 @@
 	Mail Merge	Kirjakooste
 	Mailings	Postitused
 	Main entry:	Põhikirje:
-	Make WordCraft the default for Word documents…	Määra WordCraft Wordi dokumentide vaikerakenduseks…
+	Make TuraWord the default for Word documents…	Määra TuraWord Wordi dokumentide vaikerakenduseks…
 	Makes the ribbon, menus and dialogs larger or smaller. Auto follows your system's display scaling; 100% is one screen pixel per point. Document zoom is separate.	Muudab menüülindi, menüüd ja dialoogid suuremaks või väiksemaks. Automaatne järgib süsteemi ekraani skaleerimist; 100% on üks ekraanipiksel punkti kohta. Dokumendi suum on eraldi.
 	Manage Sources	Halda allikaid
 	Manage Styles	Halda stiile
@@ -1050,7 +1050,7 @@
 	Mirror indents	Peegelda taanded
 	Mirror margins	Peegelveerised
 	Mirrored	Peegeldatud
-	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.	MIT OR Apache-2.0. Autoriõigus (c) 2026 ArtCrafti meeskond ja WordCrafti kaasautorid.
+	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the TuraWord contributors.	MIT OR Apache-2.0. Autoriõigus (c) 2026 ArtCrafti meeskond ja TuraWordi kaasautorid.
 	mm	mm
 	Moderate	Mõõdukas
 	Modify Style	Muuda stiili
@@ -1102,8 +1102,8 @@
 	New documents will use this page setup.	Uued dokumendid kasutavad seda lehe seadistust.
 	New documents will use this paragraph formatting.	Uued dokumendid kasutavad seda lõiguvormingut.
 	New documents will use this style.	Uued dokumendid kasutavad seda stiili.
-	New documents will use WordCraft's built-in formatting.	Uued dokumendid kasutavad WordCrafti sisseehitatud vormingut.
-	New documents will use WordCraft's built-in formatting. Your saved defaults can't be recovered. Reset?	Uued dokumendid kasutavad WordCrafti sisseehitatud vormingut. Salvestatud vaikesätteid ei saa taastada. Kas lähtestada?
+	New documents will use TuraWord's built-in formatting.	Uued dokumendid kasutavad TuraWordi sisseehitatud vormingut.
+	New documents will use TuraWord's built-in formatting. Your saved defaults can't be recovered. Reset?	Uued dokumendid kasutavad TuraWordi sisseehitatud vormingut. Salvestatud vaikesätteid ei saa taastada. Kas lähtestada?
 	New Drawing Canvas	Uus joonistuslõuend
 	New Entry	Uus kirje
 	New Label	Uus silt
@@ -1141,7 +1141,7 @@
 	No icons match your search.	Otsingule vastavaid ikoone pole.
 	No Markup	Märgistuseta
 	No model credits were built into this copy.	Selles versioonis pole mudelite autoriteavet.
-	No other WordCraft windows are open.	Muid WordCrafti aknaid pole avatud.
+	No other TuraWord windows are open.	Muid TuraWordi aknaid pole avatud.
 	No Outline	Kontuurita
 	No Paragraph Space	Lõiguvaheta
 	No printers found. Configure a system printer or export a PDF.	Printereid ei leitud. Seadista süsteemis printer või ekspordi PDF.
@@ -1150,7 +1150,7 @@
 	No Soft Edges	Pehmete servadeta
 	No sources yet.	Allikaid veel pole.
 	No Spacing	Vahedeta
-	No spelling dictionary for {language} is installed, so it isn't checked. WordCraft looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	Keele {language} õigekirjasõnastikku pole paigaldatud, seega seda ei kontrollita. WordCraft otsib Hunspelli sõnastikku {name} kaustast WORDCRAFT_DICTIONARIES ja tavalistest süsteemikohtadest.
+	No spelling dictionary for {language} is installed, so it isn't checked. TuraWord looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	Keele {language} õigekirjasõnastikku pole paigaldatud, seega seda ei kontrollita. TuraWord otsib Hunspelli sõnastikku {name} kaustast WORDCRAFT_DICTIONARIES ja tavalistest süsteemikohtadest.
 	No templates match your search.	Otsingule vastavaid malle pole.
 	No Transform	Teisenduseta
 	No words yet. Add to Dictionary on a misspelled word puts it here.	Sõnu veel pole. Valik „Lisa sõnastikku“ valesti kirjutatud sõnal lisab selle siia.
@@ -1212,7 +1212,7 @@
 	Offset: Top Right	Nihe: üles paremale
 	Old menu keys: Alt, {keys}. Keep typing, or press Esc to cancel.	Vanad menüüklahvid: Alt, {keys}. Jätkake tippimist või tühistage Esc-klahviga.
 	On: the caret glides to its new place when you type or use the arrow keys, and its blink fades. Off: it jumps and blinks on and off.	Sees: tekstikursor libiseb tippimisel või nooleklahvide kasutamisel uude kohta ja selle vilkumine hajub sujuvalt. Väljas: kursor hüppab ja vilgub järsult.
-	On: WordCraft opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	Sees: WordCraft avaneb vaates Fail › Avaleht, kus on tühi dokument, mallid ja hiljutised dokumendid. Väljas: avaneb tühi dokument.
+	On: TuraWord opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	Sees: TuraWord avaneb vaates Fail › Avaleht, kus on tühi dokument, mallid ja hiljutised dokumendid. Väljas: avaneb tühi dokument.
 	One	Üks
 	One label per recipient	Üks silt saaja kohta
 	One line per item. Enter adds an item.	Üks rida üksuse kohta. Sisestusklahv lisab üksuse.
@@ -1227,11 +1227,11 @@
 	Only the allowed styles can be applied.	Rakendada saab ainult lubatud laade.
 	Only web (http, https) and email (mailto) links can be followed	Avada saab ainult veebi- (http, https) ja e-posti (mailto) linke
 	Open a document first	Avage kõigepealt dokument
-	Open a file with WordCraft's own browser when the system file dialog doesn't appear.	Ava fail WordCrafti enda failisirvijaga, kui süsteemi failidialoog ei ilmu.
+	Open a file with TuraWord's own browser when the system file dialog doesn't appear.	Ava fail TuraWordi enda failisirvijaga, kui süsteemi failidialoog ei ilmu.
 	OpenDocument Text (*.odt)	OpenDocumenti tekst (*.odt)
 	Opening print dialog…	Prindidialoogi avamine…
-	Opens .docx, .doc, .rtf and .odt files and Word templates with WordCraft from now on.	Edaspidi avatakse .docx-, .doc-, .rtf- ja .odt-failid ning Wordi mallid WordCraftiga.
-	Opens Settings › Default apps, where you choose WordCraft for .docx and the other document types.	Avab Sätted › Vaikerakendused, kus saad valida WordCrafti .docx-i ja teiste dokumenditüüpide jaoks.
+	Opens .docx, .doc, .rtf and .odt files and Word templates with TuraWord from now on.	Edaspidi avatakse .docx-, .doc-, .rtf- ja .odt-failid ning Wordi mallid TuraWordiga.
+	Opens Settings › Default apps, where you choose TuraWord for .docx and the other document types.	Avab Sätted › Vaikerakendused, kus saad valida TuraWordi .docx-i ja teiste dokumenditüüpide jaoks.
 	Operator	Operaator
 	Optional Hyphen	Valikuline poolitusmärk
 	Or	Või
@@ -1469,7 +1469,7 @@
 	Replay	Esita uuesti
 	Research	Uurimine
 	Researcher	Uurija
-	Researcher needs an online service; WordCraft keeps your documents offline.	Uurija vajab võrguteenust; WordCraft hoiab teie dokumendid võrguühenduseta.
+	Researcher needs an online service; TuraWord keeps your documents offline.	Uurija vajab võrguteenust; TuraWord hoiab teie dokumendid võrguühenduseta.
 	Reset All…	Lähtesta kõik…
 	Reset Character Formatting	Lähtesta märgivorming
 	Reset Crop	Lähtesta kärpimine
@@ -1666,7 +1666,7 @@
 	Show the community button in the title bar	Kuva tiitliribal kogukonna nupp
 	Show the mini toolbar when text is selected	Kuva teksti valimisel minitööriistariba
 	Show the ribbon	Kuva menüülint
-	Show the Start screen when WordCraft starts	Näita WordCrafti käivitamisel avakuva
+	Show the Start screen when TuraWord starts	Näita TuraWordi käivitamisel avakuva
 	Show the tips you asked not to see again.	Näitab uuesti nõuandeid, mille peitsid.
 	Show/Hide ¶	Kuva/peida ¶
 	Show/Hide ¶ ({key}) shows the spaces, tabs and breaks hiding in your text.	Kuva/peida ¶ ({key}) näitab sinu tekstis peituvaid tühikuid, tabulaatoreid ja katkestusi.
@@ -1715,7 +1715,7 @@
 	Sort by:	Sordi:
 	Sort order:	Sortimisjärjestus:
 	Sort Recipients	Sordi adressaate
-	Source code: github.com/storytold/wordcraft	Lähtekood: github.com/storytold/wordcraft
+	Source code: github.com/atulteotia-turacoz/wordcraft	Lähtekood: github.com/atulteotia-turacoz/wordcraft
 	Source Manager	Allikahaldur
 	Source type:	Allika tüüp:
 	Sources in this document:	Selle dokumendi allikad:
@@ -1847,7 +1847,7 @@
 	The margins don't fit on a page this size; make the margins smaller first.	Veerised ei mahu selle suurusega lehele; vähendage esmalt veeriseid.
 	The measurement must be between {min} and {max}.	Mõõt peab olema vahemikus {min} kuni {max}.
 	The new style takes the formatting of the current paragraph.	Uus stiil kasutab praeguse lõigu vormindust.
-	The Normal template couldn't be read, so this document uses WordCraft's built-in formatting.	Malli Tavaline ei õnnestunud lugeda, seega kasutab see dokument WordCrafti sisseehitatud vormingut.
+	The Normal template couldn't be read, so this document uses TuraWord's built-in formatting.	Malli Tavaline ei õnnestunud lugeda, seega kasutab see dokument TuraWordi sisseehitatud vormingut.
 	The number must be between 1 and {max}.	Arv peab olema vahemikus 1 kuni {max}.
 	the paragraph is empty	lõik on tühi
 	the paragraph starts with a space	lõik algab tühikuga
@@ -1856,7 +1856,7 @@
 	The printer, two-sided printing and pages per sheet are chosen in that dialog.	Printer, kahepoolne printimine ja lehekülgi lehe kohta valitakse selles dialoogis.
 	The recipient-list field that fills each part of an address block and greeting line.	Adressaatide loendi väli, mis täidab aadressiploki ja tervitusrea iga osa.
 	the Spike is empty	koguja on tühi
-	The system file dialog isn't available, so WordCraft shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	Süsteemi failidialoog pole saadaval, seega näitab WordCraft enda oma. Süsteemi dialoogi saamiseks paigalda failivalija portaal (näiteks xdg-desktop-portal-gtk) või zenity.
+	The system file dialog isn't available, so TuraWord shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	Süsteemi failidialoog pole saadaval, seega näitab TuraWord enda oma. Süsteemi dialoogi saamiseks paigalda failivalija portaal (näiteks xdg-desktop-portal-gtk) või zenity.
 	The text at the insertion point is marked Do not check spelling or grammar.	Sisestuskohal olev tekst on märgitud: Ära kontrolli õigekirja ega grammatikat.
 	The time right now	Praegune kellaaeg
 	Theme Colors	Kujunduse värvid
@@ -1873,7 +1873,7 @@
 	These merge fields aren't in the recipient list:	Neid ühendamisvälju pole adressaatide loendis:
 	These settings will be used for new documents.	Neid sätteid kasutatakse uute dokumentide puhul.
 	Thick	Paks
-	this chart was made in another program: WordCraft shows it but can't edit it	see diagramm on loodud teises programmis: WordCraft kuvab seda, kuid ei saa seda redigeerida
+	this chart was made in another program: TuraWord shows it but can't edit it	see diagramm on loodud teises programmis: TuraWord kuvab seda, kuid ei saa seda redigeerida
 	This document	See dokument
 	This document only?	Ainult see dokument?
 	This field has no options.	Sellel väljal pole suvandeid.
@@ -1886,7 +1886,7 @@
 	This section	See jaotis
 	this session has no Normal template (headless or without preferences)	selles seansis pole malli Tavaline (liideseta või eelistusteta)
 	this session has no Normal template (headless or without preferences): use "scope": "document"	selles seansis pole malli Tavaline (liideseta või eelistusteta): kasuta "scope": "document"
-	this SmartArt was made in another program: WordCraft shows it but can't edit it	see SmartArt on loodud teises programmis: WordCraft kuvab seda, kuid ei saa seda redigeerida
+	this SmartArt was made in another program: TuraWord shows it but can't edit it	see SmartArt on loodud teises programmis: TuraWord kuvab seda, kuid ei saa seda redigeerida
 	this text box is already linked: break the link first	see tekstiväli on juba lingitud: katkestage esmalt link
 	Three	Kolm
 	Through	Läbiv
@@ -1896,7 +1896,7 @@
 	Title Bar	Tiitliriba
 	Title from the document properties	Pealkiri dokumendi atribuutidest
 	Title:	Pealkiri:
-	To open Word documents with WordCraft by default: select one in Finder, choose File › Get Info, pick WordCraft under Open with, then click Change All.	Wordi dokumentide vaikimisi avamiseks WordCraftiga vali Finderis üks dokument, vali Fail › Hangi teave, vali jaotises „Ava rakendusega“ WordCraft ja klõpsa „Muuda kõiki“.
+	To open Word documents with TuraWord by default: select one in Finder, choose File › Get Info, pick TuraWord under Open with, then click Change All.	Wordi dokumentide vaikimisi avamiseks TuraWordiga vali Finderis üks dokument, vali Fail › Hangi teave, vali jaotises „Ava rakendusega“ TuraWord ja klõpsa „Muuda kõiki“.
 	To:	Kuni:
 	TOC Heading	Sisukorra pealkiri
 	TOC {n}	Sisukord {n}
@@ -2025,8 +2025,8 @@
 	Word XML Document (*.xml)	Wordi XML-dokument (*.xml)
 	WordArt	WordArt
 	WordArt Styles	WordArti laadid
-	WordCraft	WordCraft
-	WordCraft is now the default app for Word documents.	WordCraft on nüüd Wordi dokumentide vaikerakendus.
+	TuraWord	TuraWord
+	TuraWord is now the default app for Word documents.	TuraWord on nüüd Wordi dokumentide vaikerakendus.
 	Words only	Ainult sõnad
 	Wrap Text	Mähi tekst
 	Wrap Text Sides	Mähkimise küljed
@@ -2057,7 +2057,7 @@
 	{language} (no dictionary)	{language} (sõnastik puudub)
 	{language} is now the document's default language.	{language} on nüüd dokumendi vaikekeel.
 	{language}: no dictionary found	{language}: sõnastikku ei leitud
-	{language}: WordCraft doesn't check spelling or grammar in this language yet.	{language}: WordCraft ei kontrolli selles keeles veel õigekirja ega grammatikat.
+	{language}: TuraWord doesn't check spelling or grammar in this language yet.	{language}: TuraWord ei kontrolli selles keeles veel õigekirja ega grammatikat.
 	{language}: {file}	{language}: {file}
 	{names} and {n} more	{names} ja veel {n}
 	{name}   {height} × {width} in	{name}   {height} × {width} tolli
@@ -2091,7 +2091,7 @@
 	Grammar built in	Grammatika on sisseehitatud
 	Install spelling ({size})	Installi õigekiri ({size})
 	Its dictionary couldn't be read: {reason}	Selle sõnastikku ei saanud lugeda: {reason}
-	Downloading is off. Clicking Add a language… or Install turns it on: WordCraft then downloads language packs and fonts from GitHub.	Allalaadimine on välja lülitatud. Klõps nupul „Lisa keel…“ või „Installi“ lülitab selle sisse: siis laadib WordCraft keelepaketid ja fondid GitHubist alla.
+	Downloading is off. Clicking Add a language… or Install turns it on: TuraWord then downloads language packs and fonts from GitHub.	Allalaadimine on välja lülitatud. Klõps nupul „Lisa keel…“ või „Installi“ lülitab selle sisse: siis laadib TuraWord keelepaketid ja fondid GitHubist alla.
 	Search:	Otsi:
 	Dutch, Nederlands or nl	Hollandi, Nederlands või nl
 	No languages to show yet.	Kuvatavaid keeli veel pole.
@@ -2205,7 +2205,7 @@
 	Decorative Text	Dekoratiivtekst
 	Decorative Text Styles	Dekoratiivteksti laadid
 	select a diagram first	vali kõigepealt skeem
-	this diagram was made in another program: WordCraft shows it but can't edit it	see skeem loodi teises programmis: WordCraft näitab seda, kuid ei saa seda muuta
+	this diagram was made in another program: TuraWord shows it but can't edit it	see skeem loodi teises programmis: TuraWord näitab seda, kuid ei saa seda muuta
 	this diagram can't be edited	seda skeemi ei saa muuta
 @msg	a diagram holds at most {MAX_ITEMS} items	skeem mahutab kuni {MAX_ITEMS} elementi
 @msg	unknown decorative text style `{id}`	tundmatu dekoratiivteksti laad `{id}`

@@ -1,4 +1,4 @@
-//! The whole path: an in-process server and WordCraft sessions with the native client, over real
+//! The whole path: an in-process server and TuraWord sessions with the native client, over real
 //! WebSocket connections on this computer.
 
 use std::time::{Duration, Instant};

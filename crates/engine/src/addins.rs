@@ -1,4 +1,4 @@
-//! Add-ins: tools other people make that WordCraft hands work to (translation, a grammar
+//! Add-ins: tools other people make that TuraWord hands work to (translation, a grammar
 //! checker, a picture library, handwriting recognition, speech recognition, extra commands). See `docs/addins.md`.
 //!
 //! The engine only knows the [`AddinHost`] trait. The desktop app and `wordcraft-cli` install the
@@ -43,7 +43,7 @@ pub struct AddinInfo {
     pub version: String,
     pub publisher: String,
     pub description: String,
-    /// The capabilities it declares that WordCraft knows ([`CAPABILITIES`]).
+    /// The capabilities it declares that TuraWord knows ([`CAPABILITIES`]).
     pub capabilities: Vec<String>,
     /// `program` (a program on this computer) or `endpoint` (an HTTPS address).
     pub transport: String,

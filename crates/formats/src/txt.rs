@@ -13,7 +13,7 @@ use crate::model::{FBlock, ListCounter, from_doc};
 #[cfg(test)]
 mod legacy_oracle_tests;
 
-// Detection is shared with the other Craft apps. WordCraft's `cp1252` and encoding_rs agree on
+// Detection is shared with the other Craft apps. TuraWord's `cp1252` and encoding_rs agree on
 // every byte (pinned by `legacy_oracle_tests`), so a Windows-1252 guess needs no local mapping.
 pub use craft_mime::detect::{decode, is_text, legacy};
 

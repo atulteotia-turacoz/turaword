@@ -125,7 +125,7 @@ fn parse_lockfile_packages(lockfile: &str) -> Vec<(&str, &str, Vec<&str>)> {
         .collect()
 }
 
-/// Verifies that WordCraft's resolved Linux `winit` -> `sctk-adwaita` dependency path in
+/// Verifies that TuraWord's resolved Linux `winit` -> `sctk-adwaita` dependency path in
 /// `Cargo.lock` does not pull in any title-font renderer crates.
 #[test]
 fn cargo_lock_contains_font_free_sctk_adwaita() {

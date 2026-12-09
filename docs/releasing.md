@@ -1,4 +1,4 @@
-# Releasing WordCraft
+# Releasing TuraWord
 
 1. On a branch, bump the version with `cargo xtask version set 0.2.0`, then open and
    merge a pull request into `main` (the one source of truth is
@@ -8,14 +8,14 @@
 
 | Platform | Artifacts | Signing |
 |---|---|---|
-| macOS | universal `WordCraft.app` in a `.dmg`, universal CLI zip | Developer ID + notarization (`APPLE_*` secrets) |
+| macOS | universal `TuraWord.app` in a `.dmg`, universal CLI zip | Developer ID + notarization (`APPLE_*` secrets) |
 | Windows | x64, x86 and arm64 `.msi` (one dual-scope package: per-user by default, needs no admin rights; "Everyone on this computer" installs per machine) + portable `.zip` | Azure Trusted Signing (`AZURE_*` secrets) |
 | Linux | x86_64 and aarch64 `.AppImage` (+ `.zsync` for AppImageUpdate), `.flatpak` bundle, `.deb`, `.rpm`, `.tar.gz`; Flathub manifest | checksums |
 | Linux riscv64 | `.tar.gz` (cross-compiled on `ubuntu-24.04`, glibc >= 2.39; CLI smoke-tested under QEMU) | checksums |
 | FreeBSD | x86_64 `.tar.gz` | checksums |
 | Web | `wordcraft-web-<version>.zip` (static site: `index.html`, wasm, glue) | none |
 
-3. The run drafts a GitHub Release `WordCraft v<version>` with `SHA256SUMS.txt`; review and publish it.
+3. The run drafts a GitHub Release `TuraWord v<version>` with `SHA256SUMS.txt`; review and publish it.
 
 Signing secrets live in the repository's `release` environment (deployment branch: `release` only),
 synced from the release manager's machine. On the release branch, the shared workflow fails the
@@ -44,7 +44,7 @@ policy is installed; it is not the release dry run above.
 What the channel is:
 
 - A build channel: `WORDCRAFT_BUILD_CHANNEL=nightly-v1` (with `WORDCRAFT_VERSION`, `WORDCRAFT_BUILD_SHA`
-  and `WORDCRAFT_BUILD_DATE`) compiles a `WordCraft Nightly` build with its own version line,
+  and `WORDCRAFT_BUILD_DATE`) compiles a `TuraWord Nightly` build with its own version line,
   Windows identity and icon. Unset or `stable` stays the ordinary build.
 - The Launcher protocol: `--launch-profile nightly-v1 --profile-root <abs> -- files`, with
   `--version` answered in both plain and profile form before any state is read. A Nightly build
@@ -70,9 +70,9 @@ That launcher is the deb/rpm `/usr/bin/wordcraft-nightly` wrapper (real binary i
 bundle also installs. The app-owned Nightly tar's `wordcraft` is craft-common-actions' shared
 template instead (`packaging/linux/nightly-tar-launch.sh`, #363 rendered for this app), starting
 `wordcraft-bin` beside it with
-`--profile-root ${XDG_DATA_HOME:-$HOME/.local/share}/ai.storyteller.wordcraft.nightly`, and asking a
+`--profile-root ${XDG_DATA_HOME:-$HOME/.local/share}/com.turacoz.turaword.nightly`, and asking a
 bare `--version`/`-V` in the Launcher's form. `XDG_DATA_HOME` keeps the profile on the app's own data directory inside the
-Flatpak sandbox (`~/.var/app/ai.storyteller.wordcraft.nightly/data/wordcraft-nightly`), which
+Flatpak sandbox (`~/.var/app/com.turacoz.turaword.nightly/data/wordcraft-nightly`), which
 persists; the sandbox's home is discarded. Redirecting `XDG_*` alone is refused: the build's root
 validator derives the stable boundary from it, so the profile would sit inside it. The launcher
 passes an already-supplied Launcher form (`--launch-profile`, and `--version`/`-V`) straight

@@ -1,6 +1,6 @@
 # The root window is never shown
 
-The first window an app opens is the framework's root window, and the app ends when it closes. WordCraft
+The first window an app opens is the framework's root window, and the app ends when it closes. TuraWord
 used to keep it open when the user closed it with other document windows open: it switched to another
 window's document and that window disappeared, so the window the user closed stayed and a different one
 vanished (#7752). We decided instead that the window the user closes is always the one that goes, and
@@ -16,7 +16,7 @@ craft-libs) will carry it.
 ## Amendment 2026-12-03: X11 keeps a visible root
 
 On X11, XWayland and BSD on X11, egui's windowless root (`RootViewportMode::Windowless`, storytold/egui#91)
-returns `UnsupportedConfiguration`. There WordCraft falls back to the visible windowed root, and the old
+returns `UnsupportedConfiguration`. There TuraWord falls back to the visible windowed root, and the old
 behaviour stays: closing the first window moves another document into it (#7752), because the root window
 can't close while the app runs. The other close rules in [the spec](../specs/multi-window-close.md) still
 apply. Revisit when egui supports the windowless root on X11 (asked of Skylar, 2026-12-03).

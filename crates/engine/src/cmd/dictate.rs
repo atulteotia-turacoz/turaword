@@ -1,9 +1,9 @@
 //! Dictate (Home › Voice): speech turned into text at the caret.
 //!
-//! WordCraft has no speech recogniser of its own. A `speech` add-in transcribes (`transcribe`, docs/addins.md), and
+//! TuraWord has no speech recogniser of its own. A `speech` add-in transcribes (`transcribe`, docs/addins.md), and
 //! the text goes in through typing ([`type_text`]), so one Undo takes it out again.
 //!
-//! WordCraft can't listen to the microphone yet: neither it nor craft-libs captures audio, so dictation works on a
+//! TuraWord can't listen to the microphone yet: neither it nor craft-libs captures audio, so dictation works on a
 //! recording, a WAV file given as `audio` or `path`. The window's Dictate button opens a box that says so and offers
 //! to transcribe an audio file.
 
@@ -20,7 +20,7 @@ pub const MAX_WAV: usize = 32 << 20;
 
 /// Why the Dictate button doesn't listen.
 pub const NO_MICROPHONE: &str =
-    "Live dictation from the microphone isn't available yet: WordCraft has no microphone support. Transcribe a WAV recording instead.";
+    "Live dictation from the microphone isn't available yet: TuraWord has no microphone support. Transcribe a WAV recording instead.";
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![CommandSpec::new("tools.dictate", "Dictate", "Home › Voice", dictate).params(

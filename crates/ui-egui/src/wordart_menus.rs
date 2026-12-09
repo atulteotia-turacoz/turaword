@@ -175,7 +175,7 @@ pub fn effects_menu(ui: &mut Ui, app: &mut WordApp, transform: bool) {
     }
 }
 
-/// Text Effects › Transform: the warps WordCraft bends text along, as previews.
+/// Text Effects › Transform: the warps TuraWord bends text along, as previews.
 pub fn transform_menu(ui: &mut Ui, cx: &mut BodyCx<'_>, app: &mut WordApp) {
     MenuItem::command(CommandRef::with_params("wordArt.transform", json!({"preset": "none"}))).label(crate::tl!("No Transform").to_string()).show(ui);
     let source = keyed(&DRAWN_WARPS, |(id, _)| *id);

@@ -1,4 +1,4 @@
-# فارسی (fa) interface catalog for WordCraft.
+# فارسی (fa) interface catalog for TuraWord.
 # Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
 #   context  usually empty. `@plural`, `@id` and `@msg` mean something to the apps; any other
 #            word is a label that tells apart two meanings of the same English.
@@ -56,7 +56,7 @@
 	a, b, c, …	a, b, c, …
 	AaBbCcDd	AaBbCcDd
 	AaBbYyZz	AaBbYyZz
-	About WordCraft	دربارهٔ WordCraft
+	About TuraWord	دربارهٔ TuraWord
 	Above Chart	بالای نمودار
 	Above the item	بالای مورد
 	Above/below	بالا/پایین
@@ -210,7 +210,7 @@ numerals	Arabic	عربی
 	Automatically Update Document Styles	به‌روزرسانی خودکار سبک‌های سند
 	Automatically update document styles	به‌روزرسانی خودکار سبک‌های سند
 	AutoSave	ذخیرهٔ خودکار
-	AutoSave documents you have saved in WordCraft	ذخیرهٔ خودکار سندهایی که در WordCraft ذخیره کرده‌اید
+	AutoSave documents you have saved in TuraWord	ذخیرهٔ خودکار سندهایی که در TuraWord ذخیره کرده‌اید
 	AutoSave failed: {error}. Save the document to turn AutoSave back on.	ذخیرهٔ خودکار ناموفق بود: {error}. برای روشن‌کردن دوبارهٔ ذخیرهٔ خودکار، سند را ذخیره کنید.
 	AutoSave isn't available in the browser: it can't write to your files. Save downloads a copy.	ذخیرهٔ خودکار در مرورگر در دسترس نیست: نمی‌تواند در فایل‌های شما بنویسد. «ذخیره» یک نسخه دانلود می‌کند.
 	AutoSave only keeps .docx, .odt and .rtf files; {name} can't keep all formatting. Save as .docx to turn on AutoSave.	ذخیرهٔ خودکار فقط فایل‌های .docx، .odt و .rtf را نگه می‌دارد؛ {name} نمی‌تواند همهٔ قالب‌بندی را نگه دارد. برای روشن‌کردن ذخیرهٔ خودکار، با قالب .docx ذخیره کنید.
@@ -284,7 +284,7 @@ numerals	Arabic	عربی
 	Breve	برِو
 	Brighter +20%	روشن‌تر +۲۰٪
 	Brightness, contrast and sharpness	روشنایی، کنتراست و وضوح
-	Browse in WordCraft…	مرور در WordCraft…
+	Browse in TuraWord…	مرور در TuraWord…
 	Building Block Gallery Content Control	کنترل محتوای گالری بلوک ساخت
 	Built-In	توکار
 	Built-in style	سبک توکار
@@ -494,7 +494,7 @@ numerals	Context	زمینه
 	Cosine Function	تابع کسینوس
 	Cotangent Function	تابع کتانژانت
 	Couldn't download {name}: {error}	دانلود {name} ناموفق بود: {error}
-	Couldn't make WordCraft the default: {error}	تعیین WordCraft به‌عنوان پیش‌فرض ناموفق بود: {error}
+	Couldn't make TuraWord the default: {error}	تعیین TuraWord به‌عنوان پیش‌فرض ناموفق بود: {error}
 	Couldn't open {path}: {error}	باز کردن {path} ناموفق بود: {error}
 	Couldn't save {name}, so it is still open and nothing was lost: {error}	ذخیرهٔ {name} ناموفق بود، بنابراین هنوز باز است و چیزی از دست نرفت: {error}
 	Count by:	شمارش بر پایهٔ:
@@ -974,7 +974,7 @@ numerals	Hindi	هندی
 	Immersive\nReader	خوانندهٔ\nغوطه‌ور
 	Imported 1 source	۱ منبع درون‌ریزی شد
 	Imported {n} sources	{n} منبع درون‌ریزی شد
-	In Default apps, choose WordCraft for the document types you want it to open.	در «اپ‌های پیش‌فرض»، برای انواع سندی که می‌خواهید WordCraft باز کند آن را انتخاب کنید.
+	In Default apps, choose TuraWord for the document types you want it to open.	در «اپ‌های پیش‌فرض»، برای انواع سندی که می‌خواهید TuraWord باز کند آن را انتخاب کنید.
 	In equations, typing a name after a backslash replaces it with its symbol.	در معادله‌ها، تایپ نام پس از بک‌اسلش آن را با نمادش جایگزین می‌کند.
 	In Front of Text	جلوتر از متن
 	In Line with Text	هم‌خط با متن
@@ -1096,7 +1096,7 @@ numerals	Hindi	هندی
 	Keep Lines Together	نگه‌داشتن خطوط کنار هم
 	Keep lines together	نگه‌داشتن خطوط کنار هم
 	Keep Text Only	فقط متن را نگه دار
-	Keep the password somewhere safe: without it nobody, WordCraft included, can open the document. Leave both boxes empty to remove the password.	گذرواژه را جایی امن نگه دارید: بدون آن هیچ‌کس، ازجمله WordCraft، نمی‌تواند سند را باز کند. برای حذف گذرواژه، هر دو کادر را خالی بگذارید.
+	Keep the password somewhere safe: without it nobody, TuraWord included, can open the document. Leave both boxes empty to remove the password.	گذرواژه را جایی امن نگه دارید: بدون آن هیچ‌کس، ازجمله TuraWord، نمی‌تواند سند را باز کند. برای حذف گذرواژه، هر دو کادر را خالی بگذارید.
 	Keep with Next	کنار بعدی بمان
 	Keep with next	کنار بعدی بمان
 	Keeps the fonts and formatting of the copied text.	قلم‌ها و قالب‌بندی متن رونوشت‌شده را نگه می‌دارد.
@@ -1229,7 +1229,7 @@ template	Letter	Letter
 	Mail Merge	ادغام نامه
 	Mailings	نامه‌ها
 	Main entry:	مدخل اصلی:
-	Make WordCraft the default for Word documents…	WordCraft را پیش‌فرض سندهای Word کنید…
+	Make TuraWord the default for Word documents…	TuraWord را پیش‌فرض سندهای Word کنید…
 	Makes the ribbon, menus and dialogs larger or smaller. Auto follows your system's display scaling; 100% is one screen pixel per point. Document zoom is separate.	روبان، منوها و گفت‌وگوها را بزرگ‌تر یا کوچک‌تر می‌کند. حالت خودکار از مقیاس نمایش سیستم شما پیروی می‌کند؛ ۱۰۰٪ یعنی یک پیکسل صفحه برای هر نقطه. بزرگ‌نمایی سند جداگانه است.
 	Manage Sources	مدیریت منابع
 	Manage Styles	مدیریت سبک‌ها
@@ -1272,7 +1272,7 @@ template	Letter	Letter
 	Mirror indents	تورفتگی‌های آینه‌ای
 	Mirror margins	حاشیه‌های آینه‌ای
 	Mirrored	آینه‌ای
-	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.
+	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the TuraWord contributors.	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the TuraWord contributors.
 	MLA	MLA
 	mm	میلی‌متر
 	Moderate	معتدل
@@ -1369,7 +1369,7 @@ template	Letter	Letter
 	No Soft Edges	بدون لبه‌های نرم
 	No sources yet.	هنوز منبعی نیست.
 	No Spacing	بدون فاصله‌گذاری
-	No spelling dictionary for {language} is installed, so it isn't checked. WordCraft looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	هیچ واژه‌نامهٔ املایی برای {language} نصب نیست، بنابراین بررسی نمی‌شود. WordCraft واژه‌نامهٔ هان‌اسپل {name} را در پوشهٔ WORDCRAFT_DICTIONARIES و مکان‌های معمول سیستم جست‌وجو می‌کند.
+	No spelling dictionary for {language} is installed, so it isn't checked. TuraWord looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	هیچ واژه‌نامهٔ املایی برای {language} نصب نیست، بنابراین بررسی نمی‌شود. TuraWord واژه‌نامهٔ هان‌اسپل {name} را در پوشهٔ WORDCRAFT_DICTIONARIES و مکان‌های معمول سیستم جست‌وجو می‌کند.
 	No templates match your search.	هیچ قالبی با جست‌وجوی شما مطابقت ندارد.
 	No Transform	بدون تبدیل
 	No words yet. Add to Dictionary on a misspelled word puts it here.	هنوز واژه‌ای نیست. گزینهٔ «افزودن به واژه‌نامه» روی واژهٔ غلط آن را اینجا می‌گذارد.
@@ -1437,7 +1437,7 @@ template	Letter	Letter
 	Offset: Top Right	افست: بالا راست
 	Old menu keys: Alt, {keys}. Keep typing, or press Esc to cancel.	کلیدهای منوی قدیمی: Alt، {keys}. به تایپ ادامه دهید، یا برای لغو Esc را بزنید.
 	On: the caret glides to its new place when you type or use the arrow keys, and its blink fades. Off: it jumps and blinks on and off.	روشن: نشانگر هنگام تایپ یا استفاده از کلیدهای جهت به جای جدید می‌سُرد و چشمک‌زدنش محو می‌شود. خاموش: می‌پرد و چشمک می‌زند.
-	On: WordCraft opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	روشن: WordCraft روی فایل › خانه باز می‌شود، با سند خالی، قالب‌ها و سندهای اخیر شما. خاموش: یک سند خالی باز می‌کند.
+	On: TuraWord opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	روشن: TuraWord روی فایل › خانه باز می‌شود، با سند خالی، قالب‌ها و سندهای اخیر شما. خاموش: یک سند خالی باز می‌کند.
 	One	یک
 	One half	یک‌دوم
 	One label per recipient	یک برچسب برای هر گیرنده
@@ -1453,11 +1453,11 @@ template	Letter	Letter
 	Only the allowed styles can be applied.	فقط سبک‌های مجاز می‌توانند اعمال شوند.
 	Only web (http, https) and email (mailto) links can be followed	فقط پیوندهای وب (http، https) و ایمیل (mailto) را می‌توان دنبال کرد
 	Open a document first	ابتدا یک سند باز کنید
-	Open a file with WordCraft's own browser when the system file dialog doesn't appear.	وقتی گفت‌وگوی فایل سیستم ظاهر نمی‌شود، فایل را با مرورگر خود WordCraft باز کن.
+	Open a file with TuraWord's own browser when the system file dialog doesn't appear.	وقتی گفت‌وگوی فایل سیستم ظاهر نمی‌شود، فایل را با مرورگر خود TuraWord باز کن.
 	OpenDocument Text (*.odt)	OpenDocument Text (*.odt)
 	Opening print dialog…	گشودن گفت‌وگوی چاپ…
-	Opens .docx, .doc, .rtf and .odt files and Word templates with WordCraft from now on.	از این پس فایل‌های .docx، .doc، .rtf و .odt و قالب‌های Word را با WordCraft باز می‌کند.
-	Opens Settings › Default apps, where you choose WordCraft for .docx and the other document types.	تنظیمات › اپ‌های پیش‌فرض را باز می‌کند، جایی که WordCraft را برای .docx و دیگر انواع سند انتخاب می‌کنید.
+	Opens .docx, .doc, .rtf and .odt files and Word templates with TuraWord from now on.	از این پس فایل‌های .docx، .doc، .rtf و .odt و قالب‌های Word را با TuraWord باز می‌کند.
+	Opens Settings › Default apps, where you choose TuraWord for .docx and the other document types.	تنظیمات › اپ‌های پیش‌فرض را باز می‌کند، جایی که TuraWord را برای .docx و دیگر انواع سند انتخاب می‌کنید.
 	Operator	عملگر
 	Operator Structures	ساختارهای عملگر
 	Operators	عملگرها
@@ -1723,7 +1723,7 @@ template	Letter	Letter
 	Replay	پخش دوباره
 	Research	پژوهش
 	Researcher	پژوهشگر
-	Researcher needs an online service; WordCraft keeps your documents offline.	Researcher به یک سرویس آنلاین نیاز دارد؛ WordCraft سندهای شما را آفلاین نگه می‌دارد.
+	Researcher needs an online service; TuraWord keeps your documents offline.	Researcher به یک سرویس آنلاین نیاز دارد؛ TuraWord سندهای شما را آفلاین نگه می‌دارد.
 	Reset All…	بازنشانی همه…
 	Reset Character Formatting	بازنشانی قالب‌بندی کاراکتر
 	Reset Crop	بازنشانی برش
@@ -1925,7 +1925,7 @@ template	Letter	Letter
 	Show the equation on a line of its own	نمایش معادله در خطی جداگانه
 	Show the mini toolbar when text is selected	نمایش نوارابزار کوچک هنگام انتخاب متن
 	Show the ribbon	نمایش روبان
-	Show the Start screen when WordCraft starts	نمایش صفحهٔ شروع هنگام راه‌اندازی WordCraft
+	Show the Start screen when TuraWord starts	نمایش صفحهٔ شروع هنگام راه‌اندازی TuraWord
 	Show/Hide ¶	نمایش/پنهان‌کردن ¶
 	Show\nComments	نمایش\nنظرها
 	Showing the first {count} items.	نمایش {count} مورد اول.
@@ -1988,7 +1988,7 @@ template	Letter	Letter
 	Sort by:	مرتب‌سازی بر پایهٔ:
 	Sort order:	ترتیب مرتب‌سازی:
 	Sort Recipients	مرتب‌سازی گیرندگان
-	Source code: github.com/storytold/wordcraft	کد منبع: github.com/storytold/wordcraft
+	Source code: github.com/atulteotia-turacoz/wordcraft	کد منبع: github.com/atulteotia-turacoz/wordcraft
 	Source Manager	مدیر منبع
 	Source type:	نوع منبع:
 	Sources in this document:	منابع در این سند:
@@ -2160,7 +2160,7 @@ numerals	System	سیستم
 	The spelling and grammar check is complete.	بررسی املا و دستور کامل شد.
 	The spelling dictionary for {language} couldn't be read, so it isn't checked. File: {file}. Reason: {reason}	واژه‌نامهٔ املایی {language} خوانده نشد، بنابراین بررسی نمی‌شود. فایل: {file}. دلیل: {reason}
 	the Spike is empty	واژه‌بانک خالی است
-	The system file dialog isn't available, so WordCraft shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	گفت‌وگوی فایل سیستم در دسترس نیست، بنابراین WordCraft گفت‌وگوی خودش را نشان می‌دهد. برای داشتن گفت‌وگوی سیستم، یک درگاه انتخاب فایل (مانند xdg-desktop-portal-gtk) یا zenity نصب کنید.
+	The system file dialog isn't available, so TuraWord shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	گفت‌وگوی فایل سیستم در دسترس نیست، بنابراین TuraWord گفت‌وگوی خودش را نشان می‌دهد. برای داشتن گفت‌وگوی سیستم، یک درگاه انتخاب فایل (مانند xdg-desktop-portal-gtk) یا zenity نصب کنید.
 	The text at the insertion point is marked Do not check spelling or grammar.	متن در محل درج به‌عنوان «املا یا دستور را بررسی نکن» علامت‌گذاری شده است.
 	The time right now	زمان همین حالا
 	Theme Colors	رنگ‌های پوسته
@@ -2180,7 +2180,7 @@ numerals	System	سیستم
 	Thick Frame	قاب ضخیم
 	Thin	نازک
 	This cannot be undone. Your original file stays unchanged.	این قابل واگرد نیست. فایل اصلی شما بدون تغییر می‌ماند.
-	this chart was made in another program: WordCraft shows it but can't edit it	این نمودار در برنامهٔ دیگری ساخته شده است: WordCraft آن را نشان می‌دهد اما نمی‌تواند ویرایشش کند
+	this chart was made in another program: TuraWord shows it but can't edit it	این نمودار در برنامهٔ دیگری ساخته شده است: TuraWord آن را نشان می‌دهد اما نمی‌تواند ویرایشش کند
 	This document	این سند
 	This field has no options.	این فیلد گزینه‌ای ندارد.
 	This folder can't be read: {error}	این پوشه خوانده نمی‌شود: {error}
@@ -2190,7 +2190,7 @@ numerals	System	سیستم
 	This password type isn't supported.	این نوع گذرواژه پشتیبانی نمی‌شود.
 	This point forward	از این نقطه به بعد
 	This section	این بخش
-	this SmartArt was made in another program: WordCraft shows it but can't edit it	این SmartArt در برنامهٔ دیگری ساخته شده است: WordCraft آن را نشان می‌دهد اما نمی‌تواند ویرایشش کند
+	this SmartArt was made in another program: TuraWord shows it but can't edit it	این SmartArt در برنامهٔ دیگری ساخته شده است: TuraWord آن را نشان می‌دهد اما نمی‌تواند ویرایشش کند
 	this text box is already linked: break the link first	این جعبهٔ متن از قبل پیوند شده است: نخست پیوند را بشکنید
 	Three	سه
 	Through	از میان
@@ -2201,7 +2201,7 @@ preview	Title	عنوان
 	Title Bar	نوار عنوان
 	Title from the document properties	عنوان از ویژگی‌های سند
 	Title:	عنوان:
-	To open Word documents with WordCraft by default: select one in Finder, choose File › Get Info, pick WordCraft under Open with, then click Change All.	برای باز کردن پیش‌فرض سندهای Word با WordCraft: یکی را در Finder انتخاب کنید، File › Get Info را بزنید، زیر Open with گزینهٔ WordCraft را انتخاب کنید و سپس Change All را بزنید.
+	To open Word documents with TuraWord by default: select one in Finder, choose File › Get Info, pick TuraWord under Open with, then click Change All.	برای باز کردن پیش‌فرض سندهای Word با TuraWord: یکی را در Finder انتخاب کنید، File › Get Info را بزنید، زیر Open with گزینهٔ TuraWord را انتخاب کنید و سپس Change All را بزنید.
 	To:	به:
 	TOA Heading	سرتیتر جدول مراجع
 	TOC Heading	سرتیتر فهرست مطالب
@@ -2362,8 +2362,8 @@ preview	Title	عنوان
 	Word XML Document (*.xml)	سند XML Word (*.xml)
 	WordArt	WordArt
 	WordArt Styles	سبک‌های WordArt
-	WordCraft	WordCraft
-	WordCraft is now the default app for Word documents.	WordCraft اکنون اپ پیش‌فرض سندهای Word است.
+	TuraWord	TuraWord
+	TuraWord is now the default app for Word documents.	TuraWord اکنون اپ پیش‌فرض سندهای Word است.
 	Words only	فقط واژه‌ها
 	Wrap Text	شکستن متن
 	Wrap Text Sides	طرف‌های شکستن متن
@@ -2393,7 +2393,7 @@ preview	Title	عنوان
 	{language} (no dictionary)	{language} (بدون واژه‌نامه)
 	{language} is now the document's default language.	{language} اکنون زبان پیش‌فرض سند است.
 	{language}: no dictionary found	{language}: واژه‌نامه‌ای یافت نشد
-	{language}: WordCraft doesn't check spelling or grammar in this language yet.	{language}: WordCraft هنوز املا یا دستور را در این زبان بررسی نمی‌کند.
+	{language}: TuraWord doesn't check spelling or grammar in this language yet.	{language}: TuraWord هنوز املا یا دستور را در این زبان بررسی نمی‌کند.
 	{language}: {file}	{language}: {file}
 	{language}: {file} (unreadable: {reason})	{language}: {file} (ناخوانا: {reason})
 	{names} and {n} more	{names} و {n} مورد دیگر
@@ -2430,7 +2430,7 @@ preview	Title	عنوان
 	Grammar built in	دستور زبان داخلی
 	Install spelling ({size})	نصب املا ({size})
 	Its dictionary couldn't be read: {reason}	واژه‌نامهٔ آن خوانده نشد: {reason}
-	Downloading is off. Clicking Add a language… or Install turns it on: WordCraft then downloads language packs and fonts from GitHub.	بارگیری خاموش است. با کلیک روی «افزودن زبان…» یا «نصب» روشن می‌شود: آن‌گاه WordCraft بسته‌های زبان و قلم‌ها را از GitHub بارگیری می‌کند.
+	Downloading is off. Clicking Add a language… or Install turns it on: TuraWord then downloads language packs and fonts from GitHub.	بارگیری خاموش است. با کلیک روی «افزودن زبان…» یا «نصب» روشن می‌شود: آن‌گاه TuraWord بسته‌های زبان و قلم‌ها را از GitHub بارگیری می‌کند.
 	Search:	جستجو:
 	Dutch, Nederlands or nl	هلندی، Nederlands یا nl
 	No languages to show yet.	هنوز زبانی برای نمایش وجود ندارد.

@@ -93,7 +93,7 @@ const fn names(first: Name, rest: Name, sep: &'static str, two: &'static str, la
 const AUTHOR_DATE: Cite = Cite::AuthorDate { year_sep: " ", pages_sep: ", p. " };
 
 /// Every style, in picker order (alphabetical). Formats follow the published style guides'
-/// rules for the source types WordCraft records, written in our own words.
+/// rules for the source types TuraWord records, written in our own words.
 pub static STYLES: [CiteStyle; 12] = [
     CiteStyle {
         name: "APA",

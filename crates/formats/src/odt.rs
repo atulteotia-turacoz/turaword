@@ -15,7 +15,7 @@ fn shared_section(page: &SectionProps) -> craft_wordmodel::SectionProps {
     wordcraft_docx::to_shared_model(&d).map(|s| s.last_section).unwrap_or_default()
 }
 
-/// A shared document opened as a WordCraft one, its pages keeping the text room the header and
+/// A shared document opened as a TuraWord one, its pages keeping the text room the header and
 /// footer bands leave ([`keep_text_room`]).
 fn from_shared(shared: craft_wordmodel::Document) -> Result<Document, String> {
     let mut doc = wordcraft_docx::from_shared_model(shared).map_err(|e| e.to_string())?;

@@ -42,8 +42,7 @@ fn legacy_word_bytes() -> Vec<u8> {
 /// An app over `files`.
 fn app_over(files: &Arc<ScriptedFiles>, document: wordcraft_doc::Document) -> WordApp {
     // PLAN: assumed `WordApp::with_host(Arc<Host>) -> Self` (app.H1, S-L103)
-    let host =
-        craft::host::Host::builder(craft::host::AppInfo { id: "wordcraft-test", name: "WordCraft", version: "0" }).files(files.clone()).build();
+    let host = craft::host::Host::builder(craft::host::AppInfo { id: "wordcraft-test", name: "TuraWord", version: "0" }).files(files.clone()).build();
     WordApp::new(Session::new(document), Services::default()).with_host(Arc::new(host))
 }
 
@@ -619,7 +618,7 @@ fn a_forced_pick_sets_the_fallback_request_field() {
 }
 
 /// An export waiting on a system dialog that never showed up keeps its format when Browse
-/// in WordCraft… takes over, instead of starting over on PDF.
+/// in TuraWord… takes over, instead of starting over on PDF.
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
 fn browse_in_wordcraft_keeps_a_pending_exports_format() {

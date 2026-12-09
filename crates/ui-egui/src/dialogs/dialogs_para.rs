@@ -142,7 +142,7 @@ fn caret_tabs(app: &WordApp) -> Option<(Vec<TabStop>, f32)> {
 pub(crate) fn tabs_dialog(app: &WordApp) -> Option<TabStopsHost> {
     let (stops, default) = caret_tabs(app)?;
     let stops = stops.iter().map(|t| UiStop::new(t.pos, ui_align(t.align), ui_leader(t.leader))).collect();
-    // Only pixel units read the resolution, and WordCraft never shows pixels.
+    // Only pixel units read the resolution, and TuraWord never shows pixels.
     let unit = DocUnit::new(unit_kind(app.session.units()), 96.0);
     Some(Keyed::new("tabs", TabStopsDialog::new(stops, default).unit(unit).held_ok()))
 }

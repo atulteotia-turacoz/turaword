@@ -15,7 +15,7 @@ pub fn use_settings_dir(dir: PathBuf) -> Result<(), String> {
 }
 
 /// The app's settings folder (preferences, logs, token files): macOS
-/// `~/Library/Application Support/WordCraft`, Windows `%APPDATA%\WordCraft`, otherwise
+/// `~/Library/Application Support/TuraWord`, Windows `%APPDATA%\TuraWord`, otherwise
 /// `$XDG_CONFIG_HOME/wordcraft` or `~/.config/wordcraft`.
 /// A folder chosen by the app through [`use_settings_dir`] wins: it is a launch decision, not
 /// an environment variable a child or a wrapper might have inherited. `WORDCRAFT_PROFILE_DIR`
@@ -42,9 +42,9 @@ fn platform_settings_dir() -> Option<PathBuf> {
 
 fn platform_settings_dir_for(mut env: impl FnMut(&str) -> Option<std::ffi::OsString>) -> Option<PathBuf> {
     if cfg!(target_os = "macos") {
-        env("HOME").map(|h| PathBuf::from(h).join("Library/Application Support/WordCraft"))
+        env("HOME").map(|h| PathBuf::from(h).join("Library/Application Support/TuraWord"))
     } else if cfg!(windows) {
-        env("APPDATA").map(|a| PathBuf::from(a).join("WordCraft"))
+        env("APPDATA").map(|a| PathBuf::from(a).join("TuraWord"))
     } else {
         env("XDG_CONFIG_HOME").map(PathBuf::from).or_else(|| env("HOME").map(|h| PathBuf::from(h).join(".config"))).map(|c| c.join("wordcraft"))
     }
@@ -90,7 +90,7 @@ mod tests {
         assert_eq!(parse_instance_id("instance-id=a b\n"), None);
         assert_eq!(parse_instance_id("instance-id=..\n"), None);
         assert_eq!(parse_instance_id("instance-id=\n"), None);
-        assert_eq!(parse_instance_id("app=ai.storyteller.wordcraft\n"), None);
+        assert_eq!(parse_instance_id("app=com.turacoz.turaword\n"), None);
     }
 
     #[test]
@@ -124,7 +124,7 @@ mod tests {
         })
         .expect("settings_dir should return Some when platform env var is set");
         let default_name = default_dir.file_name().and_then(|n| n.to_str()).unwrap_or("");
-        assert!(default_name == "wordcraft" || default_name == "WordCraft", "{}", default_dir.display());
+        assert!(default_name == "wordcraft" || default_name == "TuraWord", "{}", default_dir.display());
         assert_eq!(settings_dir_with(None, |_| None), None);
 
         let override_dir = settings_dir_with(None, |key| (key == "WORDCRAFT_PROFILE_DIR").then(|| "/tmp/profile".into()));

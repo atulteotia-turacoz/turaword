@@ -1,5 +1,5 @@
 //! Add-in commands: the installed add-ins and the store (Insert › Get Add-ins, My Add-ins), and the features other
-//! people's add-ins do for WordCraft: Translate (Review › Language), Online Pictures (Insert › Illustrations) and
+//! people's add-ins do for TuraWord: Translate (Review › Language), Online Pictures (Insert › Illustrations) and
 //! checking with a proofing add-in (Review › Proofing). The work is the add-in's; these commands only pass it text and
 //! put its answer in. See [`crate::addins`] and `docs/addins.md`.
 
@@ -245,7 +245,7 @@ fn translate(s: &mut Session, v: &Value) -> CmdResult {
     Ok(json!({"text": translated, "to": to, "from": detected.or(from), "addin": addin, "inserted": inserted}))
 }
 
-/// A search result as WordCraft keeps it: the fields it knows, each bounded.
+/// A search result as TuraWord keeps it: the fields it knows, each bounded.
 fn result_json(r: &Value) -> Option<Value> {
     let s = |k: &str, max: usize| r.get(k).and_then(Value::as_str).filter(|x| x.len() <= max).map(str::to_string);
     let url = s("url", 4096).filter(|u| u.starts_with("https://") || u.starts_with("http://"));
@@ -266,7 +266,7 @@ fn result_json(r: &Value) -> Option<Value> {
     }))
 }
 
-/// Searches the pictures add-in: the results it gave that WordCraft can use.
+/// Searches the pictures add-in: the results it gave that TuraWord can use.
 pub fn picture_search(h: &dyn AddinHost, addin: &AddinInfo, query: &str, max: usize) -> Result<Vec<Value>, String> {
     let answer = h.call(&addin.id, "search", &json!({"query": query, "max": max})).map_err(|e| format!("{}: {e}", addin.name))?;
     let results = answer.get("results").and_then(Value::as_array).ok_or_else(|| format!("{} gave no results list", addin.name))?;

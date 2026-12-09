@@ -56,7 +56,7 @@ pub struct Para {
 /// The first client's document.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Seed {
-    /// The document without its body, as WordCraft's native JSON.
+    /// The document without its body, as TuraWord's native JSON.
     pub doc: Value,
     pub paras: Vec<Para>,
 }

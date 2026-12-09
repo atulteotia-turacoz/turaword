@@ -1,4 +1,4 @@
-# Dansk (da) interface catalog for WordCraft.
+# Dansk (da) interface catalog for TuraWord.
 # Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
 #   context  usually empty. `@plural`, `@id` and `@msg` mean something to the apps; any other
 #            word is a label that tells apart two meanings of the same English.
@@ -58,7 +58,7 @@
 	a, b, c, …	a, b, c, …
 	AaBbCcDd	AaBbCcDd
 	AaBbYyZz	AaBbYyZz
-	About WordCraft	Om WordCraft
+	About TuraWord	Om TuraWord
 	Above Chart	Over diagram
 	Above the item	Over elementet
 	Absolute value cases	Tilfælde for absolut værdi
@@ -118,7 +118,7 @@
 	Advanced Find…	Avanceret søgning…
 	After:	Efter:
 	Agents	Agenter
-	Agents connected to WordCraft can show you messages through the Assistant. Muted, they're told you'd rather not.	Agenter, der er forbundet til WordCraft, kan vise dig beskeder gennem Assistenten. Når de er slået fra, får de at vide, at du helst vil være fri.
+	Agents connected to TuraWord can show you messages through the Assistant. Muted, they're told you'd rather not.	Agenter, der er forbundet til TuraWord, kan vise dig beskeder gennem Assistenten. Når de er slået fra, får de at vide, at du helst vil være fri.
 	Ah, Latin. The language of deadlines.	Ah, latin. Deadlinernes modersmål.
 	Ah, the editing phase. My favourite. Very decisive.	Ah, redigeringsfasen. Min favorit. Meget beslutsomt.
 	Align	Justering
@@ -228,7 +228,7 @@
 	Automatically Update Document Styles	Opdatér dokumentstile automatisk
 	Automatically update document styles	Opdatér dokumentstile automatisk
 	AutoSave	AutoSave
-	AutoSave documents you have saved in WordCraft	Gem automatisk dokumenter, du har gemt i WordCraft
+	AutoSave documents you have saved in TuraWord	Gem automatisk dokumenter, du har gemt i TuraWord
 	AutoSave failed: {error}. Save the document to turn AutoSave back on.	AutoSave mislykkedes: {error}. Gem dokumentet for at slå AutoSave til igen.
 	AutoSave isn't available in the browser: it can't write to your files. Save downloads a copy.	AutoSave er ikke tilgængelig i browseren: den kan ikke skrive til dine filer. Gem henter en kopi ned.
 	AutoSave only keeps .docx, .odt and .rtf files; {name} can't keep all formatting. Save as .docx to turn on AutoSave.	AutoSave gemmer kun .docx-, .odt- og .rtf-filer; {name} kan ikke gemme al formatering. Gem som .docx for at aktivere AutoSave.
@@ -303,7 +303,7 @@
 	Break Link	Ophæv forbindelse
 	Breaks	Skift
 	Breve	Breve
-	Browse in WordCraft…	Gennemse i WordCraft…
+	Browse in TuraWord…	Gennemse i TuraWord…
 	Browse…	Gennemse…
 	Building Block Gallery Content Control	Indholdskontrol til byggeblokgalleri
 	Built-In	Indbygget
@@ -534,7 +534,7 @@
 	Cosine Function	Cosinusfunktion
 	Cotangent Function	Cotangensfunktion
 	Couldn't download {name}: {error}	Kunne ikke hente {name}: {error}
-	Couldn't make WordCraft the default: {error}	Kunne ikke gøre WordCraft til standardprogram: {error}
+	Couldn't make TuraWord the default: {error}	Kunne ikke gøre TuraWord til standardprogram: {error}
 	Couldn't open {path}: {error}	Kunne ikke åbne {path}: {error}
 	Count by:	Tæl efter:
 	Count words in text boxes and notes	Tæl ord i tekstfelter og noter
@@ -1024,7 +1024,7 @@
 	Immersive	Fordybelse
 	Immersive Reader	Fordybelseslæser
 	Immersive\nReader	Fordybelses\nlæser
-	In Default apps, choose WordCraft for the document types you want it to open.	I Standardapps vælger du WordCraft for de dokumenttyper, du vil have den til at åbne.
+	In Default apps, choose TuraWord for the document types you want it to open.	I Standardapps vælger du TuraWord for de dokumenttyper, du vil have den til at åbne.
 	In equations, typing a name after a backslash replaces it with its symbol.	I formler erstattes et navn, der skrives efter en omvendt skråstreg, med dets symbol.
 	In Front of Text	Foran tekst
 	In Line with Text	På linje med tekst
@@ -1148,7 +1148,7 @@
 	Keep lines together	Hold linjer sammen
 	Keep me around	Bliv bare
 	Keep Text Only	Behold kun tekst
-	Keep the password somewhere safe: without it nobody, WordCraft included, can open the document. Leave both boxes empty to remove the password.	Opbevar adgangskoden et sikkert sted: uden den kan ingen, heller ikke WordCraft, åbne dokumentet. Lad begge felter være tomme for at fjerne adgangskoden.
+	Keep the password somewhere safe: without it nobody, TuraWord included, can open the document. Leave both boxes empty to remove the password.	Opbevar adgangskoden et sikkert sted: uden den kan ingen, heller ikke TuraWord, åbne dokumentet. Lad begge felter være tomme for at fjerne adgangskoden.
 	Keep with Next	Hold sammen med næste
 	Keep with next	Hold sammen med næste
 	Keeps the fonts and formatting of the copied text.	Bevarer skrifttyper og formatering af den kopierede tekst.
@@ -1275,7 +1275,7 @@
 	Mail Merge	Serielbrev
 	Mailings	Post
 	Main entry:	Hovedelement:
-	Make WordCraft the default for Word documents…	Gør WordCraft til standardprogram for Word-dokumenter…
+	Make TuraWord the default for Word documents…	Gør TuraWord til standardprogram for Word-dokumenter…
 	Makes the ribbon, menus and dialogs larger or smaller. Auto follows your system's display scaling; 100% is one screen pixel per point. Document zoom is separate.	Gør båndet, menuerne og dialogboksene større eller mindre. Auto følger systemets skærmskalering; 100% er én skærmpixel pr. punkt. Dokumentzoom er separat.
 	Manage Sources	Administrer kilder
 	Manage Styles	Administrer stile
@@ -1321,7 +1321,7 @@
 	Mirror indents	Spejl indrykninger
 	Mirror margins	Spejlede margener
 	Mirrored	Spejlet
-	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team og WordCraft-bidragsyderne.
+	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the TuraWord contributors.	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team og TuraWord-bidragsyderne.
 	Moderate	Moderat
 	Modify Style	Rediger stil
 	Modify Table Style	Redigér tabelstil
@@ -1372,8 +1372,8 @@
 	New documents will use this page setup.	Nye dokumenter bruger denne sideopsætning.
 	New documents will use this paragraph formatting.	Nye dokumenter bruger denne afsnitsformatering.
 	New documents will use this style.	Nye dokumenter bruger denne stil.
-	New documents will use WordCraft's built-in formatting.	Nye dokumenter bruger WordCrafts indbyggede formatering.
-	New documents will use WordCraft's built-in formatting. Your saved defaults can't be recovered. Reset?	Nye dokumenter bruger WordCrafts indbyggede formatering. Dine gemte standarder kan ikke gendannes. Vil du nulstille?
+	New documents will use TuraWord's built-in formatting.	Nye dokumenter bruger TuraWords indbyggede formatering.
+	New documents will use TuraWord's built-in formatting. Your saved defaults can't be recovered. Reset?	Nye dokumenter bruger TuraWords indbyggede formatering. Dine gemte standarder kan ikke gendannes. Vil du nulstille?
 	New Drawing Canvas	Nyt lærred
 	New Entry	Ny post
 	New from Template	Ny fra skabelon
@@ -1415,7 +1415,7 @@
 	No limit	Ingen grænse
 	No Markup	Ingen markeringer
 	No model credits were built into this copy.	Denne kopi indeholder ingen oplysninger om modeller.
-	No other WordCraft windows are open.	Der er ingen andre WordCraft-vinduer åbne.
+	No other TuraWord windows are open.	Der er ingen andre TuraWord-vinduer åbne.
 	No Outline	Ingen kontur
 	No Paragraph Space	Ingen afstand mellem afsnit
 	No printers found. Configure a system printer or export a PDF.	Der blev ikke fundet nogen printere. Konfigurér en systemprinter, eller eksportér en PDF.
@@ -1424,7 +1424,7 @@
 	No Soft Edges	Ingen bløde kanter
 	No sources yet.	Ingen kilder endnu.
 	No Spacing	Uden afstand
-	No spelling dictionary for {language} is installed, so it isn't checked. WordCraft looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	Der er ikke installeret nogen staveordbog til {language}, så den bliver ikke kontrolleret. WordCraft leder efter Hunspell-ordbogen {name} i mappen WORDCRAFT_DICTIONARIES og på de sædvanlige systemplaceringer.
+	No spelling dictionary for {language} is installed, so it isn't checked. TuraWord looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	Der er ikke installeret nogen staveordbog til {language}, så den bliver ikke kontrolleret. TuraWord leder efter Hunspell-ordbogen {name} i mappen WORDCRAFT_DICTIONARIES og på de sædvanlige systemplaceringer.
 	No templates match your search.	Ingen skabeloner matcher din søgning.
 	No Transform	Ingen transformation
 	No words yet. Add to Dictionary on a misspelled word puts it here.	Ingen ord endnu. Tilføj til ordbog på et ord med fejl, så lægges det her ind.
@@ -1494,7 +1494,7 @@
 	Offset: Top Right	Forskydning: Top til højre
 	On	Til
 	On: the caret glides to its new place when you type or use the arrow keys, and its blink fades. Off: it jumps and blinks on and off.	Til: markøren glider hen til sin nye placering, når du skriver eller bruger piletasterne, og dens blink toner ud. Fra: den hopper og blinker tydeligt.
-	On: WordCraft opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	Til: WordCraft åbner på Filer › Start med et tomt dokument, skabeloner og dine seneste dokumenter. Fra: Der åbnes et tomt dokument.
+	On: TuraWord opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	Til: TuraWord åbner på Filer › Start med et tomt dokument, skabeloner og dine seneste dokumenter. Fra: Der åbnes et tomt dokument.
 	One	En
 	One half	En halv
 	One label per recipient	Én etiket pr. modtager
@@ -1510,11 +1510,11 @@
 	Only the allowed styles can be applied.	Der kan kun anvendes tilladte stile.
 	Only web (http, https) and email (mailto) links can be followed	Kun weblinks (http, https) og e-mail-links (mailto) kan følges
 	Open a document first	Åbn først et dokument
-	Open a file with WordCraft's own browser when the system file dialog doesn't appear.	Åbn en fil i WordCrafts egen filbrowser, når systemets filedialog ikke vises.
+	Open a file with TuraWord's own browser when the system file dialog doesn't appear.	Åbn en fil i TuraWords egen filbrowser, når systemets filedialog ikke vises.
 	OpenDocument Text (*.odt)	OpenDocument-tekst (*.odt)
 	Opening print dialog…	Åbner udskrivningsdialog…
-	Opens .docx, .doc, .rtf and .odt files and Word templates with WordCraft from now on.	Åbner .docx-, .doc-, .rtf- og .odt-filer samt Word-skabeloner med WordCraft fra nu af.
-	Opens Settings › Default apps, where you choose WordCraft for .docx and the other document types.	Åbner Indstillinger › Standardapps, hvor du vælger WordCraft til .docx og de andre dokumenttyper.
+	Opens .docx, .doc, .rtf and .odt files and Word templates with TuraWord from now on.	Åbner .docx-, .doc-, .rtf- og .odt-filer samt Word-skabeloner med TuraWord fra nu af.
+	Opens Settings › Default apps, where you choose TuraWord for .docx and the other document types.	Åbner Indstillinger › Standardapps, hvor du vælger TuraWord til .docx og de andre dokumenttyper.
 	Operator	Operator
 	Operator Structures	Operatorstrukturer
 	Operators	Operatorer
@@ -1781,7 +1781,7 @@
 	Report	Rapport
 	Research	Forskning
 	Researcher	Forsker
-	Researcher needs an online service; WordCraft keeps your documents offline.	Researcher kræver en onlinetjeneste; WordCraft holder dine dokumenter offline.
+	Researcher needs an online service; TuraWord keeps your documents offline.	Researcher kræver en onlinetjeneste; TuraWord holder dine dokumenter offline.
 	Reset All…	Nulstil alle…
 	Reset Character Formatting	Nulstil tegnformatering
 	Reset Crop	Nulstil beskæring
@@ -1994,7 +1994,7 @@
 	Show the equation in the line of text	Vis formlen i tekstlinjen
 	Show the equation on a line of its own	Vis formlen på en linje for sig
 	Show the mini toolbar when text is selected	Vis miniværktøjslinjen, når tekst markeres
-	Show the Start screen when WordCraft starts	Vis startskærmen, når WordCraft starter
+	Show the Start screen when TuraWord starts	Vis startskærmen, når TuraWord starter
 	Show the tips you asked not to see again.	Viser de tip igen, som du har bedt om ikke at se.
 	Show/Hide ¶	Vis/skjul ¶
 	Show/Hide ¶ ({key}) shows the spaces, tabs and breaks hiding in your text.	Vis/skjul ¶ ({key}) viser de mellemrum, tabulatorer og skift, der gemmer sig i din tekst.
@@ -2058,7 +2058,7 @@
 	Sort by:	Sortér efter:
 	Sort order:	Sorteringsrækkefølge:
 	Sort Recipients	Sortér modtagere
-	Source code: github.com/storytold/wordcraft	Kildekode: github.com/storytold/wordcraft
+	Source code: github.com/atulteotia-turacoz/wordcraft	Kildekode: github.com/atulteotia-turacoz/wordcraft
 	Source Manager	Kildehåndtering
 	Source type:	Kildetype:
 	Sources in this document:	Kilder i dette dokument:
@@ -2235,7 +2235,7 @@
 	The document you are editing keeps the names and dates; only the saved file leaves them out.	Det dokument, du redigerer, bevarer navnene og datoerne; det er kun den gemte fil, der udelader dem.
 	The margins don't fit on a page this size; make the margins smaller first.	Margenerne passer ikke på en side i denne størrelse; gør margenerne mindre først.
 	The new style takes the formatting of the current paragraph.	Den nye stil bruger formateringen af det aktuelle afsnit.
-	The Normal template couldn't be read, so this document uses WordCraft's built-in formatting.	Skabelonen Normal kunne ikke læses, så dette dokument bruger WordCrafts indbyggede formatering.
+	The Normal template couldn't be read, so this document uses TuraWord's built-in formatting.	Skabelonen Normal kunne ikke læses, så dette dokument bruger TuraWords indbyggede formatering.
 	the paragraph is empty	afsnittet er tomt
 	the paragraph starts with a space	afsnittet starter med et mellemrum
 	The password is optional; without it anyone can stop the protection.	Adgangskoden er valgfri; uden den kan alle slå beskyttelsen fra.
@@ -2245,7 +2245,7 @@
 	The recipient-list field that fills each part of an address block and greeting line.	Modtagerlistefeltet, der udfylder hver del af en adresseblok og en hilseslinje.
 	The spelling and grammar check is complete.	Kontrollen af stavning og grammatik er fuldført.
 	the Spike is empty	klippekartoteket er tomt
-	The system file dialog isn't available, so WordCraft shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	Systemets fildialog er ikke tilgængelig, så WordCraft viser sin egen. Få systemets dialog ved at installere en filvælgerportal (f.eks. xdg-desktop-portal-gtk) eller zenity.
+	The system file dialog isn't available, so TuraWord shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	Systemets fildialog er ikke tilgængelig, så TuraWord viser sin egen. Få systemets dialog ved at installere en filvælgerportal (f.eks. xdg-desktop-portal-gtk) eller zenity.
 	The text at the insertion point is marked Do not check spelling or grammar.	Teksten ved indsætningspunktet er markeret: Kontrollér ikke stavning eller grammatik.
 	The time right now	Det aktuelle klokkeslæt
 	Theme Colors	Temafarver
@@ -2263,7 +2263,7 @@
 	These settings will be used for new documents.	Disse indstillinger bruges til nye dokumenter.
 	Thick	Tyk
 	Thickness	Tykkelse
-	this chart was made in another program: WordCraft shows it but can't edit it	dette diagram er lavet i et andet program: WordCraft viser det, men kan ikke redigere det
+	this chart was made in another program: TuraWord shows it but can't edit it	dette diagram er lavet i et andet program: TuraWord viser det, men kan ikke redigere det
 	This document	Dette dokument
 	This document only?	Kun dette dokument?
 	This field has no options.	Dette felt har ingen indstillinger.
@@ -2276,7 +2276,7 @@
 	This section	Denne sektion
 	this session has no Normal template (headless or without preferences)	denne session har ingen Normal-skabelon (uden brugerflade eller uden indstillinger)
 	this session has no Normal template (headless or without preferences): use "scope": "document"	denne session har ingen Normal-skabelon (uden brugerflade eller uden indstillinger): brug "scope": "document"
-	this SmartArt was made in another program: WordCraft shows it but can't edit it	denne SmartArt er lavet i et andet program: WordCraft viser den, men kan ikke redigere den
+	this SmartArt was made in another program: TuraWord shows it but can't edit it	denne SmartArt er lavet i et andet program: TuraWord viser den, men kan ikke redigere den
 	this text box is already linked: break the link first	dette tekstfelt er allerede sammenkædet: fjern først sammenkædningen
 	Three	Tre
 	Through	Igennem
@@ -2289,7 +2289,7 @@ preview	Title	Titel
 	Title Bar	Titellinje
 	Title from the document properties	Titel fra dokumentegenskaberne
 	Title:	Titel:
-	To open Word documents with WordCraft by default: select one in Finder, choose File › Get Info, pick WordCraft under Open with, then click Change All.	For at åbne Word-dokumenter med WordCraft som standard: vælg et i Finder, vælg Filer › Hent oplysninger, vælg WordCraft under Åbn med, og klik derefter på Skift alle.
+	To open Word documents with TuraWord by default: select one in Finder, choose File › Get Info, pick TuraWord under Open with, then click Change All.	For at åbne Word-dokumenter med TuraWord som standard: vælg et i Finder, vælg Filer › Hent oplysninger, vælg TuraWord under Åbn med, og klik derefter på Skift alle.
 	To:	Til:
 	TOA Heading	TOA-overskrift
 	TOC Heading	Overskrift for indholdsfortegnelse
@@ -2472,8 +2472,8 @@ preview	Title	Titel
 	Word XML Document (*.xml)	Word XML-dokument (*.xml)
 	WordArt	WordArt
 	WordArt Styles	WordArt-stile
-	WordCraft	WordCraft
-	WordCraft is now the default app for Word documents.	WordCraft er nu standardprogram for Word-dokumenter.
+	TuraWord	TuraWord
+	TuraWord is now the default app for Word documents.	TuraWord er nu standardprogram for Word-dokumenter.
 	Words	Ord
 	Words only	Kun ord
 	Wrap Text	Ombryd tekst
@@ -2513,7 +2513,7 @@ preview	Title	Titel
 	{language} (no dictionary)	{language} (ingen ordbog)
 	{language} is now the document's default language.	{language} er nu dokumentets standardsprog.
 	{language}: no dictionary found	{language}: ingen ordbog fundet
-	{language}: WordCraft doesn't check spelling or grammar in this language yet.	{language}: WordCraft kontrollerer endnu ikke stavning eller grammatik på dette sprog.
+	{language}: TuraWord doesn't check spelling or grammar in this language yet.	{language}: TuraWord kontrollerer endnu ikke stavning eller grammatik på dette sprog.
 	{language}: {file}	{language}: {file}
 	{name}   {height} × {width} in	{name}   {height} × {width} tommer
 	{name}   {height} × {width} mm	{name}   {height} × {width} mm
@@ -2548,7 +2548,7 @@ preview	Title	Titel
 	Grammar built in	Grammatik er indbygget
 	Install spelling ({size})	Installer stavning ({size})
 	Its dictionary couldn't be read: {reason}	Dens ordbog kunne ikke læses: {reason}
-	Downloading is off. Clicking Add a language… or Install turns it on: WordCraft then downloads language packs and fonts from GitHub.	Download er slået fra. Et klik på „Tilføj et sprog…“ eller „Installer“ slår det til: WordCraft henter så sprogpakker og skrifttyper fra GitHub.
+	Downloading is off. Clicking Add a language… or Install turns it on: TuraWord then downloads language packs and fonts from GitHub.	Download er slået fra. Et klik på „Tilføj et sprog…“ eller „Installer“ slår det til: TuraWord henter så sprogpakker og skrifttyper fra GitHub.
 	Search:	Søg:
 	Dutch, Nederlands or nl	Hollandsk, Nederlands eller nl
 	No languages to show yet.	Ingen sprog at vise endnu.
@@ -2661,7 +2661,7 @@ preview	Title	Titel
 	Decorative Text	Dekorativ tekst
 	Decorative Text Styles	Typografier for dekorativ tekst
 	select a diagram first	vælg først et diagram
-	this diagram was made in another program: WordCraft shows it but can't edit it	dette diagram blev oprettet i et andet program: WordCraft viser det, men kan ikke redigere det
+	this diagram was made in another program: TuraWord shows it but can't edit it	dette diagram blev oprettet i et andet program: TuraWord viser det, men kan ikke redigere det
 	this diagram can't be edited	dette diagram kan ikke redigeres
 @msg	a diagram holds at most {MAX_ITEMS} items	et diagram kan højst indeholde {MAX_ITEMS} elementer
 @msg	unknown decorative text style `{id}`	ukendt typografi for dekorativ tekst `{id}`

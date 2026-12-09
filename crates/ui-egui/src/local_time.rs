@@ -1,5 +1,5 @@
 //! Comment times in the user's own time zone. A document keeps a comment's time as written, and
-//! its UTC time beside it when it knows it (`w16cex:dateUtc`, which WordCraft writes for the
+//! its UTC time beside it when it knows it (`w16cex:dateUtc`, which TuraWord writes for the
 //! comments it stamps). The Comments pane and the balloons show it in local time, as Word does.
 
 /// Minutes to add to UTC for local time at Unix time `secs` (east of Greenwich is positive).
@@ -30,7 +30,7 @@ pub(crate) fn comment_time(c: &wordcraft_doc::Comment) -> String {
 }
 
 /// A tracked change's time for its hover tip, read as [`comment_time`] reads a comment: the UTC
-/// time (`date_utc`, Word's `w16du:dateUtc`, which WordCraft keeps for the changes it makes) wins
+/// time (`date_utc`, Word's `w16du:dateUtc`, which TuraWord keeps for the changes it makes) wins
 /// and shows in local time. Without it (`w:date` only), Word writes local time there with a `Z`
 /// it doesn't mean and shows it as written, so it shows as written here too; a time with an
 /// offset (`±HH:MM`) is converted. Empty when it isn't a date.
@@ -166,7 +166,7 @@ mod tests {
         assert_eq!(days_from_civil(2026, 10, 12), 20_738);
     }
 
-    /// WordCraft's own comments carry their UTC time: shown in the user's zone, across a date
+    /// TuraWord's own comments carry their UTC time: shown in the user's zone, across a date
     /// line too.
     #[test]
     fn utc_times_show_in_local_time() {
@@ -198,7 +198,7 @@ mod tests {
         assert_eq!(stamp("2026-10-12Z", Some("2026-10-12"), |_| -4 * 60), "2026-10-12");
     }
 
-    /// A change WordCraft makes keeps its UTC time, so its tip shows the user's local time, here
+    /// A change TuraWord makes keeps its UTC time, so its tip shows the user's local time, here
     /// two hours east of UTC; a change from a file with only a `Z` date still shows as written
     /// (#7887).
     #[test]

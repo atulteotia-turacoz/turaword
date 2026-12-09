@@ -1,7 +1,7 @@
 //! Paste Special: paste the clipboard in a chosen format (formatted, RTF, HTML, picture,
 //! unformatted), and the formatted content Paste and Merge Formatting take from other programs.
 //!
-//! The clipboard can hold several representations of the same content. WordCraft's own copy keeps
+//! The clipboard can hold several representations of the same content. TuraWord's own copy keeps
 //! a rich fragment; the system clipboard gives text, and callers (agents, the CLI, a front end
 //! with a richer clipboard) may pass `html`, `rtf` or a `picture` too. Text that is itself RTF or
 //! HTML source can also be pasted as that format. Paste keeps the source formatting of another
@@ -41,7 +41,7 @@ pub fn specs() -> Vec<CommandSpec> {
     ]
 }
 
-/// Clipboard text from the params (system clipboard), else WordCraft's own copy.
+/// Clipboard text from the params (system clipboard), else TuraWord's own copy.
 fn clip_text(s: &Session, v: &Value) -> Option<String> {
     match p::str(v, "text") {
         Some(t) => Some(t.replace("\r\n", "\n")),
@@ -78,7 +78,7 @@ fn extract_body(html: &str) -> Option<&str> {
     if tag_end <= end { html.get(tag_end..end) } else { None }
 }
 
-/// Whether the supplied HTML string matches WordCraft's session clipboard HTML,
+/// Whether the supplied HTML string matches TuraWord's session clipboard HTML,
 /// accounting for macOS arboard wrapping.
 fn html_matches_clipboard(h: &str, clip: &str) -> bool {
     if h == clip {
@@ -90,7 +90,7 @@ fn html_matches_clipboard(h: &str, clip: &str) -> bool {
     extract_body(h).is_some_and(|body| body == clip || body.trim() == clip.trim())
 }
 
-/// Whether the clipboard payload matches WordCraft's session clipboard copy, so the session's
+/// Whether the clipboard payload matches TuraWord's session clipboard copy, so the session's
 /// formatted fragment can be used.
 pub(crate) fn matches_session_clipboard(s: &Session, v: &Value) -> bool {
     let text = p::str(v, "text").map(|t| t.replace("\r\n", "\n"));
@@ -307,13 +307,13 @@ pub fn rich_fragment(s: &mut Session, v: &Value) -> Option<Fragment> {
 
 /// What a Paste brings in.
 pub enum Pasted {
-    /// WordCraft's own copy, or another program's HTML or RTF: it keeps the formatting it carries.
+    /// TuraWord's own copy, or another program's HTML or RTF: it keeps the formatting it carries.
     Fragment(Fragment),
     /// The system clipboard's text, lines separated by `\n`.
     Text(String),
 }
 
-/// What Paste inserts: WordCraft's own copy while the system clipboard still holds it, else
+/// What Paste inserts: TuraWord's own copy while the system clipboard still holds it, else
 /// another program's formatted copy (HTML, RTF), else the system clipboard's text. A front end
 /// that knows another program owns the clipboard passes `privateClipboard: false`, which keeps
 /// the fragment out even when the text matches.

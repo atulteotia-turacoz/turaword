@@ -1,6 +1,6 @@
 //! Insert › Media › Online Video (`insert.video`): a picture that stands for a web video and links to it.
 //!
-//! WordCraft has no web view, so the video is never played inside the document: the picture is a poster WordCraft
+//! TuraWord has no web view, so the video is never played inside the document: the picture is a poster TuraWord
 //! draws (a dark 16:9 frame, a play button and the video's title or the site's name), linked to the video's address,
 //! and Ctrl/⌘+click opens it in the system browser. In a .docx the address is the picture's hyperlink
 //! (`wp:docPr/a:hlinkClick`), the title its `wp:docPr/@title`, and the embed code with its size Word's web-video
@@ -27,7 +27,7 @@ const BUTTON: Rgb = Rgb(0xF2, 0xF2, 0xF2);
 
 /// What the command says about playing, in its result.
 pub const PLAYS_IN_BROWSER: &str =
-    "WordCraft can't play video inside the document: Ctrl+click (⌘+click on a Mac) the picture to watch it in your browser";
+    "TuraWord can't play video inside the document: Ctrl+click (⌘+click on a Mac) the picture to watch it in your browser";
 
 pub(super) fn video(s: &mut Session, v: &Value) -> CmdResult {
     let embed = p::str(v, "embed").map(str::trim).filter(|e| !e.is_empty());
@@ -83,7 +83,7 @@ pub(super) fn video(s: &mut Session, v: &Value) -> CmdResult {
         "title": title,
         "plays": "browser",
         "note": PLAYS_IN_BROWSER,
-        "missing": "WordCraft doesn't play the video inside the document; Word, which reads the saved embed code, does",
+        "missing": "TuraWord doesn't play the video inside the document; Word, which reads the saved embed code, does",
     }))
 }
 
@@ -152,7 +152,7 @@ pub fn embed_source(embed: &str) -> Option<String> {
     None
 }
 
-/// The poster: a dark 16:9 frame with a play button and `title` (drawn by WordCraft's own layout and renderer, so
+/// The poster: a dark 16:9 frame with a play button and `title` (drawn by TuraWord's own layout and renderer, so
 /// any script shows), as PNG bytes.
 fn poster(title: &str) -> Option<Vec<u8>> {
     // The title in a line or two under the button; a longer one is cut with an ellipsis.

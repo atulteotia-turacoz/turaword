@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Render the Nightly Linux tar exactly as package.sh does, without building or opening WordCraft,
+# Render the Nightly Linux tar exactly as package.sh does, without building or opening TuraWord,
 # and run the launcher it installs. Guards the tar step's paths and the launcher's argument rules.
 set -euo pipefail
 

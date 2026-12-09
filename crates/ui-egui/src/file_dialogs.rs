@@ -520,7 +520,7 @@ impl WordApp {
     }
 
     /// The request that asks where to save a copy in export format `ext`: the format's name and type,
-    /// so the chooser's type menu shows it. Also what Browse in WordCraft… asks again for a pending export.
+    /// so the chooser's type menu shows it. Also what Browse in TuraWord… asks again for a pending export.
     pub(crate) fn export_request(&self, ext: &str) -> PickRequest {
         let file_ext = crate::print_page::export_file_ext(ext).to_string();
         let name = format!("{}.{}", self.title_stem(), file_ext);
@@ -594,7 +594,7 @@ mod picture_dispatch_tests {
     #[test]
     fn a_picked_model_is_drawn_into_the_document() {
         let files = Arc::new(ScriptedFiles::held());
-        let host = Host::builder(AppInfo { id: "wordcraft-test", name: "WordCraft", version: "0" }).files(files.clone()).build();
+        let host = Host::builder(AppInfo { id: "wordcraft-test", name: "TuraWord", version: "0" }).files(files.clone()).build();
         let mut app =
             WordApp::new(wordcraft_engine::Session::new(wordcraft_doc::Document::new()), crate::Services::default()).with_host(Arc::new(host));
         app.run("insert.model3d", json!({})).unwrap();
@@ -616,7 +616,7 @@ mod picture_dispatch_tests {
             // Routing depends on the supplied name; the insertion decoder probes these PNG bytes.
             let bytes = crate::paste_picture::png_from_rgba(4, 4, vec![200; 4 * 4 * 4]).unwrap();
             let files = Arc::new(ScriptedFiles::held());
-            let host = Host::builder(AppInfo { id: "wordcraft-test", name: "WordCraft", version: "0" }).files(files.clone()).build();
+            let host = Host::builder(AppInfo { id: "wordcraft-test", name: "TuraWord", version: "0" }).files(files.clone()).build();
             let session = wordcraft_engine::Session::new(wordcraft_doc::Document::new());
             let mut app = WordApp::new(session, crate::Services::default()).with_host(Arc::new(host));
             let document = app.session.document_id();

@@ -149,7 +149,7 @@ fn settle_watermark(app: &mut WordApp, _: &Context, id: DialogId) -> Settle {
 }
 
 /// Insert › Signature Line: the name and title printed under the line. `insert.signatureLine` takes nothing more, so
-/// the dialog asks for nothing more: WordCraft does not sign documents.
+/// the dialog asks for nothing more: TuraWord does not sign documents.
 fn open_signature_line(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>) -> DialogId {
     let fields = DialogFields::from_pairs([("signer", ""), ("title", "")]);
     let dialog = HostedParamDialog::new(ctx, "signatureLine", fields, |fields| {
@@ -173,7 +173,7 @@ fn settle_signature_line(app: &mut WordApp, _: &Context, id: DialogId) -> Settle
     })
 }
 
-/// Insert › Media › Online Video: the video's address or its embed code, and a title for the picture. WordCraft has
+/// Insert › Media › Online Video: the video's address or its embed code, and a title for the picture. TuraWord has
 /// no web view, so the note says where the video plays: in the browser, from the picture's link.
 fn open_insert_video(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>) -> DialogId {
     let fields = DialogFields::from_pairs([("source", ""), ("title", "")]);
@@ -189,7 +189,7 @@ fn open_insert_video(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>)
             .ok_label(Label::from(tl!("Insert")))
             .ok_enabled(ready)
             .footer_note(Label::from(tl!(
-                "WordCraft can't play video inside the document. It inserts a picture linked to the video: Ctrl+click it (⌘+click on a Mac) to watch in your browser."
+                "TuraWord can't play video inside the document. It inserts a picture linked to the video: Ctrl+click it (⌘+click on a Mac) to watch in your browser."
             )))
             .values(Bind::bound(fields))
             .alt_resets(false)
@@ -221,7 +221,7 @@ fn quick_part_name(selected: &str) -> String {
 }
 
 /// Insert › Quick Parts › Save Selection as a Quick Part: a name, the gallery (Quick Parts or AutoText) and where it is
-/// kept, the document's file or this session only (gone when WordCraft closes; no template keeps it). Nothing opens
+/// kept, the document's file or this session only (gone when TuraWord closes; no template keeps it). Nothing opens
 /// without a selection, since there is nothing to save.
 fn open_save_quick_part(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>) -> Option<DialogId> {
     if app.session.sel.is_collapsed() {
@@ -237,7 +237,7 @@ fn open_save_quick_part(app: &mut WordApp, ctx: &Context, parent: Option<DialogI
         ];
         let places = vec![
             ("document".to_string(), Label::from(tl!("This document (kept in its file)").to_string())),
-            ("session".to_string(), Label::from(tl!("This session only (gone when WordCraft closes)").to_string())),
+            ("session".to_string(), Label::from(tl!("This session only (gone when TuraWord closes)").to_string())),
         ];
         let params = vec![
             Param::new("name", tl!("Name").to_string(), ParamKind::text("")).max_chars(200).field_chars(38),

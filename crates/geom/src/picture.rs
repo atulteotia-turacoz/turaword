@@ -17,7 +17,7 @@ use image::{DynamicImage, ImageBuffer, ImageFormat};
 /// Why a picture isn't decoded.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Refusal {
-    /// Not a raster picture WordCraft decodes (a metafile, SVG or other bytes).
+    /// Not a raster picture TuraWord decodes (a metafile, SVG or other bytes).
     NotAPicture,
     /// A kind of picture that is never decoded, because its decoder can't be held to a budget.
     Unsupported(&'static str),
@@ -1196,7 +1196,7 @@ mod tests {
         Some((width, height, channels * if depth == 16 { 2 } else { 1 }, alpha))
     }
 
-    /// WordCraft's WebP alpha rule before the cutover: the `VP8X` flag, nothing else.
+    /// TuraWord's WebP alpha rule before the cutover: the `VP8X` flag, nothing else.
     fn oracle_webp_alpha(bytes: &[u8]) -> bool {
         bytes.get(12..16) == Some(b"VP8X") && bytes.get(20).is_some_and(|b| b & 0x10 != 0)
     }

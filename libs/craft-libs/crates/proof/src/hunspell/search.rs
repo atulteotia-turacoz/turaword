@@ -80,7 +80,7 @@ fn search_tiers(lo_exts: Option<&[String]>) -> (Vec<PathBuf>, Vec<PathBuf>) {
     if cfg!(windows) {
         for var in ["LOCALAPPDATA", "APPDATA"] {
             if let Some(base) = std::env::var_os(var).filter(|v| !v.is_empty()).map(PathBuf::from) {
-                dirs.push(base.join("WordCraft").join("dictionaries"));
+                dirs.push(base.join("TuraWord").join("dictionaries"));
                 system.push(base.join("hunspell"));
             }
         }
@@ -94,7 +94,7 @@ fn search_tiers(lo_exts: Option<&[String]>) -> (Vec<PathBuf>, Vec<PathBuf>) {
         if let Some(h) = &home {
             // An app started from Finder or the Dock doesn't see `WORDCRAFT_DICTIONARIES`; this
             // folder needs no setting (#1063).
-            dirs.push(h.join("Library/Application Support/WordCraft/dictionaries"));
+            dirs.push(h.join("Library/Application Support/TuraWord/dictionaries"));
             system.push(h.join("Library/Spelling"));
         }
         system.push(PathBuf::from("/Library/Spelling"));

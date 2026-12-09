@@ -82,8 +82,9 @@ pub(crate) fn tick(app: &mut WordApp, ctx: &egui::Context) {
                     None => app.status(tl!("No screen to capture.")),
                 },
                 Ok(Capture::Color(_)) => app.status(tl!("This desktop lets apps read only one colour from the screen, not a picture of it.")),
-                Err(ScreenError::Denied) => app
-                    .status_long(tl!("WordCraft needs permission to record the screen: allow it in the system's privacy settings, then try again.")),
+                Err(ScreenError::Denied) => {
+                    app.status_long(tl!("TuraWord needs permission to record the screen: allow it in the system's privacy settings, then try again."))
+                }
                 Err(ScreenError::Unsupported) => app.status(tl!("Screenshots aren't available on this desktop.")),
                 Err(ScreenError::Cancelled) => {}
                 Err(ScreenError::Failed(why)) => app.status_long(tl!("The screen couldn't be captured: {why}").replace("{why}", &why)),

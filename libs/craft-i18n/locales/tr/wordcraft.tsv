@@ -1,4 +1,4 @@
-# Türkçe (tr) interface catalog for WordCraft.
+# Türkçe (tr) interface catalog for TuraWord.
 # Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
 #   context  usually empty. `@plural`, `@id` and `@msg` mean something to the apps; any other
 #            word is a label that tells apart two meanings of the same English.
@@ -56,7 +56,7 @@
 	a, b, c, …	a, b, c, …
 	AaBbCcDd	AaBbCcÇç
 	AaBbYyZz	AaBbYyZz ĞğİıŞş
-	About WordCraft	WordCraft Hakkında
+	About TuraWord	TuraWord Hakkında
 	Above Chart	Grafiğin Üstünde
 	Above the item	Öğenin üstünde
 	Absolute value cases	Mutlak Değer Durumları
@@ -114,7 +114,7 @@
 	Advanced Find…	Gelişmiş Bul…
 	After:	Sonra:
 	Agents	Ajanlar
-	Agents connected to WordCraft can show you messages through the Assistant. Muted, they're told you'd rather not.	WordCraft'a bağlı aracılar, asistan aracılığıyla size mesaj gösterebilir. Sessize alındığında, bunu istemediğiniz kendilerine bildirilir.
+	Agents connected to TuraWord can show you messages through the Assistant. Muted, they're told you'd rather not.	TuraWord'a bağlı aracılar, asistan aracılığıyla size mesaj gösterebilir. Sessize alındığında, bunu istemediğiniz kendilerine bildirilir.
 	Ah, Latin. The language of deadlines.	Ah, Latince. Ölü bir dil, tıpkı dünkü teslim tarihi gibi.
 	Ah, the editing phase. My favourite. Very decisive.	Ah, düzenleme aşaması. En sevdiğim. Çok kararlı.
 	Align Bottom Center	Alt Ortaya Hizala
@@ -215,7 +215,7 @@
 	Automatically Update Document Styles	Belge Stillerini Otomatik Güncelle
 	Automatically update document styles	Belge stillerini otomatik güncelle
 	AutoSave	Otomatik Kaydet
-	AutoSave documents you have saved in WordCraft	WordCraft'ta kaydettiğiniz belgeleri otomatik kaydet
+	AutoSave documents you have saved in TuraWord	TuraWord'ta kaydettiğiniz belgeleri otomatik kaydet
 	AutoSave failed: {error}. Save the document to turn AutoSave back on.	Otomatik Kaydet başarısız oldu: {error}. Otomatik Kaydet'i yeniden açmak için belgeyi kaydedin.
 	AutoSave isn't available in the browser: it can't write to your files. Save downloads a copy.	Otomatik Kaydet tarayıcıda kullanılamaz: dosyalarınıza yazamaz. Kaydet komutu bir kopya indirir.
 	AutoSave only keeps .docx, .odt and .rtf files; {name} can't keep all formatting. Save as .docx to turn on AutoSave.	Otomatik Kaydet yalnızca .docx, .odt ve .rtf dosyalarıyla çalışır; {name} tüm biçimlendirmeyi koruyamaz. Otomatik Kaydet'i açmak için .docx olarak kaydedin.
@@ -284,7 +284,7 @@
 	Brackets with Separators	Ayırıcılı Köşeli Parantezler
 	Breaks	Sonlar
 	Breve	Kısa İşareti
-	Browse in WordCraft…	WordCraft'ta Gözat…
+	Browse in TuraWord…	TuraWord'ta Gözat…
 	Building Block Gallery Content Control	Yapı Bloğu Galerisi İçerik Denetimi
 	Built-In	Yerleşik
 	Built-in style	Yerleşik stil
@@ -490,7 +490,7 @@
 	Cosine Function	Kosinüs Fonksiyonu
 	Cotangent Function	Kotanjant Fonksiyonu
 	Couldn't download {name}: {error}	{name} indirilemedi: {error}
-	Couldn't make WordCraft the default: {error}	WordCraft varsayılan yapılamadı: {error}
+	Couldn't make TuraWord the default: {error}	TuraWord varsayılan yapılamadı: {error}
 	Couldn't open {path}: {error}	{path} açılamadı: {error}
 	Count by:	Artış:
 	Count words in text boxes and notes	Metin kutularındaki ve notlardaki sözcükleri say
@@ -972,7 +972,7 @@
 	Immersive	Odaklı
 	Immersive Reader	Odaklı Okuyucu
 	Immersive\nReader	Odaklı\nOkuyucu
-	In Default apps, choose WordCraft for the document types you want it to open.	Varsayılan uygulamalar bölümünde, WordCraft'ın açmasını istediğiniz belge türlerini seçin.
+	In Default apps, choose TuraWord for the document types you want it to open.	Varsayılan uygulamalar bölümünde, TuraWord'ın açmasını istediğiniz belge türlerini seçin.
 	In equations, typing a name after a backslash replaces it with its symbol.	Denklemlerde ters eğik çizgiden sonra yazılan ad, simgesiyle değiştirilir.
 	In Front of Text	Metnin Önünde
 	In Line with Text	Metinle Aynı Hizada
@@ -1094,7 +1094,7 @@
 	Keep lines together	Satırları birlikte tut
 	Keep me around	Kalabilirsin
 	Keep Text Only	Yalnızca Metni Koru
-	Keep the password somewhere safe: without it nobody, WordCraft included, can open the document. Leave both boxes empty to remove the password.	Parolayı güvenli bir yerde saklayın: parola olmadan WordCraft dahil hiç kimse belgeyi açamaz. Parolayı kaldırmak için iki kutuyu da boş bırakın.
+	Keep the password somewhere safe: without it nobody, TuraWord included, can open the document. Leave both boxes empty to remove the password.	Parolayı güvenli bir yerde saklayın: parola olmadan TuraWord dahil hiç kimse belgeyi açamaz. Parolayı kaldırmak için iki kutuyu da boş bırakın.
 	Keep with Next	Sonrakiyle Birlikte Tut
 	Keep with next	Sonrakiyle birlikte tut
 	Keeps the fonts and formatting of the copied text.	Kopyalanan metnin yazı tiplerini ve biçimlendirmesini korur.
@@ -1224,7 +1224,7 @@
 	Mail Merge	Posta Birleştirme
 	Mailings	Postalar
 	Main entry:	Ana girdi:
-	Make WordCraft the default for Word documents…	WordCraft'ı Word belgeleri için varsayılan yap…
+	Make TuraWord the default for Word documents…	TuraWord'ı Word belgeleri için varsayılan yap…
 	Makes the ribbon, menus and dialogs larger or smaller. Auto follows your system's display scaling; 100% is one screen pixel per point. Document zoom is separate.	Şeridi, menüleri ve iletişim kutularını büyütür veya küçültür. Otomatik, sisteminizin ekran ölçeklendirmesini izler; %100, nokta başına bir ekran pikselidir. Belge yakınlaştırması ayrıdır.
 	Manage Sources	Kaynakları Yönet
 	Manage Styles	Stilleri Yönet
@@ -1268,7 +1268,7 @@
 	Mirror indents	Ayna girintiler
 	Mirror margins	Yansıtılmış kenar boşlukları
 	Mirrored	Aynalı
-	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.	MIT OR Apache-2.0. Telif hakkı (c) 2026 ArtCraft ekibi ve WordCraft'a katkıda bulunanlar.
+	MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the TuraWord contributors.	MIT OR Apache-2.0. Telif hakkı (c) 2026 ArtCraft ekibi ve TuraWord'a katkıda bulunanlar.
 	mm	mm
 	Moderate	Orta
 	Modify Style	Stili Değiştir
@@ -1322,8 +1322,8 @@
 	New documents will use this page setup.	Yeni belgeler bu sayfa ayarlarını kullanacak.
 	New documents will use this paragraph formatting.	Yeni belgeler bu paragraf biçimlendirmesini kullanacak.
 	New documents will use this style.	Yeni belgeler bu stili kullanacak.
-	New documents will use WordCraft's built-in formatting.	Yeni belgeler WordCraft'ın yerleşik biçimlendirmesini kullanacak.
-	New documents will use WordCraft's built-in formatting. Your saved defaults can't be recovered. Reset?	Yeni belgeler WordCraft'ın yerleşik biçimlendirmesini kullanacak. Kaydedilmiş varsayılanlarınız kurtarılamaz. Sıfırlansın mı?
+	New documents will use TuraWord's built-in formatting.	Yeni belgeler TuraWord'ın yerleşik biçimlendirmesini kullanacak.
+	New documents will use TuraWord's built-in formatting. Your saved defaults can't be recovered. Reset?	Yeni belgeler TuraWord'ın yerleşik biçimlendirmesini kullanacak. Kaydedilmiş varsayılanlarınız kurtarılamaz. Sıfırlansın mı?
 	New Drawing Canvas	Yeni Çizim Tuvali
 	New Entry	Yeni Girdi
 	New Label	Yeni Etiket
@@ -1362,7 +1362,7 @@
 	No items to show.	Gösterilecek öğe yok.
 	No Markup	İşaret Yok
 	No model credits were built into this copy.	Bu kopyaya model katkıları eklenmemiş.
-	No other WordCraft windows are open.	Başka açık WordCraft penceresi yok.
+	No other TuraWord windows are open.	Başka açık TuraWord penceresi yok.
 	No Outline	Anahat Yok
 	No Paragraph Space	Paragraf Boşluğu Yok
 	No printers found. Configure a system printer or export a PDF.	Yazıcı bulunamadı. Sistemde bir yazıcı yapılandırın veya PDF olarak dışa aktarın.
@@ -1371,7 +1371,7 @@
 	No Soft Edges	Yumuşak Kenar Yok
 	No sources yet.	Henüz kaynak yok.
 	No Spacing	Aralık Yok
-	No spelling dictionary for {language} is installed, so it isn't checked. WordCraft looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	{language} için yüklü bir yazım sözlüğü yok, bu yüzden denetlenmiyor. WordCraft, {name} Hunspell sözlüğünü WORDCRAFT_DICTIONARIES klasöründe ve olağan sistem konumlarında arar.
+	No spelling dictionary for {language} is installed, so it isn't checked. TuraWord looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations.	{language} için yüklü bir yazım sözlüğü yok, bu yüzden denetlenmiyor. TuraWord, {name} Hunspell sözlüğünü WORDCRAFT_DICTIONARIES klasöründe ve olağan sistem konumlarında arar.
 	No templates match your search.	Aramanızla eşleşen şablon yok.
 	No Transform	Dönüşüm Yok
 	No words yet. Add to Dictionary on a misspelled word puts it here.	Henüz sözcük yok. Yanlış yazılmış bir sözcükte «Sözlüğe ekle» onu buraya koyar.
@@ -1440,7 +1440,7 @@
 	Offset: Top Right	Kaydırma: Sağ Üst
 	Old menu keys: Alt, {keys}. Keep typing, or press Esc to cancel.	Eski menü tuşları: Alt, {keys}. Yazmaya devam edin ya da iptal etmek için Esc tuşuna basın.
 	On: the caret glides to its new place when you type or use the arrow keys, and its blink fades. Off: it jumps and blinks on and off.	Açık: yazarken veya ok tuşlarını kullanırken imleç yeni yerine kayarak gider ve yanıp sönerken solar. Kapalı: imleç yeni yerine atlar, keskin biçimde yanıp söner.
-	On: WordCraft opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	Açık: WordCraft, Dosya › Giriş sayfasında boş belge, şablonlar ve son belgelerinizle açılır. Kapalı: boş bir belge açar.
+	On: TuraWord opens on File › Home, with a blank document, the templates and your recent documents. Off: it opens a blank document.	Açık: TuraWord, Dosya › Giriş sayfasında boş belge, şablonlar ve son belgelerinizle açılır. Kapalı: boş bir belge açar.
 	One	Bir
 	One half	Bir Bölü İki
 	One label per recipient	Alıcı başına bir etiket
@@ -1457,11 +1457,11 @@
 	only the desktop app has several windows	birden çok pencere yalnızca masaüstü uygulamasında vardır
 	Only web (http, https) and email (mailto) links can be followed	Yalnızca web (http, https) ve e-posta (mailto) bağlantıları açılabilir
 	Open a document first	Önce bir belge açın
-	Open a file with WordCraft's own browser when the system file dialog doesn't appear.	Sistemin dosya iletişim kutusu açılmadığında dosyayı WordCraft'ın kendi dosya tarayıcısıyla açın.
+	Open a file with TuraWord's own browser when the system file dialog doesn't appear.	Sistemin dosya iletişim kutusu açılmadığında dosyayı TuraWord'ın kendi dosya tarayıcısıyla açın.
 	OpenDocument Text (*.odt)	OpenDocument Metni (*.odt)
 	Opening print dialog…	Yazdırma iletişim kutusu açılıyor…
-	Opens .docx, .doc, .rtf and .odt files and Word templates with WordCraft from now on.	Bundan sonra .docx, .doc, .rtf ve .odt dosyalarını ve Word şablonlarını WordCraft ile açar.
-	Opens Settings › Default apps, where you choose WordCraft for .docx and the other document types.	Ayarlar › Varsayılan uygulamalar bölümünü açar; burada .docx ve diğer belge türleri için WordCraft'ı seçersiniz.
+	Opens .docx, .doc, .rtf and .odt files and Word templates with TuraWord from now on.	Bundan sonra .docx, .doc, .rtf ve .odt dosyalarını ve Word şablonlarını TuraWord ile açar.
+	Opens Settings › Default apps, where you choose TuraWord for .docx and the other document types.	Ayarlar › Varsayılan uygulamalar bölümünü açar; burada .docx ve diğer belge türleri için TuraWord'ı seçersiniz.
 	Operator	İşleç
 	Operator Structures	İşleç Yapıları
 	Operators	İşleçler
@@ -1729,7 +1729,7 @@
 	Replay	Yeniden Oynat
 	Research	Araştırma
 	Researcher	Araştırmacı
-	Researcher needs an online service; WordCraft keeps your documents offline.	Araştırmacı çevrimiçi bir hizmet gerektirir; WordCraft belgelerinizi çevrimdışı tutar.
+	Researcher needs an online service; TuraWord keeps your documents offline.	Araştırmacı çevrimiçi bir hizmet gerektirir; TuraWord belgelerinizi çevrimdışı tutar.
 	Reset All…	Tümünü Sıfırla…
 	Reset Character Formatting	Karakter Biçimlendirmesini Sıfırla
 	Reset Crop	Kırpmayı Sıfırla
@@ -1940,7 +1940,7 @@
 	Show the equation on a line of its own	Denklemi ayrı bir satırda göster
 	Show the mini toolbar when text is selected	Metin seçildiğinde mini araç çubuğunu göster
 	Show the ribbon	Şeridi göster
-	Show the Start screen when WordCraft starts	WordCraft açılırken Başlangıç ekranını göster
+	Show the Start screen when TuraWord starts	TuraWord açılırken Başlangıç ekranını göster
 	Show the tips you asked not to see again.	Bir daha görmek istemediğiniz ipuçlarını yeniden gösterir.
 	Show/Hide ¶	Göster/Gizle ¶
 	Show/Hide ¶ ({key}) shows the spaces, tabs and breaks hiding in your text.	Göster/Gizle ¶ ({key}) metninizde saklanan boşlukları, sekmeleri ve sonları gösterir.
@@ -2004,7 +2004,7 @@
 	Sort by:	Sıralama ölçütü:
 	Sort order:	Sıralama:
 	Sort Recipients	Alıcıları sırala
-	Source code: github.com/storytold/wordcraft	Kaynak kod: github.com/storytold/wordcraft
+	Source code: github.com/atulteotia-turacoz/wordcraft	Kaynak kod: github.com/atulteotia-turacoz/wordcraft
 	Source Manager	Kaynak Yöneticisi
 	Source type:	Kaynak türü:
 	Sources in this document:	Bu belgedeki kaynaklar:
@@ -2167,7 +2167,7 @@
 	The margins don't fit on a page this size; make the margins smaller first.	Kenar boşlukları bu boyuttaki bir sayfaya sığmıyor; önce kenar boşluklarını küçültün.
 	The measurement must be between {min} and {max}.	Ölçü {min} ile {max} arasında olmalıdır.
 	The new style takes the formatting of the current paragraph.	Yeni stil, geçerli paragrafın biçimlendirmesini alır.
-	The Normal template couldn't be read, so this document uses WordCraft's built-in formatting.	Normal şablonu okunamadı, bu nedenle bu belge WordCraft'ın yerleşik biçimlendirmesini kullanıyor.
+	The Normal template couldn't be read, so this document uses TuraWord's built-in formatting.	Normal şablonu okunamadı, bu nedenle bu belge TuraWord'ın yerleşik biçimlendirmesini kullanıyor.
 	The number must be between 1 and {max}.	Sayı 1 ile {max} arasında olmalıdır.
 	the paragraph is empty	paragraf boş
 	the paragraph starts with a space	paragraf boşlukla başlıyor
@@ -2176,7 +2176,7 @@
 	The printer, two-sided printing and pages per sheet are chosen in that dialog.	Yazıcı, çift taraflı yazdırma ve yaprak başına sayfa sayısı o iletişim kutusunda seçilir.
 	The recipient-list field that fills each part of an address block and greeting line.	Adres bloğunun ve selamlama satırının her bölümünü dolduran alıcı listesi alanı.
 	the Spike is empty	biriktirici boş
-	The system file dialog isn't available, so WordCraft shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	Sistemin dosya iletişim kutusu kullanılamadığı için WordCraft kendi iletişim kutusunu gösteriyor. Sistem iletişim kutusunu kullanmak için bir dosya seçici portalı (örneğin xdg-desktop-portal-gtk) ya da zenity yükleyin.
+	The system file dialog isn't available, so TuraWord shows its own. To get the system dialog, install a file chooser portal (such as xdg-desktop-portal-gtk) or zenity.	Sistemin dosya iletişim kutusu kullanılamadığı için TuraWord kendi iletişim kutusunu gösteriyor. Sistem iletişim kutusunu kullanmak için bir dosya seçici portalı (örneğin xdg-desktop-portal-gtk) ya da zenity yükleyin.
 	The text at the insertion point is marked Do not check spelling or grammar.	Ekleme noktasındaki metin şu şekilde işaretli: Yazım ve dil bilgisini denetleme.
 	The time right now	Şu anki saat
 	Theme Colors	Tema Renkleri
@@ -2193,7 +2193,7 @@
 	These merge fields aren't in the recipient list:	Bu birleştirme alanları alıcı listesinde yok:
 	These settings will be used for new documents.	Bu ayarlar yeni belgeler için kullanılacak.
 	Thick	Kalın
-	this chart was made in another program: WordCraft shows it but can't edit it	bu grafik başka bir programda oluşturuldu: WordCraft onu gösterir ancak düzenleyemez
+	this chart was made in another program: TuraWord shows it but can't edit it	bu grafik başka bir programda oluşturuldu: TuraWord onu gösterir ancak düzenleyemez
 	This document	Bu belge
 	This document only?	Yalnızca bu belge mi?
 	This field has no options.	Bu alanın seçeneği yok.
@@ -2206,7 +2206,7 @@
 	This section	Bu bölüm
 	this session has no Normal template (headless or without preferences)	bu oturumda Normal şablonu yok (arayüzsüz veya tercihsiz)
 	this session has no Normal template (headless or without preferences): use "scope": "document"	bu oturumda Normal şablonu yok (arayüzsüz veya tercihsiz): şunu kullanın "scope": "document"
-	this SmartArt was made in another program: WordCraft shows it but can't edit it	bu SmartArt başka bir programda oluşturuldu: WordCraft onu gösterir ancak düzenleyemez
+	this SmartArt was made in another program: TuraWord shows it but can't edit it	bu SmartArt başka bir programda oluşturuldu: TuraWord onu gösterir ancak düzenleyemez
 	this text box is already linked: break the link first	bu metin kutusu zaten bağlı: önce bağlantıyı kesin
 	Three	Üç
 	Through	Geçişli
@@ -2218,7 +2218,7 @@ preview	Title	Örnek
 	Title Bar	Başlık Çubuğu
 	Title from the document properties	Belge özelliklerindeki başlık
 	Title:	Başlık:
-	To open Word documents with WordCraft by default: select one in Finder, choose File › Get Info, pick WordCraft under Open with, then click Change All.	Word belgelerini varsayılan olarak WordCraft ile açmak için: Finder'da bir belge seçin, Dosya › Bilgi Al'ı seçin, Birlikte aç altında WordCraft'ı seçin ve Tümünü Değiştir'e tıklayın.
+	To open Word documents with TuraWord by default: select one in Finder, choose File › Get Info, pick TuraWord under Open with, then click Change All.	Word belgelerini varsayılan olarak TuraWord ile açmak için: Finder'da bir belge seçin, Dosya › Bilgi Al'ı seçin, Birlikte aç altında TuraWord'ı seçin ve Tümünü Değiştir'e tıklayın.
 	To:	Bitiş:
 	TOA Heading	Yetki Tablosu Başlığı
 	TOC Heading	İçindekiler Başlığı
@@ -2379,8 +2379,8 @@ preview	Title	Örnek
 	Word XML Document (*.xml)	Word XML Belgesi (*.xml)
 	WordArt	WordArt
 	WordArt Styles	WordArt Stilleri
-	WordCraft	WordCraft
-	WordCraft is now the default app for Word documents.	WordCraft artık Word belgeleri için varsayılan uygulama.
+	TuraWord	TuraWord
+	TuraWord is now the default app for Word documents.	TuraWord artık Word belgeleri için varsayılan uygulama.
 	Words only	Yalnızca sözcükler
 	Wrap Text	Metni Kaydır
 	Wrap Text Sides	Metin Kaydırma Kenarları
@@ -2413,7 +2413,7 @@ preview	Title	Örnek
 	{language} (no dictionary)	{language} (sözlük yok)
 	{language} is now the document's default language.	{language} artık belgenin varsayılan dili.
 	{language}: no dictionary found	{language}: sözlük bulunamadı
-	{language}: WordCraft doesn't check spelling or grammar in this language yet.	{language}: WordCraft bu dilde henüz yazım ve dil bilgisi denetimi yapmıyor.
+	{language}: TuraWord doesn't check spelling or grammar in this language yet.	{language}: TuraWord bu dilde henüz yazım ve dil bilgisi denetimi yapmıyor.
 	{language}: {file}	{language}: {file}
 	{names} and {n} more	{names} ve {n} tane daha
 	{name}   {height} × {width} in	{name}   {height} × {width} inç
@@ -2449,7 +2449,7 @@ preview	Title	Örnek
 	Grammar built in	Dil bilgisi yerleşik
 	Install spelling ({size})	Yazımı yükle ({size})
 	Its dictionary couldn't be read: {reason}	Sözlüğü okunamadı: {reason}
-	Downloading is off. Clicking Add a language… or Install turns it on: WordCraft then downloads language packs and fonts from GitHub.	İndirme kapalı. “Dil ekle…” veya “Yükle” düğmesine tıklamak onu açar: WordCraft bundan sonra dil paketlerini ve yazı tiplerini GitHub’dan indirir.
+	Downloading is off. Clicking Add a language… or Install turns it on: TuraWord then downloads language packs and fonts from GitHub.	İndirme kapalı. “Dil ekle…” veya “Yükle” düğmesine tıklamak onu açar: TuraWord bundan sonra dil paketlerini ve yazı tiplerini GitHub’dan indirir.
 	Search:	Ara:
 	Dutch, Nederlands or nl	Felemenkçe, Nederlands veya nl
 	No languages to show yet.	Henüz gösterilecek dil yok.
@@ -2562,7 +2562,7 @@ preview	Title	Örnek
 	Decorative Text	Dekoratif Metin
 	Decorative Text Styles	Dekoratif Metin Stilleri
 	select a diagram first	önce bir diyagram seçin
-	this diagram was made in another program: WordCraft shows it but can't edit it	bu diyagram başka bir programda oluşturuldu: WordCraft onu gösterir ancak düzenleyemez
+	this diagram was made in another program: TuraWord shows it but can't edit it	bu diyagram başka bir programda oluşturuldu: TuraWord onu gösterir ancak düzenleyemez
 	this diagram can't be edited	bu diyagram düzenlenemez
 @msg	a diagram holds at most {MAX_ITEMS} items	bir diyagram en fazla {MAX_ITEMS} öğe içerebilir
 @msg	unknown decorative text style `{id}`	bilinmeyen dekoratif metin stili `{id}`

@@ -199,7 +199,7 @@ impl Room {
             && let Some(seed) = seed
         {
             if seed.paras.len() > MAX_OPS * 100 || !seed.paras.iter().all(|p| valid_id(&p.id) && valid_block(&p.block)) {
-                return Err(("invalid".into(), "the document offered isn't one WordCraft can read".into()));
+                return Err(("invalid".into(), "the document offered isn't one TuraWord can read".into()));
             }
             self.doc = Some(seed.doc);
             self.paras = seed.paras.into_iter().map(|p| (p.id, p.block)).collect();
@@ -330,7 +330,7 @@ impl Room {
                 }
         });
         if !well_formed {
-            return self.refuse(conn, seq, "invalid", None, "an operation isn't one WordCraft can read");
+            return self.refuse(conn, seq, "invalid", None, "an operation isn't one TuraWord can read");
         }
         if let Some(lock) = ops.iter().find_map(|op| self.blocked_by(&user, op)) {
             let who = lock.name.clone();

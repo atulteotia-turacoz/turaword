@@ -1,8 +1,9 @@
-# WordCraft app icon
+# TuraWord app icon
 
-A **page and pen**: a sheet of paper with a folded corner and ruled lines, with a fountain pen
-lying across its lower right, on the app's blue field. It is drawn in the canvas palette the app's
-own artwork uses (`#3b5bdb` field, `#efe9dc` paper, `#0b0b0c` ink).
+The TuraWord logo: a **page headed by a bold T**. A cream sheet with a folded corner sits on a
+teal tile (`#14b8a6` to `#0f5f56`). On it a T, with a saffron bar (`#f59e0b`) over a deep green
+stem (`#0b2b27`), heads one teal line of text. It is our own drawing, and unlike other word
+processors' marks it uses no blue tile and no letter W.
 
 `wordcraft.svg` is the canonical master: a full-bleed 512-unit tile with a rounded square
 (`rx=112`) and no border. Windows and Linux use the tile as it is; the macOS renders sit on
@@ -16,7 +17,7 @@ Apple's grid, an 824/1024 body with a transparent margin.
 - `wordcraft.icns`: macOS bundle icon (`CFBundleIconFile`), padded frames.
 - `wordcraft.ico`: Windows icon, 16–256 px, embedded in `wordcraft.exe` by
   `apps/wordcraft/build.rs`.
-- `hicolor/<size>/apps/ai.storyteller.wordcraft.png` (16–512) and `hicolor/scalable/...svg`:
+- `hicolor/<size>/apps/com.turacoz.turaword.png` (16–512) and `hicolor/scalable/...svg`:
   Linux icon theme.
 
 ## Regenerate

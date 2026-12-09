@@ -622,7 +622,7 @@ impl WordForm for DictateForm {
     fn body(&mut self, ui: &mut Ui, _cx: &mut FormCx<'_, '_>, asks: &mut Vec<Asks>) -> bool {
         Notice::new(
             Tone::Neutral,
-            Label::from(tl!("Live dictation from the microphone isn't available yet: WordCraft has no microphone support. You can transcribe a recording instead.").to_string()),
+            Label::from(tl!("Live dictation from the microphone isn't available yet: TuraWord has no microphone support. You can transcribe a recording instead.").to_string()),
         )
         .layout(NoticeLayout::Inline)
         .show(ui);

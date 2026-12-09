@@ -655,7 +655,7 @@ fn mark_areas(app: &mut WordApp, layout: &DocLayout, selected: &[(usize, wordcra
     areas
 }
 
-/// The navigation options of WordCraft's canvas: the document wheel scheme, and middle-click autoscroll where the
+/// The navigation options of TuraWord's canvas: the document wheel scheme, and middle-click autoscroll where the
 /// platform has the gesture (not macOS, iOS or the web, whose middle button has its own meaning).
 fn navigation_options() -> NavigationOptions {
     let mut options = NavigationOptions::default();

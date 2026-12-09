@@ -1,4 +1,4 @@
-//! WordCraft's add-in host: the native [`wordcraft_engine::addins::AddinHost`].
+//! TuraWord's add-in host: the native [`wordcraft_engine::addins::AddinHost`].
 //!
 //! An add-in is a folder in the settings folder's `add-ins/` with an `addin.json` manifest
 //! ([`manifest`]). It is installed from a folder, a manifest, a zip, or the address of either on the

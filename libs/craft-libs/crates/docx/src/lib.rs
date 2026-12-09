@@ -24,14 +24,14 @@ mod package;
 static APPLICATION_NAME: std::sync::OnceLock<String> = std::sync::OnceLock::new();
 
 /// Names the application written to `docProps/app.xml` (`<Application>`), for an app that
-/// embeds this writer under its own name; "WordCraft" until set. Only the first call counts.
+/// embeds this writer under its own name; "TuraWord" until set. Only the first call counts.
 pub fn set_application_name(name: &str) {
     let _ = APPLICATION_NAME.set(name.to_owned());
 }
 
 /// The application `docProps/app.xml` names (see [`set_application_name`]).
 pub fn application_name() -> &'static str {
-    APPLICATION_NAME.get().map_or("WordCraft", String::as_str)
+    APPLICATION_NAME.get().map_or("TuraWord", String::as_str)
 }
 mod read;
 mod smart_art;

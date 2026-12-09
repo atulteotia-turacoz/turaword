@@ -1,7 +1,7 @@
 //! Ink Equation (Insert › Symbols, Equation › Tools) and Draw › Ink to Math: an equation written by
 //! hand, turned into a real equation through `insert.equation`.
 //!
-//! WordCraft has no handwriting recogniser of its own. Recognition comes from a handwriting add-in,
+//! TuraWord has no handwriting recogniser of its own. Recognition comes from a handwriting add-in,
 //! reached through [`recognize`]; until one is installed that hook answers `None`, and the person
 //! types (or corrects) the equation in linear format in the Math Input box instead. A command given
 //! the linear text inserts it whether or not a recogniser exists, so scripts never depend on one.

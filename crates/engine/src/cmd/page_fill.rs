@@ -82,7 +82,7 @@ fn page_fill(s: &mut Session, v: &Value) -> CmdResult {
             return Err(CmdError::Failed("the picture is larger than 50 MB".into()));
         }
         if wordcraft_geom::picture::background_size(&bytes).is_none() {
-            return Err(CmdError::Failed("not a picture WordCraft can show as a page background (PNG, JPEG, GIF, WebP, BMP, TIFF)".into()));
+            return Err(CmdError::Failed("not a picture TuraWord can show as a page background (PNG, JPEG, GIF, WebP, BMP, TIFF)".into()));
         }
         let ext = image_ext(&bytes);
         let fill_type = if p::bool(v, "tile") == Some(true) { "tile" } else { "frame" };

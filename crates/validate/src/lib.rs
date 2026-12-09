@@ -1,4 +1,4 @@
-//! Structural integrity validation for WordCraft OOXML (`.docx`) packages.
+//! Structural integrity validation for TuraWord OOXML (`.docx`) packages.
 //!
 //! [`validate_bytes`] examines a `.docx` package as bytes and returns a [`Report`] of every
 //! problem it can prove from the package alone: container and content-type declarations,

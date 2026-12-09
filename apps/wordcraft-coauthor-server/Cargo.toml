@@ -3,7 +3,7 @@ name = "wordcraft-coauthor-server"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "WordCraft's reference co-authoring server: document rooms with a server-ordered paragraph operation log, presence and Block Authors locks with leases, over WebSocket"
+description = "TuraWord's reference co-authoring server: document rooms with a server-ordered paragraph operation log, presence and Block Authors locks with leases, over WebSocket"
 
 [[bin]]
 name = "wordcraft-coauthor-server"
@@ -15,7 +15,7 @@ workspace = true
 [dependencies]
 # Protocol and framing only: no client, no engine.
 wordcraft-coauthor = { workspace = true }
-# Every block a client sends is checked to read as a WordCraft block.
+# Every block a client sends is checked to read as a TuraWord block.
 wordcraft-doc = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }

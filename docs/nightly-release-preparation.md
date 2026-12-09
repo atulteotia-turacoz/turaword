@@ -9,7 +9,7 @@ schedule. The installed policy
 Its `producer_workflow_id` is the registration of `nightly.yml` on main, read with:
 
 ```bash
-gh api repos/storytold/wordcraft/actions/workflows/nightly.yml --jq .id
+gh api repos/atulteotia-turacoz/wordcraft/actions/workflows/nightly.yml --jq .id
 ```
 
 The callers pass no platform secrets. The unsigned reusable caller's maximum OIDC/attestation
@@ -30,10 +30,10 @@ earlier. Both callers name it in `uses` and `tooling-revision`. A pin is reviewe
 availability, not provider, queue, native signing or crypto qualification.
 
 **Registry admission.** Craft-common-actions #363 ("run the shared nightly pipeline for any reviewed
-registry app") is in the pin, and `nightly-apps.json` admits `storytold/wordcraft`. Both callers'
+registry app") is in the pin, and `nightly-apps.json` admits `atulteotia-turacoz/wordcraft`. Both callers'
 `uses`, `tooling-revision` and the policy pins move together to the same reviewed revision. The
 signer also requires the policy's `platforms` map to equal the app's admitted targets, so
-WordCraft's `windows-x86_64` and `macos-aarch64` rows need the targets and entrypoints that a
+TuraWord's `windows-x86_64` and `macos-aarch64` rows need the targets and entrypoints that a
 craft-common-actions follow-up adds; until it merges, the first signer run stops at admission.
 
 **First runs.** The first runs are manual dispatches in this order: `nightly.yml` on main (only a
@@ -58,7 +58,7 @@ publication.
 
 **Registry admission.** The signer requires the protected policy's `platforms` map to equal the
 run app's admitted targets in craft-common-actions' `nightly-apps.json`, and it refuses rather
-than sign a subset. WordCraft's row admits `linux-x86_64`; the matching `windows-x86_64` and
+than sign a subset. TuraWord's row admits `linux-x86_64`; the matching `windows-x86_64` and
 `macos-aarch64` targets and entrypoints are a craft-common-actions follow-up, and the first
 signer run stops at admission until they merge.
 
@@ -85,8 +85,8 @@ Read on 2026-11-24; re-read anything that may have moved (and fill in `producer_
 
 | Field | Value | Source |
 |---|---|---|
-| `repository_id` | `1408489772` | `gh api repos/storytold/wordcraft --jq .id` |
-| `producer_workflow_id` | `429734489` | `gh api repos/storytold/wordcraft/actions/workflows/nightly.yml --jq .id` |
+| `repository_id` | `1408489772` | `gh api repos/atulteotia-turacoz/wordcraft --jq .id` |
+| `producer_workflow_id` | `429734489` | `gh api repos/atulteotia-turacoz/wordcraft/actions/workflows/nightly.yml --jq .id` |
 | `producer_tooling_revision`, `signer_tooling_revision`, `producer_workflow_ref` | `be00e5cc…` (craft-common-actions #371 after #370, #369 and #364) | The callers' pin |
 | `manual_actors` / `automatic_signer_actors` | the five release managers / `[]` | release-managers team (id 19837241) members; equals the producer caller's `manual-actors` |
 | `max_age_seconds`, `max_artifact_bytes` | `86400`, `2147483648` | Go-live checklist |
@@ -103,7 +103,7 @@ those values in the same reviewed change that `nightly-signer` is then advanced 
 ## Ownership and interface
 
 - `.github/workflows/nightly.yml`: default-main registration of the unsigned producer, named
-  `WordCraft unsigned nightly`, enabled for manual dispatch by `manual-actors`; no signing secrets
+  `TuraWord unsigned nightly`, enabled for manual dispatch by `manual-actors`; no signing secrets
   may be passed or inherited.
 - `.github/workflows/nightly-sign.yml`: top-level registration on `nightly-signer`, enabled for manual dispatch,
   and only ever fast-forwards to reviewed main commits. It rejects wrong repository/event/actual
