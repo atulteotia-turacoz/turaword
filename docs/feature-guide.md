@@ -72,11 +72,11 @@ Not yet: no sandbox and no signature check on downloads. Grammar issues show in 
 
 | Feature | Where | How it works | Not yet |
 |---|---|---|---|
-| Block Authors | Review › Protect › Block Authors (menu: Unblock All) | Locks the selected paragraphs for your user name. Other authors can't change them. A lock with your name shows in the margin. Saved in .docx | Only on this computer; there is no network co-authoring yet |
+| Block Authors | Review › Protect › Block Authors (menu: Unblock All) | Locks the selected paragraphs for your user name. Other authors can't change them. A lock with your name shows in the margin. Saved in .docx. While co-authoring on a server (section 11), the server grants the lock and every author's copy refuses edits inside it | Without a server, only on this computer |
 | Translate | Review › Language › Translate | Pick the target language, then Insert or Copy | Needs a translate add-in |
 | Check with Add-ins | Review › Proofing › Check with Add-ins | Lists what proofing add-ins found | Needs a proofing add-in |
 
-The design for a co-authoring server is in docs/coauthoring-server.md. It covers what runs on the server, the messages, how locks are given and released, security, and deploying on Linux.
+Co-authoring on a server is in section 11. How to run the server is in docs/coauthoring-server.md.
 
 ## 8. View tab and Read Mode
 
@@ -86,7 +86,7 @@ The design for a co-authoring server is in docs/coauthoring-server.md. It covers
 
 ## 9. For scripts and agents
 
-Every feature above is also a command: wordcraft-cli run, the MCP server, and the control channel can use it. Some examples: insert.screenshot, insert.model3d, insert.video, insert.inkEquation, review.translate, review.blockAuthors, addins.install, design.pageFill, mailings.labels. To list all commands with their parameters, run wordcraft-cli commands.
+Every feature above is also a command: wordcraft-cli run, the MCP server, and the control channel can use it. Some examples: insert.screenshot, insert.model3d, insert.video, insert.inkEquation, review.translate, review.blockAuthors, share.coauthorConnect, share.coauthorStatus, addins.install, design.pageFill, mailings.labels. To list all commands with their parameters, run wordcraft-cli commands.
 
 ## 10. Stacking order of objects
 
@@ -97,3 +97,17 @@ Layout › Arrange has these choices, in the Bring Forward and Send Backward but
 - Bring in Front of Text and Send Behind Text move it between the layer in front of the text and the layer behind it.
 
 The order is saved in .docx.
+
+## 11. Co-authoring on a server
+
+Several people can edit one document at the same time through a co-authoring server that you run. WordCraft comes with a small reference server, `wordcraft-coauthor-server`; docs/coauthoring-server.md says how to build it, run it and put it behind nginx with TLS.
+
+| Feature | Where | How it works | Not yet |
+|---|---|---|---|
+| Co-author on a server | File › Share › Co-author on a Server… (the ribbon's Share button opens File › Share) | Type the server address (`wss://…`), your token and a document id, then Connect. The first person to open a document id shares their document; the others get that copy | Only the body's paragraphs and tables are shared: headers, footers, styles, comments and pictures added while connected are not |
+| Who is in the document | The status bar shows "Co-authoring: 3 people"; click it for the names. The dialog lists them too | Updated as people come and go | Other people's carets are not drawn |
+| Edits by others | Arrive as you work. Undo takes back only your own edits | Whole paragraphs are merged: when two people change the same paragraph at once, the later change wins and the other person sees a notice in the status bar | No merging inside one paragraph |
+| Block Authors while connected | Review › Protect › Block Authors | The server grants the lock and tells everyone. A blocked paragraph can't be edited from any copy. A lock ends when you unblock it, or a while after you disconnect (the server's lease, two minutes by default) | |
+| Stop | File › Share › Disconnect, or Disconnect in the dialog | Your copy stays open as a normal document | |
+
+What to set up: the server address and a token from whoever runs the server. Plain `ws://` works only to a server on this computer, for testing. Co-authoring isn't available in the web version yet.
