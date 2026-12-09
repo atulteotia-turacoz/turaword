@@ -82,7 +82,7 @@ The design for a co-authoring server is in docs/coauthoring-server.md. It covers
 
 | Feature | Where | How it works | Not yet |
 |---|---|---|---|
-| Read Mode Layout | View › Views › Read Mode, then View › Layout in Read Mode | Column Layout (text in columns) or Paper Layout (the printed pages, one or two at a time). Arrow keys and Page Up/Down turn pages | Paper Layout turns one page at a time |
+| Read Mode Layout | View › Views › Read Mode, then View › Layout in Read Mode | Column Layout (text in columns) or Paper Layout (the printed pages, one or two at a time). Arrow keys and Page Up/Down turn pages; with two pages side by side a turn moves both. The status bar's zoom controls are hidden in Paper Layout | The page row's Next button stays on at the last spread when it holds the last page |
 
 ## 9. For scripts and agents
 

@@ -371,6 +371,57 @@ fn read_mode_paper_layout_shows_the_printed_pages() {
     assert!(612.0 * base * zoom <= narrow.width(), "a narrow window fits the page's width");
 }
 
+/// Read Mode's Paper Layout with two pages side by side turns a spread at a time, as Word does, and leaves out the
+/// status bar's Text Size, which does nothing there.
+#[test]
+fn read_mode_paper_layout_turns_a_spread() {
+    use egui_kittest::kittest::Queryable;
+    let text = "A long paragraph for reading on paper. ".repeat(600);
+    let mut a = WordApp::new(wordcraft_engine::Session::new(wordcraft_doc::Document::from_text(&text)), Default::default());
+    let printed = a.session.export_layout().pages.len();
+    assert!(printed > 4);
+    a.run("view.readMode", json!({})).unwrap();
+    let mut h = crate::test_harness::builder().with_size(egui::vec2(1440.0, 900.0)).build_ui_state(
+        |ui, app: &mut WordApp| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        a,
+    );
+    h.run_steps(4);
+    assert!(h.query_by_label("Text Size").is_some(), "Column Layout keeps the Text Size slider");
+    h.state_mut().run("view.readLayout", json!({"value": "paper"})).unwrap();
+    h.run_steps(4);
+    assert!(h.query_by_label("Text Size").is_none(), "Paper Layout leaves out Text Size");
+    let before = h.state().canvas.reading.column;
+    // The page row's Next Screen is the last control named so (the view's turn parts come first).
+    {
+        let all: Vec<_> = h.query_all_by_label("Next Screen").collect();
+        let Some(next) = all.last() else { panic!("no Next button") };
+        next.click();
+    }
+    h.run_steps(4);
+    let after = h.state().canvas.reading.column;
+    assert_eq!(after, before + 2, "a turn moves the two pages shown");
+    assert!(h.query_by_label(&format!("{} / {printed}", after + 1)).is_some());
+}
+
+#[test]
+fn spread_turns_scale_and_align() {
+    use super::reading::spread_turn;
+    // One page at a time: unchanged.
+    assert_eq!(spread_turn(3, 4, 1, 10), 4);
+    // Two side by side: a step forward or back moves two, and lands on a spread's first page.
+    assert_eq!(spread_turn(2, 3, 2, 10), 4);
+    assert_eq!(spread_turn(4, 3, 2, 10), 2);
+    assert_eq!(spread_turn(3, 3, 2, 10), 2, "a page in a spread's middle starts the spread");
+    // Ends stay inside the document; End lands on the last spread.
+    assert_eq!(spread_turn(8, 9, 2, 10), 8);
+    assert_eq!(spread_turn(0, 10, 2, 11), 10);
+    assert_eq!(spread_turn(0, 0, 2, 0), 0);
+}
+
 /// #8019: the page-turn row (position and Edit Document) sits in the bottom-right quadrant, as in v0.19.1,
 /// not at the bottom left where craft's row starts.
 #[test]

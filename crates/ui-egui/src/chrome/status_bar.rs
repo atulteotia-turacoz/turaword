@@ -254,6 +254,12 @@ fn controls(app: &mut WordApp, ui: &mut Ui, fit: usize) -> Option<egui::Rect> {
                 let _ = app.run(if plus { "view.zoomIn" } else { "view.zoomOut" }, json!({}));
             }
         };
+        // Paper Layout fits the printed pages to the window, so Read Mode's Text Size does nothing there: the zoom
+        // row is left out rather than shown doing nothing.
+        let paper = reading && app.session.view.read_layout == wordcraft_engine::cmd::view::ReadLayout::Paper;
+        if paper {
+            return;
+        }
         let _ = Row::new().show(ui, |ui, _| {
             let out = IconButton::new(IconId::new("wordcraft.minus"))
                 .label(tl!("Zoom Out").to_string())

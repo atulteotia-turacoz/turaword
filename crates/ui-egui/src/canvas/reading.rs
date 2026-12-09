@@ -76,3 +76,26 @@ pub(super) fn paper_fit(room: egui::Rect, page: (f32, f32), gap: f32, base: f32)
     let shown = egui::Rect::from_center_size(room.center(), egui::vec2(width, room.height()));
     (zoom, shown)
 }
+
+/// How many printed pages Paper Layout shows side by side in `shown` (from [`paper_fit`]) for pages `page_w` screen
+/// points wide with `gap` between them: the whole pages the reading view fits, one or two.
+pub(super) fn paper_spread(shown: egui::Rect, page_w: f32, gap: f32, scale: f32) -> usize {
+    if !(page_w.is_finite() && page_w > 0.0) {
+        return 1;
+    }
+    let viewport = craft::pages::ui::reading::reading_viewport(shown, page_w, gap, scale);
+    let across = ((viewport.width() - gap) / (page_w + gap)).round();
+    if across.is_finite() { (across as usize).clamp(1, 2) } else { 1 }
+}
+
+/// Paper Layout with `spread` pages side by side turns a whole spread, as Word does: the reading view and its page
+/// row turn one page at a time, from `before` to `after`, and this scales that turn to `spread` pages and starts the
+/// result on a spread's first page, within `count` pages. Home and End, which jump to an end, land on the first or
+/// last spread.
+pub(super) fn spread_turn(before: usize, after: usize, spread: usize, count: usize) -> usize {
+    let spread = spread.max(1);
+    let last = count.saturating_sub(1);
+    let by = after as i64 - before as i64;
+    let to = (before as i64 + by * spread as i64).clamp(0, last as i64) as usize;
+    to - to % spread
+}
