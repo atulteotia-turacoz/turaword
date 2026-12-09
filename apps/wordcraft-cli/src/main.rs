@@ -1068,6 +1068,8 @@ fn main() -> ExitCode {
     wordcraft_engine::packs::use_font_store(false);
     // Add-ins installed in the settings folder's `add-ins/` (Insert › Get Add-ins in the app).
     wordcraft_addins::install(None);
+    // share.coauthorConnect: the WebSocket client.
+    wordcraft_coauthor::install();
     if let Some(source) = wordcraft_engine::packs::index_override() {
         eprintln!("wordcraft-cli: Language packs come from a test source: {source}");
     }

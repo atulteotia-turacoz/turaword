@@ -19,6 +19,8 @@ wordcraft-fonts = { workspace = true }
 wordcraft-ui-egui = { workspace = true }
 # Add-ins (Insert › Get Add-ins): the add-ins folder, its programs and the store.
 wordcraft-addins = { workspace = true }
+# Co-authoring on a server: the native client behind the engine's link.
+wordcraft-coauthor = { workspace = true, features = ["client"] }
 # The clipboard's PNG decoder.
 wordcraft-geom = { workspace = true, features = ["image"] }
 # The control key file's location (shared with the MCP bridge).

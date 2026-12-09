@@ -1,4 +1,4 @@
-//! File tab (Backstage): Home/New, Open, Info, Save As, Print, Export, Close, Options, About.
+//! File tab (Backstage): Home/New, Open, Info, Save As, Print, Export, Share, Close, Options, About.
 
 mod home;
 mod new_page;
@@ -30,7 +30,7 @@ use crate::WordApp;
 pub(crate) use thumbs::TemplateThumbs;
 
 /// The side menu: page id, label and icon (#1714).
-const PAGES: [(&str, &str, &str); 11] = [
+const PAGES: [(&str, &str, &str); 12] = [
     ("home", "Home", "homeFolder"),
     ("new", "New", "blankPage"),
     ("open", "Open", "open"),
@@ -40,6 +40,7 @@ const PAGES: [(&str, &str, &str); 11] = [
     ("saveAs", "Save As", "saveAs"),
     ("print", "Print", "print"),
     ("export", "Export", "export"),
+    ("share", "Share", "share"),
     ("close", "Close", "close"),
     ("options", "Options", "options"),
 ];
@@ -234,6 +235,7 @@ fn page_body(ui: &mut Ui, app: &mut WordApp, page: &str) {
         "info" => pages::info(ui, app),
         "recover" => pages::recovery(ui, app),
         "print" | "export" => pages::export(ui, app),
+        "share" => pages::share(ui, app),
         "options" => crate::options::page(app, ui),
         _ => home::home(ui, app),
     }

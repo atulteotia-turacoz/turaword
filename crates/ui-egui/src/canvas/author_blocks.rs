@@ -30,8 +30,9 @@ fn name(b: &AuthorBlock) -> String {
 /// The blocks of the document as it is now, read once per document revision.
 fn current(app: &WordApp, ui: &Ui) -> std::sync::Arc<Vec<AuthorBlock>> {
     let id = egui::Id::unique("wordcraft.authorBlocks");
-    let key = (app.session.document_id(), app.session.rev(), app.session.author.clone());
-    if let Some((k, v)) = ui.ctx().data(|d| d.get_temp::<((u64, u64, String), std::sync::Arc<Vec<AuthorBlock>>)>(id))
+    // The server's locks change without an edit: their stamp is part of the key.
+    let key = (app.session.document_id(), app.session.rev(), app.session.author.clone(), app.session.coauthor_stamp());
+    if let Some((k, v)) = ui.ctx().data(|d| d.get_temp::<((u64, u64, String, u64), std::sync::Arc<Vec<AuthorBlock>>)>(id))
         && k == key
     {
         return v;

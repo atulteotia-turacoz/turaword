@@ -106,6 +106,7 @@ fn readouts(app: &mut WordApp, ui: &mut Ui) -> egui::Rect {
         Text::new(tl!("Track Changes: On").to_string()).show(ui);
     }
     missing_fonts(app, ui);
+    coauthoring(app, ui);
     if app.session.prefs.overtype && item(ui, tl!("Overtype").to_string(), Some(tl!("Click to switch back to inserting").to_string())).clicked() {
         let _ = app.run("text.overtype", json!({"value": false}));
     }
@@ -167,6 +168,43 @@ fn language(app: &mut WordApp, ui: &mut Ui) {
     if matches!(menu.closed, Some(CloseReason::Outside | CloseReason::Escape)) {
         app.canvas.focus_page_after_menu(ui.ctx(), out.response.id);
     }
+}
+
+/// Co-authoring on a server: connected or not and how many people, in words (not colour alone);
+/// a click lists the people and opens the Co-author dialog.
+fn coauthoring(app: &mut WordApp, ui: &mut Ui) {
+    if !app.session.coauthor_on() {
+        return;
+    }
+    let st = app.session.coauthor_status();
+    let people: Vec<String> = st["people"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|p| {
+            let name = p["name"].as_str().unwrap_or_default().to_string();
+            if p["you"] == true { crate::i18n::fmt(tl!("{name} (you)"), &[("name", &name)]) } else { name }
+        })
+        .collect();
+    let label = if st["state"] == "connected" {
+        crate::i18n::tn(people.len() as u64, "Co-authoring: {n} person", "Co-authoring: {n} people")
+    } else {
+        tl!("Co-authoring: disconnected").to_string()
+    };
+    let tip = crate::dialogs::coauthor::status_words(&st);
+    let out = item(ui, label, Some(tip));
+    Menu::new(tl!("Co-authoring").to_string()).opened_by(&out.response, Trigger::Click).show(ui, |ui, _| {
+        if people.is_empty() {
+            MenuItem::heading(tl!("Nobody else is connected").to_string()).show(ui);
+        }
+        for p in people.iter().take(50) {
+            MenuItem::heading(p.clone()).show(ui);
+        }
+        Divider::horizontal().show(ui);
+        MenuItem::command(CommandRef::with_params("ui.dialog", json!({"name": "coauthor"})))
+            .label(tl!("Co-author on a Server…").to_string())
+            .show(ui);
+    });
 }
 
 /// Fonts the document uses that aren't installed: they're drawn in other fonts, so the text can wrap and

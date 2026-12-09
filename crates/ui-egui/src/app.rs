@@ -336,6 +336,7 @@ impl WordApp {
         }
         updates_ui::tick(self, ctx);
         crate::language_packs::tick(self);
+        coauthor_tick(self, ctx);
         // PDFs and prints show a page reference or a REF to a missing bookmark in the
         // interface's language, as Word prints them in its own.
         wordcraft_engine::set_bookmark_error(i18n::tr(lang, "Error! Bookmark not defined."));
@@ -463,4 +464,27 @@ impl WordApp {
         // The synthetic step this frame took is done even when drawing ended early.
         self.control_ui(&ctx);
     }
+}
+
+/// Once a frame, before the UI: what co-authors changed goes into the document (never between a
+/// frame's hit test and the command it runs), and the co-authoring notices reach the status bar and
+/// screen readers.
+fn coauthor_tick(app: &mut WordApp, ctx: &egui::Context) {
+    if !app.session.coauthor_on() {
+        return;
+    }
+    if app.session.coauthor_pump() {
+        ctx.request_repaint();
+    }
+    let id = egui::Id::unique("wordcraft.coauthorNotices");
+    let seen = ctx.data(|d| d.get_temp::<u64>(id)).unwrap_or(0);
+    let fresh = app.session.coauthor_notices_since(seen);
+    if let Some((last, _)) = fresh.last() {
+        ctx.data_mut(|d| d.insert_temp(id, *last));
+        let text = fresh.iter().map(|(_, t)| t.as_str()).collect::<Vec<_>>().join(" · ");
+        app.status_long(text.clone());
+        crate::announce::say(app, text, ctx);
+    }
+    // Remote changes arrive without input: look again soon.
+    ctx.request_repaint_after(std::time::Duration::from_millis(150));
 }
