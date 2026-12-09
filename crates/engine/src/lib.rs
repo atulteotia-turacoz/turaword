@@ -9,6 +9,7 @@
 pub mod addins;
 pub mod catalog;
 pub mod cmd;
+pub mod coauthor;
 pub mod custom_dict;
 pub(crate) mod doc_state;
 pub mod file_access;

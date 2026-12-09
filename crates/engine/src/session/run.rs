@@ -86,7 +86,10 @@ impl Session {
         // locked content control) leaves it as it was.
         let document_before = self.document_id;
         let waiting_before = (self.pending.clone(), self.pending_at.clone());
+        // Co-authoring: what arrived goes in before a top-level command, what it changed goes out after.
+        let coauthor_top = crate::coauthor::sync::before_command(self);
         let result = self.run_command(id, params);
+        crate::coauthor::sync::after_command(self, coauthor_top, result.is_ok());
         if result.is_ok() {
             self.settle_carried(carried_before);
         } else if self.document_id == document_before {
@@ -107,7 +110,8 @@ impl Session {
         if blocks_guard && let Some(who) = crate::cmd::block_authors::changed_block(before, &self.doc, &self.author) {
             return Some(crate::cmd::block_authors::refusal(id, &who));
         }
-        None
+        // Blocks another co-author locked on the server.
+        crate::coauthor::sync::refused(self, id)
     }
 
     fn run_command(&mut self, id: &str, params: &Value) -> Result<Value, CmdError> {

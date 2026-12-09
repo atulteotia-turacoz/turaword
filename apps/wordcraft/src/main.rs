@@ -845,6 +845,8 @@ fn main() -> eframe::Result {
         }
         // Add-ins from the settings folder's `add-ins/` (the Nightly profile's own, when one was chosen).
         wordcraft_addins::install(None);
+        // File › Share › Co-author on a server…: the WebSocket client.
+        wordcraft_coauthor::install();
         // A region chosen in File › Options replaces the system's for the first blank
         // document too (#838).
         if !sample && app.session.prefs.region.is_some() {

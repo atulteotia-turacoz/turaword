@@ -22,6 +22,7 @@ File|Backstage|Export Image|file.exportPng
 File|Backstage|Options|file.options
 File|Options|Numerals|view.numeral
 File|Backstage|Share|file.share
+File|Share|Co-author on a Server|share.coauthorConnect
 File|Backstage|Protect Document|file.protect
 File|Backstage|Inspect Document|file.inspect
 File|Backstage|Check Accessibility|file.accessibility

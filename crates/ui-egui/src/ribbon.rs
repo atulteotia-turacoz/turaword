@@ -160,7 +160,7 @@ pub fn show(app: &mut WordApp, ui: &mut Ui) -> RibbonOutput<String> {
         StripEnd::command(
             tl!("Share").to_string(),
             IconSpec::svg(IconId::new("share")),
-            CommandRef::with_params("ui.backstage", json!({"value": true, "page": "export"})),
+            CommandRef::with_params("ui.backstage", json!({"value": true, "page": "share"})),
         )
         .variant(Variant::PRIMARY),
     ];

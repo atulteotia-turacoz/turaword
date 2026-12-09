@@ -29,6 +29,12 @@ pub(crate) fn after_shortcut(app: &mut WordApp, id: &str, ctx: &egui::Context) {
     app.announcement = Some(Announcement { text, serial, at: ctx.input(|i| i.time) * 1000.0 });
 }
 
+/// Announces `text` (a change that happened away from the focus, such as a co-author's notice).
+pub(crate) fn say(app: &mut WordApp, text: String, ctx: &egui::Context) {
+    let serial = app.announcement.as_ref().map_or(0, |a| a.serial.wrapping_add(1));
+    app.announcement = Some(Announcement { text, serial, at: ctx.input(|i| i.time) * 1000.0 });
+}
+
 /// The words for what command `id` did: the command's name and whether its formatting is now on,
 /// or the font size the selection now has.
 fn describe(app: &WordApp, id: &str) -> Option<String> {

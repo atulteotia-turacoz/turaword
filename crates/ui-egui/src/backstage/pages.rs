@@ -214,3 +214,26 @@ pub(super) fn export(ui: &mut Ui, app: &mut WordApp) {
         let _ = Stack::new().least_width(LeastWidth::Dialog).gap(Gap::Stack).show(ui, |ui, _| crate::print_page::export_formats(app, ui));
     });
 }
+
+/// File › Share: send a copy, or edit the document together with others on a co-authoring server.
+pub(super) fn share(ui: &mut Ui, app: &mut WordApp) {
+    heading(ui, "Share");
+    subheading(ui, "Send a copy");
+    let _ = Text::new(label("Save or export a copy (a Word document, a PDF) and send it.")).show(ui);
+    if clicked(&Button::new(label("Export a copy…")).id_salt("share-export").show(ui)) {
+        app.ui.backstage_page = "export".into();
+    }
+    subheading(ui, "Co-author on a server");
+    let _ = Text::new(label(
+        "Edit this document at the same time as other people, through a co-authoring server your team runs. Paragraphs are merged whole: when two people change the same paragraph at once, the later change wins and the other is told.",
+    ))
+    .show(ui);
+    let st = app.session.coauthor_status();
+    let _ = Text::new(crate::dialogs::coauthor::status_words(&st)).show(ui);
+    if clicked(&Button::new(label("Co-author on a Server…")).id_salt("share-coauthor").show(ui)) {
+        let _ = crate::dialogs::open(app, "coauthor", &json!({}));
+    }
+    if app.session.coauthor_on() && clicked(&Button::new(label("Disconnect")).id_salt("share-disconnect").show(ui)) {
+        let _ = app.run("share.coauthorDisconnect", json!({}));
+    }
+}

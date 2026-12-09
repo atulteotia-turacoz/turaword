@@ -20,6 +20,7 @@ mod ime;
 mod layout;
 mod lifecycle;
 mod query;
+mod remote;
 mod run;
 mod snapshot;
 
@@ -286,6 +287,10 @@ pub struct Session {
     order: Vec<u64>,
     /// Untitled documents made so far, for the next one's name (`Document3`).
     untitled_count: u32,
+    /// Co-authoring on a server (File › Share): the connection and the stable block ids. It
+    /// belongs to one document ([`crate::coauthor`]) and stays with the session when another
+    /// document is active.
+    pub(crate) coauthor: Option<Box<crate::coauthor::sync::Live>>,
 }
 
 impl Session {
