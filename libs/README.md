@@ -16,6 +16,20 @@ Cargo workspace: build or test it from `libs/craft-libs`. TuraWord names its cra
 - Licence: MIT OR Apache-2.0, `LICENSE-MIT`, `LICENSE-APACHE` and `NOTICE` in that folder. The crates in
   `craft-libs/vendor` keep their own licences and notices.
 
+## craft-fonts/
+
+The bundled fonts, found through `CRAFT_FONTS_DIR` (set in `.cargo/config.toml`). Each font sits in
+`fonts/<family>/` beside its licence, and `ATTRIBUTION.md` gives its pinned source; the tests in
+`crates/craft-fonts-tests` check every SHA-256.
+
+- `fonts/manifest.txt`: script fallback faces (Japanese, Chinese, Korean, Arabic, Hebrew, Devanagari, Thai,
+  Georgian and symbols), for the interface and document text.
+- `fonts/document-substitutes-manifest.txt` (our addition): open fonts drawn in place of proprietary fonts
+  documents ask for. Carlito, Caladea, Liberation Sans, Serif and Mono, and Gelasio measure like Calibri,
+  Cambria, Arial, Times New Roman, Courier New and Georgia; Selawik and EB Garamond only look like Segoe UI
+  and Garamond. `wordcraft-fonts` embeds them for documents (the web build without EB Garamond); the
+  interface doesn't. All are SIL OFL 1.1. No Microsoft font is bundled.
+
 ## third-party/
 
 Copies of the crates that used to come from Git forks: egui 0.37.0 with eframe and its companions, winit 0.30.13,
