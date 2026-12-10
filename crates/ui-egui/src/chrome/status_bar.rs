@@ -207,31 +207,63 @@ fn coauthoring(app: &mut WordApp, ui: &mut Ui) {
     });
 }
 
-/// Fonts the document uses that aren't installed: they're drawn in other fonts, so the text can wrap and
-/// paginate unlike where the document was made.
+/// Fonts the document uses that aren't installed. Those drawn in a font that neither measures nor looks like them
+/// (an unknown font in a generic face) can wrap and paginate unlike where the document was made: the warning sign
+/// and the count. Those drawn in an open font that measures the same (Carlito for Calibri) or was chosen to look
+/// alike (Liberation Sans for Aptos) are no warning: a quiet button names them, and the menu says which is which.
 fn missing_fonts(app: &mut WordApp, ui: &mut Ui) {
     let layout = app.session.layout();
     let missing = app.cached_missing_fonts(&layout).0;
-    let count = missing.iter().filter(|f| !f.metric_compatible).count();
-    if count == 0 {
+    if missing.is_empty() {
         return;
     }
+    let count = missing.iter().filter(|f| f.warns()).count();
+    let drawn = missing.len() - count;
     // A hostile file can name thousands of fonts: list the first few.
     const SHOWN: usize = 20;
-    let label = crate::i18n::tn(count as u64, "{n} font not installed", "{n} fonts not installed");
-    // The warning sign before the count, as the old bar's (prod `chrome.rs:843`).
-    let out = Button::new(label)
-        .icon(IconId::new("fontMissing"))
-        .variant(Variant::GHOST)
-        .tooltip(TooltipSpec::new(tl!("Shown in substitute fonts. Click for details.").to_string()))
-        .show(ui);
+    let out = if count > 0 {
+        let label = crate::i18n::tn(count as u64, "{n} font not installed", "{n} fonts not installed");
+        // The warning sign before the count, as the old bar's (prod `chrome.rs:843`).
+        Button::new(label)
+            .icon(IconId::new("fontMissing"))
+            .variant(Variant::GHOST)
+            .tooltip(TooltipSpec::new(tl!("Shown in substitute fonts. Click for details.").to_string()))
+            .show(ui)
+    } else {
+        let label = crate::i18n::tn(drawn as u64, "{n} font drawn with an open font", "{n} fonts drawn with open fonts");
+        Button::new(label)
+            .icon(crate::icons::spec("fonts"))
+            .variant(Variant::GHOST)
+            .tooltip(TooltipSpec::new(tl!("Fonts that aren't installed, drawn with open fonts. Click for details.").to_string()))
+            .show(ui)
+    };
     Menu::new(tl!("Missing fonts").to_string()).opened_by(&out.response, Trigger::Click).show(ui, |ui, _| {
-        MenuItem::heading(tl!("Not installed — shown as").to_string()).show(ui);
-        for f in missing.iter().filter(|f| !f.metric_compatible).take(SHOWN) {
-            MenuItem::heading(format!("{} → {}", f.font, f.shown_as.join(", "))).show(ui);
+        if count > 0 {
+            MenuItem::heading(tl!("Not installed — shown as").to_string()).show(ui);
+            for f in missing.iter().filter(|f| f.warns()).take(SHOWN) {
+                MenuItem::heading(format!("{} → {}", f.font, f.shown_as.join(", "))).show(ui);
+            }
+            if count > SHOWN {
+                MenuItem::heading(crate::i18n::tn((count - SHOWN) as u64, "…and {n} more", "…and {n} more")).show(ui);
+            }
         }
-        if count > SHOWN {
-            MenuItem::heading(crate::i18n::tn((count - SHOWN) as u64, "…and {n} more", "…and {n} more")).show(ui);
+        if drawn > 0 {
+            if count > 0 {
+                Divider::horizontal().show(ui);
+            }
+            MenuItem::heading(tl!("Drawn with open fonts").to_string()).show(ui);
+            for f in missing.iter().filter(|f| !f.warns()).take(SHOWN) {
+                let face = f.shown_as.join(", ");
+                let line = if f.metric_compatible {
+                    tl!("{font} → {face} (same widths: lines break as in the font)")
+                } else {
+                    tl!("{font} → {face} (looks alike: lines can break differently)")
+                };
+                MenuItem::heading(crate::i18n::fmt(line, &[("font", &f.font), ("face", &face)])).show(ui);
+            }
+            if drawn > SHOWN {
+                MenuItem::heading(crate::i18n::tn((drawn - SHOWN) as u64, "…and {n} more", "…and {n} more")).show(ui);
+            }
         }
         Divider::horizontal().show(ui);
         if missing.iter().any(|f| f.download.is_some()) {

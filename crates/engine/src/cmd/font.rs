@@ -24,7 +24,7 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("font.remove", "Remove Added Font", "Home › Font", remove).params(r#"{"family": string}"#).pure(),
         CommandSpec::new("font.loadSystem", "Load System Installed Fonts…", "Home › Font", load_system).pure(),
         CommandSpec::new("font.missing", "Missing Fonts", "Status Bar", missing)
-            .params(r#"{} → {"missing": [{"font": string, "shownAs": [string] (the families drawn instead), "metricCompatible": bool (its substitute measures like the font), "download"?: {"name": string, "publisher": string, "url": string, "restricted": bool (the publisher limits who may use it: check its licence terms)} (its publisher's download page, when it offers the font at no charge)}]} — the text the current view shows"#)
+            .params(r#"{} → {"missing": [{"font": string, "shownAs": [string] (the families drawn instead), "metricCompatible": bool (its substitute measures like the font), "lookAlike": bool (its substitute is an open font chosen to look like it; lines can wrap differently), "download"?: {"name": string, "publisher": string, "url": string, "restricted": bool (the publisher limits who may use it: check its licence terms)} (its publisher's download page, when it offers the font at no charge)}]} — the text the current view shows"#)
             .pure(),
     ]
 }
@@ -136,6 +136,10 @@ pub struct MissingFont {
     /// Fallback faces for characters the substitute lacks don't count: the font itself might
     /// lack them too (an emoji in Calibri text).
     pub metric_compatible: bool,
+    /// Its substitute isn't [`metric_compatible`](Self::metric_compatible) but is an open font
+    /// chosen to look like it (Liberation Sans for Aptos, Selawik for Segoe UI): the text reads
+    /// alike, though lines can wrap differently. Not a warning: only fonts with neither are.
+    pub look_alike: bool,
     /// Its publisher's download page, when the publisher offers the font at no charge
     /// ([`wordcraft_fonts::download`]): installing it shows the document as it was written.
     pub download: Option<&'static wordcraft_fonts::download::FontDownload>,
@@ -153,12 +157,26 @@ pub fn east_asian_shown_as(doc: &Document, font_ea: &str, font: &str) -> Option<
     wordcraft_layout::para::east_asian_substitute_face(doc, font_ea, font).map(|f| f.get().family.clone())
 }
 
-/// Whether text in `font` drawn in `substitute` is worth a warning: the substitute measures
-/// differently, so line breaks can move, and the font isn't a symbol font (drawn as its
-/// Unicode equivalents on purpose, which layout leaves out of [`missing_fonts`] too). Decides
-/// [`MissingFont::metric_compatible`], which the font box and the status bar both read.
-pub fn warns(font: &str, substitute: &str) -> bool {
+/// Whether text in `font` drawn in `substitute` can wrap differently: the substitute measures
+/// differently, and the font isn't a symbol font (drawn as its Unicode equivalents on purpose,
+/// which layout leaves out of [`missing_fonts`] too). Decides [`MissingFont::metric_compatible`].
+fn moves_lines(font: &str, substitute: &str) -> bool {
     !wordcraft_doc::symbol_fonts::is_symbol_font(font) && !wordcraft_fonts::word::metric_compatible(font, substitute)
+}
+
+/// Whether text in `font` drawn in `substitute` is worth a warning: the substitute measures
+/// differently ([`moves_lines`]) and wasn't chosen to look like the font either
+/// ([`wordcraft_fonts::word::look_alike`]). The font box and the status bar both read it.
+pub fn warns(font: &str, substitute: &str) -> bool {
+    moves_lines(font, substitute) && !wordcraft_fonts::word::look_alike(font, substitute)
+}
+
+impl MissingFont {
+    /// Whether the font is worth a warning: its text is drawn in a font that neither measures
+    /// nor looks like it.
+    pub fn warns(&self) -> bool {
+        !self.metric_compatible && !self.look_alike
+    }
 }
 
 /// The fonts `doc`'s laid-out text asks for that aren't installed, from what layout drew
@@ -171,13 +189,18 @@ pub fn missing_fonts(doc: &Document, layout: &DocLayout) -> Vec<MissingFont> {
     for (recorded, face) in layout.substituted_fonts() {
         let family = face.get().family.clone();
         let font = shown_name(&recorded);
-        let m = out.entry(font_key(font)).or_insert_with(|| MissingFont {
-            font: font.to_string(),
-            shown_as: Vec::new(),
+        let m = out.entry(font_key(font)).or_insert_with(|| {
             // Judged by the name layout looked up, spaces and all: "Arial " isn't Arial to it, so
             // its text is in a substitute even where Arial is installed.
-            metric_compatible: shown_as(doc, &recorded).is_some_and(|s| !warns(font, &s)),
-            download: wordcraft_fonts::download::download_for(font),
+            let sub = shown_as(doc, &recorded);
+            let metric_compatible = sub.as_deref().is_some_and(|s| !moves_lines(font, s));
+            MissingFont {
+                font: font.to_string(),
+                shown_as: Vec::new(),
+                metric_compatible,
+                look_alike: !metric_compatible && sub.as_deref().is_some_and(|s| wordcraft_fonts::word::look_alike(font, s)),
+                download: wordcraft_fonts::download::download_for(font),
+            }
         });
         if !m.shown_as.contains(&family) {
             m.shown_as.push(family);
@@ -212,10 +235,12 @@ fn missing(s: &mut Session, _: &Value) -> CmdResult {
     // From command search there's no dialog: the status line says what was found.
     // A hostile file can name thousands of fonts: name the first few.
     const NAMED: usize = 5;
-    let changing: Vec<&str> = found.iter().filter(|f| !f.metric_compatible).map(|f| f.font.as_str()).collect();
+    let changing: Vec<&str> = found.iter().filter(|f| f.warns()).map(|f| f.font.as_str()).collect();
     let named = changing.iter().take(NAMED).map(|f| short_name(f)).collect::<Vec<_>>().join(", ");
+    let alike = found.iter().any(|f| f.look_alike);
     s.status = match (found.is_empty(), changing.len()) {
         (true, _) => "Every font the document shows is installed".into(),
+        (false, 0) if alike => "Fonts that aren't installed are shown in open fonts that measure the same or look alike".into(),
         (false, 0) => "Fonts that aren't installed are shown in fonts that measure the same: line breaks don't move".into(),
         (_, n) if n > NAMED => format!("Not installed: {named} and {} more", n - NAMED),
         _ => format!("Not installed: {named}"),
@@ -223,7 +248,7 @@ fn missing(s: &mut Session, _: &Value) -> CmdResult {
     let fonts: Vec<Value> = found
         .iter()
         .map(|f| {
-            let mut font = json!({"font": f.font, "shownAs": f.shown_as, "metricCompatible": f.metric_compatible});
+            let mut font = json!({"font": f.font, "shownAs": f.shown_as, "metricCompatible": f.metric_compatible, "lookAlike": f.look_alike});
             if let Some(d) = f.download {
                 font["download"] = json!({"name": d.name, "publisher": d.publisher, "url": d.url, "restricted": d.restricted});
             }

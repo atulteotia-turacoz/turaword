@@ -62,6 +62,35 @@ const KNOWN_SERIFS: &[&str] = &[
     "aptos serif",
 ];
 
+/// Fonts with no open twin that measures like them, and the open fonts that look most like them
+/// (lowercase names, then families in the order tried). Text in a look-alike reads like the font,
+/// but its widths differ, so lines can wrap differently ([`look_alike`]). Aptos has no open twin:
+/// it is drawn in Liberation Sans, by the same designer (Steve Matteson) and in the same grotesque
+/// style; Aptos Serif and Aptos Mono in his Liberation Serif and Mono.
+const LOOK_ALIKES: &[(&[&str], &[&str])] = &[
+    (&["aptos", "aptos display", "aptos narrow", "aptos light", "aptos semibold", "aptos extrabold", "aptos black"], &["Liberation Sans", "Arimo"]),
+    (&["aptos serif"], &["Liberation Serif", "Tinos"]),
+    (&["aptos mono", "consolas", "lucida console", "cascadia code", "cascadia mono"], &["Liberation Mono", "Cousine"]),
+    (&["calibri light", "candara", "corbel"], &["Carlito"]),
+    (&["constantia"], &["Caladea"]),
+    (&["segoe ui", "segoe ui light", "segoe ui semilight", "segoe ui semibold", "segoe ui black", "trebuchet ms"], &["Selawik"]),
+    (&["tahoma", "verdana"], &["Liberation Sans", "Arimo"]),
+    (&["garamond"], &["EB Garamond"]),
+];
+
+/// The look-alikes of `family` ([`LOOK_ALIKES`]), in the order they are tried.
+fn look_alikes(family: &str) -> &'static [&'static str] {
+    let f = family.trim().to_ascii_lowercase();
+    LOOK_ALIKES.iter().find(|(names, _)| names.contains(&f.as_str())).map_or(&[], |(_, drawn)| drawn)
+}
+
+/// Whether `substitute` is an open font chosen to look like `family` ([`LOOK_ALIKES`]), though it
+/// doesn't measure like it ([`metric_compatible`] is the stronger promise).
+pub fn look_alike(family: &str, substitute: &str) -> bool {
+    let s = substitute.trim();
+    family.split(';').map(str::trim).filter(|f| !f.is_empty()).any(|f| look_alikes(charset_base_family(f)).iter().any(|t| t.eq_ignore_ascii_case(s)))
+}
+
 /// [`substitutes`], and whether they were chosen for this family by name.
 fn substitutes_by_name(family: &str) -> (&'static [&'static str], bool) {
     if family.contains(';') {
@@ -245,6 +274,7 @@ const METRIC_TWINS: &[&[&str]] = &[
     &["Courier New", "Liberation Mono", "Cousine"],
     &["Calibri", "Carlito"],
     &["Cambria", "Caladea"],
+    &["Georgia", "Gelasio"],
     &["Palatino Linotype", "Palatino", "Book Antiqua", "TeX Gyre Pagella", "P052", "URW Palladio L", "Palladio"],
 ];
 
@@ -476,6 +506,10 @@ fn substitute(db: &FontDb, family: &str) -> Option<&'static str> {
     // A twin draws the text as the font would: Carlito for Calibri, Helvetica for Arial on a Mac.
     if let Some(twin) = metric_twins(family).find(|t| db.has_family(t)) {
         return Some(twin);
+    }
+    // Then a font drawn to look like it: Selawik for Segoe UI.
+    if let Some(similar) = look_alikes(family).iter().copied().find(|t| db.has_family(t)) {
+        return Some(similar);
     }
     let mut installed = substitutes(family).iter().copied().filter(|s| db.has_family(s));
     if !is_thai_family(family) {
@@ -826,6 +860,36 @@ mod tests {
         assert!(!metric_compatible("Open Sans", "Carlito"));
         assert!(!metric_compatible("Times New Roman", "Times"));
         assert_eq!(metric_twins("arial").collect::<Vec<_>>(), ["Liberation Sans", "Helvetica", "Arimo"]);
+    }
+
+    /// With no system fonts (the web, a bare Linux server) Word's common fonts are still drawn in
+    /// the bundled open fonts made to their widths, or chosen to look like them; a font nothing
+    /// was chosen for gets neither promise.
+    #[test]
+    fn word_fonts_are_drawn_in_bundled_substitutes_without_system_fonts() {
+        assert!(!crate::DOCUMENT_SUBSTITUTE_FONTS.is_empty(), "the document substitute fonts are bundled (CRAFT_FONTS_DIR)");
+        let db = FontDb::with_font_dirs(Vec::new());
+        db.set_system_fallback(false);
+        for (font, twin) in [
+            ("Calibri", "Carlito"),
+            ("Cambria", "Caladea"),
+            ("Arial", "Liberation Sans"),
+            ("Times New Roman", "Liberation Serif"),
+            ("Courier New", "Liberation Mono"),
+            ("Georgia", "Gelasio"),
+        ] {
+            assert!(!db.has_family(font), "{font} is not bundled");
+            let sub = substitute(&db, font);
+            assert_eq!(sub, Some(twin), "{font}");
+            assert!(metric_compatible(font, twin) && !look_alike(font, twin), "{font}");
+        }
+        for (font, similar) in [("Aptos", "Liberation Sans"), ("Segoe UI", "Selawik"), ("Consolas", "Liberation Mono"), ("Garamond", "EB Garamond")] {
+            assert!(!db.has_family(font), "{font} is not bundled");
+            assert_eq!(substitute(&db, font), Some(similar), "{font}");
+            assert!(look_alike(font, similar) && !metric_compatible(font, similar), "{font}");
+        }
+        let unknown = substitute(&db, "Wordcraft Nowhere Face").unwrap_or(crate::FALLBACK_FAMILY);
+        assert!(!look_alike("Wordcraft Nowhere Face", unknown) && !metric_compatible("Wordcraft Nowhere Face", unknown));
     }
 
     #[test]

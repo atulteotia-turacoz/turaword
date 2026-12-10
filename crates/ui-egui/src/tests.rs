@@ -2407,8 +2407,12 @@ fn clicks_on_ribbon_and_status_bar_chrome_keep_typing_in_the_document() {
     assert!(menu_open(&h.ctx), "the language menu opened");
     // Bare status bar: past the language item, and past the missing-fonts item after it when the
     // document's fonts aren't installed (Aptos Display for Heading 1, on most machines without
-    // Office), however many there are.
-    let right = h.query_by_label_contains(" not installed").map_or(lang.max.x, |n| n.rect().max.x);
+    // Office), however many there are, or the quiet item naming fonts drawn with open fonts (Aptos in
+    // the bundled Liberation Sans).
+    let right = [" not installed", " drawn with "]
+        .iter()
+        .filter_map(|label| h.query_by_label_contains(label).map(|n| n.rect().max.x))
+        .fold(lang.max.x, f32::max);
     let elsewhere = egui::pos2(right + 40.0, lang.center().y);
     for pressed in [true, false] {
         h.hover_at(elsewhere);

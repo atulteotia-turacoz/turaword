@@ -944,9 +944,8 @@ fn substitute_fonts_match_their_hashes_licences_names_and_scripts() {
             "{}: the licence must sit next to the font it covers",
             e.file
         );
-        let licence =
-            std::fs::read_to_string(craft_fonts_tests::repo_root().join(&e.licence_file))
-                .unwrap_or_else(|err| panic!("{}: {err}", e.licence_file));
+        let licence = std::fs::read_to_string(craft_fonts_tests::repo_root().join(&e.licence_file))
+            .unwrap_or_else(|err| panic!("{}: {err}", e.licence_file));
         assert!(
             licence.contains("SIL OPEN FONT LICENSE Version 1.1"),
             "{} is not the OFL 1.1 text",
@@ -968,7 +967,10 @@ fn substitute_fonts_match_their_hashes_licences_names_and_scripts() {
             "{}: {families:?}",
             e.file
         );
-        let styles = names([StringId::SUBFAMILY_NAME, StringId::TYPOGRAPHIC_SUBFAMILY_NAME]);
+        let styles = names([
+            StringId::SUBFAMILY_NAME,
+            StringId::TYPOGRAPHIC_SUBFAMILY_NAME,
+        ]);
         assert!(
             styles.iter().any(|n| *n == e.style),
             "{}: {styles:?}",

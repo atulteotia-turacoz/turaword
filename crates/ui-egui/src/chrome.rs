@@ -191,17 +191,14 @@ pub type MissingFontsMemo = (std::sync::Weak<wordcraft_layout::DocLayout>, Missi
 
 impl WordApp {
     /// [`wordcraft_engine::cmd::font::missing_fonts`] for `layout`, and the font box's warnings
-    /// by [`font_key`](wordcraft_engine::cmd::font::font_key) (the layout-changing ones, with the
-    /// faces drawn instead), read again only when the document is laid out again (adding or
+    /// by [`font_key`](wordcraft_engine::cmd::font::font_key) (the ones drawn in a font that
+    /// neither measures nor looks like them, with the faces drawn instead), read again only when the document is laid out again (adding or
     /// removing a font lays it out again).
     pub fn cached_missing_fonts(&mut self, layout: &std::sync::Arc<wordcraft_layout::DocLayout>) -> MissingFontsCache {
         if !self.missing_fonts.0.upgrade().is_some_and(|seen| std::sync::Arc::ptr_eq(&seen, layout)) {
             let found = wordcraft_engine::cmd::font::missing_fonts(&self.session.doc, layout);
-            let warnings = found
-                .iter()
-                .filter(|f| !f.metric_compatible)
-                .map(|f| (wordcraft_engine::cmd::font::font_key(&f.font), f.shown_as.join(", ")))
-                .collect();
+            let warnings =
+                found.iter().filter(|f| f.warns()).map(|f| (wordcraft_engine::cmd::font::font_key(&f.font), f.shown_as.join(", "))).collect();
             self.missing_fonts = (std::sync::Arc::downgrade(layout), (std::sync::Arc::new(found), std::sync::Arc::new(warnings)));
         }
         self.missing_fonts.1.clone()
