@@ -23,6 +23,7 @@ This library is meant to have the following:
 | `fonts/` | The font files, one directory per family, each with its licence. |
 | `fonts/manifest.txt` | Machine-readable list of the default fonts: family, style, file, scripts, licence, SHA-256, pinned source. |
 | `fonts/simplified-chinese-manifest.txt` | Opt-in native-only Simplified Chinese row, same eight-field format. Not in `FONTS` or the embed payload. |
+| `fonts/document-substitutes-manifest.txt` | Open fonts drawn in place of proprietary document fonts (Carlito for Calibri…), same eight-field format. Not in `FONTS` or the embed payload. |
 | `ATTRIBUTION.md` | Authors, pinned sources and licences. |
 | `crates/craft-fonts` | Rust: the manifest as a static table, finding a checkout (`CRAFT_FONTS_DIR`), loading it, and an `embed` feature that compiles the fonts in. |
 | `crates/craft-fonts-tests` | Tests asserted on these fonts: checksums, licences, family/style names, Japanese/Korean/Hebrew/Devanagari/symbol coverage and outlines, static-face metadata and vertical-text (`vert`/`vrt2`) support. |
@@ -45,6 +46,23 @@ This library is meant to have the following:
 | Noto Sans Hebrew | Regular (static) | Hebrew UI and document text | OFL-1.1 |
 | Noto Sans Devanagari | Regular (static) | Devanagari UI and document text | OFL-1.1 |
 | LXGW WenKai Lite | Regular (static) | Native-only opt-in Simplified Chinese fallback (Kai) | OFL-1.1 |
+
+### Document substitute fonts
+
+Listed in `fonts/document-substitutes-manifest.txt` (same eight-field format, not in `FONTS` or the
+interface embed). Apps draw them in place of proprietary fonts a document asks for, which may not be
+redistributed.
+
+| Family | Styles | Stands in for | Licence |
+|---|---|---|---|
+| Carlito | Regular, Bold, Italic, Bold Italic | Calibri (same advance widths) | OFL-1.1 |
+| Caladea | Regular, Bold, Italic, Bold Italic | Cambria (same advance widths) | OFL-1.1 |
+| Liberation Sans | Regular, Bold, Italic, Bold Italic | Arial (same advance widths) | OFL-1.1 |
+| Liberation Serif | Regular, Bold, Italic, Bold Italic | Times New Roman (same advance widths) | OFL-1.1 |
+| Liberation Mono | Regular, Bold, Italic, Bold Italic | Courier New (same advance widths) | OFL-1.1 |
+| Gelasio | Regular, Italic (variable: wght 400–700) | Georgia (same advance widths) | OFL-1.1 |
+| Selawik | Regular, Bold | Segoe UI (looks alike; widths differ) | OFL-1.1 |
+| EB Garamond | Regular, Italic (variable: wght 400–800) | Garamond (looks alike; widths differ) | OFL-1.1 |
 
 ## How the apps use it
 

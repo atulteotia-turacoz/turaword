@@ -158,6 +158,22 @@ The central tests in `crates/craft-fonts-tests/tests/fonts.rs` parse the optiona
 one static weight-400 face without `fvar`/`avar`/`STAT`, outlines for `简体中文演示文稿` and
 `简`, the 24 MiB ceiling, and that the face is absent from `FONTS`/`fonts/manifest.txt`.
 
+## Document substitute fonts
+
+`fonts/document-substitutes-manifest.txt` lists open fonts a document text engine draws in place
+of proprietary fonts documents ask for: Carlito (Calibri), Caladea (Cambria), Liberation Sans,
+Serif and Mono (Arial, Times New Roman, Courier New) and Gelasio (Georgia) have the same advance
+widths as the fonts they stand in for; Selawik (Segoe UI) and EB Garamond (Garamond) only look
+alike. Same eight-field format and parser.
+
+- **Document text only.** Read it in the crate that loads document fonts, not for the interface:
+  `Embed::new()` reads only `fonts/manifest.txt`.
+- **Say what is drawn.** A metric-compatible substitute keeps line breaks and page count; a
+  look-alike doesn't. Tell the user which one draws a missing font, and never call the
+  proprietary font installed.
+- **Web.** TuraWord embeds every face except EB Garamond (1.6 MB) in its web build; the
+  rest come to 7.9 MB (7,857,696 bytes) of font data.
+
 ## Using the fonts
 
 - **UI (egui):** append permitted craft faces at the end of each interface font family, after

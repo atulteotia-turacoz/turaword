@@ -316,6 +316,73 @@ fn metric_twins_are_listed_but_flagged_compatible() {
     }
 }
 
+/// Word's common fonts and the bundled open font made to their widths.
+const BUNDLED_TWINS: [(&str, &str); 5] = [
+    ("Calibri", "Carlito"),
+    ("Cambria", "Caladea"),
+    ("Arial", "Liberation Sans"),
+    ("Times New Roman", "Liberation Serif"),
+    ("Courier New", "Liberation Mono"),
+];
+
+/// Each body line of `doc`'s layout: its cluster range and the x where it ends.
+fn line_ends(doc: wordcraft_doc::Document) -> Vec<(usize, usize, i64)> {
+    let mut s = Session::new(doc);
+    let layout = s.layout();
+    let mut out = Vec::new();
+    for page in &layout.pages {
+        for item in &page.items {
+            if let wordcraft_layout::Placed::Lines { para, l0, l1, .. } = item {
+                for line in para.lines.get(*l0..*l1).unwrap_or_default() {
+                    let end = line.xs.last().copied().unwrap_or_default();
+                    out.push((line.c0, line.c1, (end * 100.0).round() as i64));
+                }
+            }
+        }
+    }
+    out
+}
+
+#[test]
+fn word_fonts_with_a_bundled_twin_are_not_flagged() {
+    assert!(!wordcraft_fonts::DOCUMENT_SUBSTITUTE_FONTS.is_empty(), "the document substitute fonts are bundled (CRAFT_FONTS_DIR)");
+    let paras =
+        BUNDLED_TWINS.iter().map(|(font, _)| para_in("The quick brown fox", font)).chain([para_in("Text", "Wordcraft Nowhere Face")]).collect();
+    let m = missing_in(doc_of(paras));
+    for (font, twin) in BUNDLED_TWINS {
+        // Installed here (Arial on a Mac): not listed at all.
+        let Some(f) = m.iter().find(|f| f.font == font) else { continue };
+        assert!(f.metric_compatible && !f.warns(), "{f:?}");
+        assert_eq!(f.shown_as.first().map(String::as_str), Some(twin), "{f:?}");
+    }
+    // A font nothing stands in for is still flagged.
+    let nowhere = m.iter().find(|f| f.font == "Wordcraft Nowhere Face").expect("listed");
+    assert!(nowhere.warns(), "{nowhere:?}");
+}
+
+#[test]
+fn word_fonts_lay_out_as_their_bundled_twin() {
+    let text = "Pack my box with five dozen liquor jugs, then lay the page out again and see where each line ends. ".repeat(12);
+    for (font, twin) in BUNDLED_TWINS {
+        if crate::cmd::font::shown_as(&wordcraft_doc::Document::new(), font).is_none() {
+            continue; // Installed: drawn in itself.
+        }
+        assert!(crate::cmd::font::shown_as(&wordcraft_doc::Document::new(), twin).is_none(), "{twin} is bundled");
+        let asked = line_ends(doc_of(vec![para_in(&text, font)]));
+        assert!(asked.len() > 3, "{font}: {asked:?}");
+        assert_eq!(asked, line_ends(doc_of(vec![para_in(&text, twin)])), "{font} breaks and measures its lines as {twin}");
+    }
+}
+
+#[test]
+fn fonts_with_a_look_alike_are_listed_without_a_warning() {
+    // Segoe UI is Windows' only: elsewhere it is drawn in the bundled Selawik.
+    let m = missing_in(doc_of(vec![para_in("Text", "Segoe UI")]));
+    let Some(f) = m.first() else { return };
+    assert_eq!(f.shown_as.first().map(String::as_str), Some("Selawik"), "{f:?}");
+    assert!(f.look_alike && !f.metric_compatible && !f.warns(), "{f:?}");
+}
+
 #[test]
 fn a_missing_roman_font_drawn_in_cambria_is_reported() {
     // Word draws a missing font the font table classes as roman in Cambria (#1613): installed or

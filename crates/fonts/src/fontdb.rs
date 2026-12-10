@@ -141,11 +141,13 @@ impl FontDb {
     /// A database holding the bundled fonts, then the craft-fonts Japanese faces (Mincho first,
     /// so they are the fallback for Japanese text after the requested and bundled fonts), then the
     /// other craft-fonts faces: Simplified Chinese, for the ideographs the Japanese fonts lack, and
-    /// Arabic, so Arabic and Persian text draws without system fonts (#1652) (all empty without
-    /// `CRAFT_FONTS_DIR`), whose system font scan reads `font_dirs`.
+    /// Arabic, so Arabic and Persian text draws without system fonts (#1652), then the document
+    /// substitute fonts (Carlito, Caladea, Liberation…), drawn in place of the proprietary fonts
+    /// documents ask for (all empty without `CRAFT_FONTS_DIR`), whose system font scan reads
+    /// `font_dirs`.
     pub fn with_font_dirs(font_dirs: Vec<std::path::PathBuf>) -> Self {
         let others = crate::CRAFT_FONTS.iter().filter(|f| !f.scripts.contains(&"Jpan"));
-        let craft = crate::japanese_document_fonts().into_iter().chain(others).map(|f| f.bytes);
+        let craft = crate::japanese_document_fonts().into_iter().chain(others).chain(crate::DOCUMENT_SUBSTITUTE_FONTS).map(|f| f.bytes);
         Self::with_static_fonts(font_dirs, BUNDLED.iter().copied().chain(craft))
     }
 

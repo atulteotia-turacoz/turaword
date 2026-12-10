@@ -23,6 +23,18 @@ list (author, source, license) is in ATTRIBUTION.md.
   libs/craft-fonts/ATTRIBUTION.md (BIZ UDPGothic, BIZ UDMincho,
   Shippori Mincho), under the SIL Open Font License 1.1. Their licence texts ship with the
   packages as OFL-<family>.txt. Builds without CRAFT_FONTS_DIR do not include them.
+- Document substitute fonts (craft-fonts, libs/craft-fonts/fonts/document-substitutes-manifest.txt):
+  builds made with craft-fonts embed open fonts drawn in place of proprietary fonts documents ask
+  for, each under the SIL Open Font License 1.1 with its licence text beside it:
+  Carlito (Copyright 2013 The Carlito Project Authors; libs/craft-fonts/fonts/carlito/OFL.txt),
+  Caladea (Copyright 2012 The Caladea Project Authors; fonts/caladea/OFL.txt),
+  Liberation Sans, Serif and Mono 2.1.5 (Digitized data copyright (c) 2010 Google Corporation,
+  Copyright (c) 2012 Red Hat, Inc.; fonts/liberation/LICENSE),
+  Gelasio (Copyright 2022 The Gelasio Project Authors; fonts/gelasio/OFL.txt),
+  Selawik 1.01 (Copyright 2015 Microsoft Corporation; fonts/selawik/LICENSE.txt) and
+  EB Garamond (Copyright 2017 The EB Garamond Project Authors; fonts/eb-garamond/OFL.txt; desktop
+  builds only). Sources and SHA-256 sums are in libs/craft-fonts/ATTRIBUTION.md. No Microsoft font
+  (Calibri, Cambria, Aptos, Segoe UI and others) is bundled.
 - Language data (craft-i18n): the word lists, dictionaries and hyphenation patterns below are embedded at build
   time from libs/craft-i18n (language-data/, through CRAFT_I18N_DIR) by craft-proof (libs/craft-libs).
 - English word list (craft-i18n language-data/en-us/en-us.dic) — derived from the Moby Hyphenator II list by

@@ -906,3 +906,122 @@ fn bytes_from_entry(e: &Entry) -> Vec<u8> {
     std::fs::read(craft_fonts_tests::repo_root().join(&e.file))
         .unwrap_or_else(|err| panic!("{}: {err}", e.file))
 }
+
+/// The document substitute fonts: open fonts apps draw in place of proprietary document fonts.
+/// Separate from `fonts/manifest.txt`, so interface embeds don't take them.
+const SUBSTITUTES_MANIFEST: &str = "fonts/document-substitutes-manifest.txt";
+
+/// Sample text for each script tag a substitute row may claim.
+fn script_sample(script: &str) -> &'static str {
+    match script {
+        "Latn" => "AaZzéÉçñßŁő0123456789",
+        "Grek" => "ΑΩαωΣσ",
+        "Cyrl" => "АЖЯажя",
+        "Hebr" => "אבגדש",
+        other => panic!("no sample for script {other}: add one before claiming it"),
+    }
+}
+
+#[test]
+fn substitute_fonts_match_their_hashes_licences_names_and_scripts() {
+    let entries = optional_entries(SUBSTITUTES_MANIFEST);
+    assert!(!entries.is_empty());
+    for e in &entries {
+        let data = bytes_from_entry(e);
+        let hex: String = Sha256::digest(&data)
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect();
+        assert_eq!(
+            hex, e.sha256,
+            "{}: the file changed; update the manifest only after checking the new upstream source",
+            e.file
+        );
+        assert_eq!(e.licence, "OFL-1.1", "{}", e.file);
+        assert_eq!(
+            std::path::Path::new(&e.file).parent(),
+            std::path::Path::new(&e.licence_file).parent(),
+            "{}: the licence must sit next to the font it covers",
+            e.file
+        );
+        let licence = std::fs::read_to_string(craft_fonts_tests::repo_root().join(&e.licence_file))
+            .unwrap_or_else(|err| panic!("{}: {err}", e.licence_file));
+        assert!(
+            licence.contains("SIL OPEN FONT LICENSE Version 1.1"),
+            "{} is not the OFL 1.1 text",
+            e.licence_file
+        );
+        let font = FontRef::new(&data).unwrap_or_else(|err| panic!("{}: {err}", e.file));
+        let names = |ids: [StringId; 2]| -> Vec<String> {
+            ids.into_iter()
+                .flat_map(|id| {
+                    font.localized_strings(id)
+                        .map(|s| s.to_string())
+                        .collect::<Vec<_>>()
+                })
+                .collect()
+        };
+        let families = names([StringId::TYPOGRAPHIC_FAMILY_NAME, StringId::FAMILY_NAME]);
+        assert!(
+            families.iter().any(|n| *n == e.family),
+            "{}: {families:?}",
+            e.file
+        );
+        let styles = names([
+            StringId::SUBFAMILY_NAME,
+            StringId::TYPOGRAPHIC_SUBFAMILY_NAME,
+        ]);
+        assert!(
+            styles.iter().any(|n| *n == e.style),
+            "{}: {styles:?}",
+            e.file
+        );
+        for script in &e.scripts {
+            for c in script_sample(script).chars() {
+                assert_glyph_outline(&font, &e.file, c);
+            }
+        }
+        assert!(
+            !FONTS.iter().any(|f| f.family == e.family.as_str()),
+            "{}: a substitute font is not part of the default FONTS table",
+            e.family
+        );
+    }
+}
+
+/// Each substitute family has the faces a document asks for: Regular, Bold, Italic and Bold
+/// Italic, as static faces or as the named instances of a variable font.
+#[test]
+fn substitute_families_have_regular_bold_and_italics() {
+    let entries = optional_entries(SUBSTITUTES_MANIFEST);
+    let mut families: Vec<&str> = entries.iter().map(|e| e.family.as_str()).collect();
+    families.dedup();
+    for family in families {
+        let mut styles = Vec::new();
+        for e in entries.iter().filter(|e| e.family == family) {
+            let data = bytes_from_entry(e);
+            let font = FontRef::new(&data).unwrap_or_else(|err| panic!("{}: {err}", e.file));
+            styles.push(e.style.clone());
+            for instance in font.named_instances().iter() {
+                if let Some(name) = font
+                    .localized_strings(instance.subfamily_name_id())
+                    .english_or_first()
+                {
+                    styles.push(name.to_string());
+                }
+            }
+        }
+        // Selawik, the Segoe UI look-alike, comes in upright faces only.
+        let wanted: &[&str] = if family == "Selawik" {
+            &["Regular", "Bold"]
+        } else {
+            &["Regular", "Bold", "Italic", "Bold Italic"]
+        };
+        for w in wanted {
+            assert!(
+                styles.iter().any(|s| s == w),
+                "{family} has no {w}: {styles:?}"
+            );
+        }
+    }
+}
