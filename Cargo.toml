@@ -49,6 +49,7 @@ wordcraft-mcp = { path = "crates/mcp" }
 wordcraft-addins = { path = "crates/addins" }
 wordcraft-coauthor = { path = "crates/coauthor", default-features = false }
 wordcraft-zotero = { path = "crates/zotero" }
+wordcraft-speech = { path = "crates/speech" }
 wordcraft-control-key = { path = "crates/control-key" }
 wordcraft-ui-egui = { path = "crates/ui-egui" }
 wordcraft-validate = { path = "crates/validate" }

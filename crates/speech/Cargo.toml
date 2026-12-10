@@ -1,0 +1,29 @@
+[package]
+name = "wordcraft-speech"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "TuraWord's built-in speech recogniser: Whisper run in Rust (candle), the log-mel front end, the BPE decoder, resampling, pause detection, the model store and microphone capture"
+
+[lints]
+workspace = true
+
+[features]
+default = []
+# Microphone capture through cpal (native only). The window enables it; the CLI and the engine don't need it.
+microphone = ["dep:cpal"]
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+wordcraft-control-key = { workspace = true }
+# Downloads through the suite's one HTTP client (ureq + rustls), and its sha256 helper.
+craft-font-store = { workspace = true }
+# Whisper in pure Rust, on the CPU (candle: MIT OR Apache-2.0).
+candle-core = "0.11"
+candle-nn = "0.11"
+candle-transformers = "0.11"
+# Microphone input (Apache-2.0). On Apple platforms it goes through coreaudio-rs and objc2, with no bindgen.
+cpal = { version = "0.18", optional = true }

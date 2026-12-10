@@ -38,6 +38,8 @@ pub const TABLE: &[(&str, Class)] = &[
     ("validate", Class::Standalone),
     ("doc", Class::Layer(1)),
     ("fonts", Class::Layer(1)),
+    // The built-in speech recogniser for Dictate (Whisper through candle, the model store, the microphone).
+    ("speech", Class::Layer(1)),
     ("layout", Class::Layer(2)),
     ("docx", Class::Layer(2)),
     ("docbin", Class::Layer(2)),

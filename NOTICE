@@ -170,6 +170,16 @@ and upstream bundled material; see libs/craft-libs/licenses/pdf-writer/ and libs
 The backend patch prevents finalization during an unwind and rejects a writer after failed
 cleanup. TuraWord enables only writing; PDF import and its image decoders are not enabled.
 
+Speech recognition (Home › Voice › Dictate, crates/speech)
+- candle (candle-core, candle-nn, candle-transformers) by Hugging Face — MIT OR Apache-2.0, from crates.io. TuraWord
+  runs the Whisper network from candle-transformers; its audio front end, token decoder, resampler and pause
+  detection are TuraWord's own.
+- cpal (microphone input, macOS and Windows builds) — Apache-2.0, from crates.io.
+- Whisper models (openai/whisper-base, -tiny and -small on Hugging Face, by OpenAI) — published under the
+  Apache-2.0 licence on their model pages (the Whisper code and weights are MIT on github.com/openai/whisper). They
+  are not part of TuraWord: they are downloaded only when the person asks, after a dialog naming the size, the
+  source and the licence, pinned to one revision and checked by SHA-256.
+
 No Microsoft, Adobe, Avid or Autodesk icons, images, templates or artwork are included.
 
 Bundled egui font icons
