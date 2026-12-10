@@ -24,7 +24,7 @@ TuraWord can hand work to add-ins: small programs, or web services on your own s
 | Grammar check, as Grammarly does | Review › Proofing › Check with Add-ins | A proofing add-in |
 | Online Pictures | Insert › Illustrations › Online Pictures | A pictures add-in |
 | Handwriting for Ink Equation | Used by Insert › Equation › Ink Equation | A handwriting add-in |
-| Speech for Dictate | Used by Home › Voice › Dictate | A speech add-in |
+| Speech for Dictate | Used by Home › Voice › Dictate, for recordings | A speech add-in (only when TuraWord's own speech model isn't downloaded) |
 
 How to set up your own store:
 
@@ -52,7 +52,7 @@ Not yet: no sandbox and no signature check on downloads. Ignore lasts until the 
 
 | Feature | Where | How it works | Not yet |
 |---|---|---|---|
-| Dictate | Home › Voice › Dictate | Pick Transcribe an Audio File… and choose a WAV recording (16-bit PCM, mono or stereo, at most 32 MB). A speech add-in turns it into text, which goes in at the caret; Undo takes it out | Live dictation from the microphone: TuraWord has no microphone support yet. Needs a speech add-in |
+| Dictate | Home › Voice › Dictate | The first time, open the Dictate box and pick Download speech model (293 MB)…; say yes once it names the size, source (Hugging Face, openai/whisper-base) and licence (Apache-2.0). It is kept in the settings folder under speech/base (293 MB of disk; about 0.5–0.9 GB of memory while dictating). Tiny (154 MB, less accurate) and Small (969 MB, better for Hindi and other languages, slower) are the other choices. Then press Dictate (or Start Listening), speak, and pause: each phrase is typed at the caret, one Undo per phrase; press Dictate again to stop. Pick the language in the box (the editing language, Detect, English, Hindi and more). Transcribe an Audio File… takes a WAV recording (16-bit PCM, mono or stereo, at most 32 MB). Recognition runs on this computer; nothing is sent anywhere. Scripts: `tools.speechModel`, `tools.dictate {"path"}`. On macOS, allow the microphone when asked (System Settings › Privacy & Security › Microphone) | Live listening is on macOS and Windows only for now (Linux and BSD builds transcribe recordings). Hindi with the base model often has wrong words; Small does better. No voice commands ("new line", "comma") and no punctuation by voice |
 | Asian Layout | Home › Paragraph › Asian Layout | Combine Characters, Two Lines in One, Fit Text (select text, Fit Text…, type the width in points; Remove takes it off), Character Scaling | Fit Text shows no current text width |
 | Set Default Paste | Home › Clipboard › Paste menu › Set Default Paste | Choose what Ctrl+V keeps, from this document and from other programs | Picture placement, style conflicts |
 | Selection Pane | Home › Editing › Select › Selection Pane, or Layout › Arrange › Selection Pane | Select, hide or show objects, listed topmost first. Double-click or F2 to rename; names are saved in .docx. Bring Forward and Send Backward change the stacking order, in the body and inside table cells, headers, footers and text boxes | The pane lists body objects only. An object in a table cell stacks with the other objects of its cell, not with the body's objects around the table |

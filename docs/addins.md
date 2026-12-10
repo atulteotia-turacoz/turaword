@@ -17,7 +17,8 @@ available.
 - **Check with Add-ins** (Review › Proofing) lists what the installed `proofing` add-ins found.
 - A `handwriting` add-in reads drawn math for Ink Equation (Insert › Equation), through the engine's
   `wordcraft_engine::addins::call_capability`.
-- A `speech` add-in transcribes recordings for **Dictate** (Home › Voice).
+- A `speech` add-in transcribes recordings for **Dictate** (Home › Voice) when TuraWord's own speech model isn't downloaded,
+  or when a script asks for it (`tools.dictate {"engine": "addin"}`).
 
 Before TuraWord installs an add-in, it shows the add-in's name, version and publisher. It also warns that **an
 add-in runs code on this computer with your permissions**. Install add-ins only from publishers you trust.
@@ -152,7 +153,11 @@ text and types it at the caret, so one Undo takes it out. It puts a space before
 An empty answer says the add-in heard no speech. The text is at most 1 MB. A long recording can take a while: set
 `timeout` (at most 120 seconds).
 
-Dictate works on a recording. TuraWord can't record from the microphone yet, so it doesn't send live audio.
+Dictate has a recogniser of its own: OpenAI's Whisper, run on this computer (crates/speech), once its model has been
+downloaded (the Dictate box, or `tools.speechModel {"action": "download", "accept": true}`). When the model is there,
+recordings go to it and not to an add-in, unless `tools.dictate` is given `"engine": "addin"` or an `addin` id. Live
+dictation from the microphone always uses the built-in recogniser: an add-in is sent recordings only, never live
+audio.
 
 ### `commands`
 
@@ -181,7 +186,8 @@ server:
 | `insert.onlinePicture` | `{"query"}`, then `{"result"}` | Searches, then inserts one result. |
 | `review.addinCheck` | `{"addin"?}` | Returns every proofing add-in's issues, with document positions. |
 | `review.addinFix` | `{"start", "end", "text", "replacement"}` | Applies one suggestion. |
-| `tools.dictate` | `{"audio": base64 WAV}` or `{"path": ".wav file"}`, `"language"?`, `"addin"?` | Transcribes the recording with a `speech` add-in and types the text at the caret. `{"text"}` types a transcript as given. With none of them the window opens the Dictate box. |
+| `tools.dictate` | `{"audio": base64 WAV}` or `{"path": ".wav file"}`, `"engine"?: "builtin"\|"addin"`, `"language"?` (a tag or `auto`), `"addin"?` | Transcribes the recording with TuraWord's own recogniser when its model is downloaded, else with a `speech` add-in, and types the text at the caret. `{"text"}` types a transcript as given. With none of them the window opens the Dictate box (or stops listening). |
+| `tools.speechModel` | `{"action": "status"\|"download"\|"remove", "model"?: "base"\|"tiny"\|"small", "accept"?: true}` | The built-in recogniser's model: its state, size, source and licence; download (needs `accept`) or remove it. |
 
 An agent limited to its folders (`wordcraft-cli mcp --automation-read-root … --automation-write-root …`) can use
 add-ins. It can't install or remove them.
@@ -308,7 +314,7 @@ with `"endpoint": "http://127.0.0.1:8001/"` in its manifest. A real service must
   as you type, and they aren't in the Editor pane.
 - Only the body is checked: not headers, footers, notes, comments or text boxes.
 - `commands` add-ins run through `addins.run`. Their commands don't get ribbon buttons yet.
-- Dictate can't listen to the microphone: TuraWord has no audio capture yet, so it transcribes recordings only.
-  The operating system's own speech service (on macOS, SFSpeechRecognizer) isn't used either.
+- A speech add-in is sent recordings only: live dictation from the microphone uses TuraWord's own recogniser. The
+  operating system's own speech service (on macOS, SFSpeechRecognizer) isn't used.
 - When several add-ins share a capability, Translate and Online Pictures use the first one by name. Scripts can
   choose one with `addin`.
