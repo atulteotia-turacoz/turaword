@@ -4,11 +4,12 @@
 //!   (`wordcraft_speech::mic`); each utterance, cut at a pause, is transcribed by the built-in recogniser and typed
 //!   at the caret with `tools.dictate {"text": …}`, one Undo step each. The status bar and a live region say when
 //!   it is listening and when it stops.
-//! - A recording: a WAV file picked in the Dictate box is transcribed on a thread of its own, by the built-in
+//! - A recording: a WAV file picked in the Dictate pane is transcribed on a thread of its own, by the built-in
 //!   recogniser when its model is downloaded, else by a speech add-in.
 //! - The speech model: downloaded on a thread of its own after the person agrees, with progress and Cancel.
 //!
-//! Every button of the Dictate box runs `ui.dictate` ([`command`]), so the control channel can do what the box does.
+//! The Dictate pane ([`crate::dictate_pane`]) is a task pane beside the page, so what is typed stays in sight. Every
+//! button of it runs `ui.dictate` ([`command`]), so the control channel can do what the pane does.
 
 use std::sync::{Arc, Mutex, PoisonError};
 
@@ -46,13 +47,21 @@ pub(crate) struct Dictation {
     job: Job<String>,
     /// The document the words go in.
     document: u64,
-    /// The language picked in the box: `editing`, `auto` or a Whisper code.
+    /// The language picked in the pane: `editing`, `auto` or a Whisper code.
     pub(crate) language: String,
-    /// The model picked in the box.
+    /// The model picked in the pane.
     pub(crate) model: &'static str,
     pub(crate) download: Option<Download>,
-    /// What the box says about the last thing that went wrong or finished.
+    /// What the pane says about the last thing that went wrong or finished.
     pub(crate) message: Option<String>,
+    /// The Dictate pane is shown.
+    pub(crate) pane: bool,
+    /// The pane's first control takes the keyboard when it is next drawn (the pane was opened from the keys).
+    pub(crate) focus_pane: bool,
+    /// The pane asks the person's yes to download the speech model.
+    pub(crate) confirming: bool,
+    /// The last phrase typed from speech.
+    pub(crate) last: Option<String>,
     /// Whether someone is speaking now.
     pub(crate) hearing: bool,
     /// Utterances sent for transcription and not yet typed.
@@ -70,6 +79,10 @@ impl Default for Dictation {
             model: wordcraft_speech::DEFAULT_MODEL,
             download: None,
             message: None,
+            pane: false,
+            focus_pane: false,
+            confirming: false,
+            last: None,
             hearing: false,
             pending: 0,
             #[cfg(any(target_os = "macos", windows))]
@@ -109,7 +122,7 @@ impl Dictation {
     }
 }
 
-/// The language the built-in recogniser is asked for, from the box's choice: `None` to detect it.
+/// The language the built-in recogniser is asked for, from the pane's choice: `None` to detect it.
 fn picked_language(app: &WordApp) -> Option<&'static str> {
     match app.dictation.language.as_str() {
         "auto" => None,
@@ -269,22 +282,57 @@ fn stop(app: &mut WordApp) -> Value {
     json!({"listening": false})
 }
 
-/// The ribbon's Dictate button: stops listening when it listens; otherwise opens the Dictate box and, when the
-/// speech model is there, starts listening.
+/// Shows the Dictate pane beside the page; the page keeps the keyboard.
+pub(crate) fn open_pane(app: &mut WordApp) -> Value {
+    if !app.dictation.pane {
+        app.dictation.pane = true;
+        say(app, tl!("Dictate pane opened").to_string());
+    }
+    json!({"pane": true})
+}
+
+/// Closes the Dictate pane and stops listening; what was already said is still typed.
+pub(crate) fn close_pane(app: &mut WordApp) -> Value {
+    let was = app.dictation.pane;
+    app.dictation.pane = false;
+    app.dictation.focus_pane = false;
+    app.dictation.confirming = false;
+    stop(app);
+    if was && let Some(ctx) = app.ctx.clone() {
+        // Focus left in the closed pane goes back to the page, where the words go in.
+        app.canvas.focus_page(&ctx);
+    }
+    json!({"pane": false, "listening": false})
+}
+
+/// The ribbon's Dictate button: stops listening when it listens; otherwise opens the Dictate pane and, when the
+/// speech model is there, starts listening. Pressed with the keys, the pane's first control takes the keyboard;
+/// pressed with the pointer, the page keeps it, so the words typed at the caret stay in sight and can be edited
+/// between phrases.
 pub(crate) fn ribbon(app: &mut WordApp) {
     if app.dictation.listening() {
         stop(app);
         return;
     }
-    let _ = crate::dialogs::open(app, "dictate", &json!({}));
+    let opening = !app.dictation.pane;
+    open_pane(app);
+    let by_key = app.ctx.as_ref().is_some_and(|ctx| ctx.input(|i| i.events.iter().any(|e| matches!(e, egui::Event::Key { pressed: true, .. }))));
+    if opening && by_key {
+        app.dictation.focus_pane = true;
+    } else {
+        app.canvas.focus_page_after_pass();
+    }
     if MICROPHONE && builtin().is_some() {
         let _ = listen(app);
     }
 }
 
-/// `ui.dictate {"action": "listen"|"stop"|"toggle"|"download"|"cancel"|"language"|"model"|"status", …}`.
+/// `ui.dictate {"action": "open"|"close"|"listen"|"stop"|"toggle"|"download"|"cancel"|"language"|"model"|"status", …}`:
+/// `open` and `close` show and close the Dictate pane (closing stops listening).
 pub(crate) fn command(app: &mut WordApp, p: &Value) -> Result<Value, String> {
     match p.get("action").and_then(Value::as_str).unwrap_or("status") {
+        "open" => Ok(open_pane(app)),
+        "close" => Ok(close_pane(app)),
         "listen" => listen(app),
         "stop" => Ok(stop(app)),
         "toggle" if app.dictation.listening() => Ok(stop(app)),
@@ -322,7 +370,7 @@ fn status(app: &WordApp) -> Value {
     let d = &app.dictation;
     json!({
         "listening": d.listening(), "finishing": d.finishing(), "hearing": d.hearing, "pending": d.pending,
-        "microphone": MICROPHONE, "language": d.language, "model": d.model,
+        "microphone": MICROPHONE, "language": d.language, "model": d.model, "pane": d.pane, "lastPhrase": d.last,
         "modelState": wordcraft_speech::model(d.model).map(|m| model_state(m).0),
         "downloading": d.download.as_ref().map(|x| x.fraction()), "message": d.message, "transcribing": d.running(),
     })
@@ -349,11 +397,10 @@ pub(crate) fn poll(app: &mut WordApp) {
         return;
     }
     match app.dictation.job.take() {
-        Some(Ok(text)) => {
-            if let Err(e) = app.run("tools.dictate", json!({"text": text})) {
-                app.status(e);
-            }
-        }
+        Some(Ok(text)) => match app.run("tools.dictate", json!({"text": text})) {
+            Ok(_) => app.dictation.last = Some(text),
+            Err(e) => app.status(e),
+        },
         Some(Err(e)) => app.status(crate::i18n::t(&e).to_string()),
         None => {}
     }
@@ -381,10 +428,11 @@ fn poll_listener(app: &mut WordApp) {
             Event::Text(t) => {
                 app.dictation.pending = app.dictation.pending.saturating_sub(1);
                 // Words for another document than the one shown are dropped rather than typed into the wrong one.
-                if app.dictation.document == app.session.document_id()
-                    && let Err(e) = app.run("tools.dictate", json!({"text": t.text}))
-                {
-                    app.status(e);
+                if app.dictation.document == app.session.document_id() {
+                    match app.run("tools.dictate", json!({"text": t.text})) {
+                        Ok(_) => app.dictation.last = Some(t.text),
+                        Err(e) => app.status(e),
+                    }
                 }
             }
             Event::NoSound => {
@@ -439,10 +487,58 @@ mod tests {
         wordcraft_engine::cmd::dictate::with_recognizer(None, || {
             assert!(command(&mut app, &json!({"action": "listen"})).is_err());
             assert!(!app.dictation.listening());
-            assert!(app.dictation.message.is_some(), "the box says why");
+            assert!(app.dictation.message.is_some(), "the pane says why");
         });
         assert!(command(&mut app, &json!({"action": "language", "language": "hi"})).is_ok());
         assert!(command(&mut app, &json!({"action": "language", "language": "tlh"})).is_err());
         assert_eq!(app.dictation.language, "hi");
+    }
+
+    /// A listener fed by the test instead of a microphone, and the sender that feeds it.
+    #[cfg(any(target_os = "macos", windows))]
+    fn scripted(app: &mut WordApp) -> std::sync::mpsc::Sender<wordcraft_speech::mic::Event> {
+        let (tx, rx) = std::sync::mpsc::channel();
+        app.dictation.listener = Some(wordcraft_speech::mic::Listener::scripted(rx));
+        app.dictation.document = app.session.document_id();
+        tx
+    }
+
+    /// Words heard while the Dictate pane is open go in at the caret, and the pane shows the last phrase.
+    #[test]
+    #[cfg(any(target_os = "macos", windows))]
+    fn words_heard_with_the_pane_open_go_into_the_document() {
+        use wordcraft_speech::mic::Event;
+        let mut app = WordApp::new(wordcraft_engine::Session::new(wordcraft_doc::Document::new()), crate::Services::default());
+        command(&mut app, &json!({"action": "open"})).unwrap();
+        let tx = scripted(&mut app);
+        assert!(app.dictation.listening());
+        let heard = wordcraft_speech::Transcript { text: "spoken words".into(), language: "en".into(), seconds: 1.0 };
+        tx.send(Event::Transcribing).unwrap();
+        tx.send(Event::Text(heard)).unwrap();
+        poll(&mut app);
+        assert!(app.session.doc.plain_text(wordcraft_doc::StoryRef::Body).contains("spoken words"));
+        assert!(app.dictation.pane && app.dictation.listening(), "the pane stays open and listening");
+        assert_eq!(status(&app)["lastPhrase"], "spoken words");
+        assert_eq!(app.dictation.pending, 0);
+    }
+
+    /// Closing the Dictate pane, from its Close button or `ui.dictate {"action": "close"}`, stops listening.
+    #[test]
+    #[cfg(any(target_os = "macos", windows))]
+    fn closing_the_dictate_pane_stops_listening() {
+        use crate::panes::Pane;
+        use craft::ui::patterns::dock::PaneRequest;
+        let mut app = WordApp::new(wordcraft_engine::Session::new(wordcraft_doc::Document::new()), crate::Services::default());
+        command(&mut app, &json!({"action": "open"})).unwrap();
+        let _tx = scripted(&mut app);
+        assert!(crate::panes::open(&app).contains(&Pane::Dictate));
+        crate::panes::apply(&mut app, PaneRequest::Close(Pane::Dictate), false);
+        assert!(!app.dictation.listening(), "closing the pane stops listening");
+        assert!(!crate::panes::open(&app).contains(&Pane::Dictate));
+
+        command(&mut app, &json!({"action": "open"})).unwrap();
+        let _tx = scripted(&mut app);
+        assert_eq!(command(&mut app, &json!({"action": "close"})).unwrap()["listening"], false);
+        assert!(!app.dictation.listening() && !app.dictation.pane);
     }
 }

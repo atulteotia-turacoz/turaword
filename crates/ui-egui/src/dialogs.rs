@@ -57,9 +57,13 @@ fn route(app: &mut WordApp, name: &str, params: &Value, parent: Option<DialogId>
         "contributors" => host::open_about(app, AboutTab::Contributors),
         "models" => host::open_about(app, AboutTab::Models),
         "languageData" => host::open_about(app, AboutTab::App(0)),
-        // The Restrict Editing pane is the one name that is not a dialog.
+        // The Restrict Editing and Dictate panes are the names that are not dialogs.
         "restrictEditing" => {
             app.restrict.open = true;
+            None
+        }
+        "dictate" => {
+            crate::dictation::open_pane(app);
             None
         }
         "fontDownload" => crate::font_download::open(app, name, params, parent),
@@ -92,7 +96,7 @@ fn route(app: &mut WordApp, name: &str, params: &Value, parent: Option<DialogId>
         | "tableOfFigures" | "sourceManager" | "editSource" | "createSource" => dialogs_refs::open(app, name, params, parent),
         "compare" | "combine" | "autoCorrect" => dialogs_review::open(app, name, params, parent),
         "noteOptions" => dialogs_notes::open(app, name, params, parent),
-        "addins" | "translate" | "onlinePictures" | "addinIssues" | "dictate" => addins::open(app, name, params, parent),
+        "addins" | "translate" | "onlinePictures" | "addinIssues" => addins::open(app, name, params, parent),
         "customizeKeyboard" => customize_keyboard::open(app, name, params, parent),
         "coauthor" => coauthor::open(app, name, params, parent),
         "customizeRibbon" | "customizeQuickAccess" => dialogs_ribbon::open(app, name, params, parent),

@@ -47,6 +47,12 @@ pub struct Listener {
 }
 
 impl Listener {
+    /// A listener that hears no microphone: its events are what is sent on `events`. For tests of what a caller does
+    /// with the events, on machines with no microphone.
+    pub fn scripted(events: Receiver<Event>) -> Self {
+        Self { stop: Arc::new(AtomicBool::new(false)), events }
+    }
+
     /// Asks it to stop: the microphone closes at once, and what was said up to now is still transcribed.
     pub fn stop(&self) {
         self.stop.store(true, Ordering::SeqCst);

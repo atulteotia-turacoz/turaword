@@ -77,7 +77,7 @@ pub fn unavailable() -> String {
     if cfg!(target_arch = "wasm32") {
         "speech recognition isn't available in the browser: use the desktop app".into()
     } else {
-        "the speech model isn't downloaded: download it in the Dictate box, or with tools.speechModel {\"action\": \"download\", \"accept\": true}"
+        "the speech model isn't downloaded: download it in the Dictate pane, or with tools.speechModel {\"action\": \"download\", \"accept\": true}"
             .into()
     }
 }

@@ -43,6 +43,7 @@ pub mod control;
 pub mod credits;
 pub mod crop;
 pub mod dialogs;
+mod dictate_pane;
 pub(crate) mod dictation;
 pub mod documents;
 pub mod equation_tab;

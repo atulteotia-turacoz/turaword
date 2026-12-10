@@ -1,6 +1,6 @@
 //! Task panes: Navigation (headings, pages, search results), Clipboard, Styles, Style Inspector,
 //! Accessibility and Alt Text (see `a11y_pane`), Format Shape (see `format_shape`), Restrict Editing
-//! ([`crate::restrict_pane`]), Comments, and the SmartArt Text Pane. The framework's pane area draws
+//! ([`crate::restrict_pane`]), Comments, Dictate ([`crate::dictate_pane`]), and the SmartArt Text Pane. The framework's pane area draws
 //! them around the document, with their title bars, menus and resize edges; the session's view flags
 //! say which are open.
 
@@ -52,6 +52,8 @@ pub enum Pane {
     RestrictEditing,
     Proofing,
     Comments,
+    /// Home › Voice › Dictate: beside the page, so the words typed at the caret stay in sight.
+    Dictate,
 }
 
 impl Pane {
@@ -69,6 +71,7 @@ impl Pane {
             Self::RestrictEditing => "Restrict Editing",
             Self::Proofing => "Proofing",
             Self::Comments => "Comments",
+            Self::Dictate => "Dictate",
         }
     }
 
@@ -88,6 +91,7 @@ impl Pane {
             Self::RestrictEditing => (PaneEdge::End, 270.0),
             Self::Proofing => (PaneEdge::End, 400.0),
             Self::Comments => (PaneEdge::End, 290.0),
+            Self::Dictate => (PaneEdge::End, 300.0),
         }
     }
 
@@ -122,10 +126,11 @@ impl Pane {
             Self::RestrictEditing => "restrictEditing",
             Self::Proofing => "proofing",
             Self::Comments => "comments",
+            Self::Dictate => "dictate",
         }
     }
 
-    const ALL: [Self; 12] = [
+    const ALL: [Self; 13] = [
         Self::SmartArtText,
         Self::Navigation,
         Self::Clipboard,
@@ -138,13 +143,14 @@ impl Pane {
         Self::RestrictEditing,
         Self::Proofing,
         Self::Comments,
+        Self::Dictate,
     ];
 
     fn from_key(key: &str) -> Option<Self> {
         Self::ALL.into_iter().find(|pane| pane.key() == key)
     }
 
-    /// The command that closes the pane; Restrict Editing has none and closes in [`host::close`].
+    /// The command that closes the pane; Restrict Editing, Proofing and Dictate have none and close in [`host::close`].
     fn close_command(self) -> Option<&'static str> {
         match self {
             Self::SmartArtText => Some("smartArt.textPane"),
@@ -157,7 +163,7 @@ impl Pane {
             Self::FormatShape => Some("view.formatShapePane"),
             Self::Selection => Some("view.selectionPane"),
             Self::Comments => Some("view.commentsPane"),
-            Self::RestrictEditing | Self::Proofing => None,
+            Self::RestrictEditing | Self::Proofing | Self::Dictate => None,
         }
     }
 }
@@ -177,6 +183,7 @@ fn pane_body(app: &mut WordApp, ui: &mut Ui, pane: Pane) {
         Pane::RestrictEditing => crate::restrict_pane::show(app, ui),
         Pane::Proofing => crate::proofing_pane::show(app, ui),
         Pane::Comments => comments(app, ui),
+        Pane::Dictate => crate::dictate_pane::show(app, ui),
     }
 }
 

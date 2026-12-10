@@ -1,6 +1,7 @@
 //! The add-in dialogs: Add-ins (Insert › Get Add-ins and My Add-ins: the installed add-ins, the person's own store,
 //! Install and Remove), Translate (Review › Language), Online Pictures (Insert › Illustrations), the issues a
-//! proofing add-in found (Review › Proofing) and Dictate (Home › Voice). Whatever an add-in is asked runs on a thread of its own ([`Job`]), so a
+//! proofing add-in found (Review › Proofing). Dictate (Home › Voice) is a task pane ([`crate::dictate_pane`]) that
+//! shares [`Job`]. Whatever an add-in is asked runs on a thread of its own ([`Job`]), so a
 //! slow add-in never stops the window; what changes the document or the add-ins runs the engine's commands.
 
 use std::sync::{Arc, Mutex, PoisonError};
@@ -10,7 +11,7 @@ use craft::theme::variant::Tone;
 use craft::ui::buttons::Button;
 use craft::ui::contract::{Bind, CollectionEvent, Entry, Props as _, SelectMode, Show as _, ShowCollection as _, ShowContainer as _};
 use craft::ui::dialog::DialogId;
-use craft::ui::display::{Progress, Text};
+use craft::ui::display::Text;
 use craft::ui::layout_components::Row;
 use craft::ui::list::{List, ListRow, ThumbSize};
 use craft::ui::notices::{Notice, NoticeLayout};
@@ -582,222 +583,6 @@ impl WordForm for TranslateForm {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Dictate
-
-/// Home › Voice › Dictate: the built-in recogniser's model (download it after agreeing, its progress, or Ready), the
-/// language, Start/Stop Listening, and transcribing a WAV recording into the document at the caret
-/// ([`crate::dictation`]). A speech add-in is used for recordings when the model isn't downloaded.
-#[derive(Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase", default)]
-pub(crate) struct DictateForm {
-    /// The language picked: `editing`, `auto` or a Whisper code.
-    pub language: String,
-    /// The model picked: `base`, `tiny` or `small`.
-    pub model: String,
-    /// The speech add-in's name; `None` when none is installed.
-    #[serde(skip)]
-    recogniser: Option<String>,
-    /// The picked model's state: `ready`, `missing`, `damaged`, `unavailable`.
-    #[serde(skip)]
-    model_state: String,
-    #[serde(skip)]
-    problem: Option<String>,
-    /// How far the download has got, while it runs.
-    #[serde(skip)]
-    downloading: Option<f32>,
-    /// The download is waiting for the person's yes.
-    #[serde(skip)]
-    confirming: bool,
-    #[serde(skip)]
-    listening: bool,
-    #[serde(skip)]
-    finishing: bool,
-    #[serde(skip)]
-    hearing: bool,
-    #[serde(skip)]
-    pending: usize,
-    #[serde(skip)]
-    message: Option<String>,
-    /// Whether a recording is being transcribed.
-    #[serde(skip)]
-    busy: bool,
-}
-
-impl DictateForm {
-    fn model_section(&mut self, ui: &mut Ui, asks: &mut Vec<Asks>) {
-        let Some(m) = wordcraft_speech::model(&self.model) else { return };
-        let size = wordcraft_speech::megabytes(m.download_size());
-        Section::fixed(tl!("Speech model")).show(ui, |ui, _| {
-            let models: Vec<Entry<String>> = wordcraft_speech::MODELS
-                .iter()
-                .map(|m| {
-                    let label = crate::i18n::fmt(tl!("{name}, {size}"), &[("name", m.name), ("size", &wordcraft_speech::megabytes(m.download_size()))]);
-                    Entry::new(m.id.to_string(), Label::from(label))
-                })
-                .collect();
-            let before = self.model.clone();
-            labelled(ui, tl!("Model:"), |name, ui| Select::new(name, Bind::bound(&mut self.model), &models).enabled(self.downloading.is_none() && !self.listening).show(ui));
-            if self.model != before {
-                asks.push(Asks::Run("ui.dictate".into(), json!({"action": "model", "model": self.model})));
-                self.confirming = false;
-            }
-            if let Some(done) = self.downloading {
-                Text::new(Label::from(crate::i18n::fmt(tl!("Downloading {size}… {percent}%"), &[("size", &size), ("percent", &((done * 100.0) as u32).to_string())]))).show(ui);
-                Progress::new(done).show(ui);
-                if Button::new(Label::from(tl!("Cancel Download").to_string())).show(ui).clicked() {
-                    asks.push(Asks::Run("ui.dictate".into(), json!({"action": "cancel"})));
-                }
-                return;
-            }
-            match self.model_state.as_str() {
-                "ready" => {
-                    Text::new(Label::from(tl!("Ready. Speech is recognised on this computer; nothing is sent anywhere.").to_string())).show(ui);
-                    if Button::new(Label::from(tl!("Remove Speech Model").to_string())).enabled(!self.listening).show(ui).clicked() {
-                        asks.push(Asks::Run("tools.speechModel".into(), json!({"action": "remove", "model": self.model})));
-                    }
-                }
-                "unavailable" => {
-                    Notice::new(Tone::Neutral, Label::from(crate::i18n::t(&wordcraft_speech::unavailable()).to_string())).layout(NoticeLayout::Inline).show(ui);
-                }
-                state => {
-                    let said = if state == "damaged" {
-                        crate::i18n::fmt(tl!("The speech model is damaged ({why}). Download it again."), &[("why", self.problem.as_deref().unwrap_or_default())])
-                    } else {
-                        tl!("Not downloaded.").to_string()
-                    };
-                    Text::new(Label::from(said)).show(ui);
-                    if !self.confirming {
-                        let label = crate::i18n::fmt(tl!("Download speech model ({size})…"), &[("size", &size)]);
-                        if Button::new(Label::from(label)).show(ui).clicked() {
-                            self.confirming = true;
-                        }
-                        return;
-                    }
-                    let question = crate::i18n::fmt(
-                        tl!("Download {name}? {size} from {source}, under the {licence} licence. It is kept in TuraWord's settings folder and needs about {memory} of memory while dictating."),
-                        &[("name", m.name), ("size", &size), ("source", &m.source()), ("licence", m.licence), ("memory", &wordcraft_speech::megabytes(m.memory))],
-                    );
-                    Notice::new(Tone::Neutral, Label::from(question)).layout(NoticeLayout::Inline).show(ui);
-                    Row::new().show(ui, |ui, _| {
-                        if Button::new(Label::from(tl!("Download").to_string())).show(ui).clicked() {
-                            asks.push(Asks::Run("ui.dictate".into(), json!({"action": "download"})));
-                            self.confirming = false;
-                        }
-                        if Button::new(Label::from(tl!("Don't Download").to_string())).show(ui).clicked() {
-                            self.confirming = false;
-                        }
-                    });
-                }
-            }
-        });
-    }
-}
-
-impl WordForm for DictateForm {
-    fn key(&self) -> &'static str {
-        "dictate"
-    }
-
-    fn title(&self) -> Label {
-        tl!("Dictate").into()
-    }
-
-    fn buttons(&self) -> FormButtons {
-        FormButtons::Close
-    }
-
-    fn commands(&self) -> Vec<(String, Value)> {
-        Vec::new()
-    }
-
-    fn prepare(&mut self, app: &WordApp) {
-        let d = &app.dictation;
-        self.recogniser = addins::host().and_then(|h| addins::pick(h.as_ref(), SPEECH, None).ok()).map(|a| a.name);
-        self.busy = d.running();
-        self.language = d.language.clone();
-        self.model = d.model.to_string();
-        let (state, problem) = wordcraft_speech::model(d.model).map_or(("missing", None), crate::dictation::model_state);
-        self.model_state = state.to_string();
-        self.problem = problem;
-        self.downloading = d.download.as_ref().map(|x| x.fraction());
-        self.listening = d.listening();
-        self.finishing = d.finishing();
-        self.hearing = d.hearing;
-        self.pending = d.pending;
-        self.message = d.message.clone();
-    }
-
-    fn body(&mut self, ui: &mut Ui, _cx: &mut FormCx<'_, '_>, asks: &mut Vec<Asks>) -> bool {
-        if let Some(m) = &self.message {
-            Notice::new(Tone::Neutral, Label::from(m.clone())).layout(NoticeLayout::Inline).show(ui);
-        }
-        self.model_section(ui, asks);
-        let ready = self.model_state == "ready";
-
-        let mut languages = vec![
-            Entry::new("editing".to_string(), Label::from(tl!("The editing language").to_string())),
-            Entry::new("auto".to_string(), Label::from(tl!("Detect the language").to_string())),
-        ];
-        languages.extend(wordcraft_speech::LANGUAGES.iter().map(|(c, n)| Entry::new(c.to_string(), Label::from(tl!(n).to_string()))));
-        let before = self.language.clone();
-        labelled(ui, tl!("Language:"), |name, ui| Select::new(name, Bind::bound(&mut self.language), &languages).enabled(!self.listening).show(ui));
-        if self.language != before {
-            asks.push(Asks::Run("ui.dictate".into(), json!({"action": "language", "language": self.language})));
-        }
-
-        Section::fixed(tl!("Microphone")).show(ui, |ui, _| {
-            if !crate::dictation::MICROPHONE {
-                Text::new(Label::from(
-                    tl!("Live dictation from the microphone isn't in this build of TuraWord yet. Transcribe a recording instead.").to_string(),
-                ))
-                .show(ui);
-                return;
-            }
-            let (label, action) = if self.listening { (tl!("Stop Listening"), "stop") } else { (tl!("Start Listening"), "listen") };
-            if Button::new(Label::from(label.to_string())).enabled(ready || self.listening).show(ui).clicked() {
-                asks.push(Asks::Run("ui.dictate".into(), json!({"action": action})));
-            }
-            let state = if self.listening && self.hearing {
-                tl!("Listening… hearing speech.")
-            } else if self.listening {
-                tl!("Listening… speak, then pause: each phrase goes in at the caret.")
-            } else if self.finishing || self.pending > 0 {
-                tl!("Typing what was said…")
-            } else if ready {
-                tl!("Not listening. The Dictate button on the ribbon also starts and stops listening.")
-            } else {
-                tl!("Download the speech model to dictate from the microphone.")
-            };
-            Text::new(Label::from(state.to_string())).show(ui);
-        });
-
-        Section::fixed(tl!("Recording")).show(ui, |ui, _| {
-            let by = if ready { Some(tl!("TuraWord's speech model").to_string()) } else { self.recogniser.clone() };
-            if Button::new(Label::from(tl!("Transcribe an audio file…").to_string())).enabled(!self.busy && by.is_some()).show(ui).clicked() {
-                asks.push(Asks::Run("ui.dictateFile".into(), json!({})));
-            }
-            Text::new(Label::from(tl!("A WAV file, 16-bit PCM, mono or stereo, at most 32 MB. The words go in at the caret.").to_string())).show(ui);
-            match &by {
-                Some(by) if self.busy => {
-                    Text::new(Label::from(crate::i18n::fmt(tl!("{addin} is transcribing the recording…"), &[("addin", by)]))).show(ui);
-                }
-                Some(by) => {
-                    Text::new(Label::from(crate::i18n::fmt(tl!("Speech is transcribed by {addin}."), &[("addin", by)]))).show(ui);
-                }
-                None => {
-                    Text::new(Label::from(tl!("Download the speech model, or install a speech add-in, to transcribe recordings.").to_string()))
-                        .show(ui);
-                    if addins::host().is_some() && Button::new(Label::from(tl!("Get Add-ins…").to_string())).show(ui).clicked() {
-                        asks.push(Asks::Open("addins".into(), Value::Null));
-                    }
-                }
-            }
-        });
-        true
-    }
-}
-
-// ---------------------------------------------------------------------------------------------
 // Online Pictures
 
 /// A thumbnail decoded on the job's thread.
@@ -1150,7 +935,6 @@ pub(super) fn open(app: &mut WordApp, name: &str, _params: &Value, parent: Optio
         "translate" => Some(open_form(app, parent, TranslateForm::default())),
         "onlinePictures" => Some(open_form(app, parent, OnlinePicturesForm::default())),
         "addinIssues" => Some(open_form(app, parent, AddinIssuesForm::default())),
-        "dictate" => Some(open_form(app, parent, DictateForm::default())),
         _ => None,
     }
 }
@@ -1214,7 +998,7 @@ mod tests {
     fn the_addin_dialogs_open_and_say_when_there_are_no_addins() {
         let app = WordApp::new(Session::new(wordcraft_doc::Document::from_text("Text")), crate::Services::default());
         let mut h = crate::dialogs::host::testing::harness(app);
-        for name in ["addins", "translate", "onlinePictures", "addinIssues", "dictate"] {
+        for name in ["addins", "translate", "onlinePictures", "addinIssues"] {
             let opened = crate::dialogs::open(h.state_mut(), name, &json!({}));
             assert!(opened.is_some(), "{name} opens");
             h.run_steps(3);

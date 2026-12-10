@@ -61,6 +61,7 @@ fn pane_bodies_fit_the_narrowest_pane() {
         Pane::Selection,
         Pane::RestrictEditing,
         Pane::Comments,
+        Pane::Dictate,
     ];
 
     let widths = std::rc::Rc::new(std::cell::RefCell::new(Vec::new()));
@@ -559,4 +560,37 @@ fn selection_pane_renames_in_place() {
     assert!(h.get_by_label(&first).is_focused(), "the row takes the focus back");
     rename(&mut h, &first, "Logo", egui::Key::Enter);
     assert_eq!(name(&mut h), "Logo", "Enter keeps the typed one");
+}
+
+/// Home › Voice › Dictate docks the Dictate pane at the end edge, beside the page and not over it, and the page keeps
+/// the keyboard so the words typed at the caret stay in sight. `ui.dialog {"name": "dictate"}` opens the pane, not a
+/// dialog.
+#[test]
+#[cfg(not(target_arch = "wasm32"))]
+fn dictate_opens_a_pane_beside_the_page_that_keeps_the_keyboard() {
+    use egui_kittest::kittest::Queryable;
+
+    let mut app = crate::WordApp::new(wordcraft_engine::Session::new(wordcraft_doc::Document::from_text("Hello")), crate::Services::default());
+    assert_eq!(app.run("ui.dialog", serde_json::json!({"name": "dictate"})).unwrap()["dialog"], serde_json::Value::Null);
+    assert!(app.dictation.pane, "ui.dialog opens the pane");
+    app.dictation.pane = false;
+    let mut h = pane_harness(app);
+    let ctx = h.ctx.clone();
+    h.state_mut().canvas.focus_page(&ctx);
+    h.run_steps(2);
+    crate::dictation::ribbon(h.state_mut());
+    h.run_steps(4);
+
+    assert!(crate::panes::open(h.state()).contains(&Pane::Dictate));
+    assert_eq!(super::pane_state(h.state(), Pane::Dictate, false).place, PanePlace::Docked(PaneEdge::End));
+    let canvas = h.state().canvas.canvas_rect().expect("the page is shown");
+    let pages: Vec<egui::Rect> = h.state().canvas.page_rects().map(|(_, r)| r).collect();
+    assert!(!pages.is_empty(), "a page is shown");
+    let control = h.get_by_label("Transcribe an audio file…").rect();
+    assert!(control.min.x >= canvas.max.x, "the pane sits after the page's area: {control:?} vs {canvas:?}");
+    for page in &pages {
+        assert!(!page.intersects(control), "the pane covers no page: {page:?} {control:?}");
+    }
+    assert!(h.state().canvas.focused(&h.ctx), "the page keeps the keyboard while dictating");
+    assert!(h.state().dialog_host.open_dialogs().is_empty(), "no dialog over the page");
 }
