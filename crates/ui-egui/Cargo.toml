@@ -25,6 +25,8 @@ wordcraft-layout = { workspace = true }
 wordcraft-render = { workspace = true }
 wordcraft-engine = { workspace = true }
 wordcraft-zotero = { workspace = true }
+# Dictate: the built-in speech recogniser and its model store (a stub in the browser).
+wordcraft-speech = { workspace = true }
 egui = { workspace = true, features = ["default_fonts", "monochrome_emoji_fonts"] }
 egui_extras = { workspace = true }
 serde = { workspace = true }
@@ -53,6 +55,11 @@ zbus = "=5.19.0"
 chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
 # The native file dialogs (rfd) and the self-updater (ureq, ring) do not build for wasm32.
 craft = { workspace = true, features = ["dialogs", "update", "platform-screen"] }
+
+# Live dictation from the microphone (cpal: CoreAudio through objc2 on macOS, WASAPI on Windows). Not yet on
+# Linux and the BSDs, where cpal needs the ALSA headers (libasound2-dev) in the build environment.
+[target.'cfg(any(target_os = "macos", windows))'.dependencies]
+wordcraft-speech = { workspace = true, features = ["microphone"] }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 # The browser clock (`SystemTime::now()`/`Instant::now()` panic on wasm32).

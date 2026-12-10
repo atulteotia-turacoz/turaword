@@ -80,6 +80,9 @@
   <true/>
   <key>NSRequiresAquaSystemAppearance</key>
   <false/>
+  <!-- Home › Voice › Dictate listens to the microphone; macOS shows this when it asks the person. -->
+  <key>NSMicrophoneUsageDescription</key>
+  <string>TuraWord listens to the microphone while you dictate, and turns your speech into text on this Mac. Nothing is recorded or sent anywhere.</string>
   <key>NSHumanReadableCopyright</key>
   <string>Copyright © the TuraWord authors. MIT OR Apache-2.0.</string>
 

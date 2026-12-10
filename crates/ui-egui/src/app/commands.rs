@@ -579,6 +579,9 @@ impl WordApp {
                 "pasteSpecial" if self.user_origin => {
                     let _ = dialogs::open(self, "pasteSpecial", req);
                 }
+                // Home › Voice › Dictate: stops listening when it listens, else opens the Dictate box (and listens
+                // when the speech model is there).
+                "dictate" if self.user_origin => crate::dictation::ribbon(self),
                 "newWindow" => self.new_window(),
                 "pasteSpecial" => {}
                 other if self.user_origin => {
@@ -898,6 +901,9 @@ impl WordApp {
                 let _ = self.ask_file(request, file_dialogs::AfterPick::Dictation);
                 json!({"pending": self.file_dialog_open() || self.dictation.running()})
             }
+            // The Dictate box's buttons: listen, stop or toggle the microphone, download the speech model (after the
+            // person agreed in the box) or cancel it, pick the language or the model, or read the state.
+            "ui.dictate" => return Some(crate::dictation::command(self, p)),
             "ui.openRecipientList" => {
                 self.pick_recipient_list();
                 // Pending while the host's picker is still open; a service that answers at once has loaded the list.
