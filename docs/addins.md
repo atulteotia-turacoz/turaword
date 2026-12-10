@@ -154,7 +154,7 @@ An empty answer says the add-in heard no speech. The text is at most 1 MB. A lon
 `timeout` (at most 120 seconds).
 
 Dictate has a recogniser of its own: OpenAI's Whisper, run on this computer (crates/speech), once its model has been
-downloaded (the Dictate box, or `tools.speechModel {"action": "download", "accept": true}`). When the model is there,
+downloaded (the Dictate pane, or `tools.speechModel {"action": "download", "accept": true}`). When the model is there,
 recordings go to it and not to an add-in, unless `tools.dictate` is given `"engine": "addin"` or an `addin` id. Live
 dictation from the microphone always uses the built-in recogniser: an add-in is sent recordings only, never live
 audio.
@@ -186,7 +186,7 @@ server:
 | `insert.onlinePicture` | `{"query"}`, then `{"result"}` | Searches, then inserts one result. |
 | `review.addinCheck` | `{"addin"?}` | Returns every proofing add-in's issues, with document positions. |
 | `review.addinFix` | `{"start", "end", "text", "replacement"}` | Applies one suggestion. |
-| `tools.dictate` | `{"audio": base64 WAV}` or `{"path": ".wav file"}`, `"engine"?: "builtin"\|"addin"`, `"language"?` (a tag or `auto`), `"addin"?` | Transcribes the recording with TuraWord's own recogniser when its model is downloaded, else with a `speech` add-in, and types the text at the caret. `{"text"}` types a transcript as given. With none of them the window opens the Dictate box (or stops listening). |
+| `tools.dictate` | `{"audio": base64 WAV}` or `{"path": ".wav file"}`, `"engine"?: "builtin"\|"addin"`, `"language"?` (a tag or `auto`), `"addin"?` | Transcribes the recording with TuraWord's own recogniser when its model is downloaded, else with a `speech` add-in, and types the text at the caret. `{"text"}` types a transcript as given. With none of them the window opens the Dictate pane beside the page (or stops listening). |
 | `tools.speechModel` | `{"action": "status"\|"download"\|"remove", "model"?: "base"\|"tiny"\|"small", "accept"?: true}` | The built-in recogniser's model: its state, size, source and licence; download (needs `accept`) or remove it. |
 
 An agent limited to its folders (`wordcraft-cli mcp --automation-read-root … --automation-write-root …`) can use
