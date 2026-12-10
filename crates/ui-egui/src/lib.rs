@@ -14,7 +14,7 @@ pub const UPDATE_APP: craft::update::app::App = craft::update::app::App {
     developer: "Turacoz",
     bundle_id_override: Some("com.turacoz.turaword"),
     // Our own name and releases (the suite entry names another organisation's repository).
-    ..craft::update::app::App::new("turaword", "TuraWord", "Writing and document design", "atulteotia-turacoz/wordcraft")
+    ..craft::update::app::App::new("turaword", "TuraWord", "Writing and document design", "atulteotia-turacoz/turaword")
 };
 
 /// TuraWord as the host and the theme pins know it. [`UPDATE_APP`] stays beside it: the updater

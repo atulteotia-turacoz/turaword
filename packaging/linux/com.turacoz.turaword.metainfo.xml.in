@@ -19,8 +19,8 @@
   <icon type="stock">com.turacoz.turaword</icon>
   <!-- Only url types known to appstream 0.15 (Ubuntu 22.04, where CI validates): no vcs-browser. -->
   <url type="homepage">https://getartcraft.com/apps/wordcraft</url>
-  <url type="bugtracker">https://github.com/atulteotia-turacoz/wordcraft/issues</url>
-  <url type="help">https://github.com/atulteotia-turacoz/wordcraft</url>
+  <url type="bugtracker">https://github.com/atulteotia-turacoz/turaword/issues</url>
+  <url type="help">https://github.com/atulteotia-turacoz/turaword</url>
   <url type="contact">https://discord.gg/artcraft</url>
   <categories>
     <category>Office</category>
@@ -35,7 +35,7 @@
   <screenshots>
     <screenshot type="default">
       <caption>The Open Studio Handbook sample with the Navigation pane</caption>
-      <image>https://raw.githubusercontent.com/atulteotia-turacoz/wordcraft/main/docs/images/hero.png</image>
+      <image>https://raw.githubusercontent.com/atulteotia-turacoz/turaword/main/docs/images/hero.png</image>
     </screenshot>
   </screenshots>
   <branding>

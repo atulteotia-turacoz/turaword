@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Seeded stress-file generator for wordcraft-validate (atulteotia-turacoz/wordcraft #5848).
+"""Seeded stress-file generator for wordcraft-validate (atulteotia-turacoz/turaword #5848).
 
 Builds .docx files that are VALID BY CONSTRUCTION but maximal: every Word
 feature family at scale, in combination. Two consumers:

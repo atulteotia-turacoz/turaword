@@ -25,7 +25,7 @@ regressions. Epic #7671 is the live tracker: 59 sub-issues, 14 closed. Order of 
    print dialog depth (gap #6; native printing itself landed, #783) and dialog depth (gap #7). Details and hours are in
    [`gaps.md`](gaps.md).
 
-Open PRs: 1,535 as of 2026-11-28 (`gh api search/issues` with `repo:atulteotia-turacoz/wordcraft is:pr is:open`, `total_count`). Owner review is the bottleneck.
+Open PRs: 1,535 as of 2026-11-28 (`gh api search/issues` with `repo:atulteotia-turacoz/turaword is:pr is:open`, `total_count`). Owner review is the bottleneck.
 
 ## Alpha gate (core workflows)
 

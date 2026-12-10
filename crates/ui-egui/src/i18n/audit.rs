@@ -390,7 +390,7 @@ fn runtime_data_is_exempt_and_wording_is_not() {
         let drawn = wordcraft_engine::cmd::insert::format_date_at_in(picture, None, now, offset);
         assert!(exempt.allows(&app, &drawn), "{drawn:?} is the clock");
     }
-    assert!(exempt.allows(&app, "https://github.com/atulteotia-turacoz/wordcraft/releases"));
+    assert!(exempt.allows(&app, "https://github.com/atulteotia-turacoz/turaword/releases"));
     assert!(!exempt.allows(&app, "Download the newest release"), "an unwrapped sentence is reported");
     assert!(exempt.allows(&app, "egui PERF WARNING: request_discard has been called 3 frames in a row"));
     assert!(!exempt.allows(&app, "Performance warnings should be translated"));

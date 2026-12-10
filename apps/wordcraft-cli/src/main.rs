@@ -379,7 +379,7 @@ const MCP_NEEDS_ROOTS: &str = "mcp: give both --automation-read-root DIR and --a
 /// Why `mcp --connect` is refused: the running app would not confine the agent's file access.
 // lean: refused outright; allow it once the app confines its control channel and reports both roots.
 const MCP_CONNECT_REFUSED: &str = "mcp: --connect is refused for now: the desktop app does not confine its control \
-     channel to automation roots yet (atulteotia-turacoz/wordcraft#3695, #5819). Use the headless server: wordcraft-cli mcp \
+     channel to automation roots yet (atulteotia-turacoz/turaword#3695, #5819). Use the headless server: wordcraft-cli mcp \
      --automation-read-root DIR --automation-write-root DIR";
 
 const MCP_OPTIONS: &[OptionSpec] = &[OptionSpec { name: "--connect", takes_value: true }, OptionSpec { name: "--author", takes_value: true }];
