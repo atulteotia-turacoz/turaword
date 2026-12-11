@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>TuraWord</title>
+  <defs>
+    <linearGradient id="field" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14b8a6"/>
+      <stop offset="1" stop-color="#0f5f56"/>
+    </linearGradient>
+  </defs>
+  <!-- the teal field -->
+  <rect width="512" height="512" rx="112" fill="url(#field)"/>
+  <!-- the page, with its folded corner -->
+  <path d="M150 80 H334 L400 146 V408 a24 24 0 0 1 -24 24 H150 a24 24 0 0 1 -24 -24 V104 a24 24 0 0 1 24 -24 Z" fill="#fffaf0"/>
+  <path d="M334 80 V122 a24 24 0 0 0 24 24 H400 Z" fill="#c9e7e1"/>
+  <!-- the T: an ink stem under a saffron bar -->
+  <rect x="236" y="160" width="54" height="196" rx="10" fill="#0b2b27"/>
+  <rect x="170" y="152" width="186" height="54" rx="10" fill="#f59e0b"/>
+  <!-- the line of text it heads -->
+  <rect x="170" y="380" width="186" height="20" rx="10" fill="#0f766e"/>
+</svg>

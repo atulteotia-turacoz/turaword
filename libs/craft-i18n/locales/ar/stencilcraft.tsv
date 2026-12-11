@@ -1,0 +1,187 @@
+# العربية (ar) interface catalog for StencilCraft.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+#   context  usually empty. `@plural`, `@id` and `@msg` mean something to the apps; any other
+#            word is a label that tells apart two meanings of the same English.
+#   escapes  \n  \t  \\  inside a column. `{name}` placeholders must appear in both columns (in any
+#            order), and a trailing "…" in one needs one in the other.
+#   @plural  English `one|other`; the translation lists this language's plural forms, `|`-separated.
+#   Lines starting with # and blank lines are ignored. A missing entry shows in English.
+#
+# Clean room: equivalent translations were reused from this repository’s Craft catalogs;
+# new entries were written from the plain meaning of the English text. No external product’s
+# localisation, string table or translated UI was consulted or copied; see ATTRIBUTION.md.
+
+	About StencilCraft	حول StencilCraft
+	Action	إجراء
+	Add Anchor Points	إضافة نقاط إرساء
+	Average	متوسط
+	Bevel	مشطوفة
+	Blank	فارغ
+	Blank Document Presets ({count})	إعدادات المستندات الفارغة المسبقة ({count})
+	Brightness	السطوع
+	Bring Forward	إحضار للأمام
+	Brush	فرشاة
+	Brush size	حجم الفرشاة
+	Bullet	تعداد نقطي
+	Canvas	مساحة الرسم
+	Character	حرف
+	Character Spacing	تباعد الأحرف
+	Check Spelling…	تدقيق إملائي…
+	Clear Guides	مسح خطوط الإرشاد
+	Concentric	تمركز
+	Contiguous	متجاور
+	Contour	المحيط
+	Contrast	التباين
+	Convert to Shape	تحويل إلى شكل
+	Corner	زاوية
+	Count	العدد
+	Crop	اقتصاص
+	Crop Image	قص الصورة
+	Custom…	مخصص…
+	Deselect	إلغاء التحديد
+	Design File Compatibility	توافق ملفات التصميم
+	Despeckle	إزالة البقع
+	Discard changes	تجاهل التغييرات
+	Distort	تشويه
+	Distribute spacing	توزيع التباعد
+	Document Setup…	إعداد المستند…
+	Documentation	الوثائق
+	Edit Contents	تحرير المحتويات
+	Effect	تأثير
+	Effects	التأثيرات
+	Em Space	مسافة Em
+	En Space	مسافة En
+	Entire Font	الخط بالكامل
+	Erase…	محو…
+	Exclude	استبعاد
+	Expand Appearance	توسيع المظهر
+	Expand…	توسيع…
+	File Info…	معلومات الملف…
+	Fill Color	لون التعبئة
+	Filters	مرشحات
+	Find Next	بحث عن التالي
+	Find and Replace…	بحث واستبدال…
+	Fisheye	عين السمكة
+	Flag	علم
+	Font Size	حجم الخط
+	Freehand	رسم حر
+	Full Screen Mode	وضع ملء الشاشة
+	Gap	فجوة
+	Glyphs	المحارف
+	Graphic Styles	الأنماط الرسومية
+	Greek	اليونانية
+	Greyscale	تدرج رمادي
+	Grid	الشبكة
+	Grid spacing	تباعد الشبكة
+	Group name	اسم المجموعة
+	Guides	خطوط التوجيه
+	Hand	اليد
+	Hide	إخفاء
+	High Pass	تمرير عالي (High Pass)
+	History…	السجل…
+	Image Trace	تتبع الصورة
+	Image Trace…	تتبع الصورة…
+	Image…	صورة…
+	Inches	بوصات
+	Increment angle	زاوية الزيادة
+	Inverse	عكس التحديد
+	Justification	الضبط
+	Keyboard Shortcuts	اختصارات لوحة المفاتيح
+	Keyboard Shortcuts…	اختصارات لوحة المفاتيح…
+	Lasso Select	التحديد الحر
+	Libraries	المكتبات
+	Line Spacing	تباعد الأسطر
+	Lines	خطوط
+	Lock Guides	قفل خطوط الإرشاد
+	Make Compound Path	إنشاء مسار مركب
+	Make Guides	إنشاء خطوط إرشاد
+	Merge	دمج
+	Merge…	دمج…
+	Minus Back	طرح الخلفية
+	Minus Front	طرح المقدمة
+	New…	جديد…
+	No Fill	بلا تعبئة
+	No Recent Documents	لا توجد مستندات حديثة
+	Nonbreaking Space	مسافة غير منقسمة
+	Offset…	إزاحة…
+	Open folder	فتح المجلد
+	Orientation	الاتجاه
+	Ornaments	زخارف
+	Outline Stroke	تحديد مسار الحد
+	Outline view	عرض المخطط التفصيلي
+	Page Setup	إعداد الصفحة
+	Page width	عرض الصفحة
+	Paragraph	فقرة
+	Paste in Back	لصق في الخلف
+	Paste in Front	لصق في المقدمة
+	Paste in Place	لصق في المكان
+	Pause	إيقاف مؤقت
+	Pen	القلم
+	Perpendicular	عمودي
+	Pixel Preview	معاينة البكسل
+	Place…	إدراج…
+	Points	نقاط
+	Preset Details	تفاصيل الإعداد المسبق
+	Pressure	الضغط
+	Print resolution	دقة الطباعة
+	Punctuation	علامات الترقيم
+	Quit	إنهاء
+	Radial	شعاعي
+	Rasterize…	تنقيط…
+	Recent ({count})	الأخيرة ({count})
+	Registration Marks	علامات التسجيل
+	Regular	عادي
+	Release Compound Path	تحرير المسار المركب
+	Release Guides	تحرير خطوط الإرشاد
+	Reselect	إعادة التحديد
+	Reset	إعادة تعيين
+	Reset Workspace	إعادة تعيين مساحة العمل
+	Reverse Path Direction	عكس اتجاه المسار
+	Rotate 180°	تدوير 180°
+	Rotate 90° Clockwise	تدوير 90° باتجاه عقارب الساعة
+	Rotate View	تدوير العرض
+	Rotate view	تدوير العرض
+	Rounded Rectangle	مستطيل مستدير الزوايا
+	Row	صف
+	Rulers	المساطر
+	Saturation	التشبع
+	Save As…	حفظ باسم…
+	Save Selection…	حفظ التحديد…
+	Save a Copy…	حفظ نسخة…
+	Selections	التحديدات
+	Send Backward	إرسال للخلف
+	Shape	شكل
+	Shear	إمالة
+	Shear…	قص مائل…
+	Show Grid	إظهار الشبكة
+	Show Guides	إظهار خطوط الإرشاد
+	Show Rulers	إظهار المساطر
+	Show in Folder	إظهار في المجلد
+	Sides	الأضلاع
+	Smart Guides	خطوط الإرشاد الذكية
+	Smooth	تنعيم
+	Snap to Grid	محاذاة إلى الشبكة
+	Solid fill	تعبئة مصمتة
+	Spacing	التباعد
+	Spelling	الإملاء
+	Spiral	حلزون
+	Start Recording	بدء التسجيل
+	Start angle	زاوية البداية
+	Stencil	ستنسل (Stencil)
+	Stroke	الحد
+	Stroke Color	لون الحد
+	Swatches	عينات الألوان
+	Symbols	الرموز
+	Text size	حجم النص
+	Threshold	العتبة
+	Tolerance	التفاوت
+	Transform	تحويل
+	Tutorials	الدروس التعليمية
+	Twist	لف
+	UPPERCASE	أحرف كبيرة
+	Unite	توحيد
+	Unlock All	إلغاء قفل الكل
+	Untitled	بدون عنوان
+	Visibility	الرؤية
+	Warp	التواء
+	lowercase	أحرف صغيرة

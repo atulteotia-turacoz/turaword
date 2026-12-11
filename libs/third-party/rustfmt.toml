@@ -1,0 +1,2 @@
+# Copies of other projects' crates, kept as they were packaged: not reformatted.
+disable_all_formatting = true

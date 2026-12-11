@@ -1,0 +1,204 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "apps/*", "xtask"]
+# Our own libraries (libs/craft-libs, its own workspace) and the third-party crates we keep a copy of (libs/third-party):
+# path dependencies, not members.
+exclude = ["libs"]
+default-members = ["crates/*", "apps/wordcraft", "apps/wordcraft-cli", "apps/wordcraft-coauthor-server", "xtask"]
+
+[workspace.metadata.cl]
+# Port build loop (craft-ui-port-kit): every member but xtask, so the baseline covers the
+# non-UI crates whose framework dependencies the next pin moves too.
+selection = ["wordcraft", "wordcraft-ui-egui", "wordcraft-web", "wordcraft-cli", "wordcraft-control-key", "wordcraft-doc", "wordcraft-docbin", "wordcraft-docx", "wordcraft-engine", "wordcraft-fonts", "wordcraft-formats", "wordcraft-geom", "wordcraft-layout", "wordcraft-mcp", "wordcraft-addins", "wordcraft-coauthor", "wordcraft-coauthor-server", "wordcraft-pdf", "wordcraft-render", "wordcraft-zotero"]
+tracked = ["egui", "eframe", "wordcraft-ui-egui"]
+unset_env = ["CARGO_INCREMENTAL", "WORDCRAFT_REQUIRE_WINRES", "CRAFT_FONTS_REQUIRED", "CRAFT_I18N_REQUIRED", "CRAFT_PROOF_EMBED"]
+run_slots = 3
+test_threads = 4
+
+[workspace.package]
+version = "0.20.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+repository = "https://github.com/atulteotia-turacoz/turaword"
+
+[workspace.dependencies]
+# internal
+wordcraft-geom = { path = "crates/geom" }
+wordcraft-doc = { path = "crates/doc" }
+wordcraft-fonts = { path = "crates/fonts" }
+wordcraft-layout = { path = "crates/layout" }
+wordcraft-docx = { path = "crates/docx" }
+wordcraft-docbin = { path = "crates/docbin" }
+wordcraft-formats = { path = "crates/formats" }
+wordcraft-render = { path = "crates/render" }
+wordcraft-pdf = { path = "crates/pdf" }
+# Proofing is craft-libs' craft-proof (it was crates/proof); its Language data is craft-i18n's
+# language-data/, embedded from CRAFT_I18N_DIR (craft-i18n.rev). The package keeps the
+# `wordcraft-proof` name here so `wordcraft_proof::` paths are unchanged.
+# craft-proof is craft-libs main at 93dac78c. That tree has #590 (ca-ES-valencia
+# reads the ca-valencia pack), #589 (French elision suggestions first), #497 (flag-based
+# compounding), #496 (review follow-ups, en-AU) and the merged #482–#490/#495 stack; the font
+# store's `language-pack` kind is #486 (CP4.1).
+wordcraft-proof = { package = "craft-proof", path = "libs/craft-libs/crates/proof", version = "=0.1.0" }
+craft-font-store = { path = "libs/craft-libs/crates/font-store", version = "=0.1.0" }
+craft-font-catalog = { path = "libs/craft-libs/crates/font-catalog", version = "=0.1.0" }
+craft-ssip = { path = "libs/craft-libs/crates/ssip", version = "=0.1.0" }
+wordcraft-engine = { path = "crates/engine" }
+wordcraft-mcp = { path = "crates/mcp" }
+wordcraft-addins = { path = "crates/addins" }
+wordcraft-coauthor = { path = "crates/coauthor", default-features = false }
+wordcraft-zotero = { path = "crates/zotero" }
+wordcraft-speech = { path = "crates/speech" }
+wordcraft-control-key = { path = "crates/control-key" }
+wordcraft-ui-egui = { path = "crates/ui-egui" }
+wordcraft-validate = { path = "crates/validate" }
+craft-codepage = { path = "libs/craft-libs/crates/codepage", version = "=0.1.0" }
+craft = { path = "libs/craft-libs/crates/craft", version = "=0.1.0", default-features = false }
+craft-ui-test-kit = { path = "libs/craft-libs/crates/ui-test-kit", version = "=0.1.0" }
+craft-keymap = { path = "libs/craft-libs/crates/keymap", version = "=0.1.0" }
+craft-metafile = { path = "libs/craft-libs/crates/metafile", version = "=0.1.0" }
+craft-nightly = { path = "libs/craft-libs/crates/nightly" }
+
+# foundation
+kurbo = { version = "0.13", features = ["serde"] }
+thiserror = "2"
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+quick-xml = "0.41"
+zip = { version = "3", default-features = false, features = ["deflate"] }
+log = "0.4"
+# All date/time conversion goes through chrono (no hand-rolled calendar code beyond the 400-year range extension; AGENTS.md).
+chrono = { version = "0.4.45", default-features = false, features = ["std"] }
+proptest = "1"
+rayon = "1"
+unicode-bidi = "0.3"
+unicode-segmentation = "1"
+unicode-linebreak = "0.1"
+unicode-script = "0.5"
+regex = { version = "1", default-features = false, features = ["std", "unicode", "perf"] }
+regex-automata = { version = "0.4", default-features = false, features = ["std", "syntax", "meta", "nfa-pikevm", "unicode"] }
+
+# text / rendering / formats
+skrifa = "0.47"
+harfrust = "0.13"
+# WOFF / WOFF2 web fonts added by the user (#582): pure Rust (MIT); its brotli and zlib decoders
+# (brotli-decompressor, flate2) are already in the tree.
+wuff = "0.2.9"
+# WOFF2's brotli stream, decoded ahead of wuff so its glyph point counts are checked first (#3703).
+# The same crate and version wuff already decodes it with (no new code in the build): pure Rust,
+# `forbid(unsafe_code)` in its default build, no_std-capable (builds for wasm), BSD-3-Clause/MIT.
+brotli-decompressor = "5"
+vello_cpu = "0.2"
+image = { version = "0.25", default-features = false }
+craft-image-codecs = { path = "libs/craft-libs/crates/image-codecs", version = "=0.1.0" }
+craft-tiff = { path = "libs/craft-libs/crates/tiff", version = "=0.1.0" }
+craft-pdf = { path = "libs/craft-libs/crates/pdf", version = "=0.1.0", default-features = false, features = ["write"] }
+
+craft-wordmodel = { path = "libs/craft-libs/crates/wordmodel", version = "=0.1.0" }
+craft-docx = { path = "libs/craft-libs/crates/docx", version = "=0.1.0" }
+craft-mcp-server = { path = "libs/craft-libs/crates/mcp-server", version = "=0.1.0" }
+craft-rtf = { path = "libs/craft-libs/crates/rtf", version = "=0.1.0", features = ["doc"] }
+craft-doc-binary = { path = "libs/craft-libs/crates/doc-binary", version = "=0.1.0" }
+craft-flow = { path = "libs/craft-libs/crates/flow", version = "=0.1.0" }
+craft-odf = { path = "libs/craft-libs/crates/odf", version = "=0.1.0", features = ["text"] }
+craft-markdown = { path = "libs/craft-libs/crates/markdown", version = "=0.1.0" }
+craft-html = { path = "libs/craft-libs/crates/html", version = "=0.1.0", features = ["flow"] }
+craft-latex = { path = "libs/craft-libs/crates/latex", version = "=0.1.0" }
+craft-math = { path = "libs/craft-libs/crates/math", version = "=0.1.0" }
+craft-mime = { path = "libs/craft-libs/crates/mime", version = "=0.1.0", features = ["detect"] }
+craft-sheet = { path = "libs/craft-libs/crates/sheet", version = "=0.1.0" }
+craft-ods = { path = "libs/craft-libs/crates/ods", version = "=0.1.0" }
+craft-xls = { path = "libs/craft-libs/crates/xls", version = "=0.1.0" }
+craft-xlsx = { path = "libs/craft-libs/crates/xlsx", version = "=0.1.0" }
+craft-xml = { path = "libs/craft-libs/crates/xml", version = "=0.1.0" }
+craft-zip = { path = "libs/craft-libs/crates/zip", version = "=0.1.0" }
+# zlib streams (compressed metafile pictures in `.doc` drawings); already in the lock as a dependency of other crates.
+miniz_oxide = "0.9"
+cfb = "0.15"
+# Legacy text encodings (GBK/GB18030, Big5, Shift_JIS, EUC-KR, single-byte code pages) for plain
+# text and CSV recipient lists (#778): encoding_rs ((Apache-2.0 OR MIT) AND BSD-3-Clause), pure
+# Rust (Firefox's). Detection is craft-mime's `detect` feature.
+encoding_rs = "0.8"
+# chardetng (Apache-2.0 OR MIT): only the formats test oracle for the old detector uses it directly.
+chardetng = "1"
+# Password-protected (agile-encrypted) Word documents: pure-Rust RustCrypto primitives.
+aes = "0.9"
+sha1 = "0.11"
+sha2 = "0.11"
+hmac = "0.13"
+base64 = "0.23"
+getrandom = "0.3"
+zeroize = "1"
+# Unix open flags (O_NONBLOCK for the engine's checked file reads, #3666); already in the lock as a
+# dependency of other crates.
+libc = "0.2"
+
+# time
+
+# ui
+egui = "0.37"
+egui_extras = { version = "0.37", default-features = false }
+eframe = { version = "0.37", default-features = false }
+egui_kittest = "0.37"
+# A monotonic clock that works on native and in the browser (`performance.now()`).
+web-time = "1.1"
+rfd = "0.17"
+arboard = { version = "3.7", default-features = false, features = ["wayland-data-control"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+# cargo llvm-cov sets `--cfg coverage`; timing tests skip themselves under its instrumentation.
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(coverage)"] }
+
+[workspace.lints.clippy]
+cognitive_complexity = "deny"
+wildcard_imports = "deny"
+dbg_macro = "warn"
+todo = "warn"
+too_many_arguments = "deny"
+type_complexity = "allow"
+
+# Line tables keep file and line in panics and backtraces; full debug info
+# for every test binary and dependency would multiply the target dir size.
+# The test profile inherits both settings.
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 16
+debug = 0
+
+# Required by craft-pdf: the backend rejects writers that failed during unwinding.
+# The framework's patches, which Cargo does not carry over to dependents: its vendored crates from craft-libs,
+# and the egui and winit forks it builds with.
+[patch.crates-io]
+krilla = { path = "libs/craft-libs/vendor/krilla" }
+hayro = { path = "libs/craft-libs/vendor/hayro" }
+hayro-interpret = { path = "libs/craft-libs/vendor/hayro-interpret" }
+hayro-syntax = { path = "libs/craft-libs/vendor/hayro-syntax" }
+hayro-jbig2 = { path = "libs/craft-libs/vendor/hayro-jbig2" }
+hayro-cmap = { path = "libs/craft-libs/vendor/hayro-cmap" }
+hayro-postscript = { path = "libs/craft-libs/vendor/hayro-postscript" }
+linesweeper = { path = "libs/craft-libs/vendor/linesweeper" }
+ecolor = { path = "libs/third-party/ecolor" }
+emath = { path = "libs/third-party/emath" }
+epaint = { path = "libs/third-party/epaint" }
+epaint_default_fonts = { path = "libs/third-party/epaint_default_fonts" }
+egui = { path = "libs/third-party/egui" }
+egui-winit = { path = "libs/third-party/egui-winit" }
+egui-wgpu = { path = "libs/third-party/egui-wgpu" }
+egui_glow = { path = "libs/third-party/egui_glow" }
+egui_extras = { path = "libs/third-party/egui_extras" }
+egui_kittest = { path = "libs/third-party/egui_kittest" }
+eframe = { path = "libs/third-party/eframe" }
+winit = { path = "libs/third-party/winit" }
+vectorcraft-geom = { path = "libs/third-party/vectorcraft-geom" }
+vectorcraft-pathops = { path = "libs/third-party/vectorcraft-pathops" }

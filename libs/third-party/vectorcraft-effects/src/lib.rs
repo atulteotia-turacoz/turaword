@@ -1,0 +1,104 @@
+//! VectorCraft live effects (Illustrator's Effect menu).
+//!
+//! Effects live in appearance stacks as [`Effect`] `{id, params, visible}` records. This crate
+//! interprets them:
+//!
+//! - **Geometry effects** (Distort & Transform, Path, Convert to Shape, Round Corners, Scribble,
+//!   Warp) rewrite a path: [`apply_geometry`] evaluates them in stack order.
+//! - **Raster effects** (Drop Shadow, Inner/Outer Glow, Feather, Gaussian Blur, Rasterize, and the
+//!   Photoshop-style filters of [`pixel`]: Radial Blur, Smart Blur, Color Halftone, Crystallize, Mezzotint, Pointillize, Halftone Pattern,
+//!   Unsharp Mask and Glowing Edges) are described by
+//!   [`raster_effects`] and painted by the renderer; [`outset`] says how far they reach beyond
+//!   the geometry.
+//! - **Stroke geometry** ([`stroke`]): arrowheads, dash patterns and width profiles, shared by the
+//!   renderer, the exporters and Outline Stroke.
+//! - [`effect_catalog`] lists every effect with its menu path, parameter documentation and
+//!   default values. Missing parameters always fall back to those defaults.
+//! - [`reshape`] applies geometry effects to type, images, symbol instances and live objects
+//!   through their outlines.
+//! - [`evaluate_container`] turns a group's or layer's own fills, strokes and geometry effects into
+//!   art painting its members (its raster effects then apply to the composite).
+//! - [`clip_outline`] is the region a clip group clips to, shared by the renderer and the SVG and
+//!   PDF writers.
+//! - [`preview`] measures objects as they are drawn, with their geometry effects (Use Preview
+//!   Bounds).
+//! - **Plug-in effects** (`plugin.<plug-in id>`, Effect › Plug-ins) are geometry effects run by an
+//!   installed WebAssembly plug-in (`vectorcraft-plugins`); [`effect_info`] describes them like
+//!   built-in ones, and an effect whose plug-in isn't installed leaves the geometry as it is.
+//! - **Colour adjustments** (Brightness/Contrast, Curves, Levels, Hue/Saturation, Shift to Color,
+//!   Temperature/Tint) recolour what an object paints with: [`adjust`] evaluates them for the
+//!   renderer and the exporters.
+//!
+//! Everything is deterministic: "random" effects (Roughen, Tweak, Scribble) use a seeded hash
+//! noise (`seed` parameter, default 0); the random Pixelate filters hash their pattern's cells,
+//! anchored at the object's centre.
+#![forbid(unsafe_code)]
+
+mod adjust;
+mod bake;
+mod clip;
+mod distort;
+mod group;
+mod lighting;
+mod lighting_presets;
+mod live;
+mod marks;
+pub mod pixel;
+pub mod preview;
+mod raster;
+mod reshape;
+mod revolve;
+mod solids;
+pub mod stroke;
+mod stylize;
+pub mod trap;
+mod util;
+mod warp;
+
+#[cfg(test)]
+mod tests;
+
+use serde_json::{Map, Value, json};
+use vectorcraft_doc::{Appearance, AppearanceItem, Effect, Node, NodeKind, StrokeLayer};
+use vectorcraft_geom::{BezPath, FillRule, PathData, Rect};
+
+pub use adjust::{
+    ADJUSTMENTS, CHANNELS, ColorMap, ImageHook, adjust, adjust_in_document, color_map, curve_at, curve_points, has_adjustment, is_adjustment,
+    is_channel,
+};
+pub use bake::{StrokeArt, bake_appearance, bake_document, expand_art, expand_leaf, fresh_ids, needs_bake};
+pub use clip::clip_outline;
+pub use group::{
+    OutlineHook, PATHFINDER_EFFECTS, compound_shape_area, compound_shape_art, evaluate_container, has_container_appearance, has_pathfinder,
+    is_pathfinder, member_shapes, paints, pathfinder_children,
+};
+pub use lighting_presets::{LIGHTING_PRESETS, LightingPreset, lighting_preset_params, matching_lighting_preset};
+pub use live::{expand_live, expand_live_deep, expanded_live_group, text_outliner};
+pub use marks::{CROP_MARKS, crop_marks_art, has_crop_marks};
+pub use pixel::{PIXEL_EFFECTS, PixelFx, PixelSpace};
+pub use raster::{RASTERIZE, RasterFx, Rasterize, outset, raster_effects};
+pub use reshape::{
+    expand_outlined, has_gradient_copies, has_item_geometry, has_transform_art, has_transform_options, image_paint, needs_outline, outline_art,
+    outline_text, reshape,
+};
+pub use revolve::{REVOLVE, has_revolve, revolve_art, revolve_options, validate_revolve};
+pub use solids::{
+    EXTRUDE, INFLATE, ROTATE, ROTATION_PRESETS, SOLIDS, extrude_options, has_solid, inflate_options, is_three_d, solid_art, validate_solid,
+    validate_three_d, view_options,
+};
+pub use stylize::{ScribbleSetting, scribble_setting_id, scribble_settings};
+pub use trap::TRAP;
+pub use warp::{WarpStyle, warp_point};
+
+mod catalog;
+mod geometry;
+mod params;
+
+pub use catalog::{EffectInfo, Lengths, WARP_STYLES, effect_catalog, effect_info, is_length, plugin_effects};
+pub(crate) use geometry::{Budget, apply_one};
+pub use geometry::{GeomContext, apply_geometry, apply_geometry_bez, apply_geometry_with};
+#[cfg(test)]
+pub(crate) use geometry::{MAX_EFFECT_LINES, apply_geometry_within};
+pub use params::{
+    default_params, has_geometry, has_plugin_effect, is_geometry, is_raster, merged_params, new_effect, plugin_revision, scale_effect, upgrade_params,
+};
